@@ -1,0 +1,76 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="my-location-page">
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{navBarTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="ambient ambient-a"></view>
+  <view class="ambient ambient-b"></view>
+
+  <block wx:if="{{isContentMounted}}">
+    <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="map-stack">
+        <view class="map-card">
+          <map
+            class="location-map"
+            style="{{locationMapStyle}}"
+            latitude="{{mapLatitude}}"
+            longitude="{{mapLongitude}}"
+            scale="{{mapScale}}"
+            markers="{{markers}}"
+            circles="{{circles}}"
+            show-location
+          >
+            <cover-view class="hero-card map-overlay-card">
+              <cover-view class="hero-glow"></cover-view>
+              <cover-view class="hero-copy">
+                <!-- 地址解析成功后替换小标题，主标题始终保持“我的位置”。 -->
+                <cover-view class="hero-eyebrow">{{currentAddress || heroEyebrow}}</cover-view>
+                <cover-view class="hero-title-row">
+                  <cover-view class="hero-title">{{heroTitle}}</cover-view>
+                  <cover-view class="status-chip hero-status-chip tone-{{uploadTone}}">
+                    <cover-view class="status-chip-text hero-status-chip-text">{{uploadStateText}}</cover-view>
+                  </cover-view>
+                </cover-view>
+              </cover-view>
+
+              <cover-view class="summary-grid is-compact">
+                <cover-view class="summary-item">
+                  <cover-view class="summary-label">{{longitudeLabel}}</cover-view>
+                  <cover-view class="summary-value">{{longitudeText}}</cover-view>
+                </cover-view>
+                <cover-view class="summary-item">
+                  <cover-view class="summary-label">{{latitudeLabel}}</cover-view>
+                  <cover-view class="summary-value">{{latitudeText}}</cover-view>
+                </cover-view>
+              </cover-view>
+
+              <cover-view class="hero-actions">
+                <cover-view class="hero-btn map-action-btn is-primary" bindtap="refreshLocation">
+                  <cover-view class="hero-btn-text is-primary">{{primaryActionText}}</cover-view>
+                </cover-view>
+                <cover-view class="hero-btn map-action-btn" bindtap="openSystemMap">
+                  <cover-view class="hero-btn-text">{{secondaryActionText}}</cover-view>
+                </cover-view>
+              </cover-view>
+            </cover-view>
+          </map>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+
+</block>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="db-note-title">
+  <title id="db-note-title">描述</title>
+  <!-- 造型对齐设计稿 dispatch-browse-glassblue-20260914 描述标签的 note 图标。 -->
+  <path d="M6.5 3.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/>
+  <path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>
+</svg>

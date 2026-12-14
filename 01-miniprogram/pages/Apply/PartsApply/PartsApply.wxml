@@ -1,0 +1,453 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="browse-page" bindtap="onPageTap">
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+        <view class="top-nav-badge" wx:if="{{currentView === 'list' && dispatchList.length > 0}}">
+          <text class="top-nav-badge-text">{{dispatchList.length}}</text>
+        </view>
+        <view class="top-nav-badge" wx:if="{{currentView === 'detail'}}">
+          <text class="top-nav-badge-text">{{activeTab + 1}}</text>
+        </view>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <view class="ambient ambient-a"></view>
+  <view class="ambient ambient-b"></view>
+
+  <view class="dispatch-list-view" wx:if="{{currentView === 'list'}}">
+    <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <text class="travel-section-title">可申请部品派工</text>
+        <text class="travel-section-count" style="background: rgba(255, 255, 255, 0.92); color: #0E7490;">共 {{dispatchList.length}} 条派工</text>
+      </view>
+    </view>
+
+    <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 40ms;">
+      <view class="list-summary-bar">
+        <text class="list-summary-text">共 {{dispatchList.length}} 条可申请部品派工</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="enter-block entered" style="transition-delay: 80ms;">
+      <view class="parts-skeleton-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <view class="parts-skeleton-card travel-depth-{{index % 3}} travel-card-entered" style="animation-delay: {{60 + index * 90}}ms;">
+            <view class="parts-skeleton-accent"></view>
+            <view class="parts-skeleton-main">
+              <view class="parts-skeleton-line parts-skeleton-line-title"></view>
+              <view class="parts-skeleton-line parts-skeleton-line-short"></view>
+              <view class="parts-skeleton-line parts-skeleton-line-long"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:else>
+      <block wx:for="{{dispatchList}}" wx:key="index" wx:for-item="item" wx:for-index="index">
+        <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: {{80 + index * 40}}ms;">
+          <view class="dispatch-card compact-card" bindtap="onSelectDispatch" data-index="{{index}}" hover-class="card-hover" hover-stay-time="80">
+            <view class="card-accent-bar"></view>
+            <view class="card-body">
+              <view class="card-head">
+                <view class="card-title-row">
+                  <text class="card-title">{{item.CustomerName}}</text>
+                </view>
+                <view class="card-status-pill">
+                  <text class="card-status-pill-text">可申请</text>
+                </view>
+              </view>
+              <view class="legacy-info-list">
+                <view class="legacy-info-row">
+                  <text class="legacy-info-label">设备：</text>
+                  <text class="legacy-info-value">{{item.ApparatusModel}}</text>
+                </view>
+                <view class="legacy-info-row">
+                  <text class="legacy-info-label">派工：</text>
+                  <text class="legacy-info-value">{{item.RefNo}}, {{item.DispatchDate}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:if="{{dispatchList.length === 0}}" class="empty-shell enter-block entered" style="transition-delay: 120ms;">
+        <view class="empty-state-card">
+          <text class="empty-text">暂无可申请的派工记录</text>
+          <text class="empty-hint">当前没有可用于部品申请的派工单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-view" wx:if="{{currentView === 'detail' && selectedDispatch}}">
+    <view class="detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}}">
+      <view class="detail-hero-card sheet-panel">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title">{{selectedDispatch.CustomerName}}</text>
+            <text class="detail-hero-subtitle">{{selectedDispatch.ApparatusModel}}</text>
+          </view>
+          <view class="detail-ref-chip">
+            <text class="detail-ref-chip-text">{{selectedDispatch.RefNo}}</text>
+          </view>
+        </view>
+        <text class="detail-dispatch-banner">派工日期：{{selectedDispatch.DispatchDate}}</text>
+        <text class="detail-dispatch-banner">{{draftNotice}}</text>
+      </view>
+    </view>
+
+    <view class="detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+      <view class="detail-tabs-card sheet-panel">
+        <view class="detail-tabs">
+          <view class="detail-tab {{activeTabIndex === 0 ? 'is-active' : ''}}" data-tab="0" bindtap="onSwitchTab" hover-class="card-hover" hover-stay-time="80">
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">部品申请</text>
+            </view>
+          </view>
+          <view class="detail-tab {{activeTabIndex === 1 ? 'is-active' : ''}}" data-tab="1" bindtap="onSwitchTab" hover-class="card-hover" hover-stay-time="80">
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">申请履历</text>
+              <text class="detail-tab-badge">{{applyHistory.length}}</text>
+            </view>
+          </view>
+          <view class="detail-tab {{activeTabIndex === 2 ? 'is-active' : ''}}" data-tab="2" bindtap="onSwitchTab" hover-class="card-hover" hover-stay-time="80">
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">使用履历</text>
+              <text class="detail-tab-badge">{{usageHistory.length}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%);">
+            <view class="detail-tab-indicator-track" style="transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">部品申请</text>
+                </view>
+              </view>
+              <view class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">申请履历</text>
+                  <text class="detail-tab-badge is-on-indicator">{{applyHistory.length}}</text>
+                </view>
+              </view>
+              <view class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">使用履历</text>
+                  <text class="detail-tab-badge is-on-indicator">{{usageHistory.length}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+      <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+        <view class="tab-content" wx:if="{{activeTab === 0}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">部品信息</text>
+                <text class="detail-section-title-ref">{{selectedDispatch.RefNo}}</text>
+              </view>
+            </view>
+
+            <view class="mode-tabbar">
+              <view class="mode-tabbar-track">
+                <view class="mode-tabbar-indicator" style="{{modeTabIndicatorStyle}}"></view>
+                <view class="mode-tab {{inputMode === 'search' ? 'is-active' : ''}}" data-mode="search" bindtap="onSwitchInputMode" hover-class="card-hover" hover-stay-time="80">
+                  <text class="mode-tab-text">搜索部品</text>
+                </view>
+                <view class="mode-tab {{inputMode === 'manual' ? 'is-active' : ''}}" data-mode="manual" bindtap="onSwitchInputMode" hover-class="card-hover" hover-stay-time="80">
+                  <text class="mode-tab-text">手动输入</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="parts-mode-stage {{partsModeAnimating ? 'is-animating' : ''}}" style="{{partsModeStageStyle}}">
+              <view id="partsModeCurrent" class="parts-mode-content {{partsModeContentVisible ? 'is-visible' : 'is-hidden'}} {{partsModeAnimating ? 'is-animating' : ''}} {{partsModeDirection === 'forward' ? 'is-forward' : 'is-backward'}}">
+                <view wx:if="{{inputMode === 'search'}}" class="field-stack">
+                  <view class="search-bar-card">
+                    <picker class="search-picker" mode="selector" range="{{searchTypeOptions}}" value="{{searchTypeIndex}}" data-field="searchType" bindchange="onSearchTypeChange" bindcancel="onPickerCancel">
+                      <view class="search-picker-inner {{activeFieldKey === 'searchType' ? 'is-focused' : ''}}" data-field="searchType" bindtap="onPickerFieldTap">
+                        <text class="search-picker-text">{{searchTypeOptions[searchTypeIndex]}}</text>
+                        <text class="detail-picker-arrow search-picker-caret"></text>
+                      </view>
+                    </picker>
+                    <input class="search-input {{activeFieldKey === 'keyword' ? 'is-focused' : ''}}" placeholder="输入关键字" value="{{searchKeyword}}" data-field="keyword" bindinput="onSearchKeywordInput" bindconfirm="onSearchParts" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" />
+                    <view class="search-submit-btn" bindtap="onSearchParts" hover-class="card-hover" hover-stay-time="80">
+                      <text class="search-submit-text">搜索</text>
+                    </view>
+                  </view>
+
+                  <view class="mini-list-card" wx:if="{{searchResults.length > 0 && searchListVisible}}">
+                    <view class="mini-list-head">
+                      <text class="mini-list-head-text">搜索结果（{{searchResults.length}}）</text>
+                      <view class="mini-list-hide-btn" bindtap="onHideSearchResults" hover-class="card-hover" hover-stay-time="80">
+                        <text class="mini-list-hide-btn-text">隐藏</text>
+                      </view>
+                    </view>
+                    <view class="mini-list-item" wx:for="{{searchResults}}" wx:key="index" wx:for-item="part">
+                      <view class="mini-list-main">
+                        <text class="mini-list-title">{{part.PartsName}}</text>
+                        <text class="mini-list-subtitle">{{part.PartsNo}}</text>
+                      </view>
+                      <view class="mini-list-side">
+                        <input class="mini-qty-input" type="text" maxlength="-1" value="{{part.qty}}" data-index="{{index}}" bindinput="onSearchResultQtyInput" />
+                        <view class="mini-add-btn" data-index="{{index}}" bindtap="onAddFromSearch" hover-class="card-hover" hover-stay-time="80">
+                          <text class="mini-add-btn-text">添加</text>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+
+                  <view class="detail-empty-inline" wx:if="{{searchDone && searchResults.length === 0}}">
+                    <text class="detail-empty-inline-text">未找到匹配的部品</text>
+                  </view>
+                </view>
+
+                <view wx:else class="field-stack">
+                  <view class="field-card">
+                    <text class="field-card-label">部品名称</text>
+                    <input class="field-card-input {{activeFieldKey === 'manualPartsName' ? 'is-focused' : ''}}" placeholder="请输入部品名称" value="{{manualPartsName}}" data-field="manualPartsName" bindinput="onManualPartsNameInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="-1" />
+                  </view>
+                  <view class="field-card">
+                    <text class="field-card-label">部品编号</text>
+                    <input class="field-card-input {{activeFieldKey === 'manualPartsNo' ? 'is-focused' : ''}}" placeholder="请输入部品编号" value="{{manualPartsNo}}" data-field="manualPartsNo" bindinput="onManualPartsNoInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="-1" />
+                  </view>
+                  <view class="field-card">
+                    <text class="field-card-label">数量</text>
+                    <input class="field-card-input {{activeFieldKey === 'manualQty' ? 'is-focused' : ''}}" type="text" placeholder="请输入数量" value="{{manualQty}}" data-field="manualQty" bindinput="onManualQtyInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="-1" />
+                  </view>
+                  <view class="full-action-btn" bindtap="onAddFromManual" hover-class="card-hover" hover-stay-time="80">
+                    <text class="full-action-btn-text">添加到申请列表</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="detail-section-card sheet-panel" wx:if="{{orderArray.length > 0}}">
+            <view class="detail-section-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">申请列表</text>
+                <text class="detail-section-title-ref">{{orderArray.length}} 项</text>
+              </view>
+            </view>
+            <view class="mini-list-card no-shell">
+              <view class="mini-list-item" wx:for="{{orderArray}}" wx:key="index" wx:for-item="order">
+                <view class="mini-list-main">
+                  <text class="mini-list-title">{{order.partsName}}</text>
+                  <text class="mini-list-subtitle">{{order.partsNo}}</text>
+                </view>
+                <view class="order-side">
+                  <view class="qty-btn qty-minus" data-index="{{index}}" bindtap="onQtyMinus">-</view>
+                  <text class="qty-display">{{order.qty}}</text>
+                  <view class="qty-btn qty-plus" data-index="{{index}}" bindtap="onQtyPlus">+</view>
+                  <view class="delete-btn" data-index="{{index}}" bindtap="onDeleteOrder">删除</view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">配送信息</text>
+              </view>
+            </view>
+
+            <view class="delivery-form-list">
+              <view class="delivery-form-row">
+                <view class="delivery-form-key">发货方式</view>
+                <view class="delivery-form-value delivery-form-value-picker">
+                  <picker mode="selector" range="{{deliveryTypeOptions}}" value="{{deliveryTypeIndex}}" data-field="deliveryType" bindchange="onDeliveryTypeChange" bindcancel="onPickerCancel">
+                    <view class="detail-picker is-select delivery-inline-picker {{activeFieldKey === 'deliveryType' ? 'is-focused' : ''}}" data-field="deliveryType" bindtap="onPickerFieldTap">
+                      <text class="detail-picker-value">{{deliveryTypeOptions[deliveryTypeIndex]}}</text>
+                      <text class="detail-picker-arrow"></text>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+
+              <view class="delivery-form-row">
+                <view class="delivery-form-key">{{deliveryTypeIndex === 1 ? '希望取货时间' : '希望到货时间'}}</view>
+                <view class="delivery-form-value delivery-form-value-picker delivery-datetime-value">
+                  <picker mode="date" value="{{expectedDate}}" data-field="expectedDate" bindchange="onExpectedDateChange" bindcancel="onPickerCancel">
+                    <view class="detail-picker is-select delivery-inline-picker {{activeFieldKey === 'expectedDate' ? 'is-focused' : ''}}" data-field="expectedDate" bindtap="onPickerFieldTap">
+                      <text class="detail-picker-value">{{expectedDate || '请选择日期'}}</text>
+                      <text class="detail-picker-arrow"></text>
+                    </view>
+                  </picker>
+                  <picker mode="time" value="{{expectedTime}}" data-field="expectedDate" bindchange="onExpectedTimeChange" bindcancel="onPickerCancel">
+                    <view class="detail-picker is-select delivery-inline-picker {{activeFieldKey === 'expectedDate' ? 'is-focused' : ''}}" data-field="expectedDate" bindtap="onPickerFieldTap">
+                      <text class="detail-picker-value">{{expectedTime || '请选择时间'}}</text>
+                      <text class="detail-picker-arrow"></text>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+
+              <view wx:if="{{expectedDate || expectedTime}}" class="delivery-form-row" bindtap="clearExpectedTime">
+                <text class="delivery-upload-status">清空希望到货/取货时间</text>
+              </view>
+              <block wx:if="{{deliveryTypeIndex !== 1}}">
+              <view class="delivery-form-row">
+                <view class="delivery-form-key">收货人</view>
+                <view class="delivery-form-value">
+                  <input class="detail-input delivery-inline-input {{activeFieldKey === 'consigneeName' ? 'is-focused' : ''}}" placeholder="请输入收货人姓名" value="{{consigneeName}}" data-field="consigneeName" bindinput="onConsigneeNameInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="10" />
+                </view>
+              </view>
+
+              <view class="delivery-form-row">
+                <view class="delivery-form-key">收货人电话</view>
+                <view class="delivery-form-value">
+                  <input class="detail-input delivery-inline-input {{activeFieldKey === 'consigneePhone' ? 'is-focused' : ''}}" placeholder="请输入收货人电话" value="{{consigneePhone}}" data-field="consigneePhone" bindinput="onConsigneePhoneInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="25" />
+                </view>
+              </view>
+
+              <view class="delivery-form-row delivery-form-row-address">
+                <view class="delivery-form-key">收货人地址</view>
+                <view class="delivery-form-value">
+                  <input class="detail-input delivery-inline-input {{activeFieldKey === 'consigneeAddress' ? 'is-focused' : ''}}" placeholder="请输入收货人地址" value="{{consigneeAddress}}" data-field="consigneeAddress" bindinput="onConsigneeAddressInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="250" />
+                </view>
+              </view>
+              </block>
+
+              <view class="delivery-form-row delivery-form-row-note">
+                <view class="delivery-form-key">备注</view>
+                <view class="delivery-form-value">
+                  <textarea class="detail-textarea delivery-inline-textarea {{activeFieldKey === 'note' ? 'is-focused' : ''}}" placeholder="请输入备注信息" placeholder-style="color:#94A3B8;line-height:38rpx;" value="{{note}}" data-field="note" bindinput="onNoteInput" bindtap="onPickerFieldTap" bindfocus="onFieldFocus" bindblur="onFieldBlur" adjust-position="{{false}}" maxlength="250"></textarea>
+                </view>
+              </view>
+
+              <view class="delivery-upload-block">
+                <view class="delivery-upload-row">
+                  <file-upload-picker
+                    text="选择文件"
+                    disabled="{{deliveryUploading > 0 || submitting}}"
+                    count="{{9}}"
+                    extensions="{{uploadFileExtensions}}"
+                    variant="delivery"
+                    bindselect="onChooseDeliveryFile"
+                    bindfail="onChooseDeliveryFileFailed"
+                  />
+                  <text class="delivery-upload-status">{{uploadStatusText}}</text>
+                  <text class="delivery-upload-rate">{{uploadProgressPercent}}%</text>
+                </view>
+                <view class="delivery-upload-progress">
+                  <view class="delivery-upload-progress-bar" style="width: {{uploadProgressPercent}}%;"></view>
+                </view>
+                <view wx:if="{{deliveryAttachments.length}}" class="delivery-attachment-list">
+                  <checkbox-group bindchange="onDeliverySelectionChange">
+                    <view wx:for="{{deliveryAttachments}}" wx:key="id" wx:for-item="attachment" wx:for-index="index" class="delivery-attachment-item">
+                      <label><checkbox value="{{attachment.id}}" checked="{{attachment.selected}}" disabled="{{deliveryUploading > 0 || submitting}}" /></label>
+                      <view class="delivery-attachment-main" bindtap="onPreviewDeliveryFile" data-index="{{index}}">
+                        <text class="delivery-attachment-name">{{attachment.fileName}}</text>
+                        <text class="delivery-attachment-meta">{{attachment.status === 'ready' ? '已上传，待提交' : attachment.status === 'uploading' ? '上传中 ' + attachment.progress + '%' : attachment.status === 'failed' ? attachment.error : '等待上传'}}</text>
+                      </view>
+                    </view>
+                  </checkbox-group>
+                  <view class="mini-list-hide-btn" bindtap="uploadDeliveryFileQueue"><text class="mini-list-hide-btn-text">重试未完成的附件</text></view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-action-row">
+              <view class="sheet-primary-btn" bindtap="onSubmit" hover-class="card-hover" hover-stay-time="80">
+                <text class="sheet-primary-btn-text">{{submitting ? '提交中...' : '提交申请'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="tab-content" wx:if="{{activeTab === 1}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">申请履历</text>
+                <text class="detail-section-title-ref">{{applyHistory.length}} 条</text>
+              </view>
+            </view>
+            <view wx:if="{{historyLoading}}" class="detail-empty-inline">
+              <text class="detail-empty-inline-text">加载中...</text>
+            </view>
+            <view wx:if="{{historyError && !historyLoading}}" class="detail-empty-inline" bindtap="fetchApplyHistory">
+              <text class="detail-empty-inline-text">{{historyError}}，点击重试</text>
+            </view>
+            <view wx:if="{{!historyLoading && !historyError && applyHistory.length === 0}}" class="detail-empty-inline">
+              <text class="detail-empty-inline-text">暂无申请履历</text>
+            </view>
+            <view wx:if="{{applyHistory.length}}" class="detail-history-list">
+              <view wx:for="{{applyHistory}}" wx:key="index" wx:for-item="record" class="detail-history-card">
+                <view class="detail-history-row">
+                  <text class="detail-history-label">{{record.TitleText}}</text>
+
+                </view>
+                <text class="detail-history-content">申请：{{record.ApplyText}}</text>
+                <text class="detail-history-content">故障：{{record.TroubleText}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="tab-content" wx:if="{{activeTab === 2}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">使用履历</text>
+                <text class="detail-section-title-ref">{{usageHistory.length}} 条</text>
+              </view>
+            </view>
+            <view class="history-filter-row">
+              <view class="history-filter-chip {{usageFilter.sold ? 'is-active' : ''}}" data-key="sold" bindtap="onToggleUsageFilter" hover-class="card-hover" hover-stay-time="80">
+                <text class="history-filter-chip-text">售出</text>
+              </view>
+              <view class="history-filter-chip {{usageFilter.returned ? 'is-active' : ''}}" data-key="returned" bindtap="onToggleUsageFilter" hover-class="card-hover" hover-stay-time="80">
+                <text class="history-filter-chip-text">返回</text>
+              </view>
+              <view class="history-filter-chip {{usageFilter.doa ? 'is-active' : ''}}" data-key="doa" bindtap="onToggleUsageFilter" hover-class="card-hover" hover-stay-time="80">
+                <text class="history-filter-chip-text">DOA</text>
+              </view>
+            </view>
+            <view wx:if="{{usageLoading}}" class="detail-empty-inline">
+              <text class="detail-empty-inline-text">加载中...</text>
+            </view>
+            <view wx:if="{{usageError && !usageLoading}}" class="detail-empty-inline" bindtap="fetchUsageHistory">
+              <text class="detail-empty-inline-text">{{usageError}}，点击重试</text>
+            </view>
+            <view wx:if="{{!usageLoading && !usageError && usageHistory.length === 0}}" class="detail-empty-inline">
+              <text class="detail-empty-inline-text">暂无使用履历</text>
+            </view>
+            <view wx:if="{{usageHistory.length}}" class="detail-history-list">
+              <view wx:for="{{usageHistory}}" wx:key="index" wx:for-item="record" class="detail-history-card {{record.toneClass}}">
+                <view class="detail-history-row">
+                  <text class="detail-history-label">{{record.TitleText}}</text>
+                  <text class="detail-history-time">{{record.DisplayDate}}</text>
+                </view>
+                <text class="detail-history-content">编号：{{record.SerialText}}</text>
+                <text class="detail-history-content">申请：{{record.ApplyText}}</text>
+                <text class="detail-history-operator">销账：{{record.SettleText}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view style="height: 48rpx;"></view>
+</view>
+
+</block>

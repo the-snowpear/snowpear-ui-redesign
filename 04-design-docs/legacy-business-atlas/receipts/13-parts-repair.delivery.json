@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\13-parts-repair.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\13-parts-repair.html",
+  "specification": {
+    "sha256": "9b7c997e192f08de27b69ac60f7e542ae4536060789e9cad9f73e4d462eed632",
+    "bytes": 3103
+  },
+  "artifact": {
+    "sha256": "de85ae5122031bbe92c3443aa20a7fa68a841e2a87938d3d279084c9804facd7",
+    "bytes": 707106
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

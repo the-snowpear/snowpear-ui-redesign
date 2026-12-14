@@ -1,0 +1,447 @@
+@import '../cross-package-page-styles.wxss';
+
+/* 维修报告：资料文档青系（对齐 FSMBrowse / Home document accent #06B6D4） */
+.travel-page-report .travel-section-card {
+  background: rgba(207, 250, 254, 0.88);
+  border-color: rgba(34, 211, 238, 0.28);
+  margin-bottom: 0;
+}
+
+.travel-page-report .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(6, 182, 212, 0.13);
+}
+
+.travel-page-report .online-add-btn,
+.travel-page-report .review-section-action {
+  border-color: rgba(6, 182, 212, 0.22);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(6, 182, 212, 0.1);
+}
+
+.travel-page-report .review-section-action.is-active {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.34);
+}
+
+.travel-page-report .online-add-icon-h,
+.travel-page-report .online-add-icon-v,
+.travel-page-report .review-section-icon-handle {
+  background: #0891B2;
+}
+
+.travel-page-report .review-section-icon-lens {
+  border-color: #0891B2;
+}
+
+.travel-page-report .travel-skeleton-accent {
+  background: rgba(191, 219, 254, 0.95);
+}
+
+.report-accent-bar {
+  background: #06B6D4;
+}
+
+.report-card-title {
+  word-break: break-all;
+}
+
+.travel-page-report .travel-card-title-row {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+}
+
+.report-card-title-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.report-card-title-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.travel-page-report .report-card-title-line .report-card-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 420rpx;
+}
+
+.report-card-pill {
+  flex-shrink: 0;
+  margin-left: 0;
+  max-width: 240rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #0E7490;
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.report-card-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  line-height: 1.35;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.report-empty-card {
+  margin-top: 8rpx;
+}
+
+.report-warn-capsule {
+  margin: 16rpx 0 0;
+  padding: 16rpx 22rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22) 0%, rgba(249, 115, 22, 0.16) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.42);
+  box-shadow: 0 8rpx 18rpx rgba(245, 158, 11, 0.12);
+  box-sizing: border-box;
+}
+
+.report-warn-capsule-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #B45309;
+  text-align: center;
+}
+
+.report-retry-button {
+  margin-top: 20rpx;
+  color: #2563EB;
+  background: #EFF6FF;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+
+.report-retry-button::after {
+  border: 0;
+}
+
+.travel-page-report .travel-field-label {
+  width: 120rpx;
+  min-width: 120rpx;
+}
+
+/* 搜索字段较多，抽屉略高 */
+.travel-page-report .filter-panel {
+  height: 82vh;
+  max-height: 82vh;
+}
+
+.travel-page-report .filter-head {
+  padding-bottom: 8rpx;
+}
+
+.report-drawer-divider {
+  flex-shrink: 0;
+  height: 1rpx;
+  margin: 4rpx 32rpx 18rpx;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0) 0%,
+    rgba(148, 163, 184, 0.22) 8%,
+    rgba(100, 116, 139, 0.38) 50%,
+    rgba(148, 163, 184, 0.22) 92%,
+    rgba(148, 163, 184, 0) 100%
+  );
+  position: relative;
+}
+
+.report-drawer-divider::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 0;
+  height: 1rpx;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(14, 165, 233, 0.22) 35%,
+    rgba(56, 189, 248, 0.32) 50%,
+    rgba(14, 165, 233, 0.22) 65%,
+    transparent 100%
+  );
+}
+
+/*
+ * 详情抽屉主体样式复用 Document/cross-package-page-styles.wxss
+ * 中 charges-popup / manager-block / contract-info（对齐 VisitPlanAudit）
+ */
+
+/* 关键字输入区：灰卡片内右上角清除按钮定位 */
+.report-keyword-shell {
+  position: relative;
+}
+
+.report-keyword-shell .filter-input-clear {
+  position: absolute;
+  right: 16rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.report-keyword-shell .add-search-input {
+  padding-right: 64rpx;
+}
+
+/* 详情抽屉层级高于搜索抽屉 */
+.travel-page-report .charges-popup-mask {
+  z-index: 50;
+}
+
+/* 标题区：强制 flex 横排，关闭按钮不得 absolute 飞出 */
+.travel-page-report .report-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  border-bottom: none;
+  padding: 8rpx 12rpx 20rpx 18rpx;
+}
+
+.travel-page-report .report-detail-title-group {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8rpx;
+  padding-right: 12rpx;
+}
+
+.travel-page-report .report-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.travel-page-report .report-detail-title {
+  flex-shrink: 0;
+  font-size: 31rpx;
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: 1.1rpx;
+  color: #0F172A;
+}
+
+.travel-page-report .report-detail-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 260rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.travel-page-report .report-detail-subtitle {
+  display: block;
+  margin-top: 0;
+  font-size: 21rpx;
+  line-height: 1.35;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.travel-page-report .report-detail-close {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  flex-shrink: 0;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(241, 245, 249, 0.9);
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.travel-page-report .report-detail-panel .manager-detail-loading {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 有底部操作栏时缩小 scroll 底 padding */
+.travel-page-report .report-detail-scroll-inner {
+  padding-bottom: 28rpx;
+}
+
+.travel-page-report .report-detail-actions {
+  flex-shrink: 0;
+}
+
+/* 长文字段保留换行 */
+.travel-page-report .contract-info-value.is-multiline {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.report-attach-hint {
+  display: block;
+  margin: -8rpx 0 12rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+  color: #64748B;
+}
+
+.report-attach-list {
+  margin-top: 4rpx;
+}
+
+.report-attach-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 18rpx 16rpx;
+  margin-top: 14rpx;
+  border-radius: 18rpx;
+  background: #F3F8FF;
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+  box-sizing: border-box;
+}
+
+.report-attach-item:first-child {
+  margin-top: 0;
+}
+
+.report-attach-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.report-attach-name {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.report-attach-type {
+  display: block;
+  font-size: 20rpx;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* 附件分类图标（对齐 ManualBrowse fs-file-icon，尺寸略大便于列表） */
+.report-file-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 52rpx;
+}
+
+.report-file-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4rpx 8rpx 4rpx 4rpx;
+  border: 2rpx solid #9aa8b8;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.report-file-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14rpx;
+  height: 14rpx;
+  border-left: 2rpx solid #9aa8b8;
+  border-bottom: 2rpx solid #9aa8b8;
+  background: linear-gradient(135deg, #eef2f6 50%, #ffffff 50%);
+  border-radius: 0 6rpx 0 0;
+  box-sizing: border-box;
+}
+
+.report-file-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6rpx;
+  text-align: center;
+  font-size: 12rpx;
+  font-weight: 800;
+  color: #64748b;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.report-file-icon.kind-pdf .report-file-sheet,
+.report-file-icon.kind-pdf .report-file-fold {
+  border-color: #e11d48;
+}
+
+.report-file-icon.kind-pdf .report-file-tag {
+  color: #e11d48;
+}
+
+.report-file-icon.kind-doc .report-file-sheet,
+.report-file-icon.kind-doc .report-file-fold {
+  border-color: #2563eb;
+}
+
+.report-file-icon.kind-doc .report-file-tag {
+  color: #2563eb;
+}
+
+.report-file-icon.kind-ppt .report-file-sheet,
+.report-file-icon.kind-ppt .report-file-fold {
+  border-color: #ea580c;
+}
+
+.report-file-icon.kind-ppt .report-file-tag {
+  color: #ea580c;
+}
+
+.report-file-icon.kind-xls .report-file-sheet,
+.report-file-icon.kind-xls .report-file-fold {
+  border-color: #16a34a;
+}
+
+.report-file-icon.kind-xls .report-file-tag {
+  color: #16a34a;
+}
+
+.report-file-icon.kind-img .report-file-sheet,
+.report-file-icon.kind-img .report-file-fold {
+  border-color: #7c3aed;
+}
+
+.report-file-icon.kind-img .report-file-tag {
+  color: #7c3aed;
+}

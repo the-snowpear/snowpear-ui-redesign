@@ -1,0 +1,108 @@
+// 吸顶排序行切换悬浮玻璃样式的触发（WXS，在渲染层执行）。
+// 排序行的跟随与吸住由 position: sticky 在渲染层原生完成；是否换成玻璃样式原来由逻辑层 onPageScroll 判定后 setData，
+// 滚动位置先传到逻辑层、样式再传回渲染层，一来一回几十到上百毫秒，快速滑动时行已吸住好一段距离才开始变形。
+// 现在改在渲染层判定：手指按下起逐帧读取卡内占位行的位置，顶边一到吸顶线就给吸顶行加 is-docked，同一帧触发变形动画；
+// 手指离开后继续逐帧判定，直到惯性滚动停止。回到顶部、换列表后对齐等程序滚动没有触摸，
+// 由逻辑层 isSortSticky 的变化提醒这里重新判定，并继续逐帧判定到滚动停止。
+// 吸顶行的 is-docked 只由这里增删，WXML 不绑定这个 class，避免被逻辑层的滞后值覆盖。
+
+// 回差：吸住后要往回退超过这段距离（px）才还原，缓慢拖动时的细微抖动不会来回切换；与页面 JS 的 SCROLL_STATE_HYSTERESIS 一致
+var HYSTERESIS = 6;
+// 手指离开后，占位行位置连续这么多帧不变，就认为滚动（含惯性）已经停止，停止逐帧判定
+var SETTLE_FRAMES = 12;
+// 按住不动超过这么多帧（约 10 秒）也停止，防止收不到 touchend 时一直空转
+var HOLD_FRAMES = 600;
+// 循环标记为进行中、但最近一帧已超过这么久（ms）没执行（如页面隐藏期间帧回调被挂起），视为已中断，重新开一个循环
+var STALE_MS = 500;
+
+function getNodes(ownerInstance, state) {
+  if (!state.row) state.row = ownerInstance.selectComponent('.pending-dock-row');
+  if (!state.origin) state.origin = ownerInstance.selectComponent('.pending-sort-origin');
+  return !!(state.row && state.origin);
+}
+
+// 按当前位置切换吸顶样式，只在状态翻转时增删 class；返回读到的占位行顶边（没读到为 null），供逐帧循环判断滚动是否停止
+function sync(ownerInstance) {
+  var state = ownerInstance.getState();
+  if (!getNodes(ownerInstance, state)) return null;
+  var top = null;
+  var docked = false;
+  // line：吸顶线在视口中的位置（px），吸顶行就位前为 -1
+  if (state.line >= 0) {
+    if (typeof state.origin.getBoundingClientRect === 'function') {
+      top = state.origin.getBoundingClientRect().top;
+      docked = state.docked ? top <= state.line + HYSTERESIS : top <= state.line;
+    } else {
+      // 基础库不支持在 WXS 里读位置时，沿用逻辑层的判定（有往返延迟，但状态正确）
+      docked = !!state.logicSticky;
+    }
+  }
+  if (docked !== !!state.docked) {
+    state.docked = docked;
+    if (docked) state.row.addClass('is-docked');
+    else state.row.removeClass('is-docked');
+  }
+  return top;
+}
+
+function tick(ownerInstance, loopId) {
+  var state = ownerInstance.getState();
+  // 已被新开的循环取代（旧循环挂起的回调迟到），直接退出，避免两个循环并行
+  if (state.loopId !== loopId) return;
+  state.lastTickAt = getDate().getTime();
+  var top = sync(ownerInstance);
+  state.stillFrames = top === state.lastTop ? state.stillFrames + 1 : 0;
+  state.lastTop = top;
+  if (state.stillFrames >= (state.touching ? HOLD_FRAMES : SETTLE_FRAMES)) {
+    state.running = false;
+    return;
+  }
+  ownerInstance.requestAnimationFrame(function () {
+    tick(ownerInstance, loopId);
+  });
+}
+
+// 立即判定一次，并开始逐帧判定；已在进行时只把静止计数清零，由原来的循环继续
+function start(ownerInstance) {
+  var state = ownerInstance.getState();
+  state.stillFrames = 0;
+  if (state.running && getDate().getTime() - state.lastTickAt < STALE_MS) {
+    sync(ownerInstance);
+    return;
+  }
+  state.running = true;
+  state.lastTop = null;
+  state.loopId = (state.loopId || 0) + 1;
+  tick(ownerInstance, state.loopId);
+}
+
+function onTouchStart(event, ownerInstance) {
+  ownerInstance.getState().touching = true;
+  start(ownerInstance);
+}
+
+function onTouchEnd(event, ownerInstance) {
+  // 多指操作时，只要还有手指按在屏幕上就仍视为按住
+  ownerInstance.getState().touching = !!(event.touches && event.touches.length);
+  start(ownerInstance);
+}
+
+// 吸顶线位置：页面初次渲染及每次测量后由数据传入，-1 表示吸顶行尚未就位
+function onDockLineChange(newValue, oldValue, ownerInstance) {
+  var state = ownerInstance.getState();
+  state.line = typeof newValue === 'number' ? newValue : -1;
+  sync(ownerInstance);
+}
+
+// 逻辑层按 scrollTop 得出的判定（滞后）：程序滚动没有触摸，借它的变化重新判定并继续逐帧判定到滚动停止
+function onLogicStickyChange(newValue, oldValue, ownerInstance) {
+  ownerInstance.getState().logicSticky = !!newValue;
+  start(ownerInstance);
+}
+
+module.exports = {
+  onTouchStart: onTouchStart,
+  onTouchEnd: onTouchEnd,
+  onDockLineChange: onDockLineChange,
+  onLogicStickyChange: onLogicStickyChange
+};

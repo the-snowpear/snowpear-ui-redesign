@@ -1,0 +1,220 @@
+@import '../ReceiptBrowse/ReceiptBrowse.wxss';
+
+.travel-page-finance-income .travel-section-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(245, 158, 11, 0.1) 100%);
+}
+
+.travel-page-finance-income .review-section-action.is-active {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.32);
+}
+
+.travel-page-finance-income .review-section-icon-lens {
+  border-color: #0369A1;
+}
+
+.travel-page-finance-income .review-section-icon-handle {
+  background: #0369A1;
+}
+
+.income-accent-unclaimed {
+  background: #F59E0B;
+}
+
+.income-accent-part {
+  background: #0EA5E9;
+}
+
+.income-accent-all {
+  background: #16A34A;
+}
+
+.income-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.income-detail-panel {
+  max-height: 92vh;
+}
+
+.income-detail-scroll {
+  height: calc(92vh - 230rpx);
+}
+
+.income-claim-form {
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(226, 232, 240, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.income-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.income-form-item {
+  min-width: 0;
+}
+
+.income-claim-search {
+  display: grid;
+  grid-template-columns: 1fr 136rpx;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.income-claim-search-btn {
+  height: 72rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 28rpx rgba(14, 165, 233, 0.2);
+}
+
+.income-readonly-value {
+  min-height: 72rpx;
+  border-radius: 18rpx;
+  padding: 0 22rpx;
+  background: rgba(241, 245, 249, 0.86);
+  border: 1rpx solid rgba(226, 232, 240, 0.86);
+  color: #475569;
+  font-size: 25rpx;
+  line-height: 72rpx;
+  font-weight: 700;
+}
+
+.income-textarea {
+  width: 100%;
+  min-height: 138rpx;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  padding: 18rpx 22rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+  color: #1E293B;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.filter-btn.is-disabled {
+  opacity: 0.62;
+}
+
+@media (max-width: 360px) {
+  .income-form-row,
+  .income-claim-search {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 旧页超 100 条 alert 的常驻提示气泡（对齐 OnlineSupportBrowse/PurchaseBrowse） */
+.travel-page-finance-income .income-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-finance-income .income-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 列表加载失败时的重试按钮（空态卡片内） */
+.travel-page-finance-income .income-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.travel-page-finance-income .income-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-finance-income .income-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 轻量合计说明：沿用到款页的暖色提示，明确哪些费用尚未填写。 */
+.travel-page-finance-income .income-fee-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 18rpx 20rpx;
+  margin-top: -6rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid rgba(217, 164, 65, 0.24);
+  background: linear-gradient(115deg, #FFF8EB 0%, #FFFCF6 100%);
+  box-shadow: 0 5rpx 14rpx rgba(146, 96, 20, 0.035);
+}
+.travel-page-finance-income .income-fee-note-mark {
+  flex-shrink: 0;
+  width: 30rpx;
+  height: 30rpx;
+  margin-top: 3rpx;
+  border-radius: 50%;
+  background: rgba(195, 139, 42, 0.12);
+  color: #A16A1B;
+  text-align: center;
+  font: italic 600 23rpx/30rpx Georgia, serif;
+}
+.travel-page-finance-income .income-fee-note-copy { flex: 1; min-width: 0; }
+.travel-page-finance-income .income-fee-note-title { display: block; color: #8D611F; font-size: 22rpx; line-height: 1.5; font-weight: 700; }
+.travel-page-finance-income .income-fee-note-text { display: block; margin-top: 4rpx; color: #94764B; font-size: 22rpx; line-height: 1.65; }
+.travel-page-finance-income .income-date-label { display: flex; align-items: center; justify-content: space-between; }
+.travel-page-finance-income .income-date-clear { padding: 8rpx 0 8rpx 16rpx; color: #0369A1; font-size: 22rpx; }
+.travel-page-finance-income .income-detail-state { display: flex; align-items: center; justify-content: space-between; gap: 18rpx; padding: 22rpx 0; color: #64748B; font-size: 24rpx; }
+.travel-page-finance-income .income-detail-retry { padding: 12rpx 22rpx; border-radius: 16rpx; background: #EFF6FF; color: #0369A1; }
+.travel-page-finance-income .income-lookup-loading { color: #64748B; font-size: 22rpx; }
+.travel-page-finance-income .income-form-pending { pointer-events: none; opacity: 0.65; }
+.travel-page-finance-income .income-list-pending { pointer-events: none; opacity: 0.65; }
+
+/* 与公共 list-motion 的入场/离场时长一致；容器始终挂载。 */
+.travel-page-finance-income .parts-history-motion-list { gap: 0; }
+.travel-page-finance-income .parts-history-motion-item { max-height: 1000rpx; margin-top: 20rpx; overflow: hidden; }
+.travel-page-finance-income .parts-history-motion-item.is-gapless { margin-top: 0; }
+.travel-page-finance-income .parts-history-motion-item.is-entering { animation: incomeRowEnter 380ms cubic-bezier(0.2, 0.7, 0.18, 1) both; }
+.travel-page-finance-income .parts-history-motion-item.is-leaving { animation: incomeRowLeave 320ms cubic-bezier(0.42, 0, 0.58, 1) both; pointer-events: none; }
+.travel-page-finance-income .parts-history-motion-item.is-gapless.is-entering { animation-name: incomeFirstRowEnter; }
+.travel-page-finance-income .parts-history-motion-item.is-gapless.is-leaving { animation-name: incomeFirstRowLeave; }
+.travel-page-finance-income .parts-history-motion-item.is-entering .travel-card { animation: incomeCardEnter 460ms cubic-bezier(0.2, 0.7, 0.18, 1) both; animation-delay: inherit; }
+.travel-page-finance-income .parts-history-motion-item.is-leaving .travel-card { animation: incomeCardLeave 300ms cubic-bezier(0.42, 0, 0.58, 1) both; }
+.travel-page-finance-income .parts-history-motion-item.delay-1 { animation-delay: 42ms; }
+.travel-page-finance-income .parts-history-motion-item.delay-2 { animation-delay: 78ms; }
+.travel-page-finance-income .parts-history-motion-item.delay-3 { animation-delay: 112ms; }
+.travel-page-finance-income .parts-history-motion-item.delay-4 { animation-delay: 144ms; }
+.travel-page-finance-income .parts-history-motion-item.delay-5 { animation-delay: 172ms; }
+.travel-page-finance-income .parts-history-motion-item.is-leaving { animation-delay: 0ms; }
+.travel-page-finance-income .parts-history-empty-state { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-10rpx); transition: opacity 220ms ease, transform 220ms ease; }
+.travel-page-finance-income .parts-history-empty-state.is-visible { max-height: 600rpx; opacity: 1; transform: translateY(0); }
+@keyframes incomeRowEnter { from { max-height: 0; margin-top: 0; } to { max-height: 1000rpx; margin-top: 20rpx; } }
+@keyframes incomeRowLeave { from { max-height: 1000rpx; margin-top: 20rpx; } to { max-height: 0; margin-top: 0; } }
+@keyframes incomeFirstRowEnter { from { max-height: 0; margin-top: 0; } to { max-height: 1000rpx; margin-top: 0; } }
+@keyframes incomeFirstRowLeave { from { max-height: 1000rpx; margin-top: 0; } to { max-height: 0; margin-top: 0; } }
+@keyframes incomeCardEnter { from { opacity: 0; transform: translateY(14rpx); filter: blur(3rpx); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes incomeCardLeave { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10rpx); } }

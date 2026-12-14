@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "联影价格",
+  "navigationBarBackgroundColor": "#F7F9FC",
+  "navigationBarTextStyle": "black"
+}

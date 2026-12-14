@@ -1,0 +1,449 @@
+@import '../ReimburseBrowse/ReimburseBrowse.wxss';
+
+.travel-page-score .score-card.is-scored .travel-card-main {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F7FEFA 100%);
+}
+
+.travel-page-score .score-stat-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.travel-page-score .score-stat-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 1fr 1fr 1fr;
+  gap: 8rpx;
+  align-items: center;
+  padding: 18rpx 20rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.18);
+}
+
+.travel-page-score .score-stat-row.is-total {
+  background: rgba(219, 234, 254, 0.78);
+}
+
+.travel-page-score .score-stat-cell {
+  min-width: 0;
+  font-size: 22rpx;
+  line-height: 1.35;
+  color: #334155;
+  word-break: break-all;
+}
+
+.travel-page-score .score-stat-name {
+  font-weight: 700;
+  color: #1D4ED8;
+}
+
+.travel-page-score .score-detail-mask {
+  z-index: 50;
+}
+
+.travel-page-score .score-detail-panel {
+  height: 88vh;
+  max-height: 88vh;
+}
+
+.travel-page-score .charges-popup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 8rpx 12rpx 20rpx 18rpx;
+  text-align: left;
+}
+
+.travel-page-score .charges-popup-title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8rpx;
+  padding-right: 12rpx;
+  text-align: left;
+}
+
+.travel-page-score .score-popup-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.travel-page-score .charges-popup-title {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 31rpx;
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: 1.1rpx;
+  color: #0F172A;
+}
+
+.travel-page-score .score-ref-pill {
+  max-width: 260rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.travel-page-score .manager-popup-close.charges-popup-close {
+  position: static;
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(241, 245, 249, 0.9);
+  box-shadow: none;
+}
+
+.travel-page-score .score-detail-tabs-shell {
+  padding: 0 4rpx;
+}
+
+.travel-page-score .score-detail-tabs {
+  position: relative;
+  display: flex;
+  grid-template-columns: none;
+  gap: 0;
+  margin: 0;
+  padding: 4rpx;
+  border-radius: 26rpx;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 14rpx 28rpx rgba(14, 165, 233, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88);
+}
+
+.travel-page-score .score-detail-tab {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  min-height: 0;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  color: #475569;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.travel-page-score .score-detail-tab.is-active,
+.travel-page-score .score-detail-tab.score-detail-tab-current {
+  background: transparent;
+  color: #475569;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+.travel-page-score .score-detail-tab .charges-detail-tab-text {
+  color: #475569;
+}
+
+.travel-page-score .score-detail-tab .charges-detail-tab-text.is-on-indicator {
+  color: #FFFFFF;
+}
+
+.travel-page-score .score-detail-indicator {
+  position: absolute;
+  top: 4rpx;
+  bottom: 4rpx;
+  left: 4rpx;
+  z-index: 2;
+  width: calc(25% - 2rpx);
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  box-shadow: 0 12rpx 26rpx rgba(37, 99, 235, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+
+.travel-page-score .score-detail-indicator-track {
+  width: 400%;
+  height: 100%;
+  display: flex;
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+
+.travel-page-score .score-detail-indicator-item {
+  width: 25%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.travel-page-score .score-detail-scroll-inner {
+  padding-top: 6rpx;
+}
+
+.travel-page-score .score-detail-summary-hero {
+  align-items: stretch;
+}
+
+.travel-page-score .score-detail-pill-stack {
+  width: 220rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.travel-page-score .score-detail-pill {
+  min-width: 0;
+  padding: 10rpx 12rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+}
+
+.travel-page-score .score-detail-pill-label {
+  display: block;
+  font-size: 19rpx;
+  line-height: 1.3;
+  color: #1D4ED8;
+  font-weight: 800;
+}
+
+.travel-page-score .score-detail-pill-value {
+  display: block;
+  margin-top: 4rpx;
+  min-height: 24rpx;
+  font-size: 21rpx;
+  line-height: 1.35;
+  color: #334155;
+  word-break: break-word;
+}
+
+.travel-page-score .score-detail-grid .contract-info-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== 空态失败重试 ===== */
+.travel-page-score .score-retry-btn {
+  margin-top: 20rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  box-shadow: 0 12rpx 26rpx rgba(37, 99, 235, 0.22);
+}
+
+.travel-page-score .score-retry-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* ===== 报告表单（对齐旧页总结报告编辑） ===== */
+.travel-page-score .score-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  margin-top: 16rpx;
+}
+
+.travel-page-score .score-form-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.travel-page-score .score-form-label {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #1D4ED8;
+}
+
+.travel-page-score .score-form-picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.travel-page-score .score-form-input {
+  min-height: 64rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 14rpx;
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.24);
+  font-size: 24rpx;
+  color: #1E293B;
+}
+
+.travel-page-score .score-form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.24);
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #1E293B;
+  box-sizing: border-box;
+}
+
+.travel-page-score .score-form-save {
+  margin-top: 8rpx;
+  align-self: flex-end;
+  padding: 14rpx 36rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  box-shadow: 0 12rpx 26rpx rgba(220, 38, 38, 0.22);
+}
+
+.travel-page-score .score-form-save.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-score .score-form-save-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* ===== 附件 ===== */
+.travel-page-score .score-attach-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.travel-page-score .score-attach-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 14rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.18);
+}
+
+.travel-page-score .score-attach-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.travel-page-score .score-attach-name {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1E293B;
+  word-break: break-all;
+}
+
+.travel-page-score .score-attach-meta {
+  font-size: 20rpx;
+  color: #94A3B8;
+}
+
+.travel-page-score .score-attach-read {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #64748B;
+}
+
+/* ===== 评分门控与按钮 ===== */
+.travel-page-score .score-gate {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+.travel-page-score .score-gate-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #DC2626;
+}
+
+.travel-page-score .score-action-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.travel-page-score .score-action-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: 20rpx 8rpx;
+  border-radius: 16rpx;
+  color: #FFFFFF;
+}
+
+.travel-page-score .score-action-report {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  box-shadow: 0 12rpx 26rpx rgba(37, 99, 235, 0.22);
+}
+
+.travel-page-score .score-action-quality {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  box-shadow: 0 12rpx 26rpx rgba(2, 132, 199, 0.22);
+}
+
+.travel-page-score .score-action-manager {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  box-shadow: 0 12rpx 26rpx rgba(217, 119, 6, 0.22);
+}
+
+.travel-page-score .score-action-label {
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.travel-page-score .score-action-score {
+  font-size: 20rpx;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* ===== 派工流程区块 ===== */
+.travel-page-score .score-flow-title.is-done {
+  color: #059669;
+}
+
+.travel-page-score .score-flow-line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #475569;
+  word-break: break-all;
+}

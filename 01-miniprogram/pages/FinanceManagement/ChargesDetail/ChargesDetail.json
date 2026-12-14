@@ -1,0 +1,7 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#EEF9F8",
+  "backgroundTextStyle": "dark"
+}

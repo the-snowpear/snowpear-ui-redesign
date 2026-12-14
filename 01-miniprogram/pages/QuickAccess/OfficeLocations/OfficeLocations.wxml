@@ -1,0 +1,173 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="office-page">
+  <view class="office-ambient ambient-a"></view>
+  <view class="office-ambient ambient-b"></view>
+  <view class="office-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="office-content">
+    <view class="office-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="office-section-card">
+        <text class="office-section-title">{{texts.sectionTitle}}</text>
+        <text class="office-section-count">{{texts.countPrefix}}{{officeCount}}{{texts.countSuffix}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="office-enter-block entered" style="transition-delay: 90ms;">
+      <view class="office-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <!-- 骨架结构与信封卡片一致；外壳动画及延迟保持不变 -->
+          <view class="office-skeleton-card office-depth-{{index % 3}} office-card-entered" style="animation-delay: {{60 + index * 90}}ms;">
+            <view class="office-envelope">
+              <view class="office-top">
+                <view class="office-head">
+                  <view class="office-sk office-sk-stamp"></view>
+                  <view class="office-head-main">
+                    <view class="office-sk office-sk-name"></view>
+                    <view class="office-sk office-sk-manager"></view>
+                  </view>
+                </view>
+                <view class="office-facts">
+                  <view class="office-fact is-main">
+                    <view class="office-sk office-sk-label"></view>
+                    <view class="office-sk office-sk-value"></view>
+                  </view>
+                  <view class="office-fact">
+                    <view class="office-sk office-sk-label"></view>
+                    <view class="office-sk office-sk-value"></view>
+                  </view>
+                  <view class="office-fact">
+                    <view class="office-sk office-sk-label"></view>
+                    <view class="office-sk office-sk-value"></view>
+                  </view>
+                </view>
+              </view>
+              <view class="office-bottom" style="background-position: -{{index * 37}}px -{{index * 59}}px;">
+                <view class="office-env-row">
+                  <view class="office-sk office-sk-addr-label"></view>
+                  <view class="office-pc-boxes">
+                    <view wx:for="{{skeletonPostcodeBoxes}}" wx:key="*this" class="office-sk office-sk-box"></view>
+                  </view>
+                </view>
+                <view class="office-sk office-sk-addr"></view>
+                <view class="office-sk office-sk-addr is-short"></view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{offices.length}}" class="office-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="office-list">
+        <block wx:for="{{offices}}" wx:key="id" wx:for-item="office" wx:for-index="index">
+          <!-- 外壳沿用原进入动画与延迟；信封投影放在内层，避免动画结束帧的 filter 覆盖 drop-shadow -->
+          <view class="office-card office-depth-{{index % 3}} {{isEntered ? 'office-card-entered' : ''}}" style="animation-delay: {{120 + index * 72}}ms;">
+            <view class="office-envelope">
+              <!-- 上半：城市邮票 + 名称 / 经理 + 号码 -->
+              <view class="office-top">
+                <view class="office-head">
+                  <!-- 邮票交替轻微倾斜，像手贴上去的 -->
+                  <view class="office-stamp-wrap {{index % 2 ? 'is-tilt-right' : ''}}" aria-hidden="true">
+                    <view class="office-stamp">
+                      <view class="office-stamp-inner is-{{office.stampKey}}">
+                        <image class="office-city-art" src="/pages/QuickAccess/OfficeLocations/images/office-stamp-{{office.stampKey}}.svg" mode="aspectFit" aria-hidden="true"></image>
+                      </view>
+                    </view>
+                  </view>
+                  <view class="office-head-main">
+                    <text class="office-name {{office.unitName === texts.emptyValue ? 'is-empty' : ''}}">{{office.unitName}}</text>
+                    <view class="office-manager">
+                      <text class="office-manager-label">{{texts.managerLabel}}</text>
+                      <text class="office-manager-name {{office.manager === texts.emptyValue ? 'is-empty' : ''}}">{{office.manager}}</text>
+                    </view>
+                  </view>
+                </view>
+
+                <view class="office-facts">
+                  <view class="office-fact is-main">
+                    <view class="office-fact-label">
+                      <image class="office-label-icon" src="/pages/QuickAccess/OfficeLocations/images/office-icon-tel.svg" mode="aspectFit" aria-hidden="true"></image>
+                      <text>{{texts.telephoneLabel}}</text>
+                    </view>
+                    <text class="office-fact-value {{office.telephone === texts.emptyValue ? 'is-empty' : ''}}">{{office.telephone}}</text>
+                  </view>
+                  <view class="office-fact">
+                    <view class="office-fact-label">
+                      <image class="office-label-icon" src="/pages/QuickAccess/OfficeLocations/images/office-icon-hotline.svg" mode="aspectFit" aria-hidden="true"></image>
+                      <text>{{texts.otherNoLabel}}</text>
+                    </view>
+                    <text class="office-fact-value {{office.otherNo === texts.emptyValue ? 'is-empty' : ''}}">{{office.otherNo}}</text>
+                  </view>
+                  <view class="office-fact">
+                    <view class="office-fact-label">
+                      <image class="office-label-icon" src="/pages/QuickAccess/OfficeLocations/images/office-icon-fax.svg" mode="aspectFit" aria-hidden="true"></image>
+                      <text>{{texts.faxLabel}}</text>
+                    </view>
+                    <text class="office-fact-value {{office.fax === texts.emptyValue ? 'is-empty' : ''}}">{{office.fax}}</text>
+                  </view>
+                </view>
+              </view>
+
+              <!-- 下半：信封（地址 + 邮编格），纸纹平铺起点按卡片序号错开 -->
+              <view class="office-bottom" style="background-position: -{{index * 37}}px -{{index * 59}}px;">
+                <view class="office-env-row">
+                  <view class="office-addr-label">
+                    <image class="office-label-icon" src="/pages/QuickAccess/OfficeLocations/images/office-icon-pin.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text>{{texts.addressLabel}}</text>
+                  </view>
+                  <view class="office-pc">
+                    <text class="office-pc-label">{{texts.postcodeLabel}}</text>
+                    <view wx:if="{{office.postcodeDigits.length}}" class="office-pc-boxes" aria-label="{{office.postcode}}">
+                      <text wx:for="{{office.postcodeDigits}}" wx:key="key" wx:for-item="digit" class="office-pc-box">{{digit.value}}</text>
+                    </view>
+                    <text wx:else class="office-pc-text {{office.postcode === texts.emptyValue ? 'is-empty' : ''}}">{{office.postcode}}</text>
+                  </view>
+                </view>
+                <text class="office-addr-text {{office.address === texts.emptyValue ? 'is-empty' : ''}}">{{office.address}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!-- 列表结束装饰（无文字） -->
+      <image class="office-list-end" src="/pages/QuickAccess/OfficeLocations/images/office-list-end.svg" mode="aspectFit" aria-hidden="true"></image>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="office-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <!-- 空数据 / 加载失败共用：空白信封插画 + 下拉提示（失败原因由 toast 提示） -->
+      <view class="office-empty">
+        <image class="office-empty-art" src="/pages/QuickAccess/OfficeLocations/images/office-empty-art.svg" mode="aspectFit" aria-hidden="true"></image>
+        <text class="office-empty-title">{{texts.emptyTitle}}</text>
+        <view class="office-empty-hint">
+          <image class="office-empty-hint-icon" src="/pages/QuickAccess/OfficeLocations/images/office-icon-pull.svg" mode="aspectFit" aria-hidden="true"></image>
+          <text class="office-empty-subtitle">{{texts.emptySubtitle}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+</block>

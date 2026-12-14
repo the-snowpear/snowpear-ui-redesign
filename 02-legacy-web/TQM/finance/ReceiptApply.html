@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span><small><br><p id="logotech"></p></small></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <h4 class="mb-0 text-center">发票申请</h4>
+            <div class="row form-group">
+                <div class="col-12">
+                        <p class="text-mute small" id="fp_kehu"></p>
+                </div>
+                <div class="col-12">
+                        <p class="text-mute small" id="RefNo"></p>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">发票类别</label>
+                        <select id="fp_type" class="form-control selectpicker">
+                            <option value="select">请选择</option>
+                            <option>增值税普票(纸)</option>
+                            <option>增值税专票(纸)</option>
+                            <option>电子发票</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">开票单位</label>
+                        <select id="fp_danwei" class="form-control selectpicker">
+                            <option value="select">请选择</option>
+                            <option>北京天勤安捷</option>
+                            <option>北京瑞祥科服</option>
+                            <option>北京富瑞特斯</option>
+                            <option>上海天勤安捷</option>
+                            <option>上海先祺工贸</option>
+                            <option>CMC</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">开票内容</label>
+                        <select id="fp_neirong" class="form-control selectpicker">
+                            <option value="select">请选择</option>
+                            <option>技术服务费</option>
+                            <option>商品销售</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">快递方式</label>
+                        <input type="text" class="form-control " required=""  id="fp_kuaidi" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">收件人姓名</label>
+                        <input type="text" class="form-control " required=""  id="fp_shoujian" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="text-mute small">收件人联系电话</label>
+                        <input type="text" class="form-control " required=""  id="fp_phone" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small">邮寄地址</label>
+                        <input type="text" class="form-control " required=""  id="fp_address" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small">备注</label>
+                        <textarea rows="2" class="form-control " required=""  id="fp_memo" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <h6 class="mb-1 text-info">发票内容明细表 <a type="button" id="addbtnltqc" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="detailAddClick()"><i class="icon_plus"></i></a><small class="text-primary">（点击发票明细可修改）</small></h6>
+            <h6 class="mb-1 text-info"><small>发票总金额：<span id="fpjine"></span>元</small></h6>
+            <div class="row form-group" id="ReceiptDetailList"></div>
+            <div class="row form-group">    
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">发票抬头</label>
+                        <input type="text" class="form-control " required=""  id="Receipt_name" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">纳税人识别号</label>
+                        <input type="text" class="form-control " required=""  id="Tax_registration" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">地址</label>
+                        <input type="text" class="form-control " required=""  id="Receipt_add" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">电话</label>
+                        <input type="text" class="form-control " required=""  id="Receipt_phone" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">开户行</label>
+                        <input type="text" class="form-control " required=""  id="Bank_deposit" >
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <label class="text-mute small text-primary">银行账户</label>
+                        <input type="text" class="form-control " required=""  id="Bank_account" >
+                    </div>
+                </div>
+                <div class="col-12" id="ifSave">
+                    <div class="form-group">
+                        <input type="checkbox" value="No" id="savechecked" name="ifChangedCheckbox">
+						<span class="text-danger text-mute">&nbsp;&nbsp;开票信息已变更，系统将自动更新用户信息！如不希望更新，请勾选！</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()"><span>确     认</span></a>
+            </div>
+        </div>
+        
+        <!-- Modal -->
+        <div class="modal fade" id="DetailModal" tabindex="-1" role="dialog" aria-labelledby="DetailModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="DetailModalLabel">发票内容、明细</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" id="ReceiptAdddiv">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">货物或应税劳务、服务名称</label>
+                                    <input type="text" class="form-control " required=""  id="summary" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">规&nbsp;格&nbsp;型&nbsp;号</label>
+                                    <input type="text" class="form-control " required=""  id="Specification" >
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group">
+                                    <label class="text-mute small">单&nbsp;&nbsp;位</label>
+                                    <input type="text" class="form-control " required=""  id="unit" >
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="text-mute small">数&nbsp;&nbsp;量</label>
+                                    <input type="text" class="form-control " required=""  id="amount" >
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="form-group">
+                                    <label class="text-mute small">单&nbsp;&nbsp;价(元)</label>
+                                    <input type="text" class="form-control " required=""  id="unitprice" >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="detailbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>加入明细表</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID
+        var area,CustomerName,CustomerID,tqtype,TQCode,Producer,PersonInChargeSales,SignDate,strCode,xiangmu
+        var strID,strSource,myajax,strChanged='',fp_kehu,RefNo,EditorNew,strI
+        var Tax_registration_old,Receipt_add_old,Receipt_phone_old,Bank_deposit_old,Bank_account_old
+        var OrderArray = new Array();
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM//assets/img/user3.png");
+            }
+            var strABC = getQueryVariable("ID");
+            strSource = strABC.substring(0,2);
+            strID = strABC.substring(2,strABC.length);
+        //    GetAuthority();
+            Uselog();
+            console.log(strSource);
+            console.log(strID);
+		    $("#ifSave").hide();
+            if (strSource == "HT")
+            {
+                GetReceiptApplyRelatefmHT();
+            }
+            else if (strSource == "SF")
+            {
+                GetReceiptApplyRelatefmSF();
+                GetSFDPartsList();
+            }
+            else{
+                alert("只能通过合同或者收费单申请发票！");
+                window.history.go(-2);
+            }
+            $.when(myajax).done(function(){
+                GetReceiptApplyCount();
+		    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //日期输入框初始化为可拾取日期
+        $("[id^='Date']").datepicker({
+            language: "zh-CN"
+	    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+    //发票明细Add按键
+    function detailAddClick(){
+        $('#DetailModal').modal();
+        $('#DetailModalLabel').html("发票内容、明细新增");
+        $('#summary').val("");
+        $('#Specification').val("");
+        $('#unit').val("");
+        $('#amount').val("");
+        $('#unitprice').val("");
+        EditorNew = "Add";
+    }
+        
+//从合同获取发票申请相关信息
+	function GetReceiptApplyRelatefmHT() {
+			var strCode = "";
+            var pd = { "t": "GetReceiptApplyRelate", "strID": strID }   //根据合同获取相关信息
+			myajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerF.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								
+								SApparatusID = item.SApparatusID;
+								area = item.Area;
+								CustomerName = item.CustomerName1;
+							    RefNo = item.ContractID;
+                                $('#RefNo').html("合同号码："+RefNo);
+							    fp_kehu = item.CustomerName1+"["+item.TQCode1+"]";
+								$('#fp_kehu').html(fp_kehu);
+                                $('#Receipt_name').val(item.CustomerName1);
+								CustomerID = item.CustomerID;
+								tqtype = item.tqtype;
+								TQCode = item.TQCode1;
+								Producer = item.Producer;
+								PersonInChargeSales = item.PersonInChargeSales;
+								SignDate = item.SignDate;
+								strCode = item.Xiangmu_Code1;
+//								alert(strCode);
+								if (strCode=="")
+								{
+									strCode = "NO";
+								}
+								xiangmu = item.Xiangmu_Code1 + '：' + item.Xiangmu1;
+							//	$('#fp_xiangmu').val(xiangmu);
+								if (item.Company != '')
+								{
+									$('#fp_danwei').selectpicker('val',item.Company);       //默认勾选选
+								}
+                                if (item.ContractAmount1 != "")
+                                {
+                                    OrderArray.push(["技术服务费","","年","1",item.ContractAmount1]);
+                                    OrderArrayDisplay();
+                                }
+							});
+					}
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		$.when(myajax).done(function(){
+			if (strCode == "NO")
+			{
+				var pd = { "t": "GetSApparatusIDXiangmuCode", "SApparatusID": SApparatusID }   //根据合同获取相关信息
+				$.ajax({
+					type: "post",
+					url: "/tools/Handler.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+						xiangmu = data.status + '：' + data.name;
+					//	$('#fp_xiangmu').val(xiangmu);
+					}
+				});
+			}
+		}); 
+	}        
+//从收费单获取发票申请相关信息
+	function GetReceiptApplyRelatefmSF() {
+			var strCode = "";
+            var strSQL = "select SApparatusID,replace(CustomerName,' ','') as CustomerName1,Area,replace(TQCode,' ','') as TQCode1,Producer,PersonInChargeSales,recoder_date,replace(Xiangmu,' ','') as Xiangmu1,replace(Xiangmu_Code,' ','') as Xiangmu_Code1,CustomerID,RefNo,CONVERT(DEC(18,2),ManHourFee) as ManHourFee1,CONVERT(DEC(18,2),PartsFee) as PartsFee1,CONVERT(DEC(18,2),TravelFee) as TravelFee1,CONVERT(DEC(18,2),OtherFee) as OtherFee1 from ShoufeidanDetailView2 where ID='"+strID+"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }   //根据合同获取相关信息
+			myajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								
+								SApparatusID = item.SApparatusID;
+								area = item.Area;
+								CustomerName = item.CustomerName1;
+							    RefNo = item.RefNo;
+                                $('#RefNo').html("收费单编号："+RefNo);
+							    fp_kehu = item.CustomerName1+"["+item.TQCode1+"]";
+								$('#fp_kehu').html(fp_kehu);
+                                $('#Receipt_name').val(item.CustomerName1);
+								CustomerID = item.CustomerID;
+								tqtype = item.tqtype;
+								TQCode = item.TQCode1;
+								Producer = item.Producer;
+								PersonInChargeSales = item.PersonInChargeSales;
+						//		SignDate = item.SignDate;
+								strCode = item.Xiangmu_Code1;
+//								alert(strCode);
+								if (strCode=="")
+								{
+									strCode = "NO";
+								}
+								xiangmu = item.Xiangmu_Code1 + '：' + item.Xiangmu1;
+                                var jine = Number(item.ManHourFee1) + Number(item.TravelFee1) + Number(item.OtherFee1);
+                                if (jine != 0)
+                                {
+                                    OrderArray.push(["技术服务费","","","",jine]);
+                                    OrderArrayDisplay();
+                                }
+
+							});
+					}
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		$.when(myajax).done(function(){
+			if (strCode == "NO")
+			{
+				var pd = { "t": "GetSApparatusIDXiangmuCode", "SApparatusID": SApparatusID }   //根据合同获取相关信息
+				$.ajax({
+					type: "post",
+					url: "/tools/Handler.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+						xiangmu = data.status + '：' + data.name;
+					//	$('#fp_xiangmu').val(xiangmu);
+					}
+				});
+			}
+		}); 
+	}
+    //获取收费单部品信息
+    function GetSFDPartsList() {
+        var strSQL = "select ID,PartsName,PartsNo,ManageNo,Qty, CONVERT(DEC(18,2),Price) as Price1 from ShouFeiDanPartTable where SFD_ID = '"+ strID +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}  //列出项目分类
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0")
+                {
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        OrderArray.push([item.PartsName,item.PartsNo,item.ManageNo,item.Qty,item.Price1]);
+                        OrderArrayDisplay();
+                        
+                    });
+                }
+                else{
+                //    $('#Partsjine').html('0');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//获取发票申请相关信息
+	function GetReceiptApplyCount() {
+            var pd = { "t": "GetReceiptApplyCount", "strID": CustomerID };     //由医院ID获取医院账户信息
+			var dataobj;
+			$.ajax({
+                type: "post",
+                url: "/tools/HandlerF.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								
+								$('#Tax_registration').val(item.Tax_registration);
+								$('#Receipt_add').val(item.Receipt_add);
+								$('#Receipt_phone').val(item.Receipt_phone1);
+								$('#Bank_deposit').val(item.Bank_deposit);
+								$('#Bank_account').val(item.Bank_account1);
+								Tax_registration_old = item.Tax_registration;
+								Receipt_add_old = item.Receipt_add;
+								Receipt_phone_old = item.Receipt_phone1;
+								Bank_deposit_old = item.Bank_deposit;
+								Bank_account_old = item.Bank_account1;
+							});
+					}
+                    if (data.status1 != "-1") {
+							dataobj = eval("(" + data.status1 + ")");
+							$.each(dataobj.root, function (i, item) {
+								
+								$('#fp_kuaidi').val(item.fp_kuaidi);
+								$('#fp_shoujian').val(item.fp_shoujian);
+								$('#fp_phone').val(item.fp_phone);
+								$('#fp_address').val(item.fp_address);
+							});
+					}
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	}
+    //加入发票明细确认
+    $('#detailbtn_submit').click(function(){
+        var summary = $('#summary').val();
+        var Specification = $('#Specification').val();
+        var unit = $('#unit').val();
+        var amount = $('#amount').val();
+        var unitprice = $('#unitprice').val();
+        if (summary != "" && unitprice != "")
+        {
+            if (EditorNew == "Add")
+            {
+                OrderArray.push([summary,Specification,unit,amount,unitprice]);
+            }
+            if (EditorNew == "Edit")
+            {
+                OrderArray.splice(strI,1,[summary,Specification,unit,amount,unitprice]);
+            }
+            OrderArrayDisplay();
+        }
+        else{
+            alert("货物或应税劳务、服务名称,单价必须填写！");
+        }
+    });
+    //遍历数组显示
+    function OrderArrayDisplay(){
+        $("#ReceiptDetailList").empty();       //清空DIV
+        var fpjine = 0;
+        for (let i = 0; i < OrderArray.length; i++) {
+            if (OrderArray[i][3] == "" || OrderArray[i][3] == "0" )
+            {
+                fpjine += Number(OrderArray[i][4]);
+            }
+            else{
+                fpjine += Number(OrderArray[i][4]) * Number(OrderArray[i][3]);
+            }
+            var html = '<div class="col-12 col-md-6 text-info">' +
+                            '<div class="card  border-0 shadow-light mb-2">' +
+                                '<a class="card-body position-relative" onclick="EditClick(this)" type="' + i + '">' +
+                                    '<div class="row" >' +
+                                        '<div class="col">' +
+                                            '<h6 class="mb-1">' + OrderArray[i][0] + '</h6>' +
+                                        '</div>' +
+                                        '<div class="col-auto">' +
+                                            '<a class="mb-1 shadow btn btn-sm btn-20 " onclick="DeleteClick(this)" type="' + i + '"><i class="material-icons">clear</i></a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                    '<div class="row" >' +
+                                        '<div class="col">' +
+                                            '<h6 class="mb-1">规格：' + OrderArray[i][1] + '</h6>' +
+                                            '<h6 class="mb-1">单位：' + OrderArray[i][2] + '，数量：'+ OrderArray[i][3] +'，单价：' + OrderArray[i][4] + '元</h6>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>';
+            $('#ReceiptDetailList').append(html);               //向DIV中添加html
+        }
+        $('#fpjine').html(fpjine);
+    }
+    //修改明细，
+    function EditClick(data){
+        var i = data.type;
+        $('#DetailModal').modal();
+        $('#DetailModalLabel').html("发票内容、明细修改");
+        $('#summary').val(OrderArray[i][0]);
+        $('#Specification').val(OrderArray[i][1]);
+        $('#unit').val(OrderArray[i][2]);
+        $('#amount').val(OrderArray[i][3]);
+        $('#unitprice').val(OrderArray[i][4]);
+        EditorNew = "Edit",
+        strI = i;
+    }//删除明细，
+    function DeleteClick(data){
+        if(confirm("确实要移出该明细吗？")){
+            var i = data.type;
+            OrderArray.splice(i,1);       //数组中删除
+            OrderArrayDisplay();
+        }
+        else{
+            alert("你已取消移出该明细！！");
+        }
+    }
+//检查发票信息是否改变，如改变则提示是否保存。
+	$("#Receipt_name").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+	$("#Tax_registration").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+	$("#Receipt_add").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+	$("#Receipt_phone").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+	$("#Bank_deposit").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+	$("#Bank_account").bind("input propertychange",function(event){
+		RecriptChanged();
+	})
+//函数---检查发票信息是否改变
+	function RecriptChanged(){	
+		var Receipt_name = $('#Receipt_name').val();
+		var Tax_registration = $('#Tax_registration').val();
+		var Receipt_add = $('#Receipt_add').val();
+		var Receipt_phone = $('#Receipt_phone').val();
+		var Bank_deposit = $('#Bank_deposit').val();
+		var Bank_account = $('#Bank_account').val();
+		var str = '';
+		if (Receipt_name != CustomerName)
+		{
+			str = '发票抬头和用户名称不一致；';
+	//		alert(str);
+		}
+		if (Tax_registration != Tax_registration_old)
+		{
+			str = str + '税号已变更；';
+		}
+		if (Receipt_add != Receipt_add_old)
+		{
+			str = str + '地址已变更；';
+		}
+		if (Receipt_phone != Receipt_phone_old)
+		{
+			str = str + '电话已变更；';
+		}
+		if (Bank_deposit != Bank_deposit_old)
+		{
+			str = str + '开户行已变更；';
+		}
+		if (Bank_account != Bank_account_old)
+		{
+			str = str + '银行账户已变更；';
+		}
+		if (str != '')
+		{
+			strChanged = str;
+			$("#ifSave").show();
+		}
+		else{
+			strChanged = '';
+			$("#ifSave").hide();
+		}
+	}
+    //手机号码验证
+    function checkPhone(phone) {
+        if (!(/^1[3456789]\d{9}$/.test(phone)))
+        {
+            return '手机号码有误！';
+        }
+    }
+    //保存
+    function Sumbit() {
+        if(confirm("确认保存吗？")){
+            var fp_type = $('#fp_type').val();
+            var fp_danwei = $('#fp_danwei').val();
+            var fp_neirong = $('#fp_neirong').val();
+            var fp_kuaidi = $('#fp_kuaidi').val();
+            var fp_shoujian = $('#fp_shoujian').val();
+            var fp_phone = $('#fp_phone').val();
+            fp_phone = fp_phone.replace(/\s+/g,"");         //去除所有空格
+            fp_phone = fp_phone.replace(/[\r\n]/g,"");         //去除回车换行符
+            var fp_address = $('#fp_address').val();
+            var Receipt_name = $('#Receipt_name').val();
+            var Tax_registration = $('#Tax_registration').val();
+            var Receipt_add = $('#Receipt_add').val();
+            var Receipt_phone = $('#Receipt_phone').val();
+            var Bank_deposit = $('#Bank_deposit').val();
+            var Bank_account = $('#Bank_account').val();
+            var fp_sum = $('#fpjine').html();
+            var strChecked = $('input:checkbox[name="ifChangedCheckbox"]:checked').val(); 
+            var fp_memo = $('#fp_memo').val().toString();
+            fp_memo = fp_memo.replace(/\s+/g,"");         //去除所有空格
+            fp_memo = fp_memo.replace(/[\r\n]/g,"");         //去除回车换行符
+            var strOK = "OK";
+            var strMess = "";
+            if (fp_type == "select")
+            {
+                strOK = "noOK";
+                strMess += "请选择发票类别！";
+            }
+            if (fp_danwei == "select")
+            {
+                strOK = "noOK";
+                strMess += "请选择开票单位！";
+            }
+            if (fp_neirong == "select")
+            {
+                strOK = "noOK";
+                strMess += "请选择开票内容！";
+            }
+            if (Receipt_name == "" || Tax_registration == "")
+            {
+                strOK = "noOK";
+                strMess += "发票抬头和税号不能为空！";
+            }
+            if (fp_type == "增值税专票(纸)")
+            {
+                if (Receipt_add == "" || Receipt_phone == "" || Bank_deposit == "" || Bank_account == "")
+                {
+                    strOK = "noOK";
+                    strMess += "增值税专用发票必须填写完整、详细的开票信息！";
+                }
+            }
+            if(fp_type == "电子发票")
+            {
+                var str = "";
+                str = checkPhone(fp_phone);
+                if (str){
+                    strOK = "noOK";
+                    strMess += "电子发票必须填写正确的手机号码！";
+                }
+            }
+            if (OrderArray.length == 0 || fp_sum == ""){
+                strOK = "noOK";
+                strMess += "发票明细、发票金额不能为空！";
+            }
+            if (strOK == "OK")   // 
+            {
+                var pd = { "t": "ReceiptApplySave", "fp_kehu": fp_kehu, "fp_type": fp_type, "SApparatusID": SApparatusID, "fp_danwei": fp_danwei, "fp_neirong": fp_neirong, "fp_kuaidi": fp_kuaidi, "fp_shoujian": fp_shoujian, "fp_phone": fp_phone, "fp_address": fp_address, "Receipt_name": Receipt_name, "Tax_registration": Tax_registration, "Receipt_add": Receipt_add, "Receipt_phone": Receipt_phone, "Bank_deposit": Bank_deposit, "Bank_account": Bank_account, "fp_sum": fp_sum, "strChecked": strChecked, "fp_memo": fp_memo, "xiangmu": xiangmu, "fp_source": strSource, "strID": strID, "RefNo": RefNo, "strChanged": strChanged, "num": OrderArray.length, "OrderArray": OrderArray};
+                $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        traditional:"true",
+                        success: function (data) {
+                            alert(data.status);
+                            window.history.go(-2);
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                });
+            }
+            else{
+                alert(strMess);
+            }
+        }
+        else {
+            alert("已经取消了保存操作。");
+        }
+    }
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

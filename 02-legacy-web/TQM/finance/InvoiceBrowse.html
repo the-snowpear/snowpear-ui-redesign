@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="AddClick()">新增</a>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><br><small><span class="text-info" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">FSM文档查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">发票号码</label>
+                                    <input type="text" class="form-control" id="InvoiceNo">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">发票代码</label>
+                                    <input type="text" class="form-control" id="InvoiceCode">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">发票类别</label>
+                                    <select class="form-control selectpicker" id="InvoiceType">
+                                        <option value="All">All</option>
+                                        <option value="01">增值税专用发票</option>
+                                        <option value="04">增值税普通发票</option>
+                                        <option value="08">增值税专用发票（电子）</option>
+                                        <option value="10">增值税普通发票（电子）</option>
+                                        <option value="31">电子发票(专用发票)</option>
+                                        <option value="32">电子发票(普通发票)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">发票状态</label>
+                                    <select class="form-control selectpicker" id="Status" >
+                                        <option value="All">All</option>
+                                        <option value="NV">未打印</option>
+                                        <option value="NA">未报销</option>
+                                        <option value="YV">已打印</option>
+                                        <option value="YR">已报销</option>
+                                        <option value="GQ">已过期</option>
+                                        <option value="ZF">已作废</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>开票日期</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="DateFm" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="DateTo" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="EditModal" tabindex="-1" role="dialog" aria-labelledby="EditModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="EditModalTitle">发票详情</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute text-danger small"><b>发票号码</b></span>
+                                    <input type="text" class="form-control" required=""  id="EditInvoiceNo" onblur="checkOnly()">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small"><b>发票代码</b></span>
+                                    <input type="text" class="form-control" required=""  id="EditInvoiceCode">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small"><b>税率</b>
+                                    <button type="button" class="btn btn-success btn-sm" onclick="RatioClick()">计税</button></span>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" required="" id="EditInvoiceRate">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute text-danger small"><b>发票金额</b></span>
+                                    <input type="text" class="form-control" required="" id="EditInvoiceAmount">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>开票日期</b></span>
+                                    <input type="text" class="form-control" required=""  id="DateInvoiceEdit">
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <span class="text-mute small"><b>发票类别</b></span>
+                                    <select class="form-control selectpicker" id="selectInvoiceType">
+                                        <option value="select">请选择</option>
+                                        <option value="01">增值税专用发票</option>
+                                        <option value="04">增值税普通发票</option>
+                                        <option value="08">增值税专用发票（电子）</option>
+                                        <option value="10">增值税普通发票（电子）</option>
+                                        <option value="31">电子发票(专用发票)</option>
+                                        <option value="32">电子发票(普通发票)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>打印次数</b></span>
+                                    <input type="text" class="form-control " required=""  id="EditPrints">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>发票状态</b></span>
+                                    <select class="form-control selectpicker" id="selectStatus">
+                                        <option value="select">请选择</option>
+                                        <option value="BX">报销</option>
+                                        <option value="GQ">过期</option>
+                                        <option value="ZF">作废</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12" id="divEditReimRemarks">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>报销备注</b></span>
+                                    <input type="text" class="form-control " required=""  id="EditReimRemarks">
+                                </div>
+                            </div>
+                            <div class="col-4" >
+                                <div class="form-group">
+                                    <span class="text-mute small"><b>购买方</b></span>
+                                    <select class="form-control selectpicker" id="selectPurchaser">
+                                        <option value="select">请选择</option>
+                                        <option>北京天勤安捷</option>
+                                        <option>上海天勤安捷</option>
+                                        <option>北京瑞祥科服</option>
+                                        <option>北京富瑞特斯</option>
+                                        <option>上海先祺工贸</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>Recoder</b></span>
+                                    <input type="text" class="form-control " required=""  id="EditRecoder" disabled>
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>RecodDate</b></span>
+                                    <input type="text" class="form-control " required=""  id="EditRecodDate" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group" >
+                                    <span class="text-mute small"><b>发票说明</b></span>
+                                    <input type="text" class="form-control " required=""  id="EditRemarks">
+                                </div>
+                            </div>
+                            <div class="col-9">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>附件</b></label>
+                                    <form id="formupload" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="uploadImage" name="uploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="EditSumbit()"><span>保存</span></a>
+                            </div>
+                            <div>
+                                <canvas class="canvas" id="Canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+	<script src="/vendors/pdfjs-3.6.172-dist/build/pdf.js" type="text/javascript"></script>
+	<script src="/vendors/pdfjs-3.6.172-dist/build/pdf.worker.js" type="text/javascript"></script>
+    <script src="/js/jsQR-master/dist/jsQR.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+     <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script> 
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,strSearch
+        var strID, workerajax,department,strTitle,Amount = "", FilePath = "",FileName,FileType,Status_old=""
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
+
+        $(document).ready(function() {            
+            strTitle = "数电发票最近新增";
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            $.when(authajax).done(function(){
+                strSearch = "select top 10 ID,InvoiceType,InvoiceNo,InvoiceCode,InvoiceAmount,InvoiceDate,InvoiceOwner,Prints,R_ID,R_Status,FilePath,FileName,Remarks,Recoder,RecodDate,Purchaser from eInvoiceTable where InvoiceOwner like '%" + diliname + "%'";
+                GetInvoiceList();
+            });
+            Uselog();
+            getMyProsition();
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    /*    function getDeviceInfo() {
+            const ua = navigator.userAgent;
+            const platform = navigator.platform;
+            const mobile = /Mobile|iPhone|iPad|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+            const os = /Windows|Mac|Linux|iPhone|iPad|iPod|Android/i.exec(platform) || ['other'];
+            
+            return {
+                platform: platform,
+                mobile: mobile,
+                os: os[0],
+                browser: /Edge|Firefox|Chrome|Opera|Safari/i.exec(ua) ? /Edge|Firefox|Chrome|Opera|Safari/i.exec(ua)[0] : 'unknown'
+            };
+        }*/
+ 
+        function getDeviceInfo() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            const platform = navigator.platform;
+            const screenWidth = window.screen.width;
+            const screenHeight = window.screen.height;
+            const colorDepth = window.screen.colorDepth;
+            const isMobile = /Mobi|Android/i.test(userAgent);
+
+            return {
+                userAgent,
+                platform,
+                screenWidth,
+                screenHeight,
+                colorDepth,
+                isMobile
+            };
+        }
+    /*    function Uselog(){
+            let userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            let platform = navigator.platform;
+            let screenWidth = window.screen.width;
+            let screenHeight = window.screen.height;
+            var md = new MobileDetect(window.navigator.userAgent);
+            let pd = { "t": "SaveUsedlog", "Platform": platform, "Width": screenWidth, "Height": screenHeight, "Mobile": md.userAgent(), "Phone": md.phone(), "Os": md.os(), "tablet": md.tablet(), "Page": 'InvoiceBrowse'}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/tqaj.ashx",
+                    data: pd,
+                    dataType: "Json",
+                //    processData: false,
+                    success: function (data) {
+                    //    alert(data.status);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存时出错！请刷新页面，重新操作。");
+                    }
+                });
+        }*/
+
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+    //获取查询结果
+    function GetInvoiceList() {
+        $('#searchtitle').html(strTitle);
+        var strSQL = strSearch + " order by RecodDate desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#SearchCount').html("（共：" + data.tatol +"条记录）");
+                if (data.tatol > 100)            
+                {
+                    alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                }
+                var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $("#listcontent").empty();       //清空DIV
+                $.each(DataObj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    var strStatus = "";
+                    var html = '<div class="col-12 col-md-6">' ;
+                    if (item.R_Status == "BX")
+                    {
+                        strStatus = "报销";
+                        html += '<div class="card border-0 shadow-light mb-2 bg-success text-white">';
+                    }
+                    else if (item.R_Status == "GQ")
+                    {
+                        strStatus = "过期";
+                        html += '<div class="card border-0 shadow-light mb-2 bg-info text-white">';
+                    }
+                    else if (item.R_Status == "ZF")
+                    {
+                        strStatus = "作废";
+                        html += '<div class="card border-0 shadow-light mb-2 bg-warning text-white">';
+                    }
+                    else {
+                        html += '<div class="card border-0 shadow-light mb-2">';
+                    }
+                //    html += '<div class="card  border-0 shadow-light mb-2">';
+                    html += '<div class="card-body position-relative">' +
+                                '<a class="row" onclick="InvoiceClick(this)" type="' + item.ID + '">' +
+                                    '<div class="col-12">' ;
+                    if (item.InvoiceCode == "")
+                    {
+                        html += '<h5 class="mb-1">' + item.InvoiceNo +'</h5>' ;
+                    }
+                    else{
+                        html += '<h5 class="mb-1">' + item.InvoiceNo + '---' + item.InvoiceCode +'</h5>' ;
+                    }
+                    html += '</div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">发票金额：</span><span>' + Number(item.InvoiceAmount).toFixed(2) +'</span></h6></div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">开票日期：</span><span>' + formatDate(item.InvoiceDate) + '</span></h6></div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">发票所属：</span><span>' + item.InvoiceOwner +'</span></h6></div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">发票状态：</span><span>' + strStatus + '</span></h6></div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">购&nbsp;&nbsp;买&nbsp;&nbsp;方：</span><span>' + item.Purchaser + '</span></h6></div>' +
+                                '<div class="col-6"><h6 class="small"><span class="text-mute">上传日期：</span><span>' + formatTime(item.RecodDate) + '</span></h6></div>' ;
+                    if (item.Remarks != "")
+                    {
+                        html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注说明：</span><span>' + item.Remarks + '</span></h6></div>';
+                    }
+                    html += '</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击，获取ID，跳转详情页面
+        function InvoiceClick(data){
+            $('#EditModal').modal();
+            $("#EditModalTitle").text("数电发票详情");
+            strID = data.type;
+            getInvoiceDetail();
+
+        }
+    //点击搜索按键，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+            $("#SearchModalTitle").text("数电发票查询条件");
+        }
+    //点击新增按键，显示新增弹窗，
+        function AddClick(){
+            $('#EditModal').modal();
+            $("#EditModalTitle").text("数电发票新增");
+            $("[id^='Edit']").val('');
+            $("[id^='select']").selectpicker('val', "select").trigger("change");       //默认勾选
+            $("[id^='select']").selectpicker('refresh');
+            Amount = "";
+            strID = "";
+            FilePath = "";
+            Status_old = "";
+            const canvas = document.getElementById('Canvas');
+            canvas.width = '10px';
+            canvas.height = '10px';
+        }
+//搜索确认按键
+        function SearchSumbit(){
+            var DateFm = $('#DateFm').val();
+            var DateTo = $('#DateTo').val();
+            var InvoiceType = $('#InvoiceType').val();
+            var InvoiceNo = $('#InvoiceNo').val();
+            var InvoiceCode = $('#InvoiceCode').val();
+            var Worker = $('#Worker').val();
+            var Status = $('#Status').val();
+
+            
+            strSearch = "";
+        //    strSearch = "select ID,InvoiceType,InvoiceNo,InvoiceCode,InvoiceAmount,InvoiceDate,InvoiceOwner,Prints,R_ID,R_Status,FilePath,FileName,Remarks,Recoder,RecodDate,Purchaser from eInvoiceTable where InvoiceOwner like '%" + diliname + "%'";
+            //strSQL += strAuthority;
+                if (DateFm != "")
+                {
+                    strSearch += " and CONVERT(varchar(100), InvoiceDate, 23) >= '" + DateFm + "'";
+                }
+                if (DateTo != "")
+                {
+                    strSearch += " and CONVERT(varchar(100), InvoiceDate, 23) <= '" + DateTo + "'";
+                }                
+                if (InvoiceType != "All")
+                {
+                    strSearch += " and InvoiceType like '%" + InvoiceType + "%'";
+                }
+                if (InvoiceNo != "")
+                {
+                    strSearch += " and InvoiceNo like '%" + InvoiceNo + "%'";
+                }
+                if (InvoiceCode != "")
+                {
+                    strSearch += " and InvoiceCode like '%" + InvoiceCode + "%'";
+                }
+                if (Status != "All")
+                {
+                /*    if (Status == "NV")
+                    {
+                        strSearch += " and (审核人 is null or 审核人 = '')";
+                    }
+                    if (Status == "YV")
+                    {
+                        strSearch += " and (审核人 <> '' or 审核人 is not null)";
+                    }
+                    if (Status == "NA")
+                    {
+                        strSearch += " and (审批人 is null or 审批人 = '')";
+                    }
+                    if (Status == "YA")
+                    {
+                        strSearch += " and (审批人 <> '' or 审批人 is not null)";
+                    }
+                    if (Status == "NR")
+                    {
+                        strSearch += " and (报销人 is null or 报销人 = '')";
+                    }
+                    if (Status == "YR")
+                    {
+                        strSearch += " and (报销人 <> '' or 报销人 is not null)";
+                    }*/
+                }
+                if (strSearch != "")
+                {
+                    strTitle = "数电发票查询结果";
+                    strSearch = "select ID,InvoiceType,InvoiceNo,InvoiceCode,InvoiceAmount,InvoiceDate,InvoiceOwner,Prints,R_ID,R_Status,FilePath,FileName,Remarks,Recoder,RecodDate,Purchaser from eInvoiceTable where InvoiceOwner like '%" + diliname + "%'" + strSearch;
+                }
+                else{        
+                    strTitle = "数电发票最近新增";
+                    strSearch = "select top 10 ID,InvoiceType,InvoiceNo,InvoiceCode,InvoiceAmount,InvoiceDate,InvoiceOwner,Prints,R_ID,R_Status,FilePath,FileName,Remarks,Recoder,RecodDate,Purchaser from eInvoiceTable where InvoiceOwner like '%" + diliname + "%'";
+                }
+                GetInvoiceList();
+            $('#SearchModal').modal('hide');
+        }
+        //检查发票号码是否重复
+        function checkOnly(){
+            var InvoiceNo = $("#EditInvoiceNo").val();
+            if(InvoiceNo != "")
+            {
+                var strSQL = "select ID from eInvoiceTable where InvoiceNo = '"+ InvoiceNo +"'";
+                var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+                var checkoutajax = $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.tatol != "0") {
+                            alert("该发票已经登记，请仔细核对后再录入！如需查询重复发票号码使用请况，请联系财务人员！如继续保存，系统会提示错误！");
+                        //   window.close();
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+        }
+        //计算税率
+        function RatioClick(){
+            var a = Amount;
+            var c = "";
+            var r = $("#EditInvoiceRate").val();
+            const round = (n, d) => Number(Math.round(n + 'e' + d) + 'e-' + d);
+
+            if (r != "")
+            {
+                if (Number(r) > 0 && Number(r) < 1)
+                {
+                    c = Number(a) * (Number(r) + 1);
+                //    c = c.toFixed(2);
+                }
+                else{
+                    alert("税率必须为0到1之间的小数！");
+                    c = a;
+                }
+            }
+            else{
+                c = a;
+            }
+            $("#EditInvoiceAmount").val(c.toFixed(2));
+        //    $("#EditInvoiceAmount").val(round(c,2));
+        }
+        //判断是否为图像文件
+        function isImageFile(filename) {
+        // 获取文件扩展名
+            const extension = filename.split('.').pop().toLowerCase();
+        // 常见图像文件扩展名列表
+            const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
+        // 检查文件扩展名是否在列表中
+            return imageExtensions.includes(extension);
+        }
+        //上传发票,并识别二维码信息
+        function fileUp() {
+            //提交id为form1的表单，提交到UploadImage.ashx，提交方式为post
+			var pd = { "path": "~/Upload/Invoice/" };     //设置文件保存路径
+
+			$("#formupload").ajaxSubmit({
+                url: '/tools/FilesUploadSameName.ashx',
+                type: "post",
+				data: pd,
+                     
+				processData: false, //需设置为false,因为data值是FormData对象，不需要对数据做处理
+				contentType: false, //需设置为false,因为是FormData对象，且已经声明了属性enctype="multipart/form-data"
+				resetForm: true, //成功提交后，是否重置所有表单元素的值
+                success: function (data) {
+                    //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                    //进行动画显示
+                    if (data != "上传失败") {
+						FilePath = data;
+                        FileType = FilePath.substring(FilePath.lastIndexOf('.') + 1);
+                        FileType = FileType.toLowerCase();
+                        FilePath = "../../Upload/Invoice/" + FilePath ;
+                    //    var array = FilePath.split("/");
+					//	FilePath = "../../Upload/Invoice/" + array[0] ;
+                    //    FileName = array[1];
+                    //    $("#AttachmentEdit").val(FileName);
+                        if (FileType == "pdf")
+                        {
+                            var loadingTask = pdfjsLib.getDocument(FilePath);
+                            loadingTask.promise.then(function(pdf){
+                            // Get the first page
+                                var pageNumber = 1;
+                                pdf.getPage(pageNumber).then(function(page){
+                                    var canvas = document.getElementById('Canvas');
+                                    var context = canvas.getContext('2d');
+
+                                    var viewport = page.getViewport({scale: 2.0});
+
+                                    canvas.height = viewport.height;
+                                    canvas.width = viewport.width;
+
+                                    var renderContext = {
+                                        canvasContext: context,
+                                        viewport: viewport
+                                    };
+                                    page.render(renderContext).promise.then(function(){
+                                        console.log('Page rendered');
+                                        const imageData = context.getImageData(0, 0, viewport.width, viewport.height);
+                                        const code = jsQR(imageData.data, imageData.width, imageData.height);
+        
+                                        if (code) {
+                                            console.log('扫描结果: ' + code.data);
+                                            var strR = code.data;
+                                            var array = strR.split(",");
+                                            $("#EditInvoiceNo").val(array[3]);
+                                            $("#EditInvoiceCode").val(array[2]);
+                                            var c = array[4];
+                                            if(/[^\d.]/.test(c)){
+                                                Amount = array[5];
+                                                $("#EditInvoiceAmount").val(array[5]);
+                                                $("#DateInvoiceEdit").val(array[6].substring(0,4)+"-"+array[6].substring(4,6)+"-"+array[6].substring(6));
+                                            }
+                                            else{
+                                                Amount = array[4];
+                                                $("#EditInvoiceAmount").val(array[4]);
+                                                $("#DateInvoiceEdit").val(array[5].substring(0,4)+"-"+array[5].substring(4,6)+"-"+array[5].substring(6));
+                                            }
+                                        //    $("#EditInvoiceAmount").val(array[4]);
+                                        //    $("#DateInvoiceEdit").val(array[5].substring(0,4)+"-"+array[5].substring(4,6)+"-"+array[5].substring(6));
+                                        //    console.log(array[5].substring(0,4));
+                                        //    console.log(array[5].substring(4,6));
+                                        //    console.log(array[5].substring(6));
+                                            $('#selectInvoiceType').selectpicker('val', array[1]).trigger("change");       //默认勾选
+                                            $('#selectInvoiceType').selectpicker('refresh');
+                                        //    InvoiceAmount = array[4];
+                                            checkOnly();
+                                        } else {
+                                            alert('未识别到二维码，请手工录入！');
+                                        }
+                                    });
+                                });
+                            },function(reason){
+                                console.error(reason);
+                            });
+                        }
+                        else if(imageExtensions.includes(FileType))
+                        {
+                            // 获取canvas元素
+                            const canvas = document.getElementById('Canvas');
+                            const context = canvas.getContext('2d');
+ 
+                            // 加载图像并在加载完成后进行解码
+                            const image = new Image();
+                            image.src = FilePath; // 替换为你的二维码图片路径
+                            image.onload = () => {
+                            // 将图像绘制到canvas上
+                                canvas.width = image.width;
+                                canvas.height = image.height;
+                                context.drawImage(image, 0, 0, image.width, image.height);
+ 
+                            // 从canvas中提取图像数据
+                                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+ 
+                            // 使用jsQR进行解码
+                                const code = jsQR(imageData.data, image.width, image.height);
+ 
+                                if (code) {
+                                    console.log('扫描结果: ' + code.data);
+                                    var strR = code.data;
+                                    var array = strR.split(",");
+                                    $("#EditInvoiceNo").val(array[3]);
+                                    $("#EditInvoiceCode").val(array[2]);
+                                    var c = array[4];
+                                    if(/[^\d]/.test(c)){
+                                        Amount = array[5];
+                                        $("#EditInvoiceAmount").val(array[5]);
+                                        $("#DateInvoiceEdit").val(array[6].substring(0,4)+"-"+array[6].substring(4,6)+"-"+array[6].substring(6));
+                                    }
+                                    else{
+                                        Amount = array[4];
+                                        $("#EditInvoiceAmount").val(array[4]);
+                                        $("#DateInvoiceEdit").val(array[5].substring(0,4)+"-"+array[5].substring(4,6)+"-"+array[5].substring(6));
+                                    }
+                                    $('#selectInvoiceType').selectpicker('val', array[1]).trigger("change");       //默认勾选
+                                    $('#selectInvoiceType').selectpicker('refresh');
+                                //    InvoiceAmount = array[4];
+                                    checkOnly();
+                                } else {
+                                    alert('未识别到二维码，请手工录入！');
+                                }
+                            }
+                        }
+                        else{
+                            alert("请选择pdf或者图像文件！");
+                        }    
+                    }
+                    else {
+                        alert("上传失败");
+                    }
+                },
+				error:function(){ 
+					alert("上传文件失败，请重试！");
+				}
+            });
+        }
+        //发票金额输入框只能输入数字
+        $("#EditInvoiceAmount").keyup(function(){
+            var c=$(this);
+            if(/[^\d.]/.test(c.val())){
+    // 		var temp=c.val().replace(/[^\d]/g,'');
+        //		$(this).val(temp);
+                alert("错误：发票金额输入框只能输入数字！");
+            }
+            var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+            temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+    //   	temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+            temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+            if (temp.indexOf(".") < 0 && temp != "")      //如果没有小数点，首位不能为0
+            {
+                temp = parseFloat(temp);
+            }
+            $(this).val(temp);
+        });
+        //打印次数输入框只能输入数字
+        $("#EditPrints").keyup(function(){
+            var c=$(this);
+            if(/[^\d]/.test(c.val())){
+                alert("错误：打印次数输入框只能输入数字！");
+            }
+            var temp=c.val().replace(/[^\d]/g,'');    //清除数字以外的字符
+            $(this).val(temp);
+        });
+    //保存按键
+        function EditSumbit(){
+            var InvoiceNo = $('#EditInvoiceNo').val();
+            InvoiceNo = InvoiceNo.replace(/\s+/g,"");               //去除所有空格
+            var InvoiceCode = $('#EditInvoiceCode').val();
+            InvoiceCode = InvoiceCode.replace(/\s+/g,"");           //去除所有空格
+            var InvoiceType = $('#selectInvoiceType').val();
+            var InvoiceAmount = $('#EditInvoiceAmount').val();
+            var InvoiceDate = $('#DateInvoiceEdit').val();
+            var InvoiceOwner = diliname;  // $('#WorkerEdit').val();
+            var Prints = $('#EditPrints').val();
+            var Status = $('#selectStatus').val();
+            var Purchaser = $('#selectPurchaser').val();
+            var R_Remarks = $('#EditReimRemarks').val();
+            R_Remarks = R_Remarks.replace(/\s+/g,"");    
+            var Remarks = $('#EditRemarks').val();
+            Remarks = Remarks.replace(/\s+/g,"");               //去除所有空格
+            if (InvoiceNo != "" && InvoiceAmount != "" && InvoiceDate != "")
+            {
+                var pd = { "t": "SaveInvoice", "strID": strID, "InvoiceNo": InvoiceNo, "InvoiceCode": InvoiceCode, "InvoiceType": InvoiceType, "InvoiceAmount": InvoiceAmount, "InvoiceDate": InvoiceDate, "InvoiceOwner": InvoiceOwner, "Prints": Prints, "Status": Status, "Purchaser": Purchaser, "Remarks": Remarks, "R_Remarks": R_Remarks, "FilePath": FilePath, "Status_old": Status_old, "Source": 'Mobile'}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/tqaj.ashx",
+                    data: pd,
+                    dataType: "Json",
+                //    processData: false,
+                    success: function (data) {
+                        alert(data.status);
+                        $('#EditModal').modal('hide');
+                        SearchSumbit();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存时出错！请刷新页面，重新操作。");
+                    }
+                });
+            }
+            else{
+                alert("必须输入发票号码、发票金额，并选择发票归属！"); 
+            }
+        } 
+        //获取发票详情
+        function getInvoiceDetail(){
+            var strSQL = "select ID,InvoiceType,InvoiceNo,InvoiceCode,InvoiceAmount,InvoiceDate,InvoiceOwner,Prints,R_ID,R_Status,R_Remarks,FilePath,FileName,Remarks,Recoder,RecodDate,Purchaser from eInvoiceTable where ID = '"+ strID +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            var checkoutajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $("#EditInvoiceNo").val(item.InvoiceNo);
+                        $("#EditInvoiceCode").val(item.InvoiceCode);
+                        var a = item.InvoiceAmount;
+                        var c = Number(a).toFixed(2);
+                        $("#EditInvoiceAmount").val(c);
+                        $("#DateInvoiceEdit").val(formatDate(item.InvoiceDate));
+                        $('#selectInvoiceType').selectpicker('val', item.InvoiceType).trigger("change");       //默认勾选
+                        $('#selectInvoiceType').selectpicker('refresh');
+                    //    $('#WorkerEdit').selectpicker('val', item.InvoiceOwner).trigger("change");       //默认勾选
+                    //    $('#WorkerEdit').selectpicker('refresh');
+                        if (item.Purchaser == "")
+                        {
+                            $('#selectPurchaser').selectpicker('val', "select").trigger("change");       //默认勾选
+                        }
+                        else{
+                            $('#selectPurchaser').selectpicker('val', item.Purchaser).trigger("change");       //默认勾选
+                        }
+                        $('#selectPurchaser').selectpicker('refresh');
+                    //    $("#selectPrints").val(item.Prints);
+                        if (item.R_Status == "")
+                        {
+                            $('#selectStatus').selectpicker('val', "select").trigger("change");       //默认勾选
+                        }
+                        else{
+                            $('#selectStatus').selectpicker('val', item.R_Status).trigger("change");       //默认勾选
+                        }
+                        Status_old = item.R_Status;
+                        $("#selectStatus").selectpicker('refresh');
+                        if (item.R_Status == "BX")
+                        {
+                            $("#divEditReimRemarks").show();
+                        }
+                        else{
+                            $("#divEditReimRemarks").hide();
+                        }
+                        $("#EditReimRemarks").val(item.R_Remarks);
+                        $("#EditRemarks").val(item.Remarks);
+                        $("#EditRecoder").val(item.Recoder);
+                        $("#EditRecodDate").val(item.RecodDate);
+                        if(item.FilePath != "")
+                        {
+                            FilePath = item.FilePath;
+                            FileType = FilePath.substring(FilePath.lastIndexOf('.') + 1);
+                            console.log(FilePath);
+                            var canvas = document.getElementById('Canvas');
+                            var context = canvas.getContext('2d');
+                            if(FileType == "pdf")
+                            {
+                                var loadingTask = pdfjsLib.getDocument(FilePath);
+                                loadingTask.promise.then(function(pdf){
+                                // Get the first page
+                                    var pageNumber = 1;
+                                    pdf.getPage(pageNumber).then(function(page){
+
+                                        var viewport = page.getViewport({scale: 0.8});
+
+                                        canvas.height = viewport.height;
+                                        canvas.width = viewport.width;
+
+                                        var renderContext = {
+                                            canvasContext: context,
+                                            viewport: viewport
+                                        };
+                                        page.render(renderContext).promise.then(function(){
+                                            console.log('Page rendered');
+                                        });
+                                    });
+                                },function(reason){
+                                    console.error(reason);
+                                });
+                            }
+                            else{
+                                // 加载图像
+                                const image = new Image();
+                                image.src = FilePath; 
+                                image.onload = () => {
+                                    // 将图像绘制到canvas上
+                                    canvas.width = image.width;
+                                    canvas.height = image.height;
+                                    context.drawImage(image, 0, 0, image.width, image.height);
+                                }
+                            }
+                        }
+                        else{
+                            const canvas = document.getElementById('Canvas');
+                            canvas.width = '10px';
+                            canvas.height = '10px';
+                        //    const context = canvas.getContext('2d');
+                        //    context.clearRect(0, 0, canvas.width, canvas.height);
+                        }
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            })            
+        }
+    //出库弹窗, 用户选择框改变时，获取AJAX值，列出用户设备
+    $('#selectStatus').on('change', function () {
+        var Status = $('#selectStatus').val();
+        if (Status == "BX")
+        {
+            $("#divEditReimRemarks").show();
+        }
+        else{
+            $("#divEditReimRemarks").hide();
+        }
+    })
+    
+function getMyProsition(){
+    var LocationID = '',myaddress = '';
+    AMap.plugin('AMap.Geolocation', function() {
+        var geolocation = new AMap.Geolocation({
+            enableHighAccuracy: true,//是否使用高精度定位，默认:true
+            timeout: 15000,          //超过15秒后停止定位，默认：5s
+                    //      buttonPosition:'RB',    //定位按钮的停靠位置
+                    //      buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+                    //      zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+      
+        });
+        geolocation.getCurrentPosition(function(status,result){
+            if(status=='complete'){
+                onComplete(result)
+            }else{
+                onError(result)
+            }
+        });
+    });
+      
+    //解析定位结果
+    function onComplete(data) {
+        var geocoder = new AMap.Geocoder({
+            city: "010", //城市设为北京，默认：“全国”
+            radius: 1000 //范围，默认：500
+        });
+
+        var strlan = data.position;
+        strlan = String(strlan);
+        var lnglat  = strlan.split(',');
+        
+        var strurl = window.location.pathname;
+        console.log(strurl);
+        var type = data.location_type;
+        var accuracy = data.accuracy;
+        var isConverted = data.isConverted;
+        //保存经纬度信息
+        var pd = { "t": "myLocationSave", "position": strlan, "type": type, "accuracy": accuracy, "isConverted": isConverted, "str": strurl}
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            async: false,
+            dataType: "Json",
+            success: function (data) {
+                LocationID = data.status;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+            //    alert("保存当前位置经纬度失败！")
+            }
+        });
+
+        geocoder.getAddress(lnglat, function(status, result) {
+            console.log(result.regeocode.formattedAddress);
+            if (status === 'complete' && result.regeocode) {
+                if (LocationID != ''){
+                    let strSQL = "update myLocationTable set Address = '"+ result.regeocode.formattedAddress +"' where ID = '"+ LocationID +"'";
+                    var pda = { "t": "execstrSQL", "strSQL": strSQL }
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pda,
+                        dataType: "Json",
+                        success: function (data) {
+                            console.log(data.status);
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            console.log("保存时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+            }
+            else{
+                console.log('根据经纬度查询当前位置失败！');
+            }
+        });
+
+    }
+//解析定位错误信息
+    function onError(data) {
+        alert('获取位置失败:'+data.message + '! 请检查手机设置，打开浏览器位置权限，否则会影响你后续工作！');
+    }
+      
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "数坤派单",
+  "navigationBarBackgroundColor": "#F0FDF4",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F0FDF4",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

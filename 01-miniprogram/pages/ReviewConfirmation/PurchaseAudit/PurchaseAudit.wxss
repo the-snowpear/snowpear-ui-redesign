@@ -1,0 +1,48 @@
+@import '../ContractAudit/ContractAudit.wxss';
+
+.travel-page-purchase .travel-card-pill {
+  max-width: 260rpx;
+}
+
+.purchase-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.purchase-sub-card {
+  padding: 20rpx;
+  border: 1rpx solid rgba(148, 163, 184, 0.26);
+  border-radius: 22rpx;
+  background: rgba(248, 250, 252, 0.78);
+  box-shadow:
+    0 14rpx 28rpx rgba(37, 99, 235, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.86);
+}
+
+.purchase-sub-title {
+  display: block;
+  color: #0F172A;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.purchase-sub-meta {
+  display: block;
+  margin-top: 4rpx;
+  color: #64748B;
+  font-size: 22rpx;
+  line-height: 1.35;
+}
+
+.purchase-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.purchase-sub-row {
+  min-width: 0;
+}

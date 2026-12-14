@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "\u5408\u540C\u5BA1\u6838",
+  "navigationBarBackgroundColor": "#F6F5FF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

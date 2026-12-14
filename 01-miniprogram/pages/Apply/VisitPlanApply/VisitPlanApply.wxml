@@ -1,0 +1,202 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="page" bindtap="onPageTap">
+  <view class="ambient ambient-a"></view>
+  <view class="ambient ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <auth-state state="{{authState}}" message="{{authMessage}}" bind:retry="retryAuth" />
+
+  <!-- Page Title -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 0ms;">
+    <view class="page-header">
+      <text class="page-title">工作计划申请</text>
+      <text class="page-subtitle">VISIT PLAN APPLICATION</text>
+    </view>
+  </view>
+
+  <!-- Search Bar -->
+  <view class="enter-block enter-depth-near {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 100ms;">
+    <view class="card search-card">
+      <view class="search-bar">
+        <input
+          class="search-input {{activeFieldKey === 'keyword' ? 'is-focused' : ''}}"
+          placeholder="输入关键字搜索客户"
+          placeholder-class="placeholder-text"
+          value="{{keyword}}"
+          bindinput="onKeywordInput"
+          confirm-type="search"
+          bindconfirm="onSearch"
+          data-field="keyword"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+        <view class="search-btn" bindtap="onSearch" hover-class="btn-hover">
+          <text class="search-btn-text">搜索</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Form Card -->
+  <view class="enter-block enter-depth-mid {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 200ms;">
+    <view class="card form-card">
+      <!-- Customer Picker -->
+      <view class="form-group">
+        <text class="form-label">客户名称</text>
+        <picker
+          mode="selector"
+          range="{{customerNames}}"
+          value="{{customerIndex}}"
+          bindchange="onCustomerChange"
+          data-field="customer"
+          bindcancel="onPickerCancel"
+        >
+          <view class="picker-display {{customerIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'customer' ? 'is-focused' : ''}}" data-field="customer" bindtap="onPickerFieldTap">
+            <text>{{customerIndex >= 0 ? customerNames[customerIndex] : '请选择客户'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- Device Picker -->
+      <view class="form-group">
+        <text class="form-label">设备型号</text>
+        <picker
+          mode="selector"
+          range="{{deviceNames}}"
+          value="{{deviceIndex}}"
+          bindchange="onDeviceChange"
+          data-field="device"
+          bindcancel="onPickerCancel"
+        >
+          <view class="picker-display {{deviceIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'device' ? 'is-focused' : ''}}" data-field="device" bindtap="onPickerFieldTap">
+            <text>{{deviceIndex >= 0 ? deviceNames[deviceIndex] : '请选择设备'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- General Target (read-only) -->
+      <view class="form-group">
+        <text class="form-label">总目标</text>
+        <view class="readonly-display">
+          <text class="readonly-text">{{generalTarget || '选择设备后自动获取'}}</text>
+        </view>
+      </view>
+
+      <!-- Periodical Target (editable) -->
+      <view class="form-group">
+        <text class="form-label">阶段性目标</text>
+        <input
+          class="form-input {{activeFieldKey === 'periodicalTarget' ? 'is-focused' : ''}}"
+          placeholder="选择设备后自动获取，可编辑"
+          placeholder-class="placeholder-text"
+          value="{{periodicalTarget}}"
+          bindinput="onPeriodicalTargetInput"
+          data-field="periodicalTarget"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- Date Picker and Plan Type side by side -->
+      <view class="form-row">
+        <view class="form-group form-half">
+          <text class="form-label">计划日期</text>
+          <picker mode="date" value="{{scheduleDate}}" bindchange="onDateChange" data-field="scheduleDate" bindcancel="onPickerCancel">
+            <view class="picker-display {{scheduleDate ? '' : 'placeholder'}} {{activeFieldKey === 'scheduleDate' ? 'is-focused' : ''}}" data-field="scheduleDate" bindtap="onPickerFieldTap">
+              <text>{{scheduleDate || '请选择日期'}}</text>
+              <text class="picker-arrow">></text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-group form-half">
+          <text class="form-label">计划类型</text>
+          <picker
+            mode="selector"
+            range="{{planTypeNames}}"
+            value="{{planTypeIndex}}"
+            bindchange="onPlanTypeChange"
+            data-field="planType"
+            bindcancel="onPickerCancel"
+          >
+            <view class="picker-display {{activeFieldKey === 'planType' ? 'is-focused' : ''}}" data-field="planType" bindtap="onPickerFieldTap">
+              <text>{{planTypeNames[planTypeIndex]}}</text>
+              <text class="picker-arrow">></text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- Obstacle Textarea -->
+      <view class="form-group">
+        <text class="form-label">阻碍（医院当前情况、关键人、权利人）</text>
+        <textarea
+          class="form-textarea {{activeFieldKey === 'obstacle' ? 'is-focused' : ''}}"
+          placeholder="请输入当前情况、关键人的情况：1. 老大；2. 副院长；3. 科长；4. 主任；5. 其他人（包括和医院关系好的公司及老板）。"
+          placeholder-class="placeholder-text"
+          value="{{obstacle}}"
+          bindinput="onObstacleInput"
+          maxlength="-1"
+          auto-height
+          data-field="obstacle"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- Execution Measures Textarea -->
+      <view class="form-group">
+        <text class="form-label">执行措施</text>
+        <textarea
+          class="form-textarea {{activeFieldKey === 'measures' ? 'is-focused' : ''}}"
+          placeholder="请输入具体执行措施：根据医院的痛点和关键人具体怎么做。拜访前的准备工作、医院情况的了解和资料准备等"
+          placeholder-class="placeholder-text"
+          value="{{measures}}"
+          bindinput="onMeasuresInput"
+          maxlength="-1"
+          auto-height
+          data-field="measures"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- Submit Button -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 300ms;">
+    <view class="submit-wrap">
+      <button class="submit-btn" bindtap="onSubmit" hover-class="btn-hover" loading="{{submitting}}">
+        提交申请
+      </button>
+    </view>
+  </view>
+
+  <view style="height: 48rpx;"></view>
+</view>
+
+</block>

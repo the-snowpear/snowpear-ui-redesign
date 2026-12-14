@@ -1,0 +1,1003 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page dispatch-page crm-detail-page theme-crm" style="{{pageContentLockStyle}}">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content crm-detail-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="enter-block entered">
+      <view class="pending-skeleton-card detail-skeleton-card crm-detail-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-short loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="detail-hero-card sheet-panel detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}} crm-hero-card">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title">{{detail.customerName || detail.CustomerName || texts.emptyValue}}</text>
+            <text class="detail-hero-subtitle">{{detail.apparatusModel || detail.ApparatusModel || texts.emptyValue}}</text>
+          </view>
+          <view class="detail-ref-chip crm-ref-chip">
+            <text class="detail-ref-chip-text">{{detail.sApparatusId || detail.SApparatusId || texts.emptyValue}}</text>
+          </view>
+        </view>
+        <text wx:if="{{heroMetaText}}" class="detail-dispatch-banner crm-hero-banner">{{heroMetaText}}</text>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tabs crm-detail-tabs">
+          <view
+            wx:for="{{tabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(33.3333% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 300%; transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+          <block wx:if="{{activeTab === 'plan'}}">
+            <view class="detail-section-card sheet-panel crm-section-card crm-target-section-card">
+              <view class="detail-section-head crm-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.targetTitle}}</text>
+                  <text class="detail-section-title-ref">{{targetRows.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{targetRows.length}}" class="crm-card-list">
+                <view wx:for="{{targetRows}}" wx:key="id" class="detail-history-card detail-dispatch-card crm-plan-card crm-target-plan-card tone-plain" data-item-id="{{item.id}}" data-index="{{index}}" bindtap="openTargetPopup" hover-class="card-hover" hover-stay-time="80">
+                  <view class="detail-history-row">
+                    <view class="crm-card-title-wrap">
+                      <text class="detail-history-label">{{item.title}}</text>
+                    </view>
+                  </view>
+                  <block wx:for="{{item.rows}}" wx:for-item="row" wx:key="id">
+                    <view class="crm-plan-field-row">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="detail-history-field crm-plan-field {{field.isFull ? 'is-full' : ''}}">
+                        <text class="detail-history-field-label">{{field.label}}</text>
+                        <text class="detail-history-field-value">{{field.value}}</text>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{texts.emptyTarget}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel crm-section-card crm-plan-section-card">
+              <view class="detail-section-head crm-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.visitPlanTitle}}</text>
+                  <text wx:if="{{planDeviceLabel}}" class="crm-plan-device-chip">{{planDeviceLabel}}</text>
+                  <text class="detail-section-title-ref">{{visiblePlanCount}}</text>
+                </view>
+              </view>
+
+              <view class="crm-action-row">
+                <view class="crm-action-btn is-primary" bindtap="goVisitPlanApply" hover-class="card-hover" hover-stay-time="80">
+                  <text class="crm-action-btn-text">{{texts.addPlan}}</text>
+                </view>
+                <view class="crm-action-btn" bindtap="openRecordPopup" hover-class="card-hover" hover-stay-time="80">
+                  <text class="crm-action-btn-text">{{texts.addRecord}}</text>
+                </view>
+              </view>
+
+              <view class="history-filter-row crm-filter-row">
+                <view
+                  wx:for="{{planFilters}}"
+                  wx:key="key"
+                  class="history-filter-chip crm-plan-filter-chip tone-{{item.tone}} {{item.checked ? 'is-active' : ''}}"
+                  data-key="{{item.key}}"
+                  bindtap="togglePlanFilter"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <text class="history-filter-chip-text">{{item.label}}</text>
+                </view>
+              </view>
+
+              <view class="detail-history-list crm-plan-motion-list parts-history-motion-list {{planReserveMode === 'empty' ? 'is-reserving-empty' : ''}} {{planReserveMode === 'handoff' ? 'is-reserving-handoff' : ''}}" style="{{planReserveStyle}}">
+                <view
+                  wx:for="{{filteredVisitPlans}}"
+                  wx:key="id"
+                  class="parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}"
+                >
+                  <view
+                    class="detail-history-card detail-dispatch-card crm-plan-card crm-visit-plan-card tone-{{item.tone}}"
+                    data-refno="{{item.refNo}}"
+                    data-id="{{item.visitPlanId}}"
+                    bindtap="openVisitPlan"
+                    hover-class="card-hover"
+                    hover-stay-time="80"
+                  >
+                    <view class="crm-visit-plan-accent"></view>
+                    <view class="crm-visit-plan-inner">
+                      <view class="crm-visit-plan-head">
+                        <text class="crm-visit-plan-title">{{item.title}}</text>
+                        <text wx:if="{{item.status}}" class="crm-visit-plan-status">{{item.status}}</text>
+                      </view>
+                      <view class="crm-visit-plan-body">
+                        <block wx:for="{{item.rows}}" wx:for-item="row" wx:key="id">
+                          <view class="crm-plan-field-row">
+                            <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="detail-history-field crm-plan-field {{field.isFull ? 'is-full' : ''}} {{field.isLong ? 'is-long' : ''}}">
+                              <text class="detail-history-field-label">{{field.label}}</text>
+                              <text class="detail-history-field-value">{{field.value}}</text>
+                            </view>
+                          </view>
+                        </block>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view class="detail-empty-inline parts-history-empty-state is-{{planEmptyMode}}">
+                <text class="detail-empty-inline-text">{{planEmptyMode === 'visible' || planEmptyMode === 'fading' ? planEmptyText : ''}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel crm-section-card crm-overview-card">
+              <view class="detail-section-head crm-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.overviewTitle}}</text>
+                </view>
+              </view>
+              <view class="crm-info-stack">
+                <view wx:for="{{overviewRows}}" wx:for-item="row" wx:key="id" class="crm-info-row">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="crm-info-field {{field.isFull ? 'is-full' : ''}}">
+                    <text class="crm-info-label">{{field.label}}</text>
+                    <text class="crm-info-value">{{field.value}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'hospital'}}">
+            <view class="detail-tabs crm-hospital-tabs">
+              <view
+                wx:for="{{hospitalTabs}}"
+                wx:key="key"
+                class="detail-tab {{activeHospitalTabIndex === index ? 'is-active' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="onHospitalTabTap"
+                hover-class="card-hover"
+                hover-stay-time="80"
+              >
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text">{{item.label}}</text>
+                  <text class="detail-tab-badge">{{item.count}}</text>
+                </view>
+              </view>
+              <view class="detail-tab-indicator crm-hospital-tab-indicator" style="transform: translateX({{activeHospitalTabIndex * 100}}%); width: calc(50% - 3rpx);">
+                <view class="detail-tab-indicator-track" style="width: 200%; transform: translateX(-{{activeHospitalTabIndex * 50}}%);">
+                  <view wx:for="{{hospitalTabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 50%;">
+                    <view class="detail-tab-inner">
+                      <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                      <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-tab-fade-shell crm-hospital-content {{hospitalTabContentVisible ? 'is-visible' : 'is-hidden'}}">
+              <block wx:if="{{activeHospitalTab === 'base'}}">
+                <view class="detail-section-card sheet-panel crm-section-card crm-hospital-card">
+                  <view class="detail-section-head crm-section-head">
+                    <view class="detail-section-title-row">
+                      <text class="detail-section-title">{{texts.hospitalTitle}}</text>
+                      <view class="crm-hospital-edit-slot">
+                        <view class="crm-hospital-edit-btn {{hospitalEditing ? 'is-hidden' : ''}} {{hospitalSaving ? 'is-disabled' : ''}}" bindtap="startHospitalEdit" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-hospital-edit-text">{{texts.hospitalEdit}}</text>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+
+                  <view class="crm-hospital-mode-stage" style="{{hospitalModeStageStyle}}">
+                    <view class="crm-hospital-morph-layer {{hospitalEditing ? 'is-edit' : 'is-view'}} {{hospitalAnimating ? 'is-animating' : ''}} {{hospitalControlsReady ? 'is-controls-ready' : ''}}">
+                      <view class="crm-hospital-section">
+                        <text class="crm-hospital-section-title">{{texts.hospitalBaseSection}}</text>
+                        <view class="crm-hospital-morph-grid">
+                          <view wx:for="{{hospitalMorphRows.base}}" wx:for-item="row" wx:key="id" class="crm-hospital-morph-row">
+                            <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="crm-hospital-field {{field.isFull ? 'is-full' : ''}} {{field.isTextarea ? 'is-textarea' : ''}}">
+                              <text class="crm-hospital-field-label">{{field.label}}</text>
+                              <view class="crm-hospital-field-shell {{field.suffix ? 'has-suffix' : ''}}">
+                                <text class="crm-hospital-value-text">{{field.viewValue}}</text>
+                                <picker
+                                  wx:if="{{field.type === 'picker'}}"
+                                  class="crm-hospital-control crm-hospital-picker-control"
+                                  range="{{field.options}}"
+                                  value="{{field.optionIndex}}"
+                                  data-field="{{field.key}}"
+                                  bindchange="onHospitalPickerChange"
+                                >
+                                  <view class="crm-hospital-picker-face">
+                                    <text class="crm-hospital-control-text {{field.optionIndex > 0 ? '' : 'is-placeholder'}}">{{field.displayValue}}</text>
+                                    <view class="crm-form-picker-arrow"></view>
+                                  </view>
+                                </picker>
+                                <view wx:elif="{{field.type === 'input'}}" class="crm-hospital-control crm-hospital-input-control">
+                                  <input maxlength="-1"
+                                    class="crm-hospital-input"
+                                    type="{{field.inputType}}"
+                                    value="{{field.value}}"
+                                    data-field="{{field.key}}"
+                                    bindinput="onHospitalInputChange"
+                                  />
+                                  <text wx:if="{{field.suffix}}" class="crm-form-input-suffix">{{field.suffix}}</text>
+                                </view>
+                                <textarea
+                                  wx:elif="{{field.type === 'textarea'}}"
+                                  class="crm-hospital-control crm-hospital-textarea"
+                                  value="{{field.value}}"
+                                  maxlength="-1"
+                                  data-field="{{field.key}}"
+                                  bindinput="onHospitalInputChange"
+                                ></textarea>
+                              </view>
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+
+                      <view class="crm-hospital-divider"></view>
+
+                      <view class="crm-hospital-section">
+                        <text class="crm-hospital-section-title">{{texts.hospitalBillingSection}}</text>
+                        <view class="crm-hospital-morph-grid">
+                          <view wx:for="{{hospitalMorphRows.billing}}" wx:for-item="row" wx:key="id" class="crm-hospital-morph-row">
+                            <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="crm-hospital-field {{field.isFull ? 'is-full' : ''}}">
+                              <text class="crm-hospital-field-label">{{field.label}}</text>
+                              <view class="crm-hospital-field-shell">
+                                <text class="crm-hospital-value-text">{{field.viewValue}}</text>
+                                <view wx:if="{{hospitalEditing}}" class="crm-hospital-control crm-hospital-input-control">
+                                  <input maxlength="-1"
+                                    class="crm-hospital-input"
+                                    type="{{field.inputType}}"
+                                    value="{{field.value}}"
+                                    data-field="{{field.key}}"
+                                    bindinput="onHospitalInputChange"
+                                  />
+                                </view>
+                              </view>
+                            </view>
+                          </view>
+                        </view>
+                      </view>
+                      <view class="crm-hospital-actions {{hospitalEditing ? 'is-visible' : 'is-hidden'}}">
+                        <view class="crm-action-btn {{hospitalSaving || hospitalAnimating ? 'is-disabled' : ''}}" bindtap="cancelHospitalEdit" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-action-btn-text">{{texts.hospitalCancel}}</text>
+                        </view>
+                        <view class="crm-action-btn is-primary {{hospitalSaving || hospitalAnimating ? 'is-disabled' : ''}}" bindtap="saveHospitalEdit" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-action-btn-text">{{hospitalSaving ? texts.hospitalSaving : texts.hospitalSave}}</text>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+
+              <block wx:else>
+                <view class="crm-hospital-other-list">
+                  <view class="detail-section-card sheet-panel crm-section-card crm-hospital-info-card">
+                    <view class="detail-section-head crm-section-head is-compact">
+                      <view class="detail-section-title-row crm-hospital-info-title-row">
+                        <view class="crm-hospital-section-head-main">
+                          <text class="detail-section-title">{{texts.thirdInfoTitle}}</text>
+                          <text class="crm-hospital-section-count">{{thirdCompanies.length}}</text>
+                        </view>
+                        <view class="crm-hospital-add-btn" bindtap="openThirdPopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-hospital-add-symbol">+</text>
+                          <text class="crm-hospital-add-text">{{texts.hospitalPopupAdd}}</text>
+                        </view>
+                      </view>
+                    </view>
+                    <view wx:if="{{thirdCompanies.length}}" class="crm-hospital-list-stack">
+                      <view wx:for="{{thirdCompanies}}" wx:key="id" class="crm-hospital-list-card is-link" data-item-id="{{item.id}}" data-index="{{index}}" bindtap="openThirdPopup" hover-class="card-hover" hover-stay-time="80">
+                        <text class="crm-hospital-list-title">{{item.title}}</text>
+                        <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="key" class="crm-hospital-list-line">{{line.text}}</text>
+                        <text wx:if="{{item.foot}}" class="crm-hospital-list-foot">{{item.foot}}</text>
+                      </view>
+                    </view>
+                    <view wx:else class="detail-empty-inline">
+                      <text class="detail-empty-inline-text">{{texts.emptyHospitalInfo}}</text>
+                    </view>
+                  </view>
+
+                  <view class="detail-section-card sheet-panel crm-section-card crm-hospital-info-card">
+                    <view class="detail-section-head crm-section-head is-compact">
+                      <view class="detail-section-title-row crm-hospital-info-title-row">
+                        <view class="crm-hospital-section-head-main">
+                          <text class="detail-section-title">{{texts.purchasePlanTitle}}</text>
+                          <text class="crm-hospital-section-count">{{purchasePlans.length}}</text>
+                        </view>
+                        <view class="crm-hospital-add-btn" bindtap="openPurchasePopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-hospital-add-symbol">+</text>
+                          <text class="crm-hospital-add-text">{{texts.hospitalPopupAdd}}</text>
+                        </view>
+                      </view>
+                    </view>
+                    <view wx:if="{{purchasePlans.length}}" class="crm-hospital-list-stack">
+                      <view wx:for="{{purchasePlans}}" wx:key="id" class="crm-hospital-list-card is-link" data-item-id="{{item.id}}" data-index="{{index}}" bindtap="openPurchasePopup" hover-class="card-hover" hover-stay-time="80">
+                        <text class="crm-hospital-list-title">{{item.title}}</text>
+                        <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="key" class="crm-hospital-list-line">{{line.text}}</text>
+                        <text wx:if="{{item.foot}}" class="crm-hospital-list-foot">{{item.foot}}</text>
+                      </view>
+                    </view>
+                    <view wx:else class="detail-empty-inline">
+                      <text class="detail-empty-inline-text">{{texts.emptyHospitalInfo}}</text>
+                    </view>
+                  </view>
+
+                  <view class="detail-section-card sheet-panel crm-section-card crm-hospital-info-card">
+                    <view class="detail-section-head crm-section-head is-compact">
+                      <view class="detail-section-title-row crm-hospital-info-title-row">
+                        <view class="crm-hospital-section-head-main">
+                          <text class="detail-section-title">{{texts.otherDepartmentTitle}}</text>
+                          <text class="crm-hospital-section-count">{{otherDepartments.length}}</text>
+                        </view>
+                        <view class="crm-hospital-add-btn" bindtap="openDepartmentPopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                          <text class="crm-hospital-add-symbol">+</text>
+                          <text class="crm-hospital-add-text">{{texts.hospitalPopupAdd}}</text>
+                        </view>
+                      </view>
+                    </view>
+                    <view wx:if="{{otherDepartments.length}}" class="crm-hospital-list-stack">
+                      <view wx:for="{{otherDepartments}}" wx:key="id" class="crm-hospital-list-card is-link" data-item-id="{{item.id}}" data-index="{{index}}" bindtap="openDepartmentPopup" hover-class="card-hover" hover-stay-time="80">
+                        <text class="crm-hospital-list-title">{{item.title}}</text>
+                        <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="key" class="crm-hospital-list-line">{{line.text}}</text>
+                        <text wx:if="{{item.foot}}" class="crm-hospital-list-foot">{{item.foot}}</text>
+                      </view>
+                    </view>
+                    <view wx:else class="detail-empty-inline">
+                      <text class="detail-empty-inline-text">{{texts.emptyHospitalInfo}}</text>
+                    </view>
+                  </view>
+                </view>
+              </block>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'resource'}}">
+            <view class="detail-section-card sheet-panel crm-section-card crm-resource-card">
+              <view class="detail-section-head crm-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.resourceTab}}</text>
+                  <text class="detail-section-title-ref">{{personRows.length + deviceRows.length}}</text>
+                </view>
+              </view>
+
+              <view class="detail-tabs crm-resource-tabs">
+                <view
+                  wx:for="{{resourceTabs}}"
+                  wx:key="key"
+                  class="detail-tab {{activeResourceTabIndex === index ? 'is-active' : ''}}"
+                  data-key="{{item.key}}"
+                  bindtap="onResourceTabTap"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <view class="detail-tab-inner">
+                    <text class="detail-tab-text">{{item.label}}</text>
+                    <text class="detail-tab-badge">{{item.count}}</text>
+                  </view>
+                </view>
+                <view class="detail-tab-indicator crm-resource-tab-indicator" style="transform: translateX({{activeResourceTabIndex * 100}}%); width: calc(50% - 3rpx);">
+                  <view class="detail-tab-indicator-track" style="width: 200%; transform: translateX(-{{activeResourceTabIndex * 50}}%);">
+                    <view wx:for="{{resourceTabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 50%;">
+                      <view class="detail-tab-inner">
+                        <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                        <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+
+              <view class="detail-tab-fade-shell crm-resource-content {{resourceTabContentVisible ? 'is-visible' : 'is-hidden'}}">
+                <view class="crm-action-row crm-resource-action-row {{activeResourceTab === 'person' ? 'is-visible' : 'is-hidden'}}">
+                  <view class="crm-action-btn" data-name="新增人员" bindtap="openPersonAddPopup" hover-class="card-hover" hover-stay-time="80">
+                    <text class="crm-action-btn-text">{{texts.personAdd}}</text>
+                  </view>
+                </view>
+
+                <view class="crm-card-list crm-resource-motion-list parts-history-motion-list {{resourceReserveMode === 'empty' ? 'is-reserving-empty' : ''}} {{resourceReserveMode === 'handoff' ? 'is-reserving-handoff' : ''}}" style="{{resourceReserveStyle}}">
+                  <view
+                    wx:for="{{visibleResourceRows}}"
+                    wx:key="id"
+                    class="parts-history-motion-item crm-resource-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}"
+                  >
+                    <view
+                      class="crm-simple-card crm-resource-simple-card {{item.sourceType === 'device' ? 'crm-device-card' : ''}}"
+                      data-sourceid="{{item.sourceId}}"
+                      data-index="{{item.sourceIndex}}"
+                      data-type="{{item.sourceType}}"
+                      bindtap="openResourceDetail"
+                      hover-class="card-hover"
+                      hover-stay-time="80"
+                    >
+                      <view class="crm-card-head">
+                        <view class="crm-card-title-wrap">
+                          <text class="crm-card-title">{{item.title}}</text>
+                          <text class="crm-card-subtitle">{{item.subtitle}}</text>
+                          <text class="crm-card-meta">{{item.summary}}</text>
+                        </view>
+                        <view class="crm-resource-arrow"></view>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+
+                <view class="detail-empty-inline parts-history-empty-state is-{{resourceEmptyMode}}">
+                  <text class="detail-empty-inline-text">{{resourceEmptyMode === 'visible' || resourceEmptyMode === 'fading' ? resourceEmptyText : ''}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="enter-block entered">
+      <view class="pending-empty-card detail-empty-card">
+        <text class="pending-empty-title">{{texts.emptyTitle}}</text>
+        <text class="pending-empty-subtitle">{{texts.emptySubtitle}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isTargetPopupVisible}}" class="manager-popup-mask crm-resource-popup-mask crm-target-popup-mask" style="{{targetPopupBackdropStyle}}" catchtap="closeTargetPopup" catchtouchmove="noop">
+    <view class="manager-popup-panel crm-resource-popup-panel crm-target-popup-panel" style="{{targetPopupPanelStyle}}" catchtap="noop">
+      <view
+        class="crm-resource-popup-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="noop"
+        catchtouchend="handleTargetPopupTouchEnd"
+        catchtouchcancel="handleTargetPopupTouchCancel"
+      >
+        <view
+          class="crm-resource-popup-drag-bar"
+          catchtouchstart="handleTargetPopupTouchStart"
+          catchtouchmove="handleTargetPopupTouchMove"
+          catchtouchend="handleTargetPopupTouchEnd"
+          catchtouchcancel="handleTargetPopupTouchCancel"
+        >
+          <view class="crm-resource-popup-drag-handle"></view>
+        </view>
+
+        <view class="manager-popup-head crm-resource-popup-head crm-target-popup-head">
+          <view wx:if="{{targetPopupTitle || targetPopupSubtitle}}" class="crm-resource-popup-title-group">
+            <text class="manager-popup-title crm-resource-popup-title">{{targetPopupTitle}}</text>
+            <text wx:if="{{targetPopupSubtitle}}" class="crm-resource-popup-subtitle">{{targetPopupSubtitle}}</text>
+          </view>
+          <view
+            class="manager-popup-close crm-resource-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closeTargetPopup"
+            catchtap="closeTargetPopup"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="crm-resource-popup-close-x">
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-a"></view>
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="manager-popup-scroll crm-resource-popup-scroll crm-target-popup-scroll">
+        <view class="crm-resource-popup-scroll-inner">
+          <view class="crm-resource-popup-content-shell {{isTargetPopupContentEntered ? 'is-visible' : 'is-hidden'}}">
+            <view class="manager-block-card crm-resource-popup-card crm-target-popup-card travel-depth-0 {{isTargetPopupContentEntered ? 'is-entered' : ''}}">
+              <view class="crm-resource-info-grid crm-resource-form-grid">
+                <view wx:for="{{targetEditRows}}" wx:for-item="row" wx:key="id" class="crm-resource-info-row">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="crm-resource-info-cell crm-resource-form-cell {{field.isFull ? 'is-full' : ''}} {{field.isTextarea ? 'is-textarea' : ''}}">
+                    <text class="crm-resource-info-label">{{field.label}}</text>
+                    <input maxlength="-1"
+                      wx:if="{{field.type === 'input'}}"
+                      class="crm-resource-form-input"
+                      type="{{field.inputType}}"
+                      value="{{field.value}}"
+                      data-field="{{field.key}}"
+                      bindinput="updateTargetPopupField"
+                    />
+                    <picker
+                      wx:elif="{{field.type === 'picker'}}"
+                      mode="selector"
+                      range="{{field.options}}"
+                      value="{{field.optionIndex}}"
+                      data-field="{{field.key}}"
+                      bindchange="updateTargetPopupPicker"
+                    >
+                      <view class="crm-resource-form-picker">
+                        <text class="crm-resource-form-picker-text {{field.optionIndex > 0 ? '' : 'is-placeholder'}}">{{field.displayValue}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </picker>
+                    <picker
+                      wx:elif="{{field.type === 'date'}}"
+                      mode="date"
+                      value="{{field.value}}"
+                      data-field="{{field.key}}"
+                      bindchange="updateTargetPopupDate"
+                    >
+                      <view class="crm-resource-form-picker">
+                        <text class="crm-resource-form-picker-text {{field.value ? '' : 'is-placeholder'}}">{{field.displayValue}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </picker>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions crm-resource-popup-actions {{isTargetPopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost {{targetPopupSaving ? 'is-disabled' : ''}}" bindtap="closeTargetPopup">
+          <text class="crm-resource-popup-action-text">{{texts.closeText}}</text>
+        </view>
+        <view class="manager-action primary {{targetPopupSaving ? 'is-disabled' : ''}}" bindtap="saveTargetPopup">
+          <text class="crm-resource-popup-action-text">{{targetPopupSaving ? texts.hospitalPopupSaving : texts.saveText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isHospitalPopupVisible}}" class="manager-popup-mask crm-resource-popup-mask crm-hospital-popup-mask" style="{{hospitalPopupBackdropStyle}}" catchtap="closeHospitalPopup" catchtouchmove="noop">
+    <view class="manager-popup-panel crm-resource-popup-panel crm-hospital-popup-panel" style="{{hospitalPopupPanelStyle}}" catchtap="noop">
+      <view
+        class="crm-resource-popup-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="noop"
+        catchtouchend="handleHospitalPopupTouchEnd"
+        catchtouchcancel="handleHospitalPopupTouchCancel"
+      >
+        <view
+          class="crm-resource-popup-drag-bar"
+          catchtouchstart="handleHospitalPopupTouchStart"
+          catchtouchmove="handleHospitalPopupTouchMove"
+          catchtouchend="handleHospitalPopupTouchEnd"
+          catchtouchcancel="handleHospitalPopupTouchCancel"
+        >
+          <view class="crm-resource-popup-drag-handle"></view>
+        </view>
+
+        <view class="manager-popup-head crm-resource-popup-head">
+          <view class="crm-resource-popup-title-group">
+            <text class="manager-popup-title crm-resource-popup-title">{{hospitalPopupTitle}}</text>
+            <text wx:if="{{hospitalPopupMetaText}}" class="crm-resource-popup-meta">{{hospitalPopupMetaText}}</text>
+          </view>
+          <view
+            class="manager-popup-close crm-resource-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closeHospitalPopup"
+            catchtap="closeHospitalPopup"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="crm-resource-popup-close-x">
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-a"></view>
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="manager-popup-scroll crm-resource-popup-scroll crm-hospital-popup-scroll">
+        <view class="crm-resource-popup-scroll-inner">
+          <view class="crm-resource-popup-content-shell {{isHospitalPopupContentEntered ? 'is-visible' : 'is-hidden'}}">
+            <view class="manager-block-card crm-resource-popup-card crm-hospital-popup-card travel-depth-0 {{isHospitalPopupContentEntered ? 'is-entered' : ''}}">
+              <view wx:if="{{hospitalPopupType === 'third'}}" class="crm-hospital-popup-form">
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">公司名称</text>
+                  <view class="crm-form-input-wrap">
+                    <input maxlength="-1" class="crm-form-input" value="{{hospitalPopupForm.companyName}}" data-field="companyName" bindinput="updateHospitalPopupField" placeholder="请输入公司名称" placeholder-class="crm-placeholder" />
+                  </view>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">销售/工程师</text>
+                  <view class="crm-form-input-wrap">
+                    <input maxlength="-1" class="crm-form-input" value="{{hospitalPopupForm.engineer}}" data-field="engineer" bindinput="updateHospitalPopupField" placeholder="请输入销售/工程师" placeholder-class="crm-placeholder" />
+                  </view>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">该公司简介/背景</text>
+                  <textarea class="crm-form-textarea" value="{{hospitalPopupForm.detail}}" data-field="detail" bindinput="updateHospitalPopupField" placeholder="请输入公司简介/背景" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">该公司维修方案</text>
+                  <textarea class="crm-form-textarea" value="{{hospitalPopupForm.plan}}" data-field="plan" bindinput="updateHospitalPopupField" placeholder="请输入维修方案" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+              </view>
+
+              <view wx:elif="{{hospitalPopupType === 'purchase'}}" class="crm-hospital-popup-form">
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">计划采购产品</text>
+                  <view class="crm-form-input-wrap">
+                    <input maxlength="-1" class="crm-form-input" value="{{hospitalPopupForm.product}}" data-field="product" bindinput="updateHospitalPopupField" placeholder="请输入采购产品" placeholder-class="crm-placeholder" />
+                  </view>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">采购预算</text>
+                  <view class="crm-form-input-wrap">
+                    <input maxlength="-1" class="crm-form-input" value="{{hospitalPopupForm.budget}}" data-field="budget" bindinput="updateHospitalPopupField" placeholder="请输入采购预算" placeholder-class="crm-placeholder" />
+                  </view>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">备注</text>
+                  <textarea class="crm-form-textarea" value="{{hospitalPopupForm.memo}}" data-field="memo" bindinput="updateHospitalPopupField" placeholder="请输入备注" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+              </view>
+
+              <view wx:else class="crm-hospital-popup-form">
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">科室名称</text>
+                  <picker mode="selector" range="{{otherDepartmentOptions}}" data-field="departmentName" bindchange="onHospitalPopupPickerChange">
+                    <view class="crm-form-picker-control">
+                      <view class="crm-form-picker">
+                        <text class="crm-form-picker-text {{hospitalPopupForm.departmentName ? '' : 'is-placeholder'}}">{{hospitalPopupForm.departmentName || texts.pickerPlaceholder}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </view>
+                  </picker>
+                </view>
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">科室详细情况</text>
+                  <textarea class="crm-form-textarea" value="{{hospitalPopupForm.detail}}" data-field="detail" bindinput="updateHospitalPopupField" placeholder="请输入科室详细情况" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions crm-resource-popup-actions {{isHospitalPopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost" bindtap="closeHospitalPopup">
+          <text class="crm-resource-popup-action-text">{{texts.hospitalPopupCancel}}</text>
+        </view>
+        <view class="manager-action primary {{isSavingHospitalPopup ? 'is-disabled' : ''}}" bindtap="submitHospitalPopup">
+          <text class="crm-resource-popup-action-text">{{isSavingHospitalPopup ? texts.hospitalPopupSaving : texts.hospitalSave}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isResourcePopupVisible}}" class="manager-popup-mask crm-resource-popup-mask" style="{{resourcePopupBackdropStyle}}" catchtap="closeResourcePopup" catchtouchmove="noop">
+    <view class="manager-popup-panel crm-resource-popup-panel" style="{{resourcePopupPanelStyle}}" catchtap="noop">
+      <view
+        class="crm-resource-popup-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="noop"
+        catchtouchend="handleResourcePopupTouchEnd"
+        catchtouchcancel="handleResourcePopupTouchCancel"
+      >
+        <view
+          class="crm-resource-popup-drag-bar"
+          catchtouchstart="handleResourcePopupTouchStart"
+          catchtouchmove="handleResourcePopupTouchMove"
+          catchtouchend="handleResourcePopupTouchEnd"
+          catchtouchcancel="handleResourcePopupTouchCancel"
+        >
+          <view class="crm-resource-popup-drag-handle"></view>
+        </view>
+
+        <view class="manager-popup-head crm-resource-popup-head">
+          <view class="crm-resource-popup-title-group">
+            <text class="manager-popup-title crm-resource-popup-title">{{resourcePopupTitle}}</text>
+            <text wx:if="{{resourcePopupMetaText}}" class="crm-resource-popup-meta">{{resourcePopupMetaText}}</text>
+          </view>
+          <view
+            class="manager-popup-close crm-resource-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closeResourcePopup"
+            catchtap="closeResourcePopup"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="crm-resource-popup-close-x">
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-a"></view>
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="manager-popup-scroll crm-resource-popup-scroll">
+        <view class="crm-resource-popup-scroll-inner">
+          <view class="crm-resource-popup-content-shell {{isResourcePopupContentEntered ? 'is-visible' : 'is-hidden'}}">
+            <view class="manager-block-card crm-resource-popup-card crm-resource-summary-card travel-depth-0 {{isResourcePopupContentEntered ? 'is-entered' : ''}}">
+              <view class="crm-resource-summary-main">
+                <!-- 人员：整行双层交叉淡入；设备：整串 title/subtitle -->
+                <block wx:if="{{resourcePopupType === 'person'}}">
+                  <view class="crm-preview-crossfade crm-preview-crossfade-title">
+                    <text class="crm-preview-layer {{previewTitleActive === 0 ? 'is-show' : 'is-hide'}} {{previewTitlePh0 ? 'is-placeholder' : ''}}">{{previewTitle0}}</text>
+                    <text class="crm-preview-layer {{previewTitleActive === 1 ? 'is-show' : 'is-hide'}} {{previewTitlePh1 ? 'is-placeholder' : ''}}">{{previewTitle1}}</text>
+                  </view>
+                  <view class="crm-preview-crossfade crm-preview-crossfade-subtitle">
+                    <text class="crm-preview-layer {{previewSubtitleActive === 0 ? 'is-show' : 'is-hide'}}">{{previewSubtitle0}}</text>
+                    <text class="crm-preview-layer {{previewSubtitleActive === 1 ? 'is-show' : 'is-hide'}}">{{previewSubtitle1}}</text>
+                  </view>
+                </block>
+                <block wx:else>
+                  <text class="crm-resource-summary-title">{{resourcePopupSubtitle}}</text>
+                  <text class="crm-resource-summary-subtitle">{{resourcePopupSummary}}</text>
+                </block>
+              </view>
+            </view>
+
+            <view class="manager-block-card crm-resource-popup-card travel-depth-1 {{isResourcePopupContentEntered ? 'is-entered' : ''}}">
+              <text class="manager-block-title">{{resourcePopupTitle}}</text>
+              <view class="crm-resource-info-grid crm-resource-form-grid">
+                <view wx:for="{{resourcePopupType === 'device' ? resourceDeviceRows : resourcePersonRows}}" wx:for-item="row" wx:key="id" class="crm-resource-info-row">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="crm-resource-info-cell crm-resource-form-cell {{field.isFull ? 'is-full' : ''}} {{field.isTextarea ? 'is-textarea' : ''}}">
+                    <text class="crm-resource-info-label">{{field.label}}</text>
+                    <text wx:if="{{field.hint}}" class="crm-resource-info-hint">{{field.hint}}</text>
+                    <!-- input/textarea 绑 form，避免输入时 rebuild rows 导致回弹 -->
+                    <input maxlength="-1"
+                      wx:if="{{field.type === 'input'}}"
+                      class="crm-resource-form-input"
+                      type="{{field.inputType}}"
+                      value="{{resourcePopupType === 'person' ? resourcePersonForm[field.key] : resourceDeviceForm[field.key]}}"
+                      data-field="{{field.key}}"
+                      bindinput="updateResourcePopupField"
+                    />
+                    <picker
+                      wx:elif="{{field.type === 'picker'}}"
+                      mode="selector"
+                      range="{{field.options}}"
+                      value="{{field.optionIndex}}"
+                      data-field="{{field.key}}"
+                      bindchange="updateResourcePopupPicker"
+                    >
+                      <view class="crm-resource-form-picker">
+                        <text class="crm-resource-form-picker-text {{field.optionIndex > 0 || (field.displayValue && field.displayValue !== texts.pickerPlaceholder) ? '' : 'is-placeholder'}}">{{field.displayValue}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </picker>
+                    <picker
+                      wx:elif="{{field.type === 'date'}}"
+                      mode="date"
+                      value="{{resourcePopupType === 'person' ? resourcePersonForm[field.key] : resourceDeviceForm[field.key]}}"
+                      data-field="{{field.key}}"
+                      bindchange="updateResourcePopupDate"
+                    >
+                      <view class="crm-resource-form-picker">
+                        <text class="crm-resource-form-picker-text {{(resourcePopupType === 'person' ? resourcePersonForm[field.key] : resourceDeviceForm[field.key]) ? '' : 'is-placeholder'}}">{{(resourcePopupType === 'person' ? resourcePersonForm[field.key] : resourceDeviceForm[field.key]) || texts.pickerPlaceholder}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </picker>
+                    <radio-group
+                      wx:elif="{{field.type === 'radio'}}"
+                      class="crm-resource-radio-group"
+                      data-field="{{field.key}}"
+                      bindchange="updateResourceDeviceRadio"
+                    >
+                      <label wx:for="{{field.options}}" wx:for-item="option" wx:key="value" class="crm-resource-radio-option">
+                        <radio class="crm-resource-radio" value="{{option.value}}" checked="{{option.checked}}" color="#2563EB" />
+                        <text class="crm-resource-radio-text">{{option.label}}</text>
+                      </label>
+                    </radio-group>
+                    <textarea
+                      wx:elif="{{field.type === 'textarea'}}"
+                      class="crm-resource-form-textarea"
+                      value="{{resourcePopupType === 'person' ? resourcePersonForm[field.key] : resourceDeviceForm[field.key]}}"
+                      auto-height="{{true}}"
+                      maxlength="-1"
+                      data-field="{{field.key}}"
+                      bindinput="updateResourcePopupField"
+                    ></textarea>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions crm-resource-popup-actions {{isResourcePopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost {{resourcePopupSaving ? 'is-disabled' : ''}}" bindtap="closeResourcePopup">
+          <text class="crm-resource-popup-action-text">{{texts.closeText}}</text>
+        </view>
+        <view class="manager-action primary {{resourcePopupSaving ? 'is-disabled' : ''}}" bindtap="saveResourcePopup">
+          <text class="crm-resource-popup-action-text">{{resourcePopupSaving ? texts.hospitalPopupSaving : texts.saveText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isRecordPopupVisible}}" class="manager-popup-mask crm-resource-popup-mask crm-record-popup-mask" style="{{recordPopupBackdropStyle}}" catchtap="closeRecordPopup" catchtouchmove="noop">
+    <view class="manager-popup-panel crm-resource-popup-panel crm-record-popup-panel" style="{{recordPopupPanelStyle}}" catchtap="noop">
+      <view
+        class="crm-resource-popup-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="noop"
+        catchtouchend="handleRecordPopupTouchEnd"
+        catchtouchcancel="handleRecordPopupTouchCancel"
+      >
+        <view
+          class="crm-resource-popup-drag-bar"
+          catchtouchstart="handleRecordPopupTouchStart"
+          catchtouchmove="handleRecordPopupTouchMove"
+          catchtouchend="handleRecordPopupTouchEnd"
+          catchtouchcancel="handleRecordPopupTouchCancel"
+        >
+          <view class="crm-resource-popup-drag-handle"></view>
+        </view>
+
+        <view class="manager-popup-head crm-resource-popup-head">
+          <view class="crm-resource-popup-title-group">
+            <text class="manager-popup-title crm-resource-popup-title">{{texts.recordPopupTitle}}</text>
+          </view>
+          <view
+            class="manager-popup-close crm-resource-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closeRecordPopup"
+            catchtap="closeRecordPopup"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="crm-resource-popup-close-x">
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-a"></view>
+              <view class="crm-resource-popup-close-line crm-resource-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="manager-popup-scroll crm-resource-popup-scroll crm-record-popup-scroll">
+        <view class="crm-resource-popup-scroll-inner">
+          <view class="crm-resource-popup-content-shell {{isRecordPopupContentEntered ? 'is-visible' : 'is-hidden'}}">
+            <view class="manager-block-card crm-resource-popup-card crm-record-popup-card travel-depth-0 {{isRecordPopupContentEntered ? 'is-entered' : ''}}">
+              <view class="crm-hospital-popup-form crm-record-popup-form">
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordModelLabel}}</text>
+                  <picker mode="selector" range="{{recordModelLabels}}" value="{{recordModelIndex}}" bindchange="onRecordModelChange">
+                    <view class="crm-form-picker-control">
+                      <view class="crm-form-picker">
+                        <text class="crm-form-picker-text {{recordForm.sApparatusId ? '' : 'is-placeholder'}}">{{recordForm.modelLabel || texts.pickerPlaceholder}}</text>
+                        <view class="crm-form-picker-arrow"></view>
+                      </view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordTypeLabel}}</text>
+                  <view class="crm-record-type-row">
+                    <view
+                      class="crm-record-type-chip {{recordForm.type === 'phone' ? 'is-active' : ''}}"
+                      data-type="phone"
+                      bindtap="onRecordTypeChange"
+                      hover-class="card-hover"
+                      hover-stay-time="80"
+                    >
+                      <text class="crm-record-type-chip-text">{{texts.recordTypePhone}}</text>
+                    </view>
+                    <view
+                      class="crm-record-type-chip {{recordForm.type === 'recode' ? 'is-active' : ''}}"
+                      data-type="recode"
+                      bindtap="onRecordTypeChange"
+                      hover-class="card-hover"
+                      hover-stay-time="80"
+                    >
+                      <text class="crm-record-type-chip-text">{{texts.recordTypeRecode}}</text>
+                    </view>
+                  </view>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordPeriodicalLabel}}</text>
+                  <view class="crm-form-input-wrap">
+                    <input maxlength="-1" class="crm-form-input" value="{{recordForm.periodicalTarget}}" data-field="periodicalTarget" bindinput="updateRecordField" placeholder-class="crm-placeholder" />
+                  </view>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordInfoLabel}}</text>
+                  <textarea class="crm-form-textarea" value="{{recordForm.scheduleInfo}}" data-field="scheduleInfo" bindinput="updateRecordField" placeholder="{{texts.recordInfoPlaceholder}}" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordObjectiveLabel}}</text>
+                  <textarea class="crm-form-textarea" value="{{recordForm.scheduleObjective}}" data-field="scheduleObjective" bindinput="updateRecordField" placeholder="{{texts.recordObjectivePlaceholder}}" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordAdviceLabel}}</text>
+                  <textarea class="crm-form-textarea" value="{{recordForm.auditAdvice}}" data-field="auditAdvice" bindinput="updateRecordField" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordResultLabel}}</text>
+                  <textarea class="crm-form-textarea" value="{{recordForm.scheduleResult}}" data-field="scheduleResult" bindinput="updateRecordField" placeholder="{{texts.recordResultPlaceholder}}" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+
+                <view class="crm-form-field is-full">
+                  <text class="crm-form-label">{{texts.recordPlanLabel}}</text>
+                  <textarea class="crm-form-textarea" value="{{recordForm.schedulePlan}}" data-field="schedulePlan" bindinput="updateRecordField" placeholder="{{texts.recordPlanPlaceholder}}" placeholder-class="crm-placeholder" maxlength="-1"></textarea>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions crm-resource-popup-actions {{isRecordPopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost {{recordPopupSaving ? 'is-disabled' : ''}}" bindtap="closeRecordPopup">
+          <text class="crm-resource-popup-action-text">{{texts.hospitalPopupCancel}}</text>
+        </view>
+        <view class="manager-action primary {{recordPopupSaving ? 'is-disabled' : ''}}" bindtap="saveRecordPopup">
+          <text class="crm-resource-popup-action-text">{{recordPopupSaving ? texts.hospitalPopupSaving : texts.saveText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

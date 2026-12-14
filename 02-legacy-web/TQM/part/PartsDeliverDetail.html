@@ -1,0 +1,3105 @@
+<!doctype html>
+<html lang="en">
+  <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-44 btn-link btn-sm"  onclick="window.history.go(-1); return false;"><i class="material-icons">arrow_back</i></button>
+                <button class="btn btn-44 btn-link btn-sm"  onclick="location.reload(true)"><i class="material-icons">refresh</i></button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">部品流程</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">派工履历<small><span class="badge badge-primary badge-pill" id="HistoryCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">部品履历<small><span class="badge badge-primary badge-pill" id="PartsHistoryCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-12">
+                                <h4 class="text-center"><span id="deliverNo">TQC-88888</span></h4>
+                            </div>
+                            <div class="col-12" id="CustomerDiv">
+                                <span class="text-mute small" id="CustomerName"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="ApparatusModel"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="RefNo"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id='DTcontainer' ></div>
+                        </div>
+                        <div class="row" id="ltqclabeldiv">
+                            <div class="col-3 ">
+                            </div>
+                            <div class="col-6"  id="bpjylabel">
+                                <h5 class="text-center">借用申请</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                            </div>
+                            <div class="col-12" id="bpjydiv">
+                            </div>
+                        </div>
+                        <div class="row" id="Deliverlabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="Deliverlabel">
+                                <h5 class="text-center">出库物流</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnDeliver" class="mb-2 mr-2 btn btn-info btn-sm shadow text-white" onclick="DeliverAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="Deliverdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="Signlabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6"  id="Signlabel">
+                                <h5 class="text-center">部品签收</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnSign" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="SignAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="Signdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bpqrlabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="bpqrlabel">
+                                <h5 class="text-center">使用确认</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnbpqr" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="bpqrAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="bpqrdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bpfhlabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="bpfhlabel">
+                                <h5 class="text-center">部品返回</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnbpfh" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="bpfhAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="bpfhdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="Resignlabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="Resignlabel">
+                                <h5 class="text-center">返回签收</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnResign" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="ResignAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="Resigndiv"></div>
+                        </div>
+                        <div class="row " id="Writeofflabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="Writeofflabel">
+                                <h5 class="text-center">部品销账</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnWriteoff" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="WriteoffAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="Writeoffdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="financeOfflabeldiv">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="financeOfflabel">
+                                <h5 class="text-center">财务核销</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" id="addbtnfinanceOff" class="mb-2 mr-2 btn btn-info btn-sm shadow text-white" onclick="financeOffAddSumbit()"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="financeOffdiv">
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="form-inline m-auto text-warning">
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox1" id="DispatchTypeCheckbox1" value="repair" checked>维修&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox2" id="DispatchTypeCheckbox2" value="Maintenance" checked>点检&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox3" id="DispatchTypeCheckbox3" value="install" checked>安装&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox4" id="DispatchTypeCheckbox4" value="visit" checked>巡访&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox5" id="DispatchTypeCheckbox5" value="other" checked>其它&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row" id="dispatchdiv">
+                            </div>
+                        </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="form-inline m-auto text-warning">
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="PartsHistoryCheckbox1" id="PartsHistoryCheckbox1" value="sell">售出&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="PartsHistoryCheckbox2" id="PartsHistoryCheckbox2" value="return">返回&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="PartsHistoryCheckbox3" id="PartsHistoryCheckbox3" value="doa">DOA&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row" id="PartsBorrowHistory">
+                            </div>                            
+                        </div>
+                </div>  
+            </div>
+        </div>
+        <!-- Modal -->
+		<div class="modal fade" id="DeliverModal" tabindex="-1" role="dialog" aria-labelledby="DeliverModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="DeliverModalLabel">部品物流</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-danger small">已出库部品</span>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="DeliverPartsdiv">
+						    </div>
+                        </div>
+                        <div class="row" >
+                            <div class="col-12">
+                                <span class="text-mute text-danger small">发货方式如果不是自提，运单号或者发货日期不能为空！</span>
+						    </div>                                                    
+                            <div class="col-6 form-group">
+                                <span class="text-mute small text-danger">收货人:</span>
+                                <input type="text" class="form-control" id="deliverreceive" placeholder="">
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small text-danger">发货方式:</span>
+                                <input type="text" class="form-control" id="deliverwayD" placeholder="">
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small text-danger">发货日期:</span>
+                                <input type="text" class="form-control" id="Datedeliver" placeholder="">
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">运单号:</span>
+                                <input type="text" class="form-control" id="deliverno" placeholder="">
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">运输公司联系人:</span>
+                                <input type="text" class="form-control" id="delivercompanycontact" placeholder="">
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small">联系电话:</span>
+                                <input type="text" class="form-control" id="delivercompanyphone" placeholder="">
+                            </div>
+							<div class="col-12 form-group">
+								<span class="text-mute small">相关说明:</span>
+								<textarea class="form-control" id="delivermemo" rows="2" placeholder=""></textarea>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" id="DeliverSumbitbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="DeliverSumbit()">物流信息保存</a>
+						    </div>
+                        </div>
+                        <div class="row">
+							<div class="col-6 text-left">
+								<span class="text-info">附件:</span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="Deliverupbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="DeliverUpload()">上传</a>
+						    </div>
+                            <div class="col-12">
+							    <div class="form-group" id="Deliverlistlabel"  style="float:left;">
+							    </div>
+						    </div>
+                        </div>
+                        <div class="row" id="Deliveruploaddiv">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <form id="formuploadDeliver" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="DeliveruploadImage" name="DeliveruploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="progressBarDeliver" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="rateDeliver">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <div id="Delivercontainer" style="float:left;"></div>
+						        </div>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="DeliverUploadCancel()">取消</a>
+                                <a type="button" id="Deliverupsumbit" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="fileUploadSave()">上传保存</a>
+						    </div>
+					    </div>
+                    </div>
+					<div class="modal-footer">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="SignModal" tabindex="-1" role="dialog" aria-labelledby="SignModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="SignModalLabel">部品签收<small id="SignModalsmall" class="text-danger"></small></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-mute text-danger small">请逐一核对！运单信息有误，请更正！部品信息、状态有误，请标记、说明并保存。如有必要拍照上传！</span>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="Signdetaildiv">
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <span class="text-mute text-danger small">发货方式如果不是自提，运单号或者收货日期不能为空！</span>
+						    </div>
+						    <div class="col-6">
+								<span class="text-mute small">发货方式:</span>
+								<input type="text" class="form-control" id="Signdeliverway" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-mute small">运输公司:</span>
+								<input type="text" class="form-control" id="Signdelivercompany" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-info small">货运单号:</span>
+								<input type="text" class="form-control" id="Signdeliverno" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-info small">收货日期:</span>
+								<input type="text" class="form-control" id="DatedeliverSign" placeholder="">
+                            </div>
+							<div class="col-12 form-group">
+								<span class="text-mute small">相关说明:</span>
+								<textarea class="form-control" id="Signdelivermemo" rows="2" placeholder=""></textarea>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">签收人:</span>
+                                <input type="text" class="form-control" id="Signdeliver" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">签收时间:</span>
+                                <input type="text" class="form-control" id="Signdelivertime" disabled>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" id="SignSumbitbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="SignSumbit()">部品签收保存</a>
+						    </div>
+                        </div>
+                        <div class="row">
+							<div class="col-6 text-left">
+								<span class="text-info">附件:</span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="Signupbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="SignUpload()">上传</a>
+						    </div>
+                            <div class="col-12">
+							    <div class="form-group" id="Signlistlabel"  style="float:left;">
+							    </div>
+						    </div>
+                        </div>
+                        <div class="row" id="Signuploaddiv">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <form id="formuploadSign" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="SignuploadImage" name="SignuploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="progressBarSign" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="rateSign">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <div id="Signcontainer" style="float:left;"></div>
+						        </div>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="SignUploadCancel()">取消</a>
+                                <a type="button" id="Signupsumbit" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="fileUploadSave()">上传保存</a>
+						    </div>
+					    </div>
+                    </div>
+					<div class="modal-footer">
+                    </div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="bpqrModal" tabindex="-1" role="dialog" aria-labelledby="bpqrModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="bpqrModalLabel">部品使用确认</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-mute text-danger small">状态说明：</span><br>
+                                <span class="text-mute text-info small">原返：未使用，包装未开即返回；</span><br>
+                                <span class="text-mute text-info small">良返：试用过，状态良好，返回；</span><br>
+                                <span class="text-mute text-info small">售返：部品售出（含收费或者免费），有不良品返回；</span><br>
+                                <span class="text-mute text-info small">售未：部品售出（含收费或者免费），无不良品返回；</span><br>
+                                <span class="text-mute text-info small">DOA：试用过，状态为不良；</span><br>
+                                <span class="text-mute text-danger small">点击出库号，逐一标注每个部品的使用状态！并保存。</span>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="bpqradddiv">
+						    </div>
+                        </div>
+                        <div class="row" id="bpqrconfirmdiv">
+                            <div class="col-12" id="bpqrdetaildiv">
+						    </div>
+                        </div>
+                    </div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="bpqrbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="ReturnModal" tabindex="-1" role="dialog" aria-labelledby="ReturnModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="ReturnModalLabel">部品返回</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-mute text-danger small">输入每个部品的返回方式及返回信息，并保存！如果有售返的部品，必须上传不良品的照片！</span>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="Returndetaildiv">
+						    </div>
+                        </div>
+                        <div class="row" id="Returninfodiv">
+                            <div class="col-6">
+								<span class="text-mute small">发货方式:</span>
+								<input type="text" class="form-control" id="ReturnWay" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-mute small">货运单号:</span>
+								<input type="text" class="form-control" id="ReturnNo" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-mute small">收货人:</span>
+								<input type="text" class="form-control" id="ReturnAccept" placeholder="">
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-mute small">发货日期:</span>
+								<input type="text" class="form-control" id="DateReturn" placeholder="">
+                            </div>
+							<div class="col-12 form-group">
+								<span class="text-mute small">相关说明:</span>
+								<textarea class="form-control" id="ReturnMemo" rows="2" placeholder=""></textarea>
+                            </div>
+							<div class="col-6 form-group">
+								<span class="text-mute small">发货人:</span>
+								<input type="text" class="form-control" id="Returndeliverno" placeholder="" disabled>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-right">
+                                <a type="button" id="ReturnSumbitbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="ReturnSumbit()">部品返回保存</a>
+						    </div>
+                        </div>
+                        <div class="row">
+							<div class="col-6 text-left">
+								<span class="text-info">附件:</span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="Returnupbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="ReturnUpload()">上传</a>
+						    </div>
+                            <div class="col-12">
+							    <div class="form-group" id="Returnlistlabel"  style="float:left;">
+							    </div>
+						    </div>
+                        </div>
+                        <div class="row" id="Returnuploaddiv">
+						    <div class="col-12" >
+							    <div class="form-group">
+								    <form id="formuploadReturn" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="ReturnuploadImage" name="ReturnuploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="progressBarReturn" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="rateReturn">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <div id="Returncontainer" style="float:left;"></div>
+						        </div>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="ReturnUploadCancel()">取消</a>
+                                <a type="button" id="Returnupsumbit" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="fileUploadSave()">上传保存</a>
+						    </div>
+					    </div>
+                    </div>
+					<div class="modal-footer">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="ResignModal" tabindex="-1" role="dialog" aria-labelledby="ResignModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="ResignModalLabel">部品签收<small id="ResignModalsmall" class="text-danger"></small></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-mute text-danger small">请逐一核对！运单信息有误，请更正！部品信息、状态有误，请标记、说明并保存。如有必要拍照上传！</span>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="Resigndetaildiv">
+						    </div>
+                        </div>
+                        <div class="row" id="Resigninfodiv">
+                            <div class="col-12">
+                                <span class="text-mute text-danger small">签收信息</span>
+						    </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">签收人:</span>
+                                <input type="text" class="form-control" id="Resigndeliver" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">签收时间:</span>
+                                <input type="text" class="form-control" id="Resigndelivertime" disabled>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" id="ResignSumbitbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="ResignSumbit()">部品返回签收保存</a>
+						    </div>
+							<div class="col-6 text-left">
+								<span class="text-info">附件:</span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="Resignupbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="ResignUpload()">上传</a>
+						    </div>
+                            <div class="col-12">
+							    <div class="form-group" id="Resignlistlabel"  style="float:left;">
+							    </div>
+						    </div>
+                        </div>
+                        <div class="row" id="Resignuploaddiv">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <form id="formuploadResign" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="ResignuploadImage" name="ResignuploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="progressBarResign" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="rateResign">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <div id="Resigncontainer" style="float:left;"></div>
+						        </div>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="ResignUploadCancel()">取消</a>
+                                <a type="button" id="Resignupsumbit" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="fileUploadSave()">上传保存</a>
+						    </div>
+					    </div>
+                    </div>
+					<div class="modal-footer">
+                    </div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="WriteoffModal" tabindex="-1" role="dialog" aria-labelledby="WriteoffModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="WriteoffModalLabel">部品销账<small id="WriteoffModalsmall" class="text-danger"></small></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-danger small">逐一点击部品卡片，按照底部《状态说明》选择部品的状态！如有必要拍照上传！</span>
+						    </div>
+                        </div>
+                        <div class="row" id="Writeoffinfodiv">
+                            <div class="col-12 form-group">
+                                <span class="text-mute small">零件名称:</span>
+                                <input type="text" class="form-control" id="PartsName" disabled>
+                            </div>
+                            <div class="col-12 form-group">
+                                <span class="text-mute small">零件号码:</span>
+                                <input type="text" class="form-control" id="PartsNo" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">序列号:</span>
+                                <input type="text" class="form-control" id="SeriesNo" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">防伪号:</span>
+                                <input type="text" class="form-control" id="CAPTCHA" disabled>
+                            </div>       
+                            <div class="col-4 form-group">
+                                <span class="text-mute small">数量:</span>
+                                <input type="text" class="form-control" id="Qtynumber" placeholder="">
+                            </div> 
+                            <div class="col-4 form-group">
+                                <span class="text-mute small">摘要:</span>
+                                <select class="selectpicker form-control" id="zhaiyao">
+                                    <option value="select">请选择</option>
+                                    <option>原返</option>
+                                    <option>良返</option>
+                                    <option>售返</option>
+                                    <option>售未</option>
+                                    <option>售租</option>
+                                    <option>续借</option>
+                                    <option>DOA</option>
+                                    <option>归还</option>
+                                    <option>移库</option>
+                                </select>
+                            </div>
+                            <div class="col-4 form-group">
+                                <span class="text-mute small">状态:</span>
+                                <select class="selectpicker form-control" id="status">
+                                    <option value="select">请选择</option>
+                                    <option>良</option>
+                                    <option>不良</option>
+                                    <option>待试</option>
+                                    <option>未知</option>                            
+                                </select>
+                            </div>                 
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">返回库房:</span>
+                                <select class="selectpicker form-control" id="StoreHouse">
+                                    <option value="select">请选择</option>
+                                    <option value="BJNLS">北京牛栏山库房</option>
+                                    <option value="BJCD">成都办公室</option>
+                                    <option value="SHXH">上海办公室</option>
+                                    <option value="BJGZ">广州办公室</option>
+                                    <option value="BJSY">沈阳办公室</option>
+                                    <option value="BJXA">西安办公室</option>
+                                    <option value="SHWH">武汉办公室</option>
+                                    <option value="BJXJ">新疆办公室</option>
+                                    <option value="BJDX">北京大兴</option>
+                                    <option value="BJSGZ">北京石各庄</option>
+                                    <option value="BJYL">北京雨霖大厦1</option>
+                                    <option value="BJYL2">北京雨霖大厦2</option>
+                                    <option value="SHHO">上海办公室</option>
+                                </select>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">棚架:</span>
+                                <input type="text" class="form-control" id="address" placeholder="">
+                            </div>
+                            <div class="col-12 form-group">
+                                <span class="text-mute small">销账备注:</span>
+                                <input type="text" class="form-control" id="usememos" placeholder="">
+                            </div>
+                            <div class="col-1 d-none">
+                                <span class="text-mute small">refno_hide:</span>
+                                <input type="text" class="" id="refno_hide" disabled>
+                            </div>
+                            <div class="col-1 d-none">
+                                <span class="text-mute small">nameID_hide:</span>
+                                <input type="text" class="" id="nameID_hide" disabled>
+                            </div>
+                            <div class="col-1 d-none">
+                                <span class="text-mute small">ID:</span>
+                                <input type="text" class="" id="ID" disabled>
+                            </div>       
+                            <div class="col-6 text-left">
+                                <a type="button" id="WriteoffCancelbtn" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="WriteoffCancel()">取消</a>
+						    </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="WriteoffSumbitbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="WriteoffSumbit()">部品销账保存</a>
+						    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="Writeoffdetaildiv">
+						    </div>
+							<div class="col-6 text-left">
+								<span class="text-info">附件:</span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <a type="button" id="Writeoffupbtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="WriteoffUpload()">上传</a>
+						    </div>
+                            <div class="col-12">
+							    <div class="form-group" id="Writeofflistlabel"  style="float:left;">
+							    </div>
+						    </div>
+                        </div>
+                        <div class="row" id="Writeoffuploaddiv">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <form id="formuploadWriteoff" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="WriteoffuploadImage" name="WriteoffuploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="progressBarWriteoff" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="rateWriteoff">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <div id="Writeoffcontainer" style="float:left;"></div>
+						        </div>
+                            </div>
+                            <div class="col-12 text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="WriteoffUploadCancel()">取消</a>
+                                <a type="button" id="Writeoffupsumbit" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="fileUploadSave()">上传保存</a>
+						    </div>
+					    </div>
+                        <div class="row">
+                            <div class="col-12 text-left" >
+                                <span class="text-danger small">状态说明：</span><br>
+                                <span class="text-mute text-info small">原返：未使用，包装未开即返回；</span><br>
+                                <span class="text-mute text-info small">良返：试用过，状态良好，返回；</span><br>
+                                <span class="text-mute text-info small">售返：部品售出（含收费或者免费），有不良品返回；</span><br>
+                                <span class="text-mute text-info small">售未：部品售出（含收费或者免费），无不良品返回；</span><br>
+                                <span class="text-mute text-info small">售租：部品租赁（含收费或者免费）；</span><br>
+                                <span class="text-mute text-info small">DOA：试用过，状态为不良；</span><br>
+                                <span class="text-mute text-info small">归还：借用的部品，还回借方；</span><br>
+                                <span class="text-mute text-info small">移库：公司库房之间流动；</span>
+                            </div>
+                        </div>
+                    </div>
+					<div class="modal-footer">
+                    </div>
+				</div>
+			</div>
+		</div>
+        
+		<div class="modal fade" id="FinanceoffModal" tabindex="-1" role="dialog" aria-labelledby="FinanceoffModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="FinanceoffModalLabel">部品销账<small id="FinanceoffModalsmall" class="text-danger"></small></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <span class="text-danger small">逐一点击部品卡片，输入部品的结算价格！</span>
+						    </div>
+                        </div>
+                        <div class="row" id="Financeoffinfodiv">
+                            <div class="col-12 form-group">
+                                <span class="text-mute small">零件名称:</span>
+                                <input type="text" class="form-control" id="vPartsName" disabled>
+                            </div>
+                            <div class="col-12 form-group">
+                                <span class="text-mute small">零件号码:</span>
+                                <input type="text" class="form-control" id="vPartsNo" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">序列号:</span>
+                                <input type="text" class="form-control" id="vSeriesNo" disabled>
+                            </div>
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">防伪号:</span>
+                                <input type="text" class="form-control" id="vCAPTCHA" disabled>
+                            </div>       
+                            <div class="col-6 form-group">
+                                <span class="text-mute small">数量:</span>
+                                <input type="text" class="form-control" id="vQty" disabled>
+                            </div> 
+                            <div class="col-6 form-group">
+                                <span class="text-primary small">核算成本:</span>
+                                <input type="text" class="form-control" id="verify_price" placeholder="">
+                            </div>
+                            <div class="col-12 form-group">
+                                <span class="text-primary small">核销说明:</span>
+                                <input type="text" class="form-control" id="verify_memo" placeholder="">
+                            </div>
+                            <div class="col-12">
+                                <span class="text-info small" id="spanVerify"></span>
+                            </div>
+                            <div class="col-1 form-group d-none">
+                                <span class="text-mute small">PDVID_hide:</span>
+                                <input type="text" class="form-control" id="vPDVID_hide" disabled>
+                            </div>
+                            <div class="col-1 form-group d-none">
+                                <span class="text-mute small">nameID_hide:</span>
+                                <input type="text" class="form-control" id="vnameID_hide" disabled>
+                            </div>
+                            <div class="col-1 form-group d-none">
+                                <span class="text-mute small">PDMID_hide:</span>
+                                <input type="text" class="form-control" id="vPDMID_hide" disabled>
+                            </div> 
+                            <div class="col-1 form-group d-none">
+                                <span class="text-mute small">RefNo_hide:</span>
+                                <input type="text" class="form-control" id="vRefNo_hide" disabled>
+                            </div>
+                            <div class="col-1 form-group d-none">
+                                <span class="text-mute small">ID:</span>
+                                <input type="text" class="form-control" id="vID" disabled>
+                            </div>                             
+                            
+                            <div class="col-4 text-left">
+                                <a type="button" id="financeOffCancelbtn" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" onclick="financeOffCancel()">取消</a>
+						    </div>
+                            <div class="col-4 text-center">
+                                <a type="button" id="financeOffbtn" class="mb-2 shadow-sm mr-2 btn btn-warning btn-sm text-white" >库房核销</a>
+						    </div>
+                            <div class="col-4 text-right">
+                                <a type="button" id="financeComfirebtn" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white">财务确认</a>
+						    </div>
+                        </div>
+                    </div>
+					<div class="modal-footer">
+                    </div>
+				</div>
+			</div>
+		</div>
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    
+    <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script>   
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea,suozaiarea,department,diliphone
+        var strType="",strLabel, strID,strRefNo,deliverNo,strNameID
+        var strSApparatusID,strSearch=''
+        var myaddress = "", strArrayID, strStatusOld, strMemoOld, strRemarkOld, strDeliver
+        var SearchDataObj,startDate,endDate,jishuDate,RequesterBy,DispatchDate,SolvedDate,Description,Result,OBJRefNo
+        var longitude = '', latitude = '', positionajax, LocationID = '',strPosition = ''
+//储存图片路径的变量和数组
+        var imgPath = "";
+        var fileType = "";
+        var fileName = "";
+        var imgPathArray = new Array();  
+        var fileTypeArray = new Array();  
+        var fileNameArray = new Array();
+        
+
+        $(document).ready(function() {
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");
+            diliphone = localStorage.getItem("phone");         
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            
+            deliverNo = getQueryVariable("ID");
+            $('#deliverNo').html(deliverNo);
+        //    GetAuthority();
+            Uselog();
+            GetPartsWorkFlow();
+            var map = new AMap.Map('DTcontainer', {
+  //              resizeEnable: true, //是否监控地图容器尺寸变化
+                zoom:11, //初始化地图层级
+  //              center: [116.397428, 39.90923] //初始化地图中心点
+            });
+            AMap.plugin('AMap.Geolocation', function() {
+                var geolocation = new AMap.Geolocation({
+                    enableHighAccuracy: true,//是否使用高精度定位，默认:true
+                    timeout: 15000,          //超过15秒后停止定位，默认：5s
+              //      buttonPosition:'RB',    //定位按钮的停靠位置
+              //      buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+              //      zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+
+                });
+                map.addControl(geolocation);
+                geolocation.getCurrentPosition(function(status,result){
+                    if(status=='complete'){
+                        onComplete(result)
+                    }else{
+                        onError(result)
+                    }
+                }); 
+                $('[data-toggle="popover"]').popover();
+            });
+
+            //解析定位结果
+            function onComplete(data) {
+                var geocoder = new AMap.Geocoder({
+                    city: "010", //城市设为北京，默认：“全国”
+                    radius: 1000 //范围，默认：500
+                });
+        //        document.getElementById('status').innerHTML='定位成功'
+        //        var str = [];
+        //        str.push('定位结果：' + data.position);
+        //        str.push('定位类别：' + data.location_type);
+        //        if(data.accuracy){
+        //          str.push('精度：' + data.accuracy + ' 米');
+        //        }//如为IP精确定位结果则没有精度信息
+        //        str.push('是否经过偏移：' + (data.isConverted ? '是' : '否'));
+
+        //      var marker = new AMap.Marker();
+                var strlan = data.position;
+                strlan = String(strlan);
+                var lnglat  = strlan.split(',');
+        //      map.add(marker);
+        //      marker.setPosition(lnglat);
+        // 保存定位信息
+        // 经度
+                longitude = lnglat[0];
+        // 纬度
+                latitude = lnglat[1];
+        //保存经纬度
+                var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": "no position", "str": "PartsDelivergaode","RefNo": deliverNo,"login": dililogin }
+				positionajax = $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        console.log(strlan);
+                        LocationID = data.status;
+                        console.log(LocationID);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存当前位置经纬度失败！")
+                    }
+                });
+        //根据经纬度查询位置名称
+                $.when(positionajax).done(function(){
+                    geocoder.getAddress(lnglat, function(status, result) {
+                        if (status === 'complete' && result.regeocode) {
+                            myaddress = result.regeocode.formattedAddress;       
+                            myaddress = myaddress.replace("省","省,");
+                            myaddress = myaddress.replace(/市/g,"市,");
+                            myaddress = myaddress.replace(/区/g,"区,");
+                            var pd = { "t": "myworksPositionnameSave", "addLabel": myaddress, "id": LocationID }
+                            $.ajax({
+                                type: "post",
+                                url: "/tools/Handler.ashx",
+                                data: pd,
+                                dataType: "Json",
+                                success: function (data) {
+                                    var array = myaddress.split(',');
+                                //    strAdd = array[0] +","+ array[1];
+                                //    console.log(strAdd);
+                                },
+                                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                    alert("保存当前位置名称失败！")
+                                }
+                            });
+                        }
+                        else{
+                            alert('根据经纬度查询当前位置失败！');
+                        }
+                    });
+                });
+            }
+    //解析定位错误信息
+            function onError(data) {
+                alert('获取位置失败:'+data.message + '! 请检查手机设置，打开浏览器位置权限，否则会影响你后续工作！');
+            }
+
+            
+        });
+         // 检查版本
+    function checkVersion() {
+        const currentVersion = localStorage.getItem('DispatchDetailMVersion');
+        const newVersion = '1.260326.006'; // 这里应该是你的最新版本号
+
+        if (currentVersion !== newVersion) {
+            alert('检测到新版本，请刷新页面以体验新功能！');
+            location.reload(true);             //刷新当前页面
+            localStorage.setItem('DispatchDetailMVersion', newVersion); // 更新本地存储的版本号
+        }
+    }
+ 
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#personselect').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="select" >请选择</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#personselect').append(html);
+                $('#personselect').selectpicker('refresh');
+                $('#personselect').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//日期输入框初始化为可拾取日期
+    $('#acceptancetime').datepicker({
+        language: "zh-CN"
+    });
+    $('#deliverdate').datepicker({
+        language: "zh-CN"
+    });
+    $('#DateReturn').datepicker({
+        language: "zh-CN"
+    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+    function getQueryVariable(variable)
+    {
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i=0;i<vars.length;i++) {
+            var pair = vars[i].split("=");
+            if(pair[0] == variable){return pair[1];}
+        }
+        return(false);
+    }
+//页签点击事件
+    $('.nav-tabs a').click(function(){
+        var _id = $(this).attr('id');
+        //   alert(_id);
+        switch(_id){
+            case "Cost-tab":                             //派工流程
+            //      GetPartsBorrowHistoryList();
+            break;
+            case "History-tab":                          //人员科室
+            //    GetDRHospitalPerson();
+                //   GetDRHospitalModel();
+            break;
+        }
+    }); 
+//位置保存
+    function myPositionSave(){
+        var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": myaddress, "str": strPosition,"RefNo": deliverNo, "login": dililogin }
+		ajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                console.log(strPosition);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("保存当前位置失败！")
+            }
+        })
+    }      
+//由ID获取派工流程详情
+    function GetPartsWorkFlow(){
+        var strtab = "未返库部品View";
+        var strs ="name_id,Area,RefNo,CustomerName,ApparatusModel,PartsName,PartsNo,SeriesNo,CAPTCHA,StoreHouse,address,AppID,AppDetailID,申请人,申请日期,审批状态,签收人,"+
+                    "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(memos, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as memos1,"+
+                    "出库时间,客户签收时间,使用状态确认日期,分站返回_接收日期,消账类型,消账日期,零件领用申请单号,发货日期,发货人,经办人,Qty,分站返回_物流部接收日期,verify_date";
+        var strSearchFactor = "零件领用申请单号 = '"+ deliverNo +"'";
+        var strSQL = "select "+ strs +" from "+ strtab +" where "+ strSearchFactor;
+                    
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                //    ServiceType = item.ServiceType;
+                    strSApparatusID = item.AppID;
+                    strSApparatusID = strSApparatusID.trim();
+                    strDeliver = item.发货人;
+                    $('#CustomerName').html("用户：" + item.CustomerName);
+                    
+                    if (item.ApparatusModel != "")
+                    {
+                        str = "设备：" + item.ApparatusModel;
+                    }
+                    else{
+                        str = "";
+                    }
+                    $('#item.ApparatusModel').html(str);
+                //    $('#DispatchDate').html("派工：" + item.DispatchDate);
+                    strRefNo = item.RefNo;
+                    str = "RefNo：" + item.RefNo;
+                    $('#RefNo').html(str);
+                    if (item.申请人 == diliname || diliauthority.indexOf('PD') != "-1" || dililogin === 'tianxiuwan')    //只有本人和财务才能输入流程
+                    {          
+                        $("[id^='addbtn']").show();     //显示按键    
+                    }
+                    else{
+                        $("[id^='addbtn']").hide();     //隐藏按键
+                    }
+                    if (diliauthority.indexOf('PD') != "-1" || dililogin === 'tianxiuwan')    //只有财务才能核销
+                    {          
+                        $("#hxlabeldiv").show();        //报告填写按键    
+                    }
+                //借用申请
+                    $("#bpjydiv").empty();                  //清空DIV
+                    var html =  '<div class="col-auto">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<h6 class="text-mute">申请：<span>' + item.申请人+ '---' + formatDate(item.申请日期) + '</span></h6>' +
+                                                '<h6 class="text-mute">审批：<span>' + item.审批状态 + '</span></h6>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    $('#bpjydiv').append(html);                     //向DIV中添加html
+                    if (item.审批状态 === "审批合格")
+                    {
+                        $('#bpjylabel').addClass("text-success");
+                    }
+                    else{
+                        $('#bpjylabel').removeClass("text-success");
+                    } 
+                    //出库物流
+                    $("#Deliverdiv").empty();                      //清空到达确认DIV 
+                    html =  '<div class="col-auto">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<h6 class="text-mute">出库：<span>' + item.经办人 + '---' + formatTime(item.出库时间) + '</span></h6>' +
+                                                '<h6 class="text-mute">物流：<span>' + item.经办人 + '---' + formatTime(item.发货日期) + '</span></h6>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    $('#Deliverdiv').append(html);             //向DIV中添加html
+                    if (item.出库时间 == "" || item.发货日期 == "")
+                    {
+                        $('#Deliverlabel').removeClass("text-success");
+                    }
+                    else{
+                        $('#Deliverlabel').addClass("text-success");
+                    } 
+                    //部品签收
+                    $("#Signdiv").empty();       //清空DIV
+                    if (item.客户签收时间 != "")
+                    {
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">'+ item.签收人 +"：" + formatDate(item.客户签收时间) + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#Signdiv').append(html);               //向DIV中添加html
+                        $('#Signlabel').addClass("text-success");
+                    }
+                    else{
+                        $('#Signlabel').removeClass("text-success");
+                    }
+                    //部品使用确认
+                    $("#bpqrdiv").empty();       //清空DIV
+                    if (item.使用状态确认日期 != "")
+                    {
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">确认时间：'+ formatDate(item.使用状态确认日期) + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#bpqrdiv').append(html);               //向DIV中添加html
+                        $('#bpqrlabel').addClass("text-success");
+                    }
+                    else{
+                        $('#bpqrlabel').removeClass("text-success");
+                    }
+                    //部品返回
+                    $("#bpfhdiv").empty();       //清空DIV
+                    if (item.分站返回_接收日期 != "")
+                    {                                   
+                        var thisStr;
+                        var str = item.分站返回_接收日期;
+                        var stris = isDate(str);
+                        if (stris == true)
+                        { 
+                            thisStr = formatDate(str);
+                        }
+                        else{
+                            thisStr = formatSQLDate(str);
+                        }
+                    //设置html文本
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">返回时间：'+ thisStr + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#bpfhdiv').append(html);               //向DIV中添加html
+                        $('#bpfhlabel').addClass("text-success");
+                    }
+                    else{
+                        $('#bpfhlabel').removeClass("text-success");
+                    }
+                    //部品返回签收
+                    $("#Resigndiv").empty();       //清空DIV
+                    if (item.分站返回_物流部接收日期 != "")
+                    { 
+                    //设置html文本
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">签收时间：'+ formatTime(item.分站返回_物流部接收日期) + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#Resigndiv').append(html);               //向DIV中添加html
+                        $('#Resignlabel').addClass("text-success");
+                    }
+                    else{
+                        $('#Resignlabel').removeClass("text-success");
+                    }
+                    //部品销账
+                    $("#Writeoffdiv").empty();       //清空DIV
+                    if (item.消账日期 != "")
+                    { 
+                    //设置html文本
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">销账时间：'+ formatTime(item.消账日期) + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#Writeoffdiv').append(html);               //向DIV中添加html
+                        $('#Writeofflabel').addClass("text-success");
+                    }
+                    else{
+                        $('#Writeofflabel').removeClass("text-success");
+                    }
+                    //财务核销
+                    $("#financeOffdiv").empty();       //清空DIV
+                    if (item.verify_date != "")
+                    { 
+                    //设置html文本
+                        html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">销账时间：'+ formatTime(item.verify_date) + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#financeOffdiv').append(html);               //向DIV中添加html
+                        $('#financeOfflabel').addClass("text-success");
+                    }
+                    else{
+                        $('#financeOfflabel').removeClass("text-success");
+                    }
+                })  
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取部品相关附件
+    function GetAttachFile(){
+        $('#bpfhlistlabel').empty("");
+        var strSQL = "select FileName,文件种类,Location from PartsDeliver_AttachFileTable where 零件领用申请单号 = '"+ deliverNo +"' and 文件种类 = '"+ strType +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        imgPath = item.Location;
+                        addImgLabel(strLabel);
+                    });
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //附件上传保存
+    function fileUploadSave(){
+        var strImagePath = imgPathArray.toString();
+        var strfileType = fileTypeArray.toString();
+        var strfileName = fileNameArray.toString();
+        if (strfileName != "") {
+            var pd = { 
+                "t": "PAFileUploadSave", 
+                "strNo": deliverNo, 
+                "Type": strType, 
+                "strImagePath": strImagePath, 
+                "strfileType": strfileType, 
+                "strfileName": strfileName, 
+                "name": diliname
+            }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerPart.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    alert(data.status); 
+                    GetAttachFileList();
+                    $("#"+ strType +"uploaddiv").hide();
+                    $("#"+ strType +"upbtn").show();
+                    imgPathArray = [];
+                    fileTypeArray = [];
+                    fileNameArray = [];
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("报告上传保存时出错！请刷新页面，重新操作。");
+                }
+            });
+        }
+        else {
+            alert("文件未加载完成或者未选择文件，请稍后或确认后再点击上传！！");
+        }
+    }
+    //增加附件列表显示
+    function addImgLabel(strLabel){
+        if (imgPath != ""){  
+            var container =document.getElementById(strLabel);
+            var newchild = document.createElement("div");
+            newchild.setAttribute("style", "float:left");
+            newchild.setAttribute("id", imgPath);
+        //    imgPathArray.push(imgPath);////增加缩略图时默认把路径加入图片数组
+            newchild.innerHTML = "<img width='105' height='85' src='"+imgPath+"' onclick='openImage(this)' /></img>";
+            container.appendChild(newchild);
+        }
+    }   
+    //部品物流ADD按键
+    function DeliverAddSumbit(){
+        $('#DeliverModal').modal();
+        strType = "Deliver";
+    //    strAppID = deliverNo;
+        imgPathArray = [];
+        fileTypeArray = [];
+        fileNameArray = [];
+        GetDeliverPartsList();
+        GetsendDetail();
+        strLabel = 'Deliverlistlabel';
+        GetAttachFile();
+        $("#Deliveruploaddiv").hide();
+    }
+    //获取出库部品列表
+    function GetDeliverPartsList(){
+        var strSQL = "select ID,库管员,name_id,PartsName,PartsNo,SeriesNo,CAPTCHA,StoreHouse,"+
+                    "address,Qty,Status,出库时间,发货日期,"+
+                    "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(memos, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as memos1 "+
+                    "from PartsDeliver_DetailListView where 发货号码 = '" + deliverNo + "'";
+        strSQL = strSQL + " order by ID asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#DeliverPartsdiv").empty();       //清空DIV
+                var html = '';  // '<h6 class="text-info">'+ deliverNo + '部品明细：</h6>'; 
+            //    $('#DeliverPartsdiv').append(html); 
+                strArrayID = "", strStatusOld = "", strMemoOld = "", strRemarkOld = ""; 
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                     html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1" align-right>' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="small">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span class="small">' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">备注：<span class="small">' + item.memos1 + '</span></h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>'; 
+                    $('#DeliverPartsdiv').append(html);
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+    //查询部品流转详情-【2出库物流】——第2个页签 2.物流信息--数据查询展示
+    function GetsendDetail() {
+        var strSQL = "select ID,RefNo,零件领用申请单号,运输公司,签收人,运单号,发货日期,运输公司联系人,"+
+                    "运输公司联系电话,预计到货日期,发货人,发货方式,发货箱数,发货箱尺寸,发货重量,发货运费,"+
+                    "运输商发货数据输入时间,运输商发货数据输入人,运输商备注,发货备注,提货联系人电话,"+
+                    "提货运输公司,提货运单号码,提货天数,提货备注,提货确认人,提货确认时间,部品返回单位,"+
+                    "收货确认人,收货确认时间,使用确认人,使用确认时间 "+
+                    "from PartsDeliver_MainTable where 零件领用申请单号 = '" + deliverNo + "'";
+
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL };
+        //console.log(pd);
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $("#deliverway").val(item.发货方式);
+                        $("#Datedeliver").val(formatTime(item.发货日期));
+                        $("#deliverreceive").val(item.签收人);
+                        $("#deliverno").val(item.运单号); 
+                        $("#delivercompanycontact").val(item.运输公司联系人);
+                        $("#delivercompanyphone").val(item.运输公司联系电话);
+                        $("#delivermemo").val(item.运输商备注);              
+                    }
+                    );
+                }
+            }
+
+        });
+    }
+    //出库部品-----部品流转--【2出库物流】——第2个页签 确认保存
+    function DeliverSumbit() {
+            var strMess = "";
+            var RefNo = strRefNo;
+            var trackingNo= $('#deliverno').val();
+            var deliverway = $('#deliverway').val();
+            var Datedeliver = $('#Datedeliver').val();
+            var deliverreceive = $('#deliverreceive').val();
+            var delivercompany = "";
+            var sendnum = "";
+            var sender = "";
+            var sendtime = "";
+            var inputer = "";
+            var delivermemo = $('#delivermemo').val();
+            var delivercompanycontact = $('#delivercompanycontact').val();
+            var delivercompanyphone = $('#delivercompanyphone').val();
+            var Datedeliveraccept = "";
+            var Applyer = strApplyer;
+            if (deliverreceive == "") {
+                strMess += "请输入收货人！";
+            }
+            if (Datedeliver == "") {
+                strMess += "请输入发货日期！";
+            }
+            if (deliverway == "") {
+                strMess += "请输入发货方式！";
+            }
+            if (strMess == "") {
+                if (confirm("确实要修改该部品物流信息吗？")) {
+                    //新增修改fix2025.4.6---- 【零件单号】
+                    var pd = { "t": "PartsDeliverSendDataSave", "DeliverNo": DeliverNo, "RefNo": RefNo, "deliverway": deliverway, "Datedeliver": Datedeliver, "deliverreceive": deliverreceive, "delivercompany": delivercompany, "sendnum": sendnum, "sender": sender, "inputer": inputer, "delivermemo": delivermemo, "delivercompanycontact": delivercompanycontact, "delivercompanyphone": delivercompanyphone, "trackingNo": trackingNo, "Datedeliveraccept": Datedeliveraccept, "name": diliname, "sendtime": sendtime, "Applyer": Applyer }
+                   
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerPart.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        //  traditional: true,
+                        success: function (data) {
+                            alert(data.status);
+                        //    $("#DeliverModal").modal("hide");
+                            GetPartsWorkFlow();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+                    setTimeout('$("#DeliverSumbitbtn").prop("disabled", false)', 60000);   //定时一分钟
+                }
+                else {
+                    alert("你已取消保存！！");
+                }
+            }
+            else {
+                alert(strMess);
+            }
+        }
+    //部品物流上传
+    function DeliverUpload() {
+        $("#Deliveruploaddiv").show();
+        if (fileTypeArray.length > 0){
+            $("#Deliverupsumbit").show();
+        }
+        else{
+            $("#Deliverupsumbit").hide();
+        }
+        $("#Deliverupbtn").hide();
+    }
+    //部品物流上传取消
+    function DeliverUploadCancel() {
+        $("#Deliveruploaddiv").hide();
+        $("#Deliverupbtn").show();
+    }
+
+
+//部品签收ADD按键
+    function SignAddSumbit(){
+        $('#SignModal').modal();
+        $("#SignModalsmall").html("("+ deliverNo +")");
+        GetSignPartsList();
+        strLabel = 'Signlistlabel';
+        strType = 'Sign';
+        GetAttachFile();
+        $("#Signuploaddiv").hide();
+    }
+    //获取部品签收部品列表及签收信息
+    function GetSignPartsList(){
+        var pd = { "t": "GetbpqsPartsListBPLZ", "strID": deliverNo}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerPart.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Signdetaildiv").empty();       //清空DIV
+                var html = '<h6 class="text-info">部品明细：</h6>'; 
+                $('#Signdetaildiv').append(html); 
+                strArrayID = "", strStatusOld = "", strMemoOld = "", strRemarkOld = ""; 
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                     html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1" align-right>' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="small">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span class="small">' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-4">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">部品情况:</span>' +
+                                                    '<select id="signstatus'+ item.ID +'" class="form-control selectpicker">' +
+										                '<option value="select">请选择</option>' +
+										                '<option>正常</option>' +
+										                '<option>异常</option>' +
+									                '</select>' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="col-8">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">情况说明(如异常，输入原因):</span>' +
+									                '<input type="text" class="form-control" id="signmemo'+ item.ID +'" value="'+ item.情况说明 +'">' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>'; 
+                    $('#Signdetaildiv').append(html);
+                    if(item.部品状况 != "")
+                    {
+                    //    $('#signstatus' + item.ID ).val(item.部品状况);
+                        $('#signstatus' + item.ID).selectpicker('val', item.部品状况).trigger("change");
+                    //    $('#signstatus' + item.ID).selectpicker('refresh');  
+                    }
+                    $('#signstatus' + item.ID).selectpicker('refresh');   
+                    strArrayID += item.ID + "&";
+                    strStatusOld += item.部品状况 + "&";
+                    strMemoOld += item.情况说明 + "&";
+                });
+                dataobj = eval("(" + data.deliver + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //    $('#SignRefNo').val(item.RefNo);
+                    $('#Signdeliverway').val(item.发货方式);
+                    $('#Signdelivercompany').val(item.运输公司);
+                    $('#Signdeliverno').val(item.运单号);
+                    $('#Signdelivermemo').val(item.出库备注);
+                    $('#DatedeliverSign').val(formatTime(item.发货日期));
+                    $('#Signdelivertime').val(formatTime(item.客户签收时间));
+                    $('#Signdeliver').val(item.签收人);
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+    //部品签收上传
+    function SignUpload() {
+        $("#Signuploaddiv").show();
+        if (fileTypeArray.length > 0){
+            $("#Signupsumbit").show();
+        }
+        else{
+            $("#Signupsumbit").hide();
+        }
+        $("#Signupbtn").hide();
+    }
+    //部品签收上传取消
+    function SignUploadCancel() {
+        $("#Signuploaddiv").hide();
+        $("#Signupbtn").show();
+    }
+    //部品签收保存按键
+    function SignSumbit() {
+        var strStatus = "";
+        var strMemo = "";
+        var strOK = "";
+
+        var sArray = strArrayID.split("&");
+        for (var i = 0; i < sArray.length; i++) {
+            strStatus += $('#signstatus' + sArray[i]).val() + "&";
+            // 对情况说明进行 Base64 编码
+            var memoValue = $('#signmemo' + sArray[i]).val();
+            var encodedMemo = btoa(unescape(encodeURIComponent(memoValue)));
+            strMemo += encodedMemo + "&";
+            if ($('#signstatus' + sArray[i]).val() == "异常") {
+                if (memoValue == "") {
+                    strOK += "部品情况异常时，必须输入情况说明！";
+                }
+            }
+        }
+        strStatus = strStatus.substring(0, strStatus.length - 1);   //去除最后一个符号
+        strMemo = strMemo.substring(0, strMemo.length - 1);   //去除最后一个符号
+
+        var deliverway = $('#Signdeliverway').val();
+        var delivercompany = $('#Signdelivercompany').val();
+        var DatedeliverSign = $('#DatedeliverSign').val();
+        var deliverno = $('#Signdeliverno').val();
+        // 对出库备注进行 Base64 编码
+        var delivermemoValue = $('#Signdelivermemo').val();
+        var delivermemo = btoa(unescape(encodeURIComponent(delivermemoValue)));
+
+        if (DatedeliverSign == "") {
+            strOK += "请输入收货时间！";
+        }
+        if (strOK == "") {
+            var pd = {
+                "t": "PartsDeliverSignDataSave",
+                "strID": deliverNo,
+                "strArrayID": strArrayID,
+                "strStatus": strStatus,
+                "strMemo": strMemo,
+                "deliverway": deliverway,
+                "delivercompany": delivercompany,
+                "DatedeliverSign": DatedeliverSign,
+                "deliverno": deliverno,
+                "delivermemo": delivermemo,
+                "strDeliver": strDeliver,
+                "RefNo": strRefNo,
+                "name": diliname,
+            };
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerPart.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    alert(data.status);
+                    GetPartsWorkFlow();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("保存部品签收数据时出错，请刷新页面重试！");
+                }
+            });
+            setTimeout('$("#SignSumbitbtn").prop("disabled", false)', 60000);   //定时一分钟
+        } else {
+            alert(strOK);
+        }
+    }
+
+//部品使用确认ADD按键
+    function bpqrAddSumbit(){
+        $('#bpqrModal').modal();
+        GetbpqrPartsList();
+    }
+    //获取确认部品明细
+    function GetbpqrPartsList()
+    {
+        var strSQL = "select ID,name_id,PartsName,PartsNo,SeriesNo,CAPTCHA,使用状态,情况说明,Qty from PartsDeliver_DetailListView  where 发货号码 = '" + deliverNo + "'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#bpqrdetaildiv").empty();       //清空DIV
+                var html = '<h6 class="text-info">'+ deliverNo + '部品明细：</h6>';
+                $('#bpqrdetaildiv').append(html); 
+                strArrayID = "", strStatusOld = "", strMemoOld = "",strNameID = ""; 
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1">' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="samll">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span class="samll">' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-4">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-mute small">使用情况:</span>' +
+                                                    '<select id="usedstatus'+ item.ID +'" class="form-control selectpicker">' +
+										                '<option value="select">请选择</option>' +
+										                '<option>原返</option>' +
+										                '<option>良返</option>' +
+										                '<option>售返</option>' +
+										                '<option>售未</option>' +
+										                '<option>售租</option>' +
+										                '<option>DOA</option>' +
+										                '<option>维修</option>' +
+									                '</select>' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="col-8">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-mute small">情况说明(如DOA故障现象等):</span>' +
+									                '<input type="text" class="form-control" id="usedmemo'+ item.ID +'" value="'+ item.情况说明 +'">' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    $('#bpqrdetaildiv').append(html);
+                    if(item.使用状态 != "")
+                    {
+                    //    $('#usedstatus' + item.ID ).val(item.使用状态);
+                        $('#usedstatus' + item.ID).selectpicker('val', item.使用状态).trigger("change");
+                    //    $('#usedstatus' + item.ID).selectpicker('refresh');  
+                    }
+                    $('#usedstatus' + item.ID).selectpicker('refresh');   
+                    strArrayID += item.ID +"&";
+                    strStatusOld += item.使用状态 + "&";
+                    strMemoOld += item.情况说明 + "&";
+                    strNameID += item.name_id + "&";
+                }); 
+                // 修改：select下拉框change事件
+                $(document).ready(function () {
+                    $('select[id^="usedstatus"]').each(function () {
+                        var selectElement = $(this);
+                        selectElement.change(function () {   
+                            console.log(selectElement.val()); 
+                            if (selectElement.val() == "维修"){
+                                alert("使用情况选择为“维修”，保存后将加入维修部品列表，请及时维修并完成维修相关流程！！");
+                            }
+                        });
+                    });
+                    
+                    
+                }); 
+                 
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+    //部品确认保存按键
+    $("#bpqrbtn_submit").click(function () {
+        if (strArrayID.length != "0")
+        {
+            var strStatus = "";
+            var strMemo = "";
+            var strOK = "";
+            strArrayID = strArrayID.substring(0,strArrayID.length-1);   //去除最后一个符号
+            var sArray = strArrayID.split("&");
+            for ( var i = 0; i< sArray.length; i++)
+            {
+                strStatus += $('#usedstatus'+ sArray[i]).val() + "&";
+                strMemo += $('#usedmemo'+ sArray[i]).val() + "&";
+                if ( $('#usedstatus'+ sArray[i]).val() == "DOA" || $('#usedstatus'+ sArray[i]).val() == "售未")
+                {
+                    if ($('#usedmemo'+ sArray[i]).val() == "")
+                    {
+                        strOK = "部品情况为售未和DOA时，必须输入情况说明！";
+                    }
+                }
+            }
+            if (strOK == "")
+            {
+                strStatus = strStatus.substring(0, strStatus.length - 1); // 去除最后一个符号
+                strMemo = strMemo.substring(0, strMemo.length - 1); // 去除最后一个符号
+                var encodedMemo = btoa(unescape(encodeURIComponent(strMemo))); 
+                var pd = { "t": "PartsUsedDataSave", 
+                            "strID": deliverNo, 
+                            "strNameID": strNameID,
+                            "strArrayID": strArrayID, 
+                            "strStatus": strStatus, 
+                            "strMemo": encodedMemo,  
+                            "strDeliver": strDeliver, 
+                            "RefNo": strRefNo, 
+                            "name": diliname
+                        }
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetPartsWorkFlow();
+                        $('#bpqrModal').modal('hide');
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存部品使用确认数据时出错，请刷新页面重试！");
+                    }
+                })
+            }
+            else{
+                alert(strOK);
+            }
+        }
+        else{
+            alert("请先点击出库号，在部品列表中确认使用状态后再保存！");
+        }
+    });
+//部品返回ADD按键
+    function bpfhAddSumbit(){
+        $('#ReturnModal').modal();
+        GetReturnPartsList();
+        strLabel = 'Returnlistlabel';
+        strType = 'Return';
+        GetAttachFile();
+        $("#Returnuploaddiv").hide();
+    }
+    //获取返回部品明细
+    function GetReturnPartsList(){
+        var pd = { "t": "GetbpfhPartsListBPLZ", "strID": deliverNo }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerPart.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Returndetaildiv").empty();       //清空DIV 
+                strArrayID = "", strStatusOld = "", strMemoOld = "", strRemarkOld = ""; 
+                var html = '<h6 class="text-info">'+ deliverNo + '部品明细：</h6>';
+                $('#Returndetaildiv').append(html); 
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                     html =  '<div class="card  border-0 shadow-light mb-4">' +                //设置html文本
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1">' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="small">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span class="small">' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">使用：<span class="small">' + item.使用状态 + "---" + item.情况说明 + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-4">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">返回方式:</span>' +
+                                                    '<select id="returnstatus'+ item.ID +'" class="form-control selectpicker">' +
+										                '<option value="select">请选择</option>' +
+										                '<option>发货</option>' +
+										                '<option>自带</option>' +
+										                '<option>不返</option>' +
+									                '</select>' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="col-8">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">说明(售返不良品SN或不返原因等):</span>' +
+									                '<input type="text" class="form-control" id="returnmemo'+ item.ID +'" value="'+ item.提货不良返部品号 +'">' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    $('#Returndetaildiv').append(html);
+                    if(item.提货标签 != "")
+                    {
+                    //    $('#returnstatus' + item.ID ).val(item.提货标签);
+                        $('#returnstatus' + item.ID).selectpicker('val', item.提货标签).trigger("change"); 
+                    }
+                    else{
+                        if (item.使用状态 == "售未")
+                        {
+                        //    $('#returnstatus' + item.ID ).val("不返");
+                            $('#returnstatus' + item.ID).selectpicker('val', "不返").trigger("change"); 
+                        }
+                    }
+                    $('#returnstatus' + item.ID).selectpicker('refresh');
+                    strArrayID += item.ID +"&";
+                    strStatusOld += item.提货标签 + "&";
+                    strMemoOld += item.提货不良返部品号 + "&"; 
+                    
+                }); 
+                if (strStatusOld.indexOf("发货") != -1){
+                    $("#Returninfodiv").show();
+                }
+                else{
+                    $("#Returninfodiv").hide();
+                }
+                dataobj = eval("(" + data.deliver + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    $('#ReturnWay').val(item.分站返回_发货方式);
+                    $('#ReturnNo').val(item.分站返回_运单号);
+                    $('#ReturnAccept').val(item.分站返回_接收人);
+                    $('#Returndeliverno').val(item.分站返回_发货人);
+                    $('#DateReturn').val(formatTime(item.ReceiveDate));
+                    $('#ReturnMemo').val(item.提货备注);
+                    strRemarkOld = item.提货备注;
+                });
+                // 修改：select下拉框change事件
+                $(document).ready(function () {
+                    $('select[id^="returnstatus"]').each(function () {
+                        var selectElement = $(this);
+                    //    var selectVal = selectElement.val();
+                    //    var id = selectElement.attr('id');
+                        // 绑定change事件
+                        selectElement.change(function () {           
+                            var sArray = strArrayID.split("&");
+                            var selectVal = "";
+                            for (var i = 0; i < sArray.length; i++) {
+                                selectVal += $('#returnstatus' + sArray[i]).val() + "&";
+                            } 
+                            if (selectVal.indexOf("发货") != -1){
+                                $("#Returninfodiv").show();
+                            }
+                            else{
+                                $("#Returninfodiv").hide();
+                            }
+                        });
+                    });
+                    
+                    
+                }); 
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+    //部品返回上传
+    function ReturnUpload() {
+        $("#Returnuploaddiv").show();
+        if (fileTypeArray.length > 0){
+            $("#Returnupsumbit").show();
+        }
+        else{
+            $("#Returnupsumbit").hide();
+        }
+        $("#Returnupbtn").hide();
+    }
+    //部品返回上传取消
+    function ReturnUploadCancel() {
+        $("#Returnuploaddiv").hide();
+        $("#Returnupbtn").show();
+    }
+    //部品返回保存按键
+    function ReturnSumbit(){
+        if (strArrayID.length != "0")
+        {
+            var strStatus = "";
+            var strMemo = "";
+            var strOK = "";        
+            var Array = strMemoOld.split("&");            
+            var sArray = strArrayID.split("&");
+            
+            for (var i = 0; i < sArray.length; i++) {
+                strStatus += $('#returnstatus' + sArray[i]).val() + "&";
+                // 处理非 Latin1 字符并进行 Base64 编码
+                var memoValue = $('#returnmemo' + sArray[i]).val();
+                var encodedMemo = btoa(unescape(encodeURIComponent(memoValue)));
+                strMemo += encodedMemo + "&";
+                if (Array[i] == "售返") {
+                    if (memoValue == "") {
+                        strOK += "售返的部品，必须输入不良品序列号！";
+                    }                   
+                }
+                if ($('#returnstatus' + sArray[i]).val() == "不返") {
+                    if (memoValue == "") {
+                        strOK += "不返的部品，必须输入情况说明！";
+                    }
+                }
+            }
+            strStatus = strStatus.substring(0, strStatus.length - 1);   //去除最后一个符号
+            strMemo = strMemo.substring(0, strMemo.length - 1);   //去除最后一个符号
+
+            var ReturnWay = $('#ReturnWay').val();
+            var ReturnAccept = $('#ReturnAccept').val();
+            var ReturnDate = $('#DateReturn').val(); 
+            var ReturnNo = $('#ReturnNo').val();
+            // 处理非 Latin1 字符并进行 Base64 编码
+            var ReturnMemoValue = $('#ReturnMemo').val();
+            var ReturnMemo = btoa(unescape(encodeURIComponent(ReturnMemoValue)));
+            var Returndeliverno = $('#Returndeliverno').val();
+
+            if (strStatus.indexOf("发货") != -1) {
+                if (ReturnWay == "") {
+                    strOK += "请输入发货方式！";
+                }
+                if (ReturnAccept == "") {
+                    strOK += "请输入收货人！";
+                }
+                if (DateReturnDate == "") {
+                    strOK += "请输入发货日期！";
+                }
+               
+            }
+            if (strOK == "")
+            {
+                var pd = { "t": "PartsDeliverReturnDataSave", "strDeliver": strDeliver, "strID": deliverNo, "strArrayID": strArrayID, 
+                            "Returndeliverno": Returndeliverno, "strStatus": strStatus, "strMemo": strMemo, "ReturnWay": ReturnWay, 
+                            "ReturnAccept": ReturnAccept, "DateReturnDate": ReturnDate, "ReturnNo": ReturnNo, "ReturnMemo": ReturnMemo, 
+                            "RefNo": strRefNo, "name": diliname }
+
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerPart.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetPartsWorkFlow();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存部品返回数据时出错，请刷新页面重试！");
+                    }
+                })
+                setTimeout('$("#ReturnSumbitbtn").prop("disabled", false)', 60000);   //定时一分钟
+            }
+            else{
+                alert(strOK);
+            }
+        }
+        else{
+            alert("请先点击出库号，在部品列表中更新状态后再保存！");
+        }
+    }
+//部品返回签收ADD按键
+    function ResignAddSumbit(){
+        $('#ResignModal').modal();
+        GetResignPartsList();
+        strLabel = 'Resignlistlabel';
+        strType = 'Resign';
+        GetAttachFile();
+        $("#Resignuploaddiv").hide();
+    }
+    //获取部品签收部品列表及签收信息
+    function GetResignPartsList(){
+        var pd = { "t": "GetbpfhqsPartsListBPLZ", "strID": deliverNo}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerPart.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Resigndetaildiv").empty();       //清空DIV
+                var html = "";
+                if (data.tatol != '0') {
+                    html = '<h6 class="text-info">部品明细：</h6>'; 
+                    $('#Resigndetaildiv').append(html); 
+                    strArrayID = "", strStatusOld = "", strMemoOld = "", strRemarkOld = ""; 
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1" align-right>' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="small">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span class="small">' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-4">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">接收情况:</span>' +
+                                                    '<select id="resignstatus'+ item.ID +'" class="form-control selectpicker">' +
+										                '<option value="select">请选择</option>' +
+										                '<option>正常</option>' +
+										                '<option>异常</option>' +
+									                '</select>' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="col-8">' +
+							                    '<div class="form-group">' +
+								                    '<span class="text-info small">情况说明(如异常，输入原因):</span>' +
+									                '<input type="text" class="form-control" id="resignmemo'+ item.ID +'" value="'+ item.分站返回_物流部接收备注 +'">' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>'; 
+                        $('#Resigndetaildiv').append(html);
+                        if(item.接收状况 != "")
+                        {
+                            $('#resignstatus' + item.ID).selectpicker('val', item.接收状况).trigger("change");
+                        }
+                        $('#resignstatus' + item.ID).selectpicker('refresh');   
+                        strArrayID += item.ID + "&";
+                        strStatusOld += item.接收状况 + "&";
+                        strMemoOld += item.分站返回_物流部接收备注 + "&";
+                        $('#Resigndeliver').val(item.分站返回_物流部接收人);
+                        $('#Resigndelivertime').val(item.分站返回_物流部接收日期);
+                    });
+                    $("#Resigninfodiv").show();
+                }
+                else{
+                    html = "部品未返回或者无部品返回，请确认！"; 
+                    $('#Resigndetaildiv').append(html);
+                    $("#Resigninfodiv").hide();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+    //部品返回签收上传
+    function ResignUpload() {
+        $("#Resignuploaddiv").show();
+        if (fileTypeArray.length > 0){
+            $("#Resignupsumbit").show();
+        }
+        else{
+            $("#Resignupsumbit").hide();
+        }
+        $("#Resignupbtn").hide();
+    }
+    //部品返回签收上传取消
+    function ResignUploadCancel() {
+        $("#Resignuploaddiv").hide();
+        $("#Resignupbtn").show();
+    }
+    //查询部品流转详情——【6返回签收】——第6个页签 确认保存**
+    function ResignSumbit() {
+            var strStatus = "";
+            var strMemo = "";
+            var strOK = "";
+            var RefNo = "";
+
+            var sArray = strArrayID.split("&");
+            for (var i = 0; i < sArray.length; i++) {
+                strStatus += $('#resignstatus' + sArray[i]).val() + "&";
+                // 对情况说明进行 Base64 编码
+                var memoValue = $('#resignmemo' + sArray[i]).val();
+                var encodedMemo = btoa(unescape(encodeURIComponent(memoValue)));
+                strMemo += encodedMemo + "&";
+                if ($('#resignstatus' + sArray[i]).val() == "异常") {
+                    if (memoValue == "") {
+                        strOK += "接收情况异常时，必须输入情况说明！";
+                    }
+                }
+            }
+            strStatus = strStatus.substring(0, strStatus.length - 1);   //去除最后一个符号
+            strMemo = strMemo.substring(0, strMemo.length - 1);   //去除最后一个符号
+
+            var reSigndeliver = "";
+            var reSigndelivertime = "";
+
+            if (strOK == "") {
+                var pd = {
+                    "t": "PartsDeliverReSignSave",
+                    "strID": deliverNo,
+                    "strArrayID": strArrayID,
+                    "strStatus": strStatus,
+                    "strMemo": strMemo,                  
+                    "reSigndeliver": reSigndeliver,
+                    "reSigndelivertime": reSigndelivertime,
+                    "strDeliver": strDeliver,
+                    "RefNo": strRefNo,
+                    "name": diliname
+
+                };
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerPart.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetResignPartsList();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存部品返回签收数据时出错，请刷新页面重试！");
+                    }
+                })
+            } else {
+                alert(strOK);
+            }
+        }
+
+    //部品销账ADD按键
+    function WriteoffAddSumbit(){
+        $('#WriteoffModal').modal();
+        GetWriteoffPartsList();
+        strLabel = 'Writeofflistlabel';
+        strType = 'Writeoff';
+        GetAttachFile();
+        $("#Writeoffuploaddiv").hide();
+        $("#Writeoffinfodiv").hide();
+    }
+    //获取销账部品列表及销账信息
+    function GetWriteoffPartsList(){
+        var pd = { "t": "GetbpxzPartsListBPLZ", "strID": deliverNo}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerPart.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Writeoffdetaildiv").empty();       //清空DIV
+                var html = "";
+                if (data.tatol != '0') {
+                    html = '<h6 class="text-info">部品明细：</h6>'; 
+                    $('#Writeoffdetaildiv').append(html); 
+                    strArrayID = "", strStatusOld = "", strMemoOld = "", strRemarkOld = ""; 
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<a class="card-body position-relative" id="Writeoffdetail'+ item.ID +'"   data-parts-name="' + item.PartsName + '" data-parts-id="' + item.ID + '"  data-parts-nameid="' + item.name_id + '" data-parts-seriesno="' + item.SeriesNo + '" data-parts-captcha="' + item.CAPTCHA + '" data-qty="' + item.Qty + '" data-parts-no="' + item.PartsNo + '" data-store-house="' + item.StoreHouse + '" data-address="' + item.address + '"  data-usememos="' + item.消账备注 + '" data-status="' + item.Status + '"  data-summary="' + item.消账类型 + '"  data-refno="' + item.RefNo + '">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1" align-right>' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span class="small">' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">SN：<span class="small">' + item.SeriesNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">FW：<span class="small">' + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">Use：<span class="small">' + item.使用状态 + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">BD：<span class="small">' + item.提货不良返部品号 + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">XZ：<span class="small">' + item.消账人 + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<h6 class="text-mute">XZ：<span class="small">' + item.消账日期 + '</span></h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>'; 
+                        $('#Writeoffdetaildiv').append(html);
+                        strArrayID += item.ID + "&";
+                    });
+                    // 为每个操作按钮绑定点击事件
+                    strArrayID = strArrayID.substring(0, strArrayID.length - 1);   //去除最后一个符号
+                    var arrayID = strArrayID.split("&");
+                    for (var k = 0; k < arrayID.length; k++) {
+                        $('#Writeoffdetail' + arrayID[k]).on('click', function () {
+                            $("#Writeoffinfodiv").show();
+                            
+                            var partsid = $(this).data('parts-id');// 获取对应的id                           
+                            $('#ID').val(partsid); // 将零件id显示到 ID 输入框中
+                                                       
+                            var partsName = $(this).data('parts-name');                           
+                            $('#PartsName').val(partsName);
+                                                      
+                            var partsNo = $(this).data('parts-no');                           
+                            $('#PartsNo').val(partsNo);
+                        
+                            var SeriesNo = $(this).data('parts-seriesno');                           
+                            $('#SeriesNo').val(SeriesNo);
+
+                            var CAPTCHA = $(this).data('parts-captcha');                            
+                            $('#CAPTCHA').val(CAPTCHA);
+                            
+                            var qty = $(this).data('qty');                            
+                            $('#Qtynumber').val(qty);                    
+                            
+                            var address = $(this).data('address');// 获取对应的棚架
+                            $('#address').val(address);
+                           
+                            var storehouse = $(this).data('store-house'); // 获取对应的库房
+                            if (!storehouse) {
+                                storehouse = 'select';
+                            }
+                            $('#StoreHouse').val(storehouse);
+                            $('#StoreHouse').selectpicker('refresh');
+                            
+                            var summary = $(this).data('summary');// 获取对应的摘要
+                            if (!summary) {
+                                summary = 'select';
+                            }
+                            $('#zhaiyao').val(summary);
+                            $('#zhaiyao').selectpicker('refresh');
+
+                           
+                            var status = $(this).data('status'); // 获取对应的状态
+                            if (!status) {
+                                status = 'select';
+                            }
+                            $('#status').val(status);
+                            $('#status').selectpicker('refresh');
+                            
+                            var usememos = $(this).data('usememos');// 获取对应的消账备注                            
+                            $('#usememos').val(usememos);// 将消账备注显示到 usememos 输入框中
+                         
+                            var nameid = $(this).data('parts-nameid');   // 获取对应的nameid                          
+                            $('#nameID_hide').val(nameid);  // 将零件名称显示到 PartsName 输入框中
+                            
+                            var refno = $(this).data('refno');// 获取对应的refno                          
+                            $('#refno_hide').val(refno);  // 将零件名称显示到 PartsName 输入框中                                                      
+                        });
+                    }
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        })
+    }
+ /*   function Writeoffdetail(data){
+                        $("#Writeoffinfodiv").show();
+                        var partsnameid = $(this).data('parts-nameid'); // 获取核心标识name_id
+                        console.log(data.type);
+                    }
+     */           
+    
+    function WriteoffCancel(){
+        $("#Writeoffinfodiv").hide();
+    }
+    //部品返回签收上传
+    function WriteoffUpload() {
+        $("#Writeoffuploaddiv").show();
+        if (fileTypeArray.length > 0){
+            $("#Writeoffupsumbit").show();
+        }
+        else{
+            $("#Writeoffupsumbit").hide();
+        }
+        $("#Writeoffupbtn").hide();
+    }
+    //部品返回签收上传取消
+    function WriteoffUploadCancel() {
+        $("#Writeoffuploaddiv").hide();
+        $("#Writeoffupbtn").show();
+    }
+    //出库部品-----查询部品流转详情——【7部品销账】——第7个页签 确认保存
+    function WriteoffSumbit() {
+            var strMessage = "";
+            var ID = $('#ID').val();
+            var nameID = $('#nameID_hide').val();
+            var refno = $('#refno_hide').val();
+            var PartsName = $('#PartsName').val();
+            var PartsNo = $('#PartsNo').val();
+            var SeriesNo = $('#SeriesNo').val();          
+            var StoreHouse = $('#StoreHouse').val();
+            var address = $('#address').val();
+            var Qtynumber = $('#Qtynumber').val();
+            var zhaiyao = $('#zhaiyao').val();
+            var status = $('#status').val();
+           
+            // var usememos = $('#usememos').val();
+            // 对出说明进行 Base64 编码
+            var usememosValue = $('#usememos').val();
+            var usememos = btoa(unescape(encodeURIComponent(usememosValue)));
+
+            if (status == "select") {
+                strMessage += "请选择零件状态！";
+            }
+            if (zhaiyao == "select") {
+                strMessage += "请选择摘要！";
+            }
+            if (StoreHouse == "select") {
+                strMessage += "请选择库房！";
+            }
+            if (address == "") {
+                strMessage += "请输入零件存放棚架号！";
+            }
+            if (strMessage == "") {
+                if (confirm("确实要销账吗？")) {
+                 
+                    var pd = { "t": "UpdateStockForWriteOff", 
+                                "PartsName": PartsName, 
+                                "PartsNo": PartsNo, 
+                                "SeriesNo": SeriesNo, 
+                                "ID": ID, 
+                                "nameID": nameID, 
+                                "strID": deliverNo, 
+                                "strDeliver": strDeliver, 
+                                "refno": refno, 
+                                "StoreHouse": StoreHouse, 
+                                "address": address, 
+                                "Qtynumber": Qtynumber, 
+                                "zhaiyao": zhaiyao, 
+                                "status": status, 
+                                "usememos": usememos, 
+                                "name": diliname }
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerPart.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            traditional: "true",
+                            success: function (data) {
+                                alert(data.status);
+                                $("#Writeoffinfodiv").hide();
+                                GetWriteoffPartsList();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错，请刷新页面重试！");
+                            }
+                        });                    
+                }
+                else {
+                    alert("你已取消保存！！");
+                }
+            }
+            else {
+                alert(strMessage);
+            }
+        }
+
+    //部品财务核销ADD按键
+    function financeOffAddSumbit(){
+        $('#financeOffModal').modal();
+        GetfinanceOffPartsList();
+        strType = 'financeOff';
+    }
+
+    //获取售出部品列表
+    function GetPartsUsedList()
+    {
+        var strSQL = "select ID,PartsName,PartsNo,CAPTCHA,Qty,售价,SeriesNo from PartsDeliver_DetailListView where RefNo = '" + RefNo + "' and (使用状态 like '%售%' or 消账类型 like  '%售%')";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#partspricediv").empty();       //清空DIV
+                if (data.tatol != "0")         //是否有部品售出
+                {
+                    $('#partspricediv').show();
+                //    $('#feiyongstatusdiv').hide();
+                //    $('#feiyongdetaildiv').show();
+                    var html = '<h6 class="text-info">部品明细：</h6>'; 
+                    $('#partspricediv').append(html);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html =  '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-10">' +
+                                                '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                            '</div>' +
+                                            '<div class="col-2">' +
+                                                '<h5 class="mb-1" id="unit'+ item.ID +'">' + item.Qty + '件</h5>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">PN：<span>' + item.PartsNo + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-12">' +
+                                                '<h6 class="text-mute">SN：<span>' + item.SeriesNo + "---" + item.CAPTCHA + '</span></h6>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<div class="form-group">' +
+                                                    '<span class="text-mute small">单价:</span>' +
+                                                    '<input type="text" class="form-control" id="unitprice'+ item.ID +'-' + item.Qty + '" value="'+ item.售价 +'" onblur="PartsPriceBlur(this)" >' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="col-6">' +
+                                                '<div class="form-group">' +
+                                                    '<span class="text-mute small">金额:</span>' +
+                                                    '<input type="text" class="form-control" id="sumprice'+ item.ID +'"  disabled>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>'; 
+                        $('#partspricediv').append(html); 
+                        if(item.售价 != "")
+                        {
+                            var amount = item.Qty;
+                            var unitprice = item.售价;
+                            var sumprice = SumCalculate(amount,unitprice);
+                            $('#sumprice' + item.ID ).val(sumprice); 
+                        }
+                        strArrayID += item.ID + "&";
+                        strStatusOld += item.售价 + "&";
+                        strMemoOld += item.Qty + "&";
+                    });
+                }
+                else{
+                    $('#partspricediv').hide();
+                //    $('#feiyongstatusdiv').show();
+                //    $('#feiyongdetaildiv').hide();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+
+//获取派工履历页签的checkbox
+    function GetDispatchTypecheckboxs() {
+            var type1 = $('input:checkbox[name="DispatchTypeCheckbox1"]:checked').val(); 
+            var type2 = $('input:checkbox[name="DispatchTypeCheckbox2"]:checked').val(); 
+            var type3 = $('input:checkbox[name="DispatchTypeCheckbox3"]:checked').val();
+            var type4 = $('input:checkbox[name="DispatchTypeCheckbox4"]:checked').val(); 
+            var type5 = $('input:checkbox[name="DispatchTypeCheckbox5"]:checked').val();  
+            strSearch = '';
+            if (type1 == 'repair')
+            {
+                strSearch += " or RefNo like 'TQA%' or RefNo like 'TQC%' or RefNo like 'TQP%' or RefNo like 'TQU%' or RefNo like 'TQX%'";
+            }
+            if (type2 == 'Maintenance')
+            {
+                strSearch += " or RefNo like 'TQD%'";
+            }
+            if (type3 == 'install')
+            {
+                strSearch += " or RefNo like 'TQI%'";
+            }
+            if (type4 == 'visit')
+            {
+                strSearch += " or RefNo like 'TQV%'";
+            }
+            if (type5 == 'other')
+            {
+                strSearch += " or RefNo like 'TQR%'";
+            }
+            if (strSearch != "") 
+            {
+                strSearch = strSearch.substring(3);
+            }
+	    }
+    //GetDispatchHistory---显示选择
+    $("input[name='DispatchTypeCheckbox1']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox2']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox3']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox4']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox5']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    //获取派工履历列表
+    function GetDispatchHistory() {
+        if (strSApparatusID != "")
+        {
+            var strDispatch = " and AppID like '%" + strSApparatusID + "%'";
+            var keywords = "";
+            var pd = { "t": "GetDispatchList", "strDispatch": strDispatch, "keywords": keywords}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#HistoryCount').html(data.tatol);
+                    SearchDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    DisplayDataObj();
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        else{
+            $('#HistoryCount').html('0');
+            $("#dispatchdiv").empty();       //清空DIV
+        }
+    }
+    function DisplayDataObj(){
+        var wxCount = 0;
+        OBJRefNo = '';
+        var type1 = $('input:checkbox[name="DispatchTypeCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="DispatchTypeCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="DispatchTypeCheckbox3"]:checked').val();
+        var type4 = $('input:checkbox[name="DispatchTypeCheckbox4"]:checked').val(); 
+        var type5 = $('input:checkbox[name="DispatchTypeCheckbox5"]:checked').val();  
+        $("#dispatchdiv").empty();       //清空DIV
+        $.each(SearchDataObj.root, function (i, item) {         //循环数据
+            startDate = item.出发;
+            startDate = startDate.substring(0,startDate.length - 3);
+            endDate = item.到达;
+            endDate = endDate.substring(0,endDate.length - 3);
+            jishuDate = item.技术关闭时间;
+            jishuDate = jishuDate.substring(0,jishuDate.length - 3);
+            strStatus = item.SolvedStatus;
+            OBJRefNo = item.RefNo1;
+            RequesterBy = item.RequesterBy;
+            DispatchDate = item.DispatchDate1;
+            SolvedDate = item.SolvedDate1;
+            Result = item.结果;
+            Description = item.Description1;
+        //设置html文本
+            html = '<div class="col-12 col-md-6">' ;
+            if (type1 == "repair")                              //维修派工
+            {
+                var strRef = "TQA,TQC,TQP,TQX,TQU";
+                var strDis = OBJRefNo.substring(0,3);
+                if (strRef.indexOf(strDis) != -1)                 
+                {
+                    Sethtml();
+                    wxCount++;
+                }
+            }
+            if (type2 == "Maintenance")
+            {
+                if (OBJRefNo.indexOf("TQD") != -1)                 //点检派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type3 == "install")
+            {
+                if (OBJRefNo.indexOf("TQI") != -1)                 //安装派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type4 == "visit")
+            {
+                if (OBJRefNo.indexOf("TQV") != -1)                 //巡访派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type5 == "other")
+            {
+                if (OBJRefNo.indexOf("TQR") != -1)                 //其它派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            html += '</div>';
+            $('#dispatchdiv').append(html);               //向DIV中添加html
+        });
+        $('#HistoryCount').html(wxCount);
+    }
+    //设置HTML
+    function Sethtml(){
+        if (strStatus.indexOf("已") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+            Result = "已解决";
+        }
+        else if (strStatus.indexOf("中") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+            Result = "观察中";
+        }
+        else if (strStatus.indexOf("未") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+            Result = "未解决";
+        }
+        else {
+            html += '<div class="card  border-0 shadow-light mb-2">';
+            Result = "未知";
+        }
+        html += '<div class="card-body position-relative">' +
+                    '<a class="row" onclick="RefNoReportClick(this)" type="' + OBJRefNo + '">' +
+                        '<div class="col">' +
+                            '<h5 class="mb-1">' + RequesterBy + "----" + OBJRefNo + '</h5>' +
+                            '<h6 class="text-mute"><B>时间：</B><span>' + DispatchDate + "，" + SolvedDate + '</span></h6>' +
+                            '<h6 class="text-mute"><b>行程：</b><span>' + startDate + "~" + endDate + '</span></h6>' +
+                            '<h6 class="text-mute"><B>结果：</B><span>' + Result + "，" + jishuDate + '</span></h6>' +
+                            '<h6 class="text-mute"><B>描述：</B><span>' + Description + '</span></h6>' +
+                        '</div>' +
+                    '</a>' +
+                '</div>' +
+            '</div>' ;
+    }
+//点击巡访派工，获取ID，跳转计划详情页面,点击其它派工，弹出报告填写弹窗
+    function RefNoReportClick(data){
+        strID = data.type;
+        if (strID.substring(0,3) == "TQV")     //巡访派工，打开巡访计划详情
+        {
+            var strSQL = "select ID from CustomerVisitTable where RefNo = '" + strID + "'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0")
+                    {
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                            window.location.href = "VisitPlanDetail.html?ID=" + item.ID;
+                        });
+                    }
+                    else{
+                        alert("无此派工的计划！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            })
+        }
+        else{                           //其它派工，打开报告填写弹窗
+            $('#bgtxModal').modal();
+            $("#bgtxModalLabel").text("报告查看__" + strID);
+            strRefNo = strID;
+            GetReportDetail();
+            GetReportAttachFile();
+            $('#bgtxbtn_submit').hide();
+            $('#bgtxuploaddiv').hide();
+        }
+    }
+//获取部品履历页签的checkbox
+    function GetPartsHistorycheckboxs() {
+            var type1 = $('input:checkbox[name="PartsHistoryCheckbox1"]:checked').val(); 
+            var type2 = $('input:checkbox[name="PartsHistoryCheckbox2"]:checked').val(); 
+            var type3 = $('input:checkbox[name="PartsHistoryCheckbox3"]:checked').val();
+            strSearch = "";
+            if (type1 == 'sell')
+            {
+                strSearch += " or 消账类型 like '%售%'";
+            }
+            if (type2 == 'return')
+            {
+                strSearch += " or (消账类型 like '%原返%' or 消账类型 like '%良返%')";
+            }
+            if (type3 == 'doa')
+            {
+                strSearch += " or 消账类型 like '%DOA%'";
+            }
+            if (strSearch != "") 
+            {
+                strSearch = strSearch.substring(3);
+            }
+	    }
+    //GetPartsHistory---显示选择
+    $("input[name='PartsHistoryCheckbox1']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsBorrowHistoryList();
+    });
+    $("input[name='PartsHistoryCheckbox2']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsBorrowHistoryList();
+    });
+    $("input[name='PartsHistoryCheckbox3']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsBorrowHistoryList();
+    });
+    //获取部品借用列表
+    function GetPartsBorrowHistoryList() {
+        var strPartsSearch = " where SApparatusID = '"+ strSApparatusID +"' ";
+        if (strSearch != "")
+        {
+            strPartsSearch += " and " + strSearch;
+        }
+        var strSQL = "select ID,RefNo,Engineer1,PartsName,PartsNo,SeriesNo,CAPTCHA,消账类型,CONVERT(varchar(100), ReceiveDate, 23) as ReceiveDate1,CONVERT(varchar(100), 消账日期, 23) as 消账日期1 from PartsDeliver_DetailUsedView ";
+	    strSQL += strPartsSearch + " order by ReceiveDate desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#PartsHistoryCount').html(data.tatol);
+                $("#PartsBorrowHistory").empty();       //清空DIV
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    var html = '<div class="col-12 col-md-6">';
+                    var strS = item.消账类型;           //想给售出的部品标注一下，未实现
+                    if (strS.indexOf("售") != -1)
+                    {
+                        html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                    //    var strD = "PH"+item.ID;
+                    //    var div = document.getElementById(strD);
+                    //    div.className += "bg-info";
+                    }
+                    else{
+                        html +=  '<div class="card  border-0 shadow-light mb-2">';
+                    }         
+                                html += '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col">' +
+                                                '<h5 class="mb-1">' + item.PartsName + ', ' + item.PartsNo + '</h5>' +
+                                                '<h6 class="text-mute">编号：<span>' + item.SeriesNo + ', ' + item.CAPTCHA + '</span></h6>' +
+                                                '<h6 class="text-mute">申请：<span>' + item.RefNo + ', ' + item.Engineer1 + ', ' + item.ReceiveDate1 + '</span></h6>' +
+                                                '<h6 class="text-mute">销账：<span>' + item.消账类型 + '，' + item.消账日期1 + '</span></h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                    $('#PartsBorrowHistory').append(html);               //向DIV中添加html
+                
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    
+        //文件上传---
+        function fileUp() {
+            var path = $("#"+ strType +"uploadImage").val();
+            if (path.length == 0) {
+                alert("请选择文件!");
+            }
+            else {
+                var extStart = path.lastIndexOf('.');
+                var ext = path.substring(extStart, path.length).toUpperCase();
+                //           if (ext !== '.PNG' && ext !== '.JPG' && ext !== '.JPEG' && ext !== '.GIF' && ext !== '.PDF') {
+                //               alert("请选择图片或者PDF上传!");
+                //               $("#uploadImage").val("");
+                //           }
+                //			else{
+                //提交id为form1的表单，提交到UploadImage.ashx，提交方式为post
+                var pd = { "path": "~/Upload/DeliverFile/" };     //设置文件保存路径
+
+                $("#formupload"+ strType).ajaxSubmit({
+                    url: '/tools/FilesUpload.ashx',
+                    type: "post",
+                    data: pd,
+                    processData: false, //需设置为false,因为data值是FormData对象，不需要对数据做处理
+                    contentType: false, //需设置为false,因为是FormData对象，且已经声明了属性enctype="multipart/form-data"
+                    resetForm: true, //成功提交后，是否重置所有表单元素的值
+                    uploadProgress: function (event, position, total, percentComplete) {
+                        if (percentComplete > 100) {
+                            percentComplete = 100;
+                        }
+                        var percentVal = percentComplete + '%';
+                        $("#rate"+ strType).html(percentVal); // 文件上传进度显示值
+                        $("#progressBar"+ strType).width(percentVal); // 进度条状态
+                    },
+                    success: function (data) {
+                        alert("上传文件成功！");
+                        $("#progressBar"+ strType).width("0px"); // 进度条状态
+                        $("#rate"+ strType).html("0%");
+                        //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                        //进行动画显示
+                        if (data != "上传失败") {
+                            //		alert(data);
+                            var strfile = data;
+                            var Sarray = strfile.split(",")
+                            imgPath = Sarray[0];   //data;//.fileSave;
+                            //					alert(imgPath);
+                            imgPath = "../../Upload/DeliverFile/" + imgPath;
+                            fileType = Sarray[2];  //data.fileType;
+                            fileName = Sarray[1];    //data.fileName;
+                            addImgDiv();
+                            //             $("#previewImage").attr("src", "../../Upload/Payment/" + data).hide().fadeIn(2000);
+                        }
+                        else {
+                            alert("上传失败");
+                        }
+                    },
+                    error: function () {
+                        alert("上传文件失败，请重试！");
+                    }
+                });
+                //			}
+            }
+        }
+    //增加图片缩略图
+    function addImgDiv(){  
+        var container =document.getElementById(strType+'container');
+        var newchild = document.createElement("div");
+        newchild.setAttribute("style", "float:left");
+//				imgPath = "../../Upload/Finance/Receipt/" + imgPath ;
+        var newdivid = imgPath +";"+ fileName;                       //将上传路径和文件名称同时作为div的ID，以便选择框选择时显示或者不显示
+        newchild.setAttribute("id", newdivid);   //imgPath);
+        imgPathArray.push(imgPath);              ////增加缩略图时默认把路径加入图片数组
+        fileTypeArray.push(fileType);
+        fileNameArray.push(fileName);
+        newchild.innerHTML = "<img width='105' height='85' src='"+imgPath+"' onclick='openImage(this)' /></img><input type='checkbox' checked='checked' onchange='checkboxClicked(this)' />";
+        container.appendChild(newchild);
+        if (imgPathArray.length > 0){
+            $("#"+ strType +"upsumbit").show();
+        }
+        else{
+            $("#"+ strType +"upsumbit").hide();
+        }
+    }
+	//处理缩略图CheckBox点击事件
+    function checkboxClicked(checkboxItem)
+    {
+        var newdivid = checkboxItem.parentNode.id;
+        var fileArray = newdivid.split(";");
+        if(imgPathArray.indexOf(fileArray[0]) < 0)
+        {
+            imgPathArray.push(fileArray[0]);
+            fileNameArray.push(fileArray[1]);
+        } else{
+            var index = imgPathArray.indexOf(fileArray[0]);
+            imgPathArray.splice(index, 1);
+            var indexfile = fileNameArray.indexOf(fileArray[1]);
+            fileNameArray.splice(indexfile, 1);
+        }
+        if (imgPathArray.length > 0){
+            $("#"+ strType +"upsumbit").show();
+        }
+        else{
+            $("#"+ strType +"upsumbit").hide();
+        }
+    }
+//预览图片
+    function openImage(imageItem)
+        {
+            var url = imageItem.parentNode.id;
+            window.open(url);
+        } 
+    
+    function isDate(str) {
+        var date = new Date(str);
+  // 如果传入的字符串不是有效的日期，则获取的时间戳为 NaN
+        return !isNaN(date.getTime());
+    } 
+    //日期格式化
+    function formatSQLDate(time){
+        if (time != "")
+        {
+            var str = time.split(' ');
+
+            var newTime = str[2] + '-' +
+                    str[0] + '-' +
+                    str[1] + ' ';
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    } 
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

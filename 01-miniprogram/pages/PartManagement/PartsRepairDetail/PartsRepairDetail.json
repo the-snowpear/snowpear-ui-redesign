@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "部品维修详情",
+  "navigationBarBackgroundColor": "#f5f5ef",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f5ef",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 160,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker"
+  }
+}

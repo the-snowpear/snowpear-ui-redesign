@@ -1,0 +1,128 @@
+@import '../cross-package-page-styles.wxss';
+
+.travel-page-funnel .travel-section-card {
+  background: rgba(237, 233, 254, 0.88);
+  border-color: rgba(167, 139, 250, 0.26);
+}
+
+.travel-page-funnel .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(124, 58, 237, 0.13);
+}
+
+.travel-page-funnel .online-add-btn,
+.travel-page-funnel .review-section-action {
+  border-color: rgba(124, 58, 237, 0.2);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(124, 58, 237, 0.1);
+}
+
+.travel-page-funnel .review-section-action.is-active {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.32);
+}
+
+.travel-page-funnel .online-add-icon-h,
+.travel-page-funnel .online-add-icon-v,
+.travel-page-funnel .review-section-icon-handle {
+  background: #7C3AED;
+}
+
+.travel-page-funnel .review-section-icon-lens {
+  border-color: #7C3AED;
+}
+
+.funnel-accent-bar {
+  background: #0F766E;
+}
+
+.funnel-card-pill {
+  flex-shrink: 0;
+  margin-left: 0;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.funnel-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 超 100 条提示气泡：对齐旧页 alert，分页后改为标题卡片下的常驻提示 */
+.travel-page-funnel .funnel-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-funnel .funnel-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 关键字检索：输入框 + 独立搜索按钮 */
+.travel-page-funnel .funnel-keyword-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  width: 100%;
+  min-width: 0;
+}
+
+.travel-page-funnel .funnel-keyword-shell {
+  flex: 1;
+  min-width: 0;
+}
+
+.travel-page-funnel .funnel-keyword-hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #64748B;
+}
+
+/* 锁定的下拉：旧页 prop('disabled', true) 的等价呈现 */
+.travel-page-funnel .filter-picker.is-locked {
+  background: rgba(241, 245, 249, 0.96);
+  border-color: rgba(203, 213, 225, 0.82);
+  box-shadow: none;
+}
+
+.travel-page-funnel .filter-picker.is-locked .filter-picker-text {
+  color: #64748B;
+}
+
+/* 首屏失败重试 */
+.travel-page-funnel .funnel-empty-retry {
+  margin-top: 24rpx;
+  min-height: 72rpx;
+  padding: 0 36rpx;
+  border-radius: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.14) 0%, rgba(167, 139, 250, 0.2) 100%);
+  border: 1rpx solid rgba(109, 40, 217, 0.2);
+}
+
+.travel-page-funnel .funnel-empty-retry.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-funnel .funnel-empty-retry-text {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #5B21B6;
+}

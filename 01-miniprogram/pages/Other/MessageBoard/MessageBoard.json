@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "留言本",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state"
+  }
+}

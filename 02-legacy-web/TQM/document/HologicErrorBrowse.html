@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+            
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">HOLOGIC Error查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>关键字</b></label>
+                                    <input type="text" class="form-control" id="Keywords" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Group</b></label>
+                                    <select class="form-control selectpicker" id="hologicGroup">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>String</b></label>
+                                    <select class="form-control selectpicker" id="hologicString">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Lookup</b></label>
+                                    <select class="form-control selectpicker" id="hologicLookup">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords,areaajax,strSearch
+        var strID, workerajax,department,strTitle
+        var CustomerName,strSTA
+        var strAuthority,strInit,strArea
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            GetSearchCondition();
+            Uselog();
+            $('#SearchModal').modal();
+            strTitle = "HOLOGIC Error List";
+            $('#searchtitle').html(strTitle);
+            strSearch = "";
+            strSTA = "";
+            strInit = "";
+        //    FSMdisplay();
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取SubBlock列表，
+    function GetSearchCondition() {
+		$("[id^='hologic']").html("");
+        $("[id^='hologic']").append('<option value="All" >All</option>');
+        let i = 0;
+        let arrayGroup = [], arrayG = [], arrayLookup = [], arrayL = [], arrayString = [], arrayS = [];       
+        let strSQL = "select strGroup,Lookup,String from HOLOGICErrorTable";
+        let pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                let dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                    arrayGroup.push(item.strGroup); 
+                    arrayLookup.push(item.Lookup); 
+                    arrayString.push(item.String); 
+                });
+                arrayG = [...new Set(arrayGroup)];
+                arrayL = [...new Set(arrayLookup)];
+                arrayS = [...new Set(arrayString)];
+                arrayG.sort();
+                arrayL.sort();
+                arrayS.sort();
+                console.log(arrayG);
+                for (i = 0; i < arrayG.length - 1; i++)
+                {
+                    $("#hologicGroup").append('<option>' + arrayG[i] +'</option>'); 
+                }
+                for (i = 0; i < arrayL.length - 1; i++)
+                {
+                    $("#hologicLookup").append('<option>' + arrayL[i] +'</option>'); 
+                }
+                for (i = 0; i < arrayS.length - 1; i++)
+                {
+                    $("#hologicString").append('<option>' + arrayS[i] +'</option>'); 
+                }
+                $("[id^='hologic']").selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    function ResultDisplay(){
+        let strSQL = "select Name,strGroup,Code,Aborts_Exposure,Prevents_Exposure,Internal_Clearable,External_Clearable,Resend,Service,DisplaytoUser,Fault,Display_String,Description,Recommended_Action,Lookup,String,SN from HOLOGICErrorTable";    //REPLACE(REPLACE(REPLACE(Description, '\\', '|'), '\r', '\\r'),  '\n', '\\n') as Description1,MaterialNumber,REPLACE(REPLACE(REPLACE(MaterialDescription, '\\', '|'), '\r', '\\r'),  '\n', '\\n') as MaterialDescription1,REPLACE(REPLACE(REPLACE(TechnicalData, '\\', '|'), '\r', '\\r'),  '\n', '\\n') as TechnicalData1 from AccessCT_FRU_List_v08 ";
+        
+        if (strSearch != "")
+        {
+            strSQL += " where " + strSearch;
+        } 
+        strSQL += " order by Name asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                console.log(data.tatol);
+                $('#SearchCount').html(data.tatol);
+                let DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $("#listcontent").empty();       //清空DIV
+                $.each(DataObj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    let html =  '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2 ">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row">' +
+                                                '<div class="col-12">' +
+                                                    '<h5 class="mb-1">' + item.Name + '</h5>' +
+                                                '</div>' +
+                                                '<div class="col-6">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Group</b></span>' +
+                                                            '<p class="">' + item.strGroup +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+
+                                                '<div class="col-6">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Lookup</b></span>' +
+                                                            '<p class="">' + item.Lookup +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+
+                                                '<div class="col-12">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Display String</b></span>' +
+                                                            '<p class="">' + item.Display_String +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+ 
+                                                '<div class="col-12">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Description</b></span>' +
+                                                            '<p class="">' + item.Description +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+ 
+                                                '<div class="col-12">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Recommended Action</b></span>' +
+                                                            '<p class="">' + item.Recommended_Action +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+ 
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Code</b></span>' +
+                                                            '<p class="">' + item.Code +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+ 
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Aborts Exposure</b></span>' +
+                                                            '<p class="">' + item.Aborts_Exposure +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+ 
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Prevents Exposure</b></span>' +
+                                                            '<p class="">' + item.Prevents_Exposure +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+  
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Internal Clearable</b></span>' +
+                                                            '<p class="">' + item.Internal_Clearable +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>External Clearable</b></span>' +
+                                                            '<p class="">' + item.External_Clearable +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Resend</b></span>' +
+                                                            '<p class="">' + item.Resend +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Service</b></span>' +
+                                                            '<p class="">' + item.Service +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>DisplaytoUser</b></span>' +
+                                                            '<p class="">' + item.DisplaytoUser +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>Fault</b></span>' +
+                                                            '<p class="">' + item.Fault +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>String</b></span>' +
+                                                            '<p class="">' + item.String +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+    
+                                                '<div class="col-4">'+                                                            
+                                                    '<div class="form-group" >'+
+                                                        '<span class="text-mute small text-primary"><b>S/N</b></span>' +
+                                                            '<p class="">' + item.SN +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+                         
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#listcontent').append(html);               //向DIV中添加html
+                    });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("查询错误！请选择条件查询。");
+            }
+        });
+    }
+    //点击，获取ID，跳转详情页面
+        function FSMClick(data){
+            window.location.href = "../../pdfjs-3.3.122-dist/web/viewer.html?file=" + data.type;
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+        //    $("#SearchModalTitle").text("FSM查询条件");
+        //    $("[id^='searchcontent']").show();
+            $('#btn-Sumbit').text("查询");
+        }
+//搜索确认按键
+        function SearchSumbit(){
+            let Keywords = $('#Keywords').val();
+            let strGroup = $('#hologicGroup').val();
+            let Lookup = $('#hologicLookup').val();
+            let strString = $('#hologicString').val();
+            strSearch = ""; 
+            if (strGroup !== "All")
+            {
+                strSearch += " and strGroup like '%" + strGroup + "%'";
+            }
+            if (Lookup !== "All")
+            {
+                strSearch += " and Lookup like '%" + Lookup + "%'";
+            }
+            if (strString !== "All")
+            {
+                strSearch += " and Display_String like '%" + strString + "%'";
+            }
+            if (Keywords != "")
+            {
+                strSearch += " and (Name like '%" + Keywords + "%' or strGroup like '%" + Keywords + "%' or Code like '%" + Keywords + "%' or Display_String like '%" + Keywords + "%' or Description like '%" + Keywords + "%' or Recommended_Action like '%" + Keywords + "%' or Lookup like '%" + Keywords + "%' or String like '%" + Keywords + "%' or SN like '%" + Keywords + "%')";
+            }
+            if (strSearch != "")
+            {
+                strSearch = strSearch.substring(4);
+            }
+            console.log(strSearch);
+            ResultDisplay();
+        
+            $('#SearchModal').modal('hide');
+        }
+    </script>
+</body>
+</html>

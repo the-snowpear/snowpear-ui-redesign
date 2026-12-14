@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/profile.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:12:53 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="Maxartkiller">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span><small></small></h4>
+                </a>
+            </div>
+            <div>
+                <a href="PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="position-relative overflow-hidden h-200">
+            <div class="background">
+                <img src="/TQM/assets/img/food1.jpg" alt="">
+            </div>
+        </div>
+        <div class="container top-100 text-center mb-4">
+            <a class="navbar-brand" type="button" data-toggle="modal" data-target="#uploadModal">
+                <figure class="avatar avatar-180 rounded-circle shadow  mx-auto">
+                    <img src="" alt="" id="PersonalPhoto">
+                </figure>
+            </a>
+        </div>
+        <div class="container-fluid text-center mb-4">
+            <h4><p id="loginname"></p></h4>
+            <p class="text-mute" id="loginarea"></p>
+        </div>
+        <div class="container mb-4">
+            <ul class="nav nav-pills nav-fill justift-content-center mb-4" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link  active" id="account-tab" data-toggle="tab" href="#account" role="tab" aria-controls="account" aria-selected="false">账户信息</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="myinfo-tab" data-toggle="tab" href="#myinfo" role="tab" aria-controls="myinfo" aria-selected="true">个人信息</a>
+                </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="account" role="tabpanel" aria-labelledby="account-tab">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">登录名</label>
+                                <p id="account_login"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">区域</label>
+                                <p id="account_area"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">业务分类</label>
+                                <p id="account_yewu"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute">职务范围</label>
+                                <p id="account_zhiwu"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">负责区域</label>
+                                <p id="account_fzarea"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">负责省份</label>
+                                <p id="account_fzregion"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">工作电话</label>
+                                <p id="account_mobile"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">在职状态</label>
+                                <p id="account_zzstatus"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">入职时间</label>
+                                <p id="account_rzdate"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">转正时间</label>
+                                <p id="account_zzdate"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="text-mute small">工作Email</label>
+                                <p id="account_email"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <h6 class="page-subtitle"><span>点击页面中部头像，上传自己的头像。</span></h6>
+                    <p class="text-mute"></p>
+                </div>
+                <div class="tab-pane fade " id="myinfo" role="tabpanel" aria-labelledby="myinfo-tab">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">性别</label>
+                                <p id="info_xingbie"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">生日</label>
+                                <p id="info_shengri"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">民族</label>
+                                <p id="info_minzhu"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">政治面貌</label>
+                                <p id="info_zhengzhi"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="text-mute small">身份证号码</label>
+                                <p id="info_shfz"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="text-mute small">私人Email</label>
+                                <p id="info_email"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">婚姻状态</label>
+                                <p id="info_hunyin"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">个人电话</label>
+                                <p id="info_mobile"></p>
+                            </div>
+                        </div>                     
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">户口所在地</label>
+                                <p id="info_hukou"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">学历</label>
+                                <p id="info_xueli"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">外语</label>
+                                <p id="info_waiyu"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">紧急联系人</label>
+                                <p id="info_jjr"></p>
+                            </div>
+                        </div> 
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">联系人关系</label>
+                                <p id="info_jjrgx"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">联系人电话</label>
+                                <p id="info_jjdh"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="text-mute small">家庭住址</label>
+                                <p id="info_home"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <!-- Modal -->
+        <div class="modal fade" id="uploadModal" tabindex="-1" role="dialog" aria-labelledby="uploadModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="uploadModalTitle">上传头像</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group mb-3">
+                            <form id="formupload" method="post" enctype="multipart/form-data" >
+                                    <input type="file"  value="上传照片" id="uploadImage" name="uploadImage" onchange="fileUp()" />
+                            </form>
+                        </div>	
+                        <div id="container" style="float:left;"></div>	
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">关闭</button>
+                        <button type="button" class="btn btn-primary" id="btn_submit">保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, strID,login,department,suozaiarea
+        var imgPath = "";
+		var imgPathArray = new Array();  
+
+        $(document).ready(function() {
+             dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            Uselog();
+            login = getQueryVariable("login");
+        //    $.when(authajax).done(function(){
+                if (login == "")
+                {
+                    login = dililogin;
+                }
+                GetLoginInfo();
+		//    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                //    $("#loginname").html(diliname);
+			    //    $("#loginarea").html("中国." + diliarea);
+                    $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+        //获取登录人员信息，
+        function GetLoginInfo() {
+            var strSQL = "select ID,login,name,department,民族,性别,CONVERT(varchar(100), 出生日期, 23) as 出生日期1,婚姻状态,政治面貌,身份证号码,户口所在地,最高学历,应用外语,家庭住址,个人携带电话,phone,紧急时联络人,联络人关系,紧急联络电话,在职状态,area,myregion,myarea,职务,业务分类,EmailAddress,免费EmailAddress,CONVERT(varchar(100), 入职时间, 23) as 入职时间1,CONVERT(varchar(100), 转正时间, 23) as 转正时间1, PhotoFile from HRPersonalInfoTable where login='" + login + "'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            strID = item.ID; 
+                            $("#loginname").html(item.姓名);
+			                $("#loginarea").html("中国." + item.department);
+                            $("#account_login").html(item.login);
+			                $("#account_area").html(item.department);
+                            $("#account_yewu").html(item.业务分类);
+                            $("#account_zhiwu").html(item.职务);
+                            $("#account_fzarea").html(item.myarea);
+                            $("#account_fzregion").html(item.myregion);
+                            $("#account_mobile").html(item.phone);
+                            $("#account_zzstatus").html(item.在职状态);
+                            $("#account_zzdate").html(item.转正时间1);
+                            $("#account_rzdate").html(item.入职时间1);
+                            $("#account_email").html(item.EmailAddress);
+                            $("#info_xingbie").html(item.性别);
+                            $("#info_shengri").html(item.出生日期1);
+                            $("#info_shfz").html(item.身份证号码);
+                            $("#info_hunyin").html(item.婚姻状态);
+                            $("#info_mobile").html(item.个人携带电话);
+                            $("#info_hukou").html(item.户口所在地);
+                            $("#info_xueli").html(item.最高学历);
+                            $("#info_waiyu").html(item.应用外语);
+                            $("#info_jjr").html(item.紧急时联络人);
+                            $("#info_jjrgx").html(item.联络人关系);
+                            $("#info_jjdh").html(item.紧急联络电话);
+                            $("#info_home").html(item.家庭住址);
+                            $("#info_minzhu").html(item.民族);
+                            $("#info_zhengzhi").html(item.政治面貌);
+                            $("#info_email").html(item.免费EmailAddress);
+                            if (item.PhotoFile != "")
+                            {
+                                $("#loginph").attr("src",item.PhotoFile);
+                                $("#PersonalPhoto").attr("src",item.PhotoFile);
+                            }
+                            else{
+                                $("#loginph").attr("src","/assets/img/user3.png");
+                                $("#PersonalPhoto").attr("src","/assets/img/user3.png");  
+                            }
+                        }
+                        );
+                    }
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+  //上传照片
+        function fileUp() {
+            var strpath = $("#uploadImage").val();
+            if (strpath.length == 0) {
+                alert("请选择文件!");
+            }
+		    else {
+                var extStart = strpath.lastIndexOf('.');
+                var ext = strpath.substring(extStart, strpath.length).toUpperCase();
+                if (ext !== '.PNG' && ext !== '.JPG' && ext !== '.JPEG' && ext !== '.GIF') {
+                    alert("头像仅支持PNG、JPG、JPEG、GIF格式图像，请重新选择图片上传!");
+                    $("#uploadImage").val("");
+                }
+			    else{
+
+            //提交id为form1的表单，提交到UploadImage.ashx，提交方式为post
+			        var pd = { "path": "~/Upload/PersonalInfo/" };     //设置文件保存路径
+
+			        $("#formupload").ajaxSubmit({
+                        url: '/tools/PaymentUpload.ashx',
+                        type: "post",
+				        data: pd,
+                        success: function (data) {
+                    //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                    //进行动画显示
+                            if (data != "上传失败") {
+				//		        alert(data);
+						        imgPath = data;
+						        imgPath = "../../Upload/PersonalInfo/" + imgPath ;
+						        addImgDiv();
+           //             $("#previewImage").attr("src", "../../Upload/Payment/" + data).hide().fadeIn(2000);
+                            }
+                            else {
+                                alert("上传失败");
+                            }
+                        }
+                    });
+                }
+            }
+        }
+//增加图片缩略图
+        function addImgDiv(){  
+				var container =document.getElementById('container');
+				var newchild = document.createElement("div");
+				newchild.setAttribute("style", "float:left");
+		//		imgPath = "../../Upload/Finance/Income/" + imgPath ;
+				newchild.setAttribute("id", imgPath);
+				imgPathArray.push(imgPath);////增加缩略图时默认把路径加入图片数组
+				newchild.innerHTML = "<img width='105' height='85' src='"+imgPath+"' onclick='openImage(this)' /></img><input type='checkbox' checked='checked' onchange='checkboxClicked(this)' />";
+				container.appendChild(newchild);
+		}
+//上传弹窗, 保存
+        $("#btn_submit").click(function () {
+		    var strImagePath = imgPathArray.toString();
+		    alert(imgPathArray);
+            alert(strID);
+		    if(confirm("确实要保存吗？")){
+                var pd = { "t": "PersonalInfoUploadSave", "strImagePath": strImagePath, "strID": strID}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerR.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+					    alert(data.status);
+					    window.location.reload();
+				    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+					    alert("保存时出错！请刷新页面，重新操作。");
+                    }
+                });
+            }
+		    else {
+                alert("已经取消了保存操作");
+            }
+	    })
+
+    </script>
+</body>
+</html>

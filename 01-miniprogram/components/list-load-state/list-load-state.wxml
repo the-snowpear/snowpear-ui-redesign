@@ -1,0 +1,4 @@
+<view wx:if="{{state === 'loading' || state === 'error' || state === 'finished'}}" class="list-load-state">
+  <button wx:if="{{state === 'error'}}" class="list-load-state-retry" bindtap="onRetry" hover-class="list-load-state-retry-hover">{{errorText}}</button>
+  <text wx:else class="list-load-state-text">{{state === 'loading' ? loadingText : finishedText}}</text>
+</view>

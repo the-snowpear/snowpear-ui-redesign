@@ -1,0 +1,27 @@
+.list-load-state {
+  padding: 28rpx 0 8rpx;
+  text-align: center;
+}
+
+.list-load-state-text,
+.list-load-state-retry {
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.list-load-state-retry {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: inherit;
+}
+
+.list-load-state-retry::after {
+  border: 0;
+}
+
+.list-load-state-retry-hover {
+  opacity: 0.65;
+}

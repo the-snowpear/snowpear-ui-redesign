@@ -1,0 +1,15 @@
+<page-meta root-background-color="#F0F6FF" background-color="#F0F6FF"></page-meta>
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{false}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="directory-page">
+  <view class="travel-content">
+    <view class="travel-section-card"><view class="travel-section-head"><view class="travel-section-copy"><text class="travel-section-title">{{pageTitle}}</text><text class="travel-section-count">暂未开放</text></view></view></view>
+    <view class="reserved-body">
+      <view class="reserved-mark"><view class="reserved-dot"></view><view class="reserved-dot"></view><view class="reserved-dot"></view></view>
+      <text class="reserved-title">此功能暂未开放</text>
+      <text class="reserved-note">{{description}}</text>
+      <button class="reserved-action" bindtap="goHome" hover-class="icon-hover">返回工作台</button>
+    </view>
+  </view>
+</view>
+</block>

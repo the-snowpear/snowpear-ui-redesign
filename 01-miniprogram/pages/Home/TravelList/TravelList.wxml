@@ -1,0 +1,133 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-{{modeKey}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{modeConfig.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <auth-state state="{{authState}}" message="{{authMessage}}" bind:retry="retryAuth" />
+
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <text class="travel-section-title">{{modeConfig.sectionTitle}}</text>
+        <text class="travel-section-count" style="background: rgba(255, 255, 255, 0.92); color: {{modeConfig.badgeColor}};">{{modeConfig.countPrefix}}{{travelCount}}{{modeConfig.countSuffix}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered" style="transition-delay: 90ms;">
+      <view class="travel-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <view class="travel-skeleton-card travel-depth-{{index % 3}} travel-card-entered" style="animation-delay: {{60 + index * 94 + (index % 3) * 26}}ms;">
+            <view class="travel-skeleton-header">
+              <view class="travel-skeleton-bar travel-skeleton-line-title"></view>
+              <view class="travel-skeleton-bar travel-skeleton-line-ref"></view>
+            </view>
+            <view class="travel-skeleton-bar travel-skeleton-line-customer"></view>
+            <view class="travel-skeleton-bar travel-skeleton-line-model"></view>
+            <view class="travel-skeleton-bar travel-skeleton-line-trouble"></view>
+            <view class="travel-skeleton-meta">
+              <view class="travel-skeleton-bar"></view>
+              <view class="travel-skeleton-bar"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{travelItems.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list">
+        <block wx:for="{{travelItems}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+          <view class="travel-card-shell travel-depth-{{item.depthIndex}} {{isEntered && item.canAnimate ? 'travel-card-entered' : ''}}" style="animation-delay: {{item.animationDelay}}ms;">
+            <view class="travel-card" data-index="{{index}}" bindtap="onCardTap" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-head">
+                <view class="travel-card-person">
+                  <image wx:if="{{item.avatarUrl}}" class="travel-person-avatar" src="{{item.avatarUrl}}" mode="aspectFill" data-index="{{index}}" data-src="{{item.avatarUrl}}" binderror="onAvatarError"></image>
+                  <view wx:else class="travel-person-avatar">{{item.requesterInitial}}</view>
+                  <view class="travel-person-details">
+                    <text class="travel-person-name">{{item.requesterBy}}</text>
+                  </view>
+                </view>
+                <text class="travel-card-ref">{{item.refNo}}</text>
+              </view>
+
+              <view class="travel-card-body-content">
+                <view class="travel-customer-title-row">
+                  <text class="travel-customer-name">{{item.customerName}}</text>
+                </view>
+
+                <view class="travel-device-field-row">
+                  <image class="travel-device-field-icon" src="/pages/Home/TravelList/images/travel-list-ct-icon.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <view class="travel-device-field-main">
+                    <text class="travel-device-field-value">{{item.deviceName}}</text>
+                    <text wx:if="{{item.deviceType !== texts.emptyValue}}" class="travel-device-type">{{item.deviceType}}</text>
+                  </view>
+                </view>
+
+                <view class="travel-trouble-highlight-box">
+                  <view class="travel-trouble-box-label">
+                    <image class="travel-trouble-box-label-icon" src="/pages/Home/TravelList/images/travel-list-note-icon.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text>{{modeConfig.descriptionLabel}}</text>
+                  </view>
+                  <text class="travel-trouble-box-text">{{item.troubleDescription}}</text>
+                </view>
+
+                <view class="travel-card-meta-grid">
+                  <view class="travel-meta-item">
+                    <image class="travel-meta-icon" src="/pages/Home/TravelList/images/travel-list-calendar.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text class="travel-meta-label">{{modeConfig.failureDateLabel}}</text>
+                    <text class="travel-meta-value">{{item.failureDateText}}</text>
+                  </view>
+                  <view class="travel-meta-item is-travel-date">
+                    <image class="travel-meta-icon" src="/pages/Home/TravelList/images/travel-list-clock.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text class="travel-meta-label">{{modeConfig.travelDateLabel}}</text>
+                    <text class="travel-meta-value">{{item.travelDateText}}</text>
+                  </view>
+                </view>
+              </view>
+
+              <view class="travel-card-footer">
+                <view class="travel-location-info">
+                  <image class="travel-location-icon" src="/pages/Home/TravelList/images/travel-list-location-icon.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text class="travel-location-text">{{item.areaText}}</text>
+                </view>
+                <image class="travel-card-arrow" src="/pages/Home/TravelList/images/travel-list-arrow-right.svg" mode="aspectFit" aria-label="查看详情"></image>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-empty-card">
+        <image class="travel-empty-art" src="/pages/Home/TravelList/images/travel-list-empty-art.svg" mode="aspectFit" aria-hidden="true"></image>
+        <text class="travel-empty-title">{{modeConfig.emptyTitle}}</text>
+        <text class="travel-empty-subtitle">{{modeConfig.emptySubtitle}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+</block>

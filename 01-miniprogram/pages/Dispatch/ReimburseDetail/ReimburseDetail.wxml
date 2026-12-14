@@ -1,0 +1,606 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{sheetVisible || auditSheetVisible ? pageLockStyle : ''}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page visit-page reimburse-page" style="{{pageContentLockStyle}}">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <view wx:if="{{isLoading}}" class="enter-block entered">
+      <view class="pending-skeleton-card visit-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{loadError}}" class="visit-empty-card sheet-panel">
+      <text class="visit-empty-title">加载失败</text>
+      <text class="visit-empty-subtitle">{{loadError}}</text>
+      <view class="visit-secondary-btn" bindtap="loadDetail"><text>重新加载</text></view>
+    </view>
+    <view wx:elif="{{header}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="visit-hero-card sheet-panel visit-enter-item visit-enter-item-1 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-hero-main">
+          <view class="visit-hero-copy">
+            <text class="visit-hero-title">{{header.name ? header.name : texts.pageTitle}}</text>
+            <text class="visit-hero-subtitle">{{texts.pageTitle}} · {{header.area ? header.area : '未填写部门'}}</text>
+          </view>
+          <view class="visit-ref-chip">
+            <text class="visit-ref-chip-text">{{refNo}}</text>
+          </view>
+        </view>
+        <view wx:if="{{totals.total !== 0}}" class="rd-hero-total">
+          <text class="rd-hero-total-label">报销总额</text>
+          <text class="rd-hero-total-value">{{totals.totalText}} 元</text>
+        </view>
+      </view>
+
+      <view class="visit-section-card sheet-panel visit-enter-item visit-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-action-grid rd-action-grid">
+          <view class="visit-action-item" style="{{isNew ? 'opacity:.45;' : ''}}" bindtap="onPrintTap" hover-class="card-hover"><text class="visit-action-text">{{texts.print}}</text></view>
+          <view class="visit-action-item action-verify" style="{{header.canVerify ? '' : 'opacity:.45;'}}" bindtap="onVerifyTap" hover-class="card-hover"><text class="visit-action-text">{{texts.verify}}</text></view>
+          <view class="visit-action-item action-audit" style="{{header.canAudit ? '' : 'opacity:.45;'}}" bindtap="onAuditTap" hover-class="card-hover"><text class="visit-action-text">{{texts.audit}}</text></view>
+          <view class="visit-action-item action-reimburse" style="{{header.canConfirm ? '' : 'opacity:.45;'}}" bindtap="onReimburseTap" hover-class="card-hover"><text class="visit-action-text">{{texts.reimburse}}</text></view>
+        </view>
+      </view>
+
+      <view class="visit-tabs-card sheet-panel visit-enter-item visit-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-tabs">
+          <view wx:for="{{tabs}}" wx:key="key" class="visit-tab {{activeTab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTabTap" hover-class="card-hover" hover-stay-time="80">
+            <view class="visit-tab-inner">
+              <text class="visit-tab-text">{{item.label}}</text>
+            </view>
+          </view>
+          <view class="visit-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%);">
+            <view class="visit-tab-indicator-track" style="transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="visit-tab-indicator-item" style="width: 33.3333%;">
+                <view class="visit-tab-inner">
+                  <text class="visit-tab-text is-on-indicator">{{item.label}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="visit-tab-content-shell visit-enter-item visit-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+
+          <block wx:if="{{activeTab === 'summary'}}">
+            <view class="visit-section-card sheet-panel">
+              <view class="visit-section-head">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">基础信息</text>
+                </view>
+              </view>
+              <view class="visit-info-stack">
+                <view class="visit-info-row">
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">部门</text>
+                    <input class="visit-sheet-input rd-field-input rd-readonly-input" value="{{header.departmentDisplay ? header.departmentDisplay : '未登记'}}" disabled="{{true}}" />
+                  </view>
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">姓名</text>
+                     <!-- 暂停扩展编辑：旧页该字段只读。<input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" value="{{header.name}}" data-field="name" bindinput="onHeaderInput" placeholder="请输入姓名" placeholder-class="visit-placeholder" disabled="{{isLocked}}" /> -->
+                     <input class="visit-sheet-input rd-field-input rd-readonly-input" value="{{header.name}}" disabled="{{true}}" />
+                  </view>
+                </view>
+                <view class="visit-info-row">
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">单据总数</text>
+                    <input class="visit-sheet-input rd-field-input rd-readonly-input" value="{{totals.totalReceipt > 1 ? totals.totalReceipt + ' 张' : ''}}" disabled="{{true}}" />
+                  </view>
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">日期</text>
+                    <input class="visit-sheet-input rd-field-input rd-readonly-input" value="{{header.date1 ? header.date1 : '未登记'}}" disabled="{{true}}" />
+                  </view>
+                </view>
+                <view class="visit-info-field is-full">
+                  <text class="visit-info-label">事由</text>
+                     <!-- 暂停扩展编辑：旧页该字段只读。<input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" value="{{header.reason}}" data-field="reason" bindinput="onHeaderInput" placeholder="请输入事由" placeholder-class="visit-placeholder" disabled="{{isLocked}}" /> -->
+                     <input class="visit-sheet-input rd-field-input rd-readonly-input" value="{{header.reason}}" disabled="{{true}}" />
+                </view>
+              </view>
+            </view>
+
+            <view class="visit-section-card sheet-panel">
+              <view class="visit-section-head">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">流程状态</text>
+                </view>
+              </view>
+              <view class="rd-flow-list">
+                <view class="rd-flow-item {{header.verifier ? 'is-done' : ''}}">
+                  <text class="rd-flow-label">审核</text>
+                  <text class="rd-flow-value">{{header.verifyText}}</text>
+                </view>
+                <view class="rd-flow-item {{header.auditor ? 'is-done' : ''}}">
+                  <text class="rd-flow-label">审批</text>
+                  <text class="rd-flow-value">{{header.auditText}}</text>
+                </view>
+                <view class="rd-flow-item {{header.reimburser ? 'is-done' : ''}}">
+                  <text class="rd-flow-label">报销</text>
+                  <text class="rd-flow-value">{{header.reimburseText}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'traffic'}}">
+            <view class="visit-section-card sheet-panel">
+              <view class="visit-section-head is-compact">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">行程交通</text>
+                  <text class="visit-section-count">{{trafficList.length}}</text>
+                </view>
+                <view wx:if="{{!isLocked}}" class="visit-section-action" bindtap="onAddTraffic" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-section-action-text">+ 新增</text>
+                </view>
+              </view>
+
+              <view wx:if="{{trafficList.length}}" class="rd-traffic-list">
+                <view wx:for="{{trafficList}}" wx:key="id" class="visit-list-card rd-traffic-card">
+                  <view class="rd-traffic-main">
+                    <view class="rd-traffic-node">
+                      <text class="rd-traffic-node-label">出发</text>
+                      <text class="rd-traffic-node-time">{{item.startDate}}</text>
+                      <text class="rd-traffic-node-place">{{item.startAddress}}</text>
+                    </view>
+                    <view class="rd-traffic-line-arrow" aria-hidden="true">
+                      <image class="rd-traffic-line-arrow-icon" src="/pages/Dispatch/images/traffic-arrow-right.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="rd-traffic-node">
+                      <text class="rd-traffic-node-label">到达</text>
+                      <text class="rd-traffic-node-time">{{item.arriveDate}}</text>
+                      <text class="rd-traffic-node-place">{{item.arriveAddress}}</text>
+                    </view>
+                  </view>
+                  <view class="rd-traffic-meta">
+                    <text class="rd-chip">{{item.traffic ? item.traffic : '交通工具未填'}}</text>
+                    <text class="rd-chip">单据 {{item.receipt}} 张</text>
+                    <text class="rd-chip is-money">{{item.amountText}} 元</text>
+                  </view>
+                  <view class="visit-edit-actions rd-card-actions">
+                    <view class="visit-secondary-btn" data-index="{{index}}" bindtap="onEditTraffic" hover-class="card-hover">
+                      <text class="visit-secondary-btn-text">{{item.canSave === false ? '查看' : texts.edit}}</text>
+                    </view>
+                    <view wx:if="{{item.canSave !== false}}" class="visit-secondary-btn rd-danger-btn" data-index="{{index}}" bindtap="onRemoveTraffic" hover-class="card-hover">
+                      <text class="visit-secondary-btn-text">{{texts.remove}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="visit-empty-inline">
+                <text class="visit-empty-inline-text">{{texts.emptyTraffic}}</text>
+              </view>
+
+              <view class="rd-total-strip">
+                <text class="rd-total-strip-label">行程合计</text>
+                <text class="rd-total-strip-value">单据 {{totals.trafficReceipt}} 张</text>
+                <text class="rd-total-strip-value">{{totals.trafficAmountText}} 元</text>
+              </view>
+            </view>
+          </block>
+
+          <block wx:else>
+            <view class="visit-section-card sheet-panel">
+              <view class="visit-section-head">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">差旅补贴</text>
+                </view>
+              </view>
+              <view class="rd-fee-list">
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">天补</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">天数</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.days}}" data-field="days" bindinput="onDaysInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{!header.canEditDayAllowance ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.dayAllowance}}" data-field="dayAllowance" bindinput="onNumberInput" disabled="{{!header.canEditDayAllowance}}" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">住宿补贴</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">天数</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.stayDays}}" data-field="stayDays" bindinput="onDaysInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.stayAllowance}}" data-field="stayAllowance" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">交通补贴</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">天数</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.trafficDays}}" data-field="trafficDays" bindinput="onDaysInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.trafficAllowance}}" data-field="trafficAllowance" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">其它补贴</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">天数</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.otherDays}}" data-field="otherDays" bindinput="onDaysInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.otherAllowance}}" data-field="otherAllowance" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">加班费</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">天数</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.overtimeDays}}" data-field="overtimeDays" bindinput="onDaysInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.overtime}}" data-field="overtime" bindinput="onNumberInput" />
+                  </view>
+                </view>
+              </view>
+              <view wx:if="{{totals.subsidy !== 0}}" class="rd-total-strip">
+                <text class="rd-total-strip-label">补助合计</text>
+                <text class="rd-total-strip-value">{{totals.subsidyText}} 元</text>
+              </view>
+            </view>
+
+            <view class="visit-section-card sheet-panel">
+              <view class="visit-section-head">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">其它费用</text>
+                </view>
+              </view>
+              <view class="rd-fee-list">
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">住宿费</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">单据</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.receiptStay}}" data-field="receiptStay" bindinput="onIntInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.amountStay}}" data-field="amountStay" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">市内车费</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">单据</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.receiptTaxi}}" data-field="receiptTaxi" bindinput="onIntInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.amountTaxi}}" data-field="amountTaxi" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">邮电费</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">单据</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.receiptPost}}" data-field="receiptPost" bindinput="onIntInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.amountPost}}" data-field="amountPost" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">办公用品</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">单据</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.receiptOffice}}" data-field="receiptOffice" bindinput="onIntInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.amountOffice}}" data-field="amountOffice" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <view class="rd-fee-row">
+                  <text class="rd-fee-name">其它费用</text>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">单据</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.receiptOther}}" data-field="receiptOther" bindinput="onIntInput" />
+                  </view>
+                  <view class="rd-fee-field">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.amountOther}}" data-field="amountOther" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                <!-- 预借扩展暂停，按旧页不提供输入。
+                <view class="rd-fee-row is-prepay">
+                  <text class="rd-fee-name">预借款</text>
+                  <view class="rd-fee-field is-wide">
+                    <text class="visit-info-label">金额</text>
+                    <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{header.prepay}}" data-field="prepay" bindinput="onNumberInput" />
+                  </view>
+                </view>
+                -->
+              </view>
+              <view wx:if="{{totals.other !== 0 || totals.otherReceipt !== 0}}" class="rd-total-strip">
+                <text class="rd-total-strip-label">其它合计</text>
+                <text wx:if="{{totals.otherReceipt !== 0}}" class="rd-total-strip-value">单据 {{totals.otherReceipt}} 张</text>
+                <text wx:if="{{totals.other !== 0}}" class="rd-total-strip-value">{{totals.otherText}} 元</text>
+              </view>
+            </view>
+
+            <view class="visit-section-card sheet-panel rd-final-card">
+              <view class="visit-section-head">
+                <view class="visit-section-head-main">
+                  <text class="visit-section-title">汇总金额</text>
+                </view>
+              </view>
+              <view class="visit-info-stack rd-final-stack">
+                <view class="visit-info-row">
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">交通</text>
+                    <input class="visit-sheet-input rd-field-input" value="{{totals.trafficAmountText}} 元" disabled="{{true}}" />
+                  </view>
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">补助</text>
+                    <input class="visit-sheet-input rd-field-input" value="{{totals.subsidyText}} 元" disabled="{{true}}" />
+                  </view>
+                </view>
+                <view class="visit-info-row">
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">其它</text>
+                    <input class="visit-sheet-input rd-field-input" value="{{totals.otherText}} 元" disabled="{{true}}" />
+                  </view>
+                  <!-- 预借抵扣暂停。
+                  <view class="visit-info-field">
+                    <text class="visit-info-label">预借</text>
+                    <input class="visit-sheet-input rd-field-input" value="{{header.prepay}} 元" disabled="{{true}}" />
+                  </view>
+                  -->
+                </view>
+              </view>
+              <view wx:if="{{totals.total !== 0}}" class="rd-final-total">
+                <text class="rd-final-total-label">报销总额</text>
+                <text class="rd-final-total-value">{{totals.totalText}} 元</text>
+                <text class="rd-final-total-words">{{totals.totalInWords}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{!isLocked}}" class="rd-save-shell visit-enter-item visit-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="sheet-primary-btn rd-save-btn" bindtap="onSaveTap" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{saveButtonText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="visit-empty-card sheet-panel">
+      <text class="visit-empty-title">未找到报销单</text>
+      <text class="visit-empty-subtitle">请返回列表后重新进入。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{sheetVisible}}" class="rd-sheet-mask" style="{{sheetBackdropStyle}}" bindtap="closeSheet" catchtouchmove="noop"></view>
+  <view wx:if="{{sheetVisible}}" class="rd-sheet-panel {{sheetEntered ? 'is-entered' : ''}}" style="{{sheetPanelStyle}}" catchtap="noop">
+    <view class="rd-sheet-top-shell" catchtouchmove="noop">
+      <view
+        class="rd-sheet-handle-zone"
+        catchtouchstart="onSheetDragStart"
+        catchtouchmove="onSheetDragMove"
+        catchtouchend="onSheetDragEnd"
+        catchtouchcancel="onSheetDragEnd"
+      >
+        <view class="rd-sheet-handle"></view>
+      </view>
+      <view class="visit-sheet-head rd-sheet-head">
+        <view class="visit-sheet-head-copy">
+          <text class="visit-sheet-title">{{sheetMode === 'edit' ? '修改行程交通' : '新增行程交通'}}</text>
+          <text wx:if="{{sheetReadOnly}}" class="visit-sheet-subtitle">此行程仅供查看</text>
+        </view>
+        <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closeSheet" catchtap="closeSheet" hover-class="icon-hover">
+          <text class="visit-sheet-close-text">×</text>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y="true" class="rd-sheet-scroll">
+      <view class="visit-sheet-form">
+        <view class="visit-info-row">
+          <view class="visit-info-field">
+            <text class="visit-info-label">出发日期</text>
+            <picker mode="date" value="{{sheetForm.startDate}}" data-field="startDate" bindchange="onSheetPickerChange" disabled="{{isLocked || sheetReadOnly}}">
+              <view class="visit-picker rd-picker">
+                <text class="visit-picker-value">{{sheetForm.startDate ? sheetForm.startDate : texts.selectDate}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view class="visit-info-field">
+            <text class="visit-info-label">出发时间</text>
+            <picker mode="time" value="{{sheetForm.startTime}}" data-field="startTime" bindchange="onSheetPickerChange" disabled="{{isLocked || sheetReadOnly}}">
+              <view class="visit-picker rd-picker">
+                <text class="visit-picker-value">{{sheetForm.startTime ? sheetForm.startTime : texts.selectTime}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="visit-info-field is-full">
+          <text class="visit-info-label">出发地点</text>
+          <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" value="{{sheetForm.startAddress}}" data-field="startAddress" bindinput="onSheetFormInput" placeholder="请输入出发地点" placeholder-class="visit-placeholder" disabled="{{isLocked || sheetReadOnly}}" />
+        </view>
+        <view class="visit-info-row">
+          <view class="visit-info-field">
+            <text class="visit-info-label">到达日期</text>
+            <picker mode="date" value="{{sheetForm.arriveDate}}" data-field="arriveDate" bindchange="onSheetPickerChange" disabled="{{isLocked || sheetReadOnly}}">
+              <view class="visit-picker rd-picker">
+                <text class="visit-picker-value">{{sheetForm.arriveDate ? sheetForm.arriveDate : texts.selectDate}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view class="visit-info-field">
+            <text class="visit-info-label">到达时间</text>
+            <picker mode="time" value="{{sheetForm.arriveTime}}" data-field="arriveTime" bindchange="onSheetPickerChange" disabled="{{isLocked || sheetReadOnly}}">
+              <view class="visit-picker rd-picker">
+                <text class="visit-picker-value">{{sheetForm.arriveTime ? sheetForm.arriveTime : texts.selectTime}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="visit-info-field is-full">
+          <text class="visit-info-label">到达地点</text>
+          <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" value="{{sheetForm.arriveAddress}}" data-field="arriveAddress" bindinput="onSheetFormInput" placeholder="请输入到达地点" placeholder-class="visit-placeholder" disabled="{{isLocked || sheetReadOnly}}" />
+        </view>
+        <view class="visit-info-row">
+          <view class="visit-info-field">
+            <text class="visit-info-label">交通工具</text>
+            <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" value="{{sheetForm.traffic}}" data-field="traffic" bindinput="onSheetFormInput" placeholder="高铁/飞机/汽车" placeholder-class="visit-placeholder" disabled="{{isLocked || sheetReadOnly}}" />
+          </view>
+          <view class="visit-info-field">
+            <text class="visit-info-label">单据（张）</text>
+            <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{sheetForm.receipt}}" data-field="receipt" bindinput="onSheetFormInput" placeholder="0" placeholder-class="visit-placeholder" disabled="{{isLocked || sheetReadOnly}}" />
+          </view>
+        </view>
+        <view class="visit-info-field is-full">
+          <text class="visit-info-label">金额（元）</text>
+          <input class="visit-sheet-input rd-field-input {{isLocked ? 'rd-readonly-input' : ''}}" type="digit" value="{{sheetForm.amount}}" data-field="amount" bindinput="onSheetFormInput" placeholder="0.00" placeholder-class="visit-placeholder" disabled="{{isLocked || sheetReadOnly}}" />
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="visit-edit-actions rd-sheet-actions">
+      <view wx:if="{{sheetMode === 'edit' && !isLocked && !sheetReadOnly}}" class="visit-secondary-btn rd-danger-btn" bindtap="onSheetDelete" hover-class="card-hover">
+        <text class="visit-secondary-btn-text">{{texts.remove}}</text>
+      </view>
+      <view class="visit-secondary-btn" bindtap="closeSheet" hover-class="card-hover">
+        <text class="visit-secondary-btn-text">{{texts.close}}</text>
+      </view>
+      <view wx:if="{{!isLocked && !sheetReadOnly}}" class="sheet-primary-btn" bindtap="onSheetSubmit" hover-class="card-hover">
+        <text class="sheet-primary-btn-text">{{texts.confirm}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增审核换休面板暂停，旧页审核只做确认。
+  <view wx:if="{{auditSheetVisible}}" class="rd-sheet-mask" style="{{auditSheetBackdropStyle}}" bindtap="closeAuditSheet" catchtouchmove="noop"></view>
+  <view wx:if="{{auditSheetVisible}}" class="rd-sheet-panel rd-audit-sheet {{auditSheetEntered ? 'is-entered' : ''}}" style="{{auditSheetPanelStyle}}" catchtap="noop">
+    <view class="rd-sheet-top-shell" catchtouchmove="noop">
+      <view
+        class="rd-sheet-handle-zone"
+        catchtouchstart="onAuditSheetDragStart"
+        catchtouchmove="onAuditSheetDragMove"
+        catchtouchend="onAuditSheetDragEnd"
+        catchtouchcancel="onAuditSheetDragEnd"
+      >
+        <view class="rd-sheet-handle"></view>
+      </view>
+      <view class="visit-sheet-head rd-sheet-head rd-audit-head">
+        <view class="visit-sheet-head-copy">
+          <text class="visit-sheet-title">{{texts.auditDrawerTitle}}</text>
+        </view>
+        <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closeAuditSheet" catchtap="closeAuditSheet" hover-class="icon-hover">
+          <text class="visit-sheet-close-text">×</text>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y="true" class="rd-sheet-scroll rd-audit-scroll">
+      <view class="visit-sheet-form rd-audit-form">
+        <text class="rd-audit-tip">{{texts.auditInstruction}}</text>
+        <view class="visit-info-row rd-audit-row">
+          <view class="visit-info-field">
+            <text class="visit-info-label">时间</text>
+            <picker mode="date" value="{{auditForm.date}}" start="{{auditPickerStart}}" end="{{auditPickerEnd}}" bindchange="onAuditDateChange" disabled="{{isLocked}}">
+              <view class="visit-picker rd-picker rd-audit-picker">
+                <text class="visit-picker-value">{{auditForm.date ? auditForm.date : texts.selectDate}}</text>
+                <view class="rd-audit-calendar">
+                  <view class="rd-audit-calendar-dot"></view>
+                </view>
+              </view>
+            </picker>
+          </view>
+          <view class="visit-info-field">
+            <text class="visit-info-label">天数</text>
+            <input class="visit-sheet-input rd-field-input" type="digit" value="{{auditForm.days}}" bindinput="onAuditDaysInput" placeholder="1" placeholder-class="visit-placeholder" disabled="{{isLocked}}" />
+          </view>
+        </view>
+        <text wx:if="{{auditForm.message}}" class="rd-audit-warning">{{auditForm.message}}</text>
+        <view class="rd-audit-reason-row">
+          <input class="visit-sheet-input rd-field-input rd-audit-reason {{auditForm.reasonReadonly ? 'rd-readonly-input' : ''}}" value="{{auditForm.reason}}" bindinput="onAuditReasonInput" placeholder="请输入换休理由" placeholder-class="visit-placeholder" disabled="{{isLocked || auditForm.reasonReadonly}}" />
+          <view class="rd-audit-add-btn" bindtap="onAuditSwapAdd" hover-class="card-hover">
+            <text class="rd-audit-add-text">{{texts.confirm}}</text>
+          </view>
+        </view>
+
+        <view class="rd-audit-list">
+          <view wx:if="{{!auditSwapList.length}}" class="rd-audit-empty">
+            <text class="rd-audit-empty-text">{{texts.auditEmptySwap}}</text>
+          </view>
+          <view wx:for="{{auditSwapList}}" wx:key="date" class="rd-audit-swap-item">
+            <view class="rd-audit-swap-main">
+              <text class="rd-audit-swap-date">{{item.date}}</text>
+              <text class="rd-audit-swap-meta">{{item.daysText}} 天 · {{item.reason}}</text>
+            </view>
+            <view class="rd-audit-remove" data-index="{{index}}" bindtap="onAuditSwapRemove" hover-class="icon-hover">
+              <text class="rd-audit-remove-text">×</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="visit-edit-actions rd-sheet-actions rd-audit-actions">
+      <view class="visit-secondary-btn rd-danger-btn" bindtap="closeAuditSheet" hover-class="card-hover">
+        <text class="visit-secondary-btn-text">{{texts.close}}</text>
+      </view>
+      <view wx:if="{{!isLocked}}" class="sheet-primary-btn" bindtap="onAuditSave" hover-class="card-hover">
+        <text class="sheet-primary-btn-text">{{texts.auditSave}}</text>
+      </view>
+    </view>
+  </view>
+  -->
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+</block>

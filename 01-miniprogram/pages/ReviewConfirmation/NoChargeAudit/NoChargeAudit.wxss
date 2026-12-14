@@ -1,0 +1,125 @@
+@import '../VisitPlanAudit/VisitPlanAudit.wxss';
+
+
+.travel-page-no-charge .travel-section-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(16, 185, 129, 0.10) 100%);
+}
+
+.travel-page-no-charge .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(14, 165, 233, 0.12);
+}
+
+.no-charge-popup-mask {
+  padding: 0;
+  background: rgba(15, 23, 42, 0);
+}
+
+.no-charge-popup-panel {
+  width: 100%;
+  height: 86vh;
+  max-height: 86vh;
+  border-radius: 36rpx 36rpx 0 0;
+}
+
+.travel-page-no-charge .charges-detail-indicator {
+  background: linear-gradient(135deg, #0284C7 0%, #10B981 100%);
+  box-shadow: 0 12rpx 26rpx rgba(14, 165, 233, 0.20);
+}
+
+.travel-page-no-charge .visit-ref-pill {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.no-charge-popup-title {
+  max-width: 280rpx;
+}
+
+.no-charge-popup-scroll-inner {
+  padding-bottom: 56rpx;
+}
+
+.no-charge-confirm-cell {
+  background: linear-gradient(145deg, rgba(240, 253, 250, 0.94) 0%, rgba(239, 246, 255, 0.90) 100%);
+  border-color: rgba(14, 165, 233, 0.18);
+}
+
+.no-charge-confirm-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.no-charge-edit-group {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.no-charge-form-item {
+  margin-top: 0;
+}
+
+.travel-page-no-charge .no-charge-form-item .manager-form-label {
+  color: #0F766E;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.no-charge-form-textarea {
+  height: 156rpx;
+  min-height: 156rpx;
+  margin-top: 10rpx;
+  padding: 18rpx 18rpx 16rpx;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  line-height: 1.58;
+  word-break: break-word;
+  color: #334155;
+  background: linear-gradient(145deg, rgba(240, 253, 250, 0.94) 0%, rgba(239, 246, 255, 0.90) 100%);
+  border: 1rpx solid rgba(14, 165, 233, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.72);
+}
+
+.no-charge-submit-row {
+  margin-top: 22rpx;
+  min-height: 88rpx;
+  transform: none;
+  transition: none;
+}
+
+.travel-page-no-charge .visit-audit-submit {
+  background: linear-gradient(135deg, #0284C7 0%, #10B981 100%);
+  box-shadow: 0 14rpx 28rpx rgba(16, 185, 129, 0.20);
+}
+
+.travel-page-no-charge .visit-audit-submit.is-disabled {
+  opacity: 0.62;
+}
+
+.no-charge-history-card {
+  min-height: 360rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.no-charge-history-empty.charges-empty-state.is-visible {
+  flex: 1;
+  min-height: 220rpx;
+  max-height: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.travel-page-no-charge .contract-info-label {
+  color: #0F766E;
+}
+
+.travel-page-no-charge .manager-empty-hint {
+  display: block;
+  margin-top: 4rpx;
+  text-align: center;
+}

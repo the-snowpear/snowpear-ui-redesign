@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="140" viewBox="0 0 184 140" aria-hidden="true">
+  <ellipse cx="92" cy="130" rx="62" ry="6" fill="#17211E" opacity=".06"/>
+  <g transform="rotate(-5 92 72)">
+    <rect x="20" y="28" width="144" height="94" rx="14" fill="#FFFFFF"/>
+    <rect x="20.5" y="28.5" width="143" height="93" rx="13.5" fill="none" stroke="#17211E" stroke-opacity=".07"/>
+    <g fill="none" stroke="#C0633A" stroke-opacity=".5" stroke-width="1.2">
+      <rect x="32" y="40" width="10" height="12" rx="2.5"/><rect x="45" y="40" width="10" height="12" rx="2.5"/><rect x="58" y="40" width="10" height="12" rx="2.5"/>
+      <rect x="71" y="40" width="10" height="12" rx="2.5"/><rect x="84" y="40" width="10" height="12" rx="2.5"/><rect x="97" y="40" width="10" height="12" rx="2.5"/>
+    </g>
+    <rect x="126" y="38" width="26" height="30" rx="3" fill="#F6E6DA" stroke="#C0633A" stroke-opacity=".4" stroke-dasharray="2.6 2.6"/>
+    <g stroke="#17211E" stroke-opacity=".1" stroke-width="3.2" stroke-linecap="round">
+      <path d="M42 88h58"/><path d="M42 100h92"/><path d="M42 112h50"/>
+    </g>
+    <g fill="none" stroke="#C0633A" stroke-opacity=".55" stroke-linecap="round">
+      <circle cx="124" cy="66" r="15" stroke-width="1.6"/>
+      <circle cx="124" cy="66" r="10.5" stroke-width="1"/>
+      <path d="M64 62c4-3 8-3 12 0s8 3 12 0 8-3 12 0M64 70c4-3 8-3 12 0s8 3 12 0 8-3 12 0" stroke-width="1.3"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,116 @@
+:host { display: block; width: 100%; height: 100%; pointer-events: none; }
+.sky-shell { position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: none; background: transparent; }
+.sky-scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+.sky-scene.is-ready { opacity: 1; }
+/* 分组在两幅场景之间交错叠放，底图变暗时，旧云仍能平滑退出。 */
+.sky-motion-group { position: absolute; inset: 0; pointer-events: none; }
+.sky-base-group { z-index: 0; }
+.sky-celestial-group { z-index: 1; }
+.sky-cloud-group { z-index: 2; }
+.sky-mist-group { z-index: 3; }
+.sky-discharge-group { z-index: 4; }
+.sky-scrim-group { z-index: 5; }
+.sky-water-group { z-index: 6; }
+.sky-snow-group { z-index: 7; }
+/* 一次 3 秒天气过渡：天光 → 云层 → 降水；外层位移不干扰云朵的循环漂移。 */
+/* 首屏没有旧天气可切换：整幅天空同步渐显，云保持正常风速，不从屏外加速冲入。 */
+.is-initial-entering .sky-motion-group { animation: sky-reveal 3000ms ease both; }
+.is-initial-entering .sky-discharge-group { visibility: hidden; }
+.is-initial-entering .sky-discharge { animation-play-state: paused; }
+.is-entering .sky-base-group, .is-entering .sky-scrim-group { animation: sky-reveal 1000ms ease both; }
+.is-entering.towards-fair .sky-base-group { animation-duration: 1800ms; animation-delay: 400ms; }
+.is-entering .sky-celestial-group { animation: sky-reveal 1200ms ease 1800ms both; }
+.is-entering .sky-cloud-group { animation: sky-cloud-arrive 1600ms cubic-bezier(0.22,0.61,0.36,1) 600ms both; }
+.is-entering .sky-mist-group { animation: sky-reveal 2200ms ease 600ms both; }
+.is-entering .sky-water-group, .is-entering .sky-snow-group { animation: sky-reveal 1200ms ease 1800ms both; }
+.is-entering .sky-discharge-group, .is-leaving .sky-discharge-group { visibility: hidden; }
+.is-entering .sky-discharge, .is-leaving .sky-discharge { animation-play-state: paused; }
+.is-leaving .sky-celestial-group { animation: sky-conceal 900ms ease both; }
+.is-leaving .sky-cloud-group { animation: sky-cloud-depart 1800ms ease 400ms both; }
+.is-leaving .sky-mist-group { animation: sky-conceal 1800ms ease 400ms both; }
+.is-leaving .sky-water-group, .is-leaving .sky-snow-group { animation: sky-conceal 700ms ease both; }
+.is-leaving .sky-scrim-group { animation: sky-conceal 1000ms ease both; }
+.sky-shell.is-paused .sky-motion-group { animation-play-state: paused; }
+.sky-scene:not(.is-ready) .sky-motion-group { animation-play-state: paused; }
+@keyframes sky-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sky-conceal { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sky-cloud-arrive { from { opacity: 0; transform: translate3d(-28%,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes sky-cloud-depart { from { opacity: 1; transform: translate3d(0,0,0); } to { opacity: 0; transform: translate3d(24%,0,0); } }
+.sky-image, .sky-precipitation, .sky-scrim, .sky-time-light, .sky-atmosphere, .sky-discharge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky-image { object-fit: cover; transition: opacity 1800ms linear, filter 1800ms linear; }
+.sky-stars { position: absolute; inset: 0; transition: opacity 1800ms linear; }
+.sky-star { position: absolute; border-radius: 50%; background: #e5edff; box-shadow: 0 0 3px rgba(212,230,255,0.5); }
+/* The sun moves under a pixel per minute; transitioning left/top would keep layout running every frame. */
+.sky-sun { position: absolute; width: 120px; height: 120px; transform: translate(-50%,-50%); transition: opacity 1800ms linear; }
+.sky-sun image, .sky-sun img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 1800ms linear; }
+.sky-cloud { position: absolute; left: 0; width: 100%; height: 100%; pointer-events: none; animation: sky-cloud-flight 120s linear infinite; transition: filter 1800ms linear, opacity 1800ms linear; }
+.sky-cloud image, .sky-cloud img { display: block; width: var(--cloud-width); height: auto; }
+.sky-morning-light { background: #ceddec; }
+.sky-evening-light { background: #c79a76; }
+.sky-time-light { transition: opacity 1800ms linear; }
+.sky-mist { position: absolute; pointer-events: none; animation: sky-mist-drift 40s ease-in-out infinite alternate; }
+.sky-mist image, .sky-mist img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sky-discharge { opacity: 0; animation: sky-lightning-strike 17s linear var(--strike-delay) infinite; }
+.sky-bolt { position: absolute; object-fit: contain; }
+.sky-strike-glow { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(196,215,241,0), rgba(196,215,241,0.14) 65%, rgba(196,215,241,0.04)); }
+.sky-particle-cycle { position: absolute; width: 0; height: 0; pointer-events: none; }
+.sky-particle { position: absolute; bottom: 0; left: calc(var(--particle-width) * -0.5); width: var(--particle-width); height: var(--particle-height); transform-origin: 50% 100%; animation: sky-rain-fall var(--cycle-duration) linear var(--cycle-delay) infinite; pointer-events: none; }
+.is-rain { border-radius: 1px; background: linear-gradient(transparent, rgba(213,229,243,0.9)); }
+.is-snow { border-radius: 50%; background: #edf4fa; animation-name: sky-snow-fall; }
+.is-ice { border-radius: 1px; background: rgba(214,231,240,0.8); }
+.sky-impact-dot { position: absolute; left: -1px; bottom: 0; width: var(--splash-size); height: var(--splash-size); border-radius: 50%; background: #d7e9f5; opacity: 0; animation: sky-splash var(--cycle-duration) linear var(--cycle-delay) infinite; }
+.impact-left { --splash-direction: -1; }
+.impact-right { --splash-direction: 1; }
+.sky-impact-ring { position: absolute; left: -3px; bottom: 0; width: 6px; height: 2px; border: 1px solid rgba(214,235,248,0.8); border-radius: 50%; opacity: 0; animation: sky-ripple var(--cycle-duration) linear var(--cycle-delay) infinite; }
+.sky-snow-edge { position: absolute; overflow: hidden; transform: translateY(-100%); pointer-events: none; }
+.sky-snow-edge image, .sky-snow-edge img { display: block; width: 100%; min-width: 320px; height: 100%; }
+.edge-card { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+/* Protect white labels locally while leaving the middle of the sky visible. */
+.sky-scrim { background: linear-gradient(180deg, rgba(3,7,12,0.36), transparent 33%, rgba(3,7,12,0.2) 65%, rgba(3,7,12,0.5)), linear-gradient(90deg, rgba(3,7,12,0.48), rgba(3,7,12,0.1) 64%, rgba(3,7,12,0.25)); transition: opacity 1800ms linear; }
+/* Clear daylight keeps blue sky saturation instead of a heavy black/gray wash. */
+.sky-clear-scrim { background: linear-gradient(180deg, rgba(10,66,124,0.16), rgba(10,66,124,0) 32%, rgba(10,66,124,0.02) 65%, rgba(10,66,124,0.035)), linear-gradient(90deg, rgba(7,47,98,0.2), rgba(7,47,98,0.015) 62%, rgba(7,47,98,0.035)); }
+.sky-cloudy-scrim { background: linear-gradient(180deg, rgba(20,48,83,0.18), rgba(20,48,83,0.025) 34%, rgba(20,48,83,0.045) 70%, rgba(20,48,83,0.065)), linear-gradient(90deg, rgba(17,41,70,0.23), rgba(17,41,70,0.02) 65%, rgba(17,41,70,0.1)); }
+.sky-fog-scrim { background: linear-gradient(180deg, rgba(22,43,56,0.3), rgba(22,43,56,0.02) 36%, rgba(22,43,56,0.13)), linear-gradient(90deg, rgba(22,43,56,0.43), rgba(22,43,56,0.11) 64%, rgba(22,43,56,0.26)); }
+.sky-haze-scrim { background: linear-gradient(180deg, rgba(48,44,36,0.3), rgba(48,44,36,0.02) 38%, rgba(48,44,36,0.15)), linear-gradient(90deg, rgba(48,44,36,0.42), rgba(48,44,36,0.08) 64%, rgba(48,44,36,0.24)); }
+.sky-scene:not(.is-ready) .sky-sun, .sky-scene:not(.is-ready) .sky-cloud,
+.sky-scene:not(.is-ready) .sky-mist, .sky-scene:not(.is-ready) .sky-discharge,
+.sky-scene:not(.is-ready) .sky-precipitation, .sky-scene:not(.is-ready) .sky-snow-edge { visibility: hidden; }
+.sky-scene:not(.is-ready) .sky-cloud, .sky-scene:not(.is-ready) .sky-particle,
+.sky-scene:not(.is-ready) .sky-mist, .sky-scene:not(.is-ready) .sky-discharge,
+.sky-scene:not(.is-ready) .sky-impact-dot, .sky-scene:not(.is-ready) .sky-impact-ring { animation-play-state: paused; }
+.sky-shell.is-paused .sky-cloud, .sky-shell.is-paused .sky-particle, .sky-shell.is-paused .sky-mist, .sky-shell.is-paused .sky-discharge,
+.sky-shell.is-paused .sky-impact-dot, .sky-shell.is-paused .sky-impact-ring { animation-play-state: paused; }
+.sky-shell.is-paused .sky-discharge { visibility: hidden; }
+@keyframes sky-cloud-flight { from { transform: translate3d(calc(0% - var(--cloud-width)),0,0); } to { transform: translate3d(100%,0,0); } }
+/* Fall and rebound share a clock: impact is at 70% of each cycle. */
+@keyframes sky-rain-fall {
+  0% { transform: translate3d(var(--fall-start-x),var(--fall-start-y),0) rotate(var(--rain-angle)); opacity: var(--particle-opacity); }
+  70% { transform: translate3d(0,0,0) rotate(var(--rain-angle)); opacity: var(--particle-opacity); }
+  70.1%, 100% { transform: translate3d(0,0,0) rotate(var(--rain-angle)); opacity: 0; }
+}
+@keyframes sky-snow-fall {
+  0% { transform: translate3d(var(--fall-start-x),var(--fall-start-y),0); opacity: var(--particle-opacity); }
+  35% { transform: translate3d(12px,calc(var(--fall-start-y) * 0.5),0); opacity: var(--particle-opacity); }
+  70% { transform: translate3d(0,0,0) scale(0.8); opacity: var(--particle-opacity); }
+  83%,100% { transform: translate3d(0,0,0) scale(0.3); opacity: 0; }
+}
+@keyframes sky-splash {
+  0%,69.99% { transform: translate3d(0,0,0); opacity: 0; }
+  70% { transform: translate3d(0,0,0); opacity: var(--particle-opacity); }
+  77.5% { transform: translate3d(calc(var(--splash-spread) * var(--splash-direction) * 0.25),calc(var(--splash-height) * -0.75),0); opacity: var(--particle-opacity); }
+  85% { transform: translate3d(calc(var(--splash-spread) * var(--splash-direction) * 0.5),calc(var(--splash-height) * -1),0); opacity: var(--particle-opacity); }
+  92.5% { transform: translate3d(calc(var(--splash-spread) * var(--splash-direction) * 0.75),calc(var(--splash-height) * -0.75),0); opacity: 0.3; }
+  100% { transform: translate3d(calc(var(--splash-spread) * var(--splash-direction)),0,0); opacity: 0; }
+}
+@keyframes sky-ripple { 0%,69.99% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(0.4); opacity: 0.65; } 88%,100% { transform: scale(2.6,0.6); opacity: 0; } }
+@keyframes sky-mist-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(var(--mist-travel),4%,0) scale(1.06); } }
+/* Two staggered single discharges illuminate their own cloud glow, with long quiet gaps. */
+@keyframes sky-lightning-strike { 0%,88.9%,91.8%,100% { opacity: 0; } 89.15% { opacity: 0.9; } 90.3% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-initial-entering .sky-motion-group { animation: sky-reveal 160ms ease both; }
+  .is-entering .sky-motion-group { animation: sky-reveal 160ms ease both; }
+  .is-leaving .sky-motion-group { animation: sky-conceal 160ms ease both; }
+  .sky-cloud, .sky-particle, .sky-mist, .sky-discharge, .sky-impact-dot, .sky-impact-ring { animation-play-state: paused; }
+  .sky-discharge { display: none; }
+  .sky-scene, .sky-image, .sky-sun, .sky-cloud { transition: none; }
+}

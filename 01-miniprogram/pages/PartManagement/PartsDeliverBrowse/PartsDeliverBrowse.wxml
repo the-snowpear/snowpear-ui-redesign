@@ -1,0 +1,127 @@
+<page-meta root-background-color="#f3f5f2" background-color="#f3f5f2" page-style="{{(filterVisible || warehouseVisible) ? 'overflow:hidden;' : ''}}" />
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+  <view class="delivery-page">
+    <view class="top-nav-shell" style="{{topNavShellStyle}}">
+      <view class="top-nav-row" style="{{topNavRowStyle}}">
+        <view class="top-nav-side" style="{{topNavSideStyle}}"><button class="nav-back" bindtap="goBack" aria-label="返回"><view class="back-arrow"></view></button></view>
+        <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}"><text class="top-nav-title">出库部品</text></view>
+        <view class="top-nav-side" style="{{topNavSideStyle}}"></view>
+      </view>
+    </view>
+    <view style="{{topNavPlaceholderStyle}}"></view>
+
+    <view class="page-content {{isEntered ? 'is-entered' : ''}}">
+      <view class="travel-section-card">
+        <view class="travel-section-head">
+          <view class="travel-section-copy">
+            <text class="travel-section-title">{{filterVisible ? '筛选条件' : '出库部品查询'}}</text>
+            <text wx:if="{{hasLoaded && !hasListError && !isLoading}}" class="travel-section-count">共 {{totalCount}} 张出库单 · {{totalPartCount}} 条部品</text>
+            <text wx:else class="travel-section-count">{{isLoading ? '正在查询出库记录' : hasListError ? '查询未完成' : '请设置条件查询'}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="review-section-action {{filterVisible ? 'is-active' : ''}}" bindtap="openFilter" hover-class="icon-hover" hover-stay-time="80" aria-role="button" aria-label="筛选查询">
+              <view class="review-section-icon"><view class="review-section-icon-lens"></view><view class="review-section-icon-handle"></view></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view wx:if="{{appliedChips.length}}" class="applied-filters" scroll-x="{{true}}" show-scrollbar="{{false}}"><view class="applied-track"><text wx:for="{{appliedChips}}" wx:key="*this" class="applied-chip">{{item}}</text></view></scroll-view>
+
+      <view class="result-heading"><view class="result-heading-left"><view class="heading-line"></view><text>{{hasLoaded ? '查询结果' : '出库记录'}}</text></view><text class="result-caption">按出库单号倒序</text></view>
+
+      <view wx:if="{{isLoading && !hasListError}}" class="skeleton-list" aria-label="正在加载">
+        <view wx:for="{{skeletonRows}}" wx:key="*this" class="skeleton-card"><view class="skeleton-bar skeleton-wide"></view><view class="skeleton-bar skeleton-mid"></view><view class="skeleton-divider"></view><view class="skeleton-bar skeleton-wide"></view><view class="skeleton-bar"></view><view class="skeleton-bar skeleton-mid"></view></view>
+      </view>
+      <view wx:elif="{{hasListError}}" class="empty-card">
+        <view class="empty-symbol"><view class="empty-paper"></view><text class="empty-exclamation">!</text></view>
+        <text class="empty-title">出库记录加载失败</text><text class="empty-description">{{listErrorMessage || '请检查网络连接后重试'}}</text>
+        <button class="empty-button" bindtap="retryList" disabled="{{isLoading}}" loading="{{isLoading}}">{{isLoading ? '正在重试' : '重试刷新'}}</button>
+      </view>
+      <view wx:elif="{{!listData.length}}" class="empty-card">
+        <view class="empty-symbol"><view class="empty-paper"></view><view class="empty-search"></view></view>
+        <text class="empty-title">{{hasLoaded ? '没有匹配的出库记录' : '从一条线索开始查找'}}</text>
+        <text class="empty-description">{{hasLoaded ? '试试调整部品名称、日期或流转状态' : '输入部品号、出库单号，或选择区域与申请人'}}</text>
+        <button class="empty-button" bindtap="openFilter">{{hasLoaded ? '调整筛选条件' : '查找出库部品'}}</button>
+      </view>
+      <view wx:else class="order-list">
+        <view wx:for="{{listData}}" wx:key="key" wx:for-item="order" class="order-card">
+          <view class="order-heading">
+            <view class="order-title"><text class="order-label">出库单</text><text class="order-number" selectable="{{true}}">{{order.deliveryNoText}}</text></view>
+            <button class="copy-button" data-value="{{order.deliveryNo}}" bindtap="copyDeliveryNo" aria-label="复制出库单号">复制</button>
+          </view>
+          <view class="order-customer">
+            <text class="customer-name" selectable="{{true}}">{{order.customerNameText}}</text>
+            <text class="device-model">{{order.modelText}}</text>
+            <view class="order-meta"><text class="area-tag">{{order.areaText}}</text><text class="applicant">申请人 · {{order.applicantText}}</text></view>
+            <view class="reference-row"><text class="reference-label">RefNo</text><text class="reference-number" selectable="{{true}}">{{order.refNoText}}</text><text class="part-count">{{order.parts.length}} 条部品</text></view>
+          </view>
+          <view class="part-list">
+            <view wx:for="{{order.parts}}" wx:key="key" wx:for-item="part" class="part-row">
+              <view class="part-heading"><text class="part-name" selectable="{{true}}">{{part.nameText}}</text><text class="status-tag status-{{part.tone}}">{{part.statusText}}</text></view>
+              <view class="part-number-row"><text class="part-number" selectable="{{true}}">{{part.numberText}}</text><view class="quantity"><text class="quantity-label">Qty</text><text class="quantity-value">{{part.quantityText}}</text></view></view>
+              <view class="identifier-grid">
+                <view class="identifier"><text class="field-label">序列号</text><text class="field-value mono" selectable="{{true}}">{{part.serialText}}</text></view>
+                <view class="identifier"><text class="field-label">防伪号</text><text class="field-value mono" selectable="{{true}}">{{part.captchaText}}</text></view>
+              </view>
+              <view class="operator-row"><text class="field-label">经办人</text><text class="field-value">{{part.operatorText}}</text></view>
+              <view class="flow-dates">
+                <view wx:for="{{part.dates}}" wx:key="key" wx:for-item="date" class="flow-date {{date.done ? 'is-done' : ''}}"><view class="flow-dot"></view><text class="flow-label">{{date.label}}</text><text class="flow-value">{{date.value}}</text></view>
+              </view>
+              <view wx:if="{{part.memos}}" class="part-note"><text class="note-label">备注</text><text class="note-value" selectable="{{true}}">{{part.memos}}</text></view>
+            </view>
+          </view>
+          <view class="order-footer"><text class="order-index">{{order.sequence}}</text><text>出库部品记录</text><view class="footer-rule"></view><button class="warehouse-entry" data-delivery-no="{{order.deliveryNo}}" bindtap="openWarehouse" aria-label="办理此出库单">库房办理<text>→</text></button></view>
+        </view>
+        <list-load-state state="{{listLoadState}}" loading-text="正在加载更多出库单" error-text="加载失败，点击重试" finished-text="已显示全部出库单" bindretry="retryList" />
+      </view>
+    </view>
+  </view>
+
+  <button wx:if="{{showScrollTop && !filterVisible && !warehouseVisible}}" class="scroll-top-button" bindtap="scrollToTop" aria-label="回到顶部">↑</button>
+  <!-- 常驻筛选抽屉：遮罩拦截触摸，内容独立滚动，操作栏固定在 scroll-view 外。 -->
+  <view class="filter-mask {{filterVisible ? 'is-visible' : ''}}" catchtouchmove="noop">
+    <view class="drawer-backdrop" style="{{filterBackdropStyle}}" bindtap="closeFilter" catchtouchmove="noop"></view>
+    <view class="filter-panel" style="{{filterPanelStyle}}" catchtap="noop">
+      <view class="filter-top-shell" catchtouchmove="handleDrawerTouchMove" catchtouchend="finishDrawerTouch" catchtouchcancel="cancelDrawerTouch">
+        <view class="filter-drag-bar" catchtouchstart="handleDrawerTouchStart"><view class="drag-handle"></view></view>
+        <view class="filter-header"><view><text class="filter-eyebrow">查找出库记录</text><text class="filter-title">筛选条件</text></view><button class="close-button" catchtouchstart="noop" catchtouchend="closeFilter" catchtap="closeFilter" aria-label="关闭筛选">×</button></view>
+      </view>
+      <scroll-view class="filter-scroll" scroll-y="{{true}}" enhanced="{{true}}" bounces="{{false}}" show-scrollbar="{{false}}">
+        <view class="filter-content">
+          <view wx:if="{{optionsLoading}}" class="option-notice">正在加载区域、申请人与设备型号…</view>
+          <view wx:if="{{optionsError}}" class="option-error"><text>{{optionsError}}</text><button bindtap="loadOptions">重试</button></view>
+          <view class="filter-section">
+            <view class="section-title"><text class="section-number">01</text><text>部品与单据</text></view>
+            <view class="combined-input"><picker class="input-selector" range="{{partsSelectorLabels}}" value="{{form.partsSelector === 'PartsName' ? 1 : 0}}" data-field="partsSelector" bindchange="onSelectorChange"><view>{{form.partsSelector === 'PartsName' ? 'PartsName 包含' : 'PartsNo 包含'}}<text class="picker-caret">⌄</text></view></picker><input value="{{form.name}}" data-field="name" bindinput="onTextInput" placeholder="输入部品信息" placeholder-class="input-placeholder" maxlength="100" /></view>
+            <view class="combined-input"><picker class="input-selector" range="{{snSelectorLabels}}" value="{{form.snSelector === 'SeriesNo' ? 1 : 0}}" data-field="snSelector" bindchange="onSelectorChange"><view>{{form.snSelector === 'SeriesNo' ? '序列号包含' : '防伪号包含'}}<text class="picker-caret">⌄</text></view></picker><input value="{{form.serialNumber}}" data-field="serialNumber" bindinput="onTextInput" placeholder="输入识别号码" placeholder-class="input-placeholder" maxlength="100" /></view>
+            <view class="form-grid"><view class="form-field"><text class="form-label">RefNo</text><input class="form-input" value="{{form.refNo}}" data-field="refNo" bindinput="onTextInput" placeholder="关联工单号" placeholder-class="input-placeholder" maxlength="100" /></view><view class="form-field"><text class="form-label">出库单号</text><input class="form-input" value="{{form.deliveryNo}}" data-field="deliveryNo" bindinput="onTextInput" placeholder="输入出库单号" placeholder-class="input-placeholder" maxlength="100" /></view></view>
+          </view>
+          <view class="filter-section">
+            <view class="section-title"><text class="section-number">02</text><text>用户与设备</text></view>
+            <view class="form-grid"><view class="form-field"><text class="form-label">区域</text><picker range="{{areaLabels}}" value="{{areaIndex}}" data-field="area" bindchange="onSelectorChange"><view class="picker-field"><text>{{areaLabels[areaIndex]}}</text><text class="picker-caret">⌄</text></view></picker></view><view class="form-field"><text class="form-label">申请人</text><picker range="{{workers}}" range-key="label" value="{{workerIndex}}" data-field="worker" bindchange="onSelectorChange"><view class="picker-field"><text>{{workers[workerIndex].value === 'All' ? '不限申请人' : workers[workerIndex].value}}</text><text class="picker-caret">⌄</text></view></picker></view></view>
+            <view class="form-field"><text class="form-label">用户名称</text><input class="form-input" value="{{form.customerName}}" data-field="customerName" bindinput="onTextInput" placeholder="输入医院或用户名称" placeholder-class="input-placeholder" maxlength="100" /></view>
+            <view class="form-field"><view class="label-row"><text class="form-label">设备型号 <text class="optional-hint">可多选</text></text><button class="text-button" bindtap="clearModels" wx:if="{{form.models.length}}">清除</button></view><button class="model-toggle" bindtap="toggleModels"><text>{{form.models.length ? '已选择 ' + form.models.length + ' 个型号' : '不限型号'}}</text><text class="picker-caret">{{modelsExpanded ? '⌃' : '⌄'}}</text></button><text wx:if="{{form.models.length}}" class="selected-models">{{form.models}}</text>
+              <view wx:if="{{modelsExpanded}}" class="model-options"><input class="model-search" value="{{modelKeyword}}" bindinput="onModelKeyword" placeholder="输入关键字查找型号" placeholder-class="input-placeholder" maxlength="100" /><view class="model-options-heading"><text>{{modelChoices.length}} 个型号</text><text>再次点击可取消</text></view><button wx:for="{{modelChoices}}" wx:key="value" class="model-option {{item.selected ? 'is-selected' : ''}}" data-value="{{item.value}}" bindtap="toggleModel"><text>{{item.value}}</text><text class="selection-box">{{item.selected ? '✓' : ''}}</text></button><text wx:if="{{!modelChoices.length}}" class="model-empty">{{optionsLoading ? '型号加载中' : '没有匹配的型号'}}</text></view>
+            </view>
+          </view>
+          <view class="filter-section">
+            <view class="section-title"><text class="section-number">03</text><text>状态与流转</text></view>
+            <view class="label-row"><text class="form-label">销账状态 <text class="optional-hint">可多选</text></text><button class="text-button" bindtap="clearStatuses">不限</button></view>
+            <view class="status-options"><button wx:for="{{statusChoices}}" wx:key="value" class="status-option {{item.selected ? 'is-selected' : ''}}" data-value="{{item.value}}" bindtap="toggleStatus">{{item.value}}</button></view>
+            <view class="flow-filters"><view wx:for="{{flows}}" wx:key="key" wx:for-item="flow" class="flow-filter"><text class="flow-filter-label">{{flow.label}}</text><view class="segmented-control"><button wx:for="{{flowOptions}}" wx:key="value" class="segment {{flow.value === item.value ? 'is-selected' : ''}}" data-field="{{flow.key}}" data-value="{{item.value}}" bindtap="selectFlow">{{item.label}}</button></view></view></view>
+          </view>
+          <view class="filter-section last-section">
+            <view class="section-title"><text class="section-number">04</text><text>时间范围</text></view>
+            <text class="form-label">出库时间</text><view class="date-range"><view class="date-field"><picker mode="date" value="{{form.outDateFrom}}" data-field="outDateFrom" bindchange="onDateChange"><view class="date-value {{form.outDateFrom ? 'has-value' : ''}}">{{form.outDateFrom || '开始日期'}}</view></picker><button wx:if="{{form.outDateFrom}}" class="date-clear" data-field="outDateFrom" bindtap="clearDate" aria-label="清除出库开始日期">×</button></view><text class="date-separator">至</text><view class="date-field"><picker mode="date" value="{{form.outDateTo}}" data-field="outDateTo" bindchange="onDateChange"><view class="date-value {{form.outDateTo ? 'has-value' : ''}}">{{form.outDateTo || '结束日期'}}</view></picker><button wx:if="{{form.outDateTo}}" class="date-clear" data-field="outDateTo" bindtap="clearDate" aria-label="清除出库结束日期">×</button></view></view>
+            <text class="form-label">销账时间</text><view class="date-range"><view class="date-field"><picker mode="date" value="{{form.writeoffDateFrom}}" data-field="writeoffDateFrom" bindchange="onDateChange"><view class="date-value {{form.writeoffDateFrom ? 'has-value' : ''}}">{{form.writeoffDateFrom || '开始日期'}}</view></picker><button wx:if="{{form.writeoffDateFrom}}" class="date-clear" data-field="writeoffDateFrom" bindtap="clearDate" aria-label="清除销账开始日期">×</button></view><text class="date-separator">至</text><view class="date-field"><picker mode="date" value="{{form.writeoffDateTo}}" data-field="writeoffDateTo" bindchange="onDateChange"><view class="date-value {{form.writeoffDateTo ? 'has-value' : ''}}">{{form.writeoffDateTo || '结束日期'}}</view></picker><button wx:if="{{form.writeoffDateTo}}" class="date-clear" data-field="writeoffDateTo" bindtap="clearDate" aria-label="清除销账结束日期">×</button></view></view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-actions"><button class="reset-button" bindtap="resetFilter">重置</button><button class="submit-button" bindtap="submitFilter" hover-class="button-pressed">查询出库部品<text class="submit-arrow">→</text></button></view>
+    </view>
+  </view>
+  <include src="warehouse-actions.wxml" />
+  <page-container show="{{backInterceptShow}}" overlay="{{false}}" duration="{{0}}" position="center" z-index="1" custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;" bind:beforeleave="onOverlayBackBeforeLeave" bind:afterleave="onOverlayBackAfterLeave" />
+</block>

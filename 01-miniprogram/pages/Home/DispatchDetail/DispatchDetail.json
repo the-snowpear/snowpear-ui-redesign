@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#F0F6FF",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker"
+  }
+}

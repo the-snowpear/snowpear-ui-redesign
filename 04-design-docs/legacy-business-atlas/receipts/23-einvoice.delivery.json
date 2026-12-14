@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\23-einvoice.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\23-einvoice.html",
+  "specification": {
+    "sha256": "a231d3b0a4996d413ae62138b2ae16955de59a2a96b2ad6d64db6cd3b59333ed",
+    "bytes": 3202
+  },
+  "artifact": {
+    "sha256": "e671280177b44b3cb45c665ab4c2bb77db9e053d1d3ef0e0aa1db8b7ab219663",
+    "bytes": 707663
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

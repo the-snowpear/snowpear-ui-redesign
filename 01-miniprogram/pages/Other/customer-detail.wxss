@@ -1,0 +1,25 @@
+@import "./directory-styles.wxss";
+.customer-tabs { margin:24rpx 0; white-space:nowrap; }
+.customer-tabs-inner { display:flex; gap:14rpx; }
+.customer-tab { padding:20rpx 26rpx; border-radius:18rpx; background:#eaf0e3; color:#6c7b61; font-size:26rpx; }
+.customer-tab.selected { background:#234e3f; color:#fffdf1; }
+.customer-status { display:flex; justify-content:space-between; margin-top:18rpx; font-size:21rpx; color:#6b7c69; }
+.customer-action-row { display:flex; gap:16rpx; margin:22rpx 0; flex-wrap:wrap; }
+.customer-action-row button { flex:1; padding:0 22rpx; line-height:76rpx; font-size:25rpx; }
+.customer-textarea { min-height:160rpx; width:100%; box-sizing:border-box; border:1rpx solid #e2e7d8; border-radius:16rpx; padding:23rpx 22rpx; background:#f5f7ee; font-size:26rpx; line-height:1.7; }
+.customer-readonly { display:block; padding:20rpx 22rpx; border-radius:16rpx; background:#F3F8FF; color:#334155; white-space:pre-wrap; word-break:break-all; font-size:25rpx; }
+.customer-list-fields { margin-top:20rpx; }
+.customer-list-fields > view { display:flex; gap:22rpx; border-bottom:1rpx solid #eff2e9; padding:14rpx 0; font-size:24rpx; white-space:pre-wrap; word-break:break-all; }
+.customer-list-fields .field-label { width:150rpx; flex-shrink:0; }
+.customer-choice { padding:25rpx 20rpx; border-bottom:1rpx solid #e3e8db; font-size:26rpx; display:flex; justify-content:space-between; gap:20rpx; word-break:break-all; }
+.customer-choice.selected { background:#e8efdf; color:#234e3f; }
+.customer-filter-row { display:flex; gap:10rpx; flex-wrap:wrap; margin:20rpx 0; font-size:25rpx; }
+.customer-filter-row label { padding:9rpx 0; }
+.customer-product-filters { display:flex; gap:12rpx; margin-bottom:22rpx; }
+.customer-product-filters picker { flex:1; min-width:0; }
+.customer-product-filters .picker-value { padding:20rpx 10rpx; font-size:23rpx; }
+.customer-date-row { display:flex; gap:12rpx; margin:24rpx 0; flex-wrap:wrap; }
+.customer-date-row > view { flex:1; min-width:170rpx; }
+.customer-file { display:flex; align-items:center; padding:20rpx 0; font-size:25rpx; }
+.customer-file > view { min-width:0; word-break:break-all; }
+.required-mark,.danger { color:#a6513e; }

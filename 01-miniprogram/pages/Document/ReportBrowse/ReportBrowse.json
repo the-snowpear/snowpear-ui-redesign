@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "list-load-state": "/components/list-load-state/list-load-state",
+    "auth-state": "/components/auth-state/auth-state"
+  },
+  "enablePullDownRefresh": true,
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "维修报告",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F0F6FF",
+  "backgroundColorTop": "#F0F6FF",
+  "backgroundColorBottom": "#F0F6FF"
+}

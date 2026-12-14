@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>待移植系统端到端8大核心业务闭环全景架构流转图</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-surface: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-main: #1e293b;
+      --border-highlight: #38bdf8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+    }
+
+    body.theme-light {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-card-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-dim: #64748b;
+      --border-main: #cbd5e1;
+      --border-highlight: #0284c7;
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Top Bar Header */
+    header.app-header {
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 50;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .header-title-group h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title-group .badge-meta {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 220px;
+      height: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+      padding: 0 12px 0 30px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      width: 280px;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      font-size: 12px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .btn-action {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Chain Filter Chips Ribbon */
+    .filter-ribbon {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-main);
+      padding: 6px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: thin;
+      z-index: 40;
+    }
+
+    .filter-ribbon::-webkit-scrollbar { height: 4px; }
+    .filter-ribbon::-webkit-scrollbar-thumb { background: var(--border-main); border-radius: 2px; }
+
+    .chip-btn {
+      padding: 4px 11px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #000000;
+      font-weight: 600;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .chip-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .chip-btn .count-badge {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .chip-btn.active .count-badge {
+      background: rgba(0,0,0,0.35);
+      color: #000;
+    }
+
+    /* Main Workspace Canvas */
+    .workspace-container {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    body.theme-light .workspace-container {
+      background: #f8fafc;
+    }
+
+    .viewport-canvas {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      display: flex;
+      touch-action: none;
+    }
+
+    .viewport-canvas:active {
+      cursor: grabbing;
+    }
+
+    #diagram-svg {
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* Canvas Controls Floating Bar */
+    .canvas-hud {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+    }
+
+    body.theme-light .canvas-hud {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12);
+    }
+
+    .hud-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .hud-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--primary);
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-main);
+    }
+
+    .hud-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Inspector Drawer Panel */
+    .inspector-drawer {
+      position: absolute;
+      top: 0;
+      right: -480px;
+      width: 460px;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-main);
+      box-shadow: -8px 0 30px rgba(0,0,0,0.5);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .inspector-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-main);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.3);
+    }
+
+    .drawer-chain-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .drawer-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      border-radius: 4px;
+    }
+
+    .drawer-close-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .code-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .code-tag {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.3);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    body.theme-light .code-tag {
+      background: #e2e8f0;
+      color: #0369a1;
+      border-color: #cbd5e1;
+    }
+
+    .nav-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 6px;
+    }
+
+    .nav-link-box:hover {
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .nav-link-label {
+      font-size: 12px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .nav-link-arrow {
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    /* SVG Interactive Enhancements */
+    .node {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .node:hover rect, .node:hover polygon, .node:hover circle, .node:hover path {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
+      stroke: var(--primary) !important;
+      stroke-width: 2.5px !important;
+    }
+
+    .node.active-selected rect, .node.active-selected polygon, .node.active-selected path {
+      filter: drop-shadow(0 0 14px #38bdf8);
+      stroke: #38bdf8 !important;
+      stroke-width: 3.5px !important;
+    }
+
+    .cluster {
+      transition: opacity 0.3s ease;
+    }
+
+    .cluster.spotlight rect {
+      stroke: var(--primary) !important;
+      stroke-width: 3px !important;
+      filter: drop-shadow(0 0 16px var(--primary-glow));
+    }
+
+    .cluster.dimmed, .node.dimmed {
+      opacity: 0.15 !important;
+    }
+
+    /* Light Theme SVG Overrides */
+    body.theme-light .node rect,
+    body.theme-light .node polygon {
+      fill: #ffffff !important;
+      stroke: #94a3b8 !important;
+    }
+
+    body.theme-light .node .label text,
+    body.theme-light .node foreignObject div {
+      color: #0f172a !important;
+      fill: #0f172a !important;
+    }
+
+    body.theme-light .cluster rect {
+      fill: #f8fafc !important;
+      stroke: #cbd5e1 !important;
+    }
+
+    body.theme-light .cluster .label text {
+      fill: #1e293b !important;
+      font-weight: 700;
+    }
+
+    body.theme-light .edgePath path {
+      stroke: #64748b !important;
+    }
+
+    body.theme-light .edgeLabel text,
+    body.theme-light .edgeLabel foreignObject div {
+      color: #1e293b !important;
+      fill: #1e293b !important;
+      background-color: #f1f5f9 !important;
+    }
+
+    /* Toast Notification */
+    .toast-notice {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--bg-surface);
+      border: 1px solid var(--primary);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="theme-dark">
+
+  <!-- Application Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="status-dot"></div>
+      <div class="header-title-group">
+        <h1>
+          待移植系统端到端 8 大核心业务闭环全景架构流转图
+          <span class="badge-meta">44个核心步骤 · 87个业务页面 · 20+后台Handler</span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索步骤/页面/Handler..." autocomplete="off">
+      </div>
+
+      <button class="btn-action" id="themeToggleBtn">☀️ 浅色</button>
+      <button class="btn-action" id="exportBtn">📥 导出</button>
+      <button class="btn-action" id="fullscreenBtn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <!-- 8 Chains Filter Chips Ribbon -->
+  <nav class="filter-ribbon" id="filterRibbon">
+    <button class="chip-btn active" data-chain-filter="ALL">
+      <span class="dot" style="background: #38bdf8;"></span>
+      全部 8 大闭环全景
+      <span class="count-badge">44</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L1">
+      <span class="dot" style="background: #6366f1;"></span>
+      链路一：CRM营销与商机计划
+      <span class="count-badge">5</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L2">
+      <span class="dot" style="background: #0ea5e9;"></span>
+      链路二：多轨受付与调度派工
+      <span class="count-badge">4</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L3">
+      <span class="dot" style="background: #10b981;"></span>
+      链路三：现场工程与报告履约
+      <span class="count-badge">5</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L4">
+      <span class="dot" style="background: #06b6d4;"></span>
+      链路四：备件供应链正逆向闭环
+      <span class="count-badge">7</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L5">
+      <span class="dot" style="background: #a855f7;"></span>
+      链路五：财务核算与资金对账
+      <span class="count-badge">7</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L6">
+      <span class="dot" style="background: #f59e0b;"></span>
+      链路六：考勤勤怠与差旅报销
+      <span class="count-badge">5</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L7">
+      <span class="dot" style="background: #f43f5e;"></span>
+      链路七：技术资料与知识赋能
+      <span class="count-badge">6</span>
+    </button>
+    <button class="chip-btn" data-chain-filter="L8">
+      <span class="dot" style="background: #3b82f6;"></span>
+      链路八：全员门户与全域运营监控
+      <span class="count-badge">5</span>
+    </button>
+  </nav>
+
+  <!-- Interactive SVG Workspace -->
+  <main class="workspace-container" id="workspace">
+    <div class="viewport-canvas" id="canvasViewport">
+      <svg id="mermaid-1788781752334" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="-8 -8 3668.03125 2581" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1788781752334{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}#mermaid-1788781752334 .error-icon{fill:#a44141;}#mermaid-1788781752334 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1788781752334 .edge-thickness-normal{stroke-width:2px;}#mermaid-1788781752334 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1788781752334 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1788781752334 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1788781752334 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1788781752334 .marker{fill:#64748b;stroke:#64748b;}#mermaid-1788781752334 .marker.cross{stroke:#64748b;}#mermaid-1788781752334 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1788781752334 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mermaid-1788781752334 .cluster-label text{fill:#F9FFFE;}#mermaid-1788781752334 .cluster-label span,#mermaid-1788781752334 p{color:#F9FFFE;}#mermaid-1788781752334 .label text,#mermaid-1788781752334 span,#mermaid-1788781752334 p{fill:#ccc;color:#ccc;}#mermaid-1788781752334 .node rect,#mermaid-1788781752334 .node circle,#mermaid-1788781752334 .node ellipse,#mermaid-1788781752334 .node polygon,#mermaid-1788781752334 .node path{fill:#1f2020;stroke:#81B1DB;stroke-width:1px;}#mermaid-1788781752334 .flowchart-label text{text-anchor:middle;}#mermaid-1788781752334 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1788781752334 .node .label{text-align:center;}#mermaid-1788781752334 .node.clickable{cursor:pointer;}#mermaid-1788781752334 .arrowheadPath{fill:lightgrey;}#mermaid-1788781752334 .edgePath .path{stroke:#64748b;stroke-width:2.0px;}#mermaid-1788781752334 .flowchart-link{stroke:#64748b;fill:none;}#mermaid-1788781752334 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mermaid-1788781752334 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mermaid-1788781752334 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mermaid-1788781752334 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1788781752334 .cluster text{fill:#F9FFFE;}#mermaid-1788781752334 .cluster span,#mermaid-1788781752334 p{color:#F9FFFE;}#mermaid-1788781752334 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:#0f172a;border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1788781752334 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1788781752334 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mermaid-1788781752334_flowchart-pointEnd" class="marker flowchart" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1788781752334_flowchart-pointStart" class="marker flowchart" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1788781752334_flowchart-circleEnd" class="marker flowchart" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1788781752334_flowchart-circleStart" class="marker flowchart" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1788781752334_flowchart-crossEnd" class="marker cross flowchart" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1788781752334_flowchart-crossStart" class="marker cross flowchart" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster default flowchart-label" id="L8" data-cluster-id="L8"><rect style="" rx="0" ry="0" x="2173.71875" y="831" width="1478.3125" height="113"></rect><g class="cluster-label" transform="translate(2776.875, 831)"><foreignObject width="272" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路八：全员门户与全域实时运营监控</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L7" data-cluster-id="L7"><rect style="" rx="0" ry="0" x="0" y="994" width="1274.859375" height="389"></rect><g class="cluster-label" transform="translate(517.4296875, 994)"><foreignObject width="240" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路七：技术资料与排故知识赋能</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L6" data-cluster-id="L6"><rect style="" rx="0" ry="0" x="1294.859375" y="831" width="434.234375" height="715"></rect><g class="cluster-label" transform="translate(1383.9765625, 831)"><foreignObject width="256" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路六：考勤勤怠、差旅与报销核销</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L5" data-cluster-id="L5"><rect style="" rx="0" ry="0" x="522.21484375" y="1709" width="745" height="856"></rect><g class="cluster-label" transform="translate(734.71484375, 1709)"><foreignObject width="320" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路五：财务核算、双级审核与资金对账闭环</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L4" data-cluster-id="L4"><rect style="" rx="0" ry="0" x="2712.5859375" y="1433" width="400.765625" height="994"></rect><g class="cluster-label" transform="translate(2736.96875, 1433)"><foreignObject width="352" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路四：备件供应链闭环（正向领用与逆向返修）</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L3" data-cluster-id="L3"><rect style="" rx="0" ry="0" x="1792.3515625" y="1157" width="371.61328125" height="660"></rect><g class="cluster-label" transform="translate(1842.158203125, 1157)"><foreignObject width="272" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路三：现场工程服务与维保报告履约</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L2" data-cluster-id="L2"><rect style="" rx="0" ry="0" x="1749.09375" y="590" width="404.625" height="517"></rect><g class="cluster-label" transform="translate(1847.40625, 590)"><foreignObject width="208" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路二：多轨受付与调度派工</span></div></foreignObject></g></g><g class="cluster default flowchart-label" id="L1" data-cluster-id="L1"><rect style="" rx="0" ry="0" x="1810.8203125" y="0" width="281.171875" height="540"></rect><g class="cluster-label" transform="translate(1848.2890625, 0)"><foreignObject width="206.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">链路一：CRM营销与商机计划</span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M1951.406,83L1951.406,87.167C1951.406,91.333,1951.406,99.667,1951.406,107.117C1951.406,114.567,1951.406,121.133,1951.406,124.417L1951.406,127.7" id="L-A1-A2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A1 LE-A2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,191L1951.406,195.167C1951.406,199.333,1951.406,207.667,1951.406,215.117C1951.406,222.567,1951.406,229.133,1951.406,232.417L1951.406,235.7" id="L-A2-A3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A2 LE-A3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,299L1951.406,303.167C1951.406,307.333,1951.406,315.667,1951.406,323.117C1951.406,330.567,1951.406,337.133,1951.406,340.417L1951.406,343.7" id="L-A3-A4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A3 LE-A4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,407L1951.406,411.167C1951.406,415.333,1951.406,423.667,1951.406,431.117C1951.406,438.567,1951.406,445.133,1951.406,448.417L1951.406,451.7" id="L-A4-A5-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A4 LE-A5" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,673L1951.406,677.167C1951.406,681.333,1951.406,689.667,1951.406,697.117C1951.406,704.567,1951.406,711.133,1951.406,714.417L1951.406,717.7" id="L-B1-B2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B1 LE-B2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,781L1951.406,785.167C1951.406,789.333,1951.406,797.667,1951.406,806C1951.406,814.333,1951.406,822.667,1951.406,830.533C1951.406,838.4,1951.406,845.8,1951.406,849.5L1951.406,853.2" id="L-B2-B3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B2 LE-B3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,916.5L1951.406,921.083C1951.406,925.667,1951.406,934.833,1951.406,943.583C1951.406,952.333,1951.406,960.667,1951.406,969C1951.406,977.333,1951.406,985.667,1952.602,993.169C1953.798,1000.67,1956.19,1007.341,1957.386,1010.676L1958.583,1014.011" id="L-B3-B4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B3 LE-B4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1977.243,1245L1977.981,1249.167C1978.718,1253.333,1980.193,1261.667,1980.931,1269.533C1981.668,1277.4,1981.668,1284.8,1981.668,1288.5L1981.668,1292.2" id="L-C1-C2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C1 LE-C2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1976.535,1355.5L1975.724,1360.083C1974.913,1364.667,1973.29,1373.833,1972.479,1382.583C1971.668,1391.333,1971.668,1399.667,1971.668,1408C1971.668,1416.333,1971.668,1424.667,1971.668,1432.533C1971.668,1440.4,1971.668,1447.8,1971.668,1451.5L1971.668,1455.2" id="L-C2-C3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C2 LE-C3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1971.668,1518.5L1971.668,1523.083C1971.668,1527.667,1971.668,1536.833,1971.668,1545.583C1971.668,1554.333,1971.668,1562.667,1971.668,1570.117C1971.668,1577.567,1971.668,1584.133,1971.668,1587.417L1971.668,1590.7" id="L-C3-C4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C3 LE-C4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1977.243,1659L1977.981,1663.167C1978.718,1667.333,1980.193,1675.667,1980.931,1684C1981.668,1692.333,1981.668,1700.667,1981.668,1708.117C1981.668,1715.567,1981.668,1722.133,1981.668,1725.417L1981.668,1728.7" id="L-C4-C5-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C4 LE-C5" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,1518.5L2912.969,1523.083C2912.969,1527.667,2912.969,1536.833,2912.969,1545.583C2912.969,1554.333,2912.969,1562.667,2912.969,1570.533C2912.969,1578.4,2912.969,1585.8,2912.969,1589.5L2912.969,1593.2" id="L-D1-D2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D1 LE-D2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,1656.5L2912.969,1661.083C2912.969,1665.667,2912.969,1674.833,2912.969,1683.583C2912.969,1692.333,2912.969,1700.667,2912.969,1708.117C2912.969,1715.567,2912.969,1722.133,2912.969,1725.417L2912.969,1728.7" id="L-D2-D3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D2 LE-D3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,1792L2912.969,1796.167C2912.969,1800.333,2912.969,1808.667,2912.969,1817C2912.969,1825.333,2912.969,1833.667,2912.969,1851.45C2912.969,1869.233,2912.969,1896.467,2912.969,1910.083L2912.969,1923.7" id="L-D3-D4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D3 LE-D4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,1987L2912.969,2003.5C2912.969,2020,2912.969,2053,2912.969,2074.783C2912.969,2096.567,2912.969,2107.133,2912.969,2112.417L2912.969,2117.7" id="L-D4-D5-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D4 LE-D5" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,2181L2912.969,2185.167C2912.969,2189.333,2912.969,2197.667,2912.969,2205.117C2912.969,2212.567,2912.969,2219.133,2912.969,2222.417L2912.969,2225.7" id="L-D5-D6-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D5 LE-D6" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2912.969,2289L2912.969,2293.167C2912.969,2297.333,2912.969,2305.667,2912.969,2313.117C2912.969,2320.567,2912.969,2327.133,2912.969,2330.417L2912.969,2333.7" id="L-D6-D7-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D6 LE-D7" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M923.465,1792L923.465,1796.167C923.465,1800.333,923.465,1808.667,923.465,1817C923.465,1825.333,923.465,1833.667,923.531,1841.2C923.597,1848.734,923.729,1855.467,923.795,1858.834L923.861,1862.201" id="L-E1-E2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E1 LE-E2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M870.63,1996.165L849.228,2011.138C827.825,2026.11,785.02,2056.055,763.617,2076.311C742.215,2096.567,742.215,2107.133,742.215,2112.417L742.215,2117.7" id="L-E2-E3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E2 LE-E3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M977.3,1996.165L998.535,2011.138C1019.771,2026.11,1062.243,2056.055,1083.479,2076.311C1104.715,2096.567,1104.715,2107.133,1104.715,2112.417L1104.715,2117.7" id="L-E2-E4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E2 LE-E4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M742.215,2181L742.215,2185.167C742.215,2189.333,742.215,2197.667,742.215,2205.117C742.215,2212.567,742.215,2219.133,742.215,2222.417L742.215,2225.7" id="L-E3-E5-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E3 LE-E5" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M742.215,2289L742.215,2293.167C742.215,2297.333,742.215,2305.667,742.215,2313.117C742.215,2320.567,742.215,2327.133,742.215,2330.417L742.215,2333.7" id="L-E5-E6-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E5 LE-E6" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M742.215,2402L742.215,2406.167C742.215,2410.333,742.215,2418.667,742.215,2427C742.215,2435.333,742.215,2443.667,742.215,2451.117C742.215,2458.567,742.215,2465.133,742.215,2468.417L742.215,2471.7" id="L-E6-E7-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E6 LE-E7" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1511.977,916.5L1511.977,921.083C1511.977,925.667,1511.977,934.833,1511.977,943.583C1511.977,952.333,1511.977,960.667,1511.977,969C1511.977,977.333,1511.977,985.667,1511.977,993.533C1511.977,1001.4,1511.977,1008.8,1511.977,1012.5L1511.977,1016.2" id="L-F1-F2-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F1 LE-F2" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1511.977,1079.5L1511.977,1084.083C1511.977,1088.667,1511.977,1097.833,1511.977,1106.583C1511.977,1115.333,1511.977,1123.667,1511.977,1132C1511.977,1140.333,1511.977,1148.667,1511.977,1156.117C1511.977,1163.567,1511.977,1170.133,1511.977,1173.417L1511.977,1176.7" id="L-F2-F3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F2 LE-F3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1511.977,1245L1511.977,1249.167C1511.977,1253.333,1511.977,1261.667,1511.977,1269.117C1511.977,1276.567,1511.977,1283.133,1511.977,1286.417L1511.977,1289.7" id="L-F3-F4-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F3 LE-F4" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1511.977,1358L1511.977,1362.167C1511.977,1366.333,1511.977,1374.667,1511.977,1383C1511.977,1391.333,1511.977,1399.667,1511.977,1408C1511.977,1416.333,1511.977,1424.667,1511.977,1432.117C1511.977,1439.567,1511.977,1446.133,1511.977,1449.417L1511.977,1452.7" id="L-F4-F5-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F4 LE-F5" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M165.453,1070L165.453,1076.167C165.453,1082.333,165.453,1094.667,165.453,1105C165.453,1115.333,165.453,1123.667,165.453,1132C165.453,1140.333,165.453,1148.667,221.617,1159.827C277.781,1170.987,390.108,1184.974,446.272,1191.968L502.436,1198.961" id="L-G1-G3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G1 LE-G3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M465.031,1070L465.031,1076.167C465.031,1082.333,465.031,1094.667,465.031,1105C465.031,1115.333,465.031,1123.667,465.031,1132C465.031,1140.333,465.031,1148.667,481.028,1158.696C497.025,1168.725,529.018,1180.451,545.015,1186.314L561.012,1192.176" id="L-G2-G3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G2 LE-G3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M773.359,1070L773.359,1076.167C773.359,1082.333,773.359,1094.667,773.359,1105C773.359,1115.333,773.359,1123.667,773.359,1132C773.359,1140.333,773.359,1148.667,757.363,1158.696C741.366,1168.725,709.372,1180.451,693.375,1186.314L677.379,1192.176" id="L-G4-G3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G4 LE-G3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1101.211,1070L1101.211,1076.167C1101.211,1082.333,1101.211,1094.667,1101.211,1105C1101.211,1115.333,1101.211,1123.667,1101.211,1132C1101.211,1140.333,1101.211,1148.667,1040.336,1159.969C979.46,1171.271,857.71,1185.542,796.835,1192.678L735.959,1199.813" id="L-G5-G3-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G5 LE-G3" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M507.695,1227.1L449.076,1234.25C390.456,1241.4,273.216,1255.7,214.596,1266.55C155.977,1277.4,155.977,1284.8,155.977,1288.5L155.977,1292.2" id="L-G3-G6-0" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G3 LE-G6" style="fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1951.406,515L1951.406,519.167C1951.406,523.333,1951.406,531.667,1951.406,540C1951.406,548.333,1951.406,556.667,1951.406,565C1951.406,573.333,1951.406,581.667,1951.406,589.117C1951.406,596.567,1951.406,603.133,1951.406,606.417L1951.406,609.7" id="L-A5-B1-0" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-A5 LE-B1" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1971.668,1082L1971.668,1086.167C1971.668,1090.333,1971.668,1098.667,1971.668,1107C1971.668,1115.333,1971.668,1123.667,1971.668,1132C1971.668,1140.333,1971.668,1148.667,1971.668,1156.117C1971.668,1163.567,1971.668,1170.133,1971.668,1173.417L1971.668,1176.7" id="L-B4-C1-0" class="edge-thickness-thick edge-pattern-solid flowchart-link LS-B4 LE-C1" style="stroke-width: 3.5px;fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2027.723,1358.526L2033.589,1362.605C2039.455,1366.684,2051.186,1374.842,2057.052,1383.088C2062.918,1391.333,2062.918,1399.667,2062.918,1408C2062.918,1416.333,2062.918,1424.667,2176.148,1436.359C2289.378,1448.052,2515.838,1463.104,2629.068,1470.63L2742.298,1478.156" id="L-C2-D1-0" class="edge-thickness-thick edge-pattern-solid flowchart-link LS-C2 LE-D1" style="stroke-width: 3.5px;fill:none;" marker-start="url(#mermaid-1788781752334_flowchart-pointStart)" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1931.945,1659L1926.69,1663.167C1921.436,1667.333,1910.927,1675.667,1905.672,1684C1900.418,1692.333,1900.418,1700.667,1758.391,1712.684C1616.364,1724.701,1332.311,1740.402,1190.284,1748.252L1048.257,1756.102" id="L-C4-E1-0" class="edge-thickness-thick edge-pattern-solid flowchart-link LS-C4 LE-E1" style="stroke-width: 3.5px;fill:none;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M1926.369,1245L1920.377,1249.167C1914.386,1253.333,1902.402,1261.667,1861.702,1271.015C1821.003,1280.363,1751.587,1290.727,1716.879,1295.909L1682.172,1301.09" id="L-C1-F4-0" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-C1 LE-F4" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M730.695,1224.773L805.252,1232.311C879.809,1239.849,1028.922,1254.924,1212.021,1270.093C1395.119,1285.262,1612.203,1300.525,1720.745,1308.156L1829.287,1315.787" id="L-G3-C2-0" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-G3 LE-C2" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path><path d="M2634.336,916.5L2634.336,921.083C2634.336,925.667,2634.336,934.833,2539.084,943.583C2443.832,952.333,2253.328,960.667,2158.076,969C2062.824,977.333,2062.824,985.667,2056.853,993.535C2050.881,1001.403,2038.938,1008.805,2032.966,1012.507L2026.994,1016.208" id="L-H2-B4-0" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-H2 LE-B4" style="fill:none;stroke-width:2px;stroke-dasharray:3;" marker-end="url(#mermaid-1788781752334_flowchart-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(742.21484375, 2086)"><g class="label" transform="translate(-24, -12)"><foreignObject width="48" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">有收费</span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1104.71484375, 2086)"><g class="label" transform="translate(-36.1953125, -12)"><foreignObject width="72.390625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel">免收/全保</span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default default flowchart-label" id="flowchart-H1-64" data-node-id="H1" data-chain="L8" data-node="true" data-id="H1" transform="translate(2330.6796875, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-121.9609375" y="-31.5" width="243.921875" height="63"></rect><g class="label" style="" transform="translate(-114.4609375, -24)"><rect></rect><foreignObject width="228.921875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">首页工作台多维待办预警红点<br>(未受付/未派工/未到达/未完成)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-H2-65" data-node-id="H2" data-chain="L8" data-node="true" data-id="H2" transform="translate(2634.3359375, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-131.6953125" y="-29" width="263.390625" height="58"></rect><g class="label" style="" transform="translate(-124.1953125, -21.5)"><rect></rect><foreignObject width="248.390625" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">全国维修工程师在场/在途实时大屏<br>(home/RealtimeEngneer)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-H3-66" data-node-id="H3" data-chain="L8" data-node="true" data-id="H3" transform="translate(2935.53125, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-119.5" y="-29" width="239" height="58"></rect><g class="label" style="" transform="translate(-112, -21.5)"><rect></rect><foreignObject width="224" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">销售业务客户在场巡访实时大屏<br>(home/RealtimeBusiness)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-H4-67" data-node-id="H4" data-chain="L8" data-node="true" data-id="H4" transform="translate(3224.53125, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-119.5" y="-29" width="239" height="58"></rect><g class="label" style="" transform="translate(-112, -21.5)"><rect></rect><foreignObject width="224" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">各区域滞留与待协调小黑板看板<br>(home/BlackBoardBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-H5-68" data-node-id="H5" data-chain="L8" data-node="true" data-id="H5" transform="translate(3505.53125, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-29" width="223" height="58"></rect><g class="label" style="" transform="translate(-104, -21.5)"><rect></rect><foreignObject width="208" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">全员紧急通知与公司公告广播<br>(home/Announcement)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G3-55" data-node-id="G3" data-chain="L7" data-node="true" data-id="G3" transform="translate(619.1953125, 1213.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-19.5" width="223" height="39"></rect><g class="label" style="" transform="translate(-104, -12)"><rect></rect><foreignObject width="208" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场工程师排故实时调用赋能</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G1-54" data-node-id="G1" data-chain="L7" data-node="true" data-id="G1" transform="translate(165.453125, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-130.453125" y="-19.5" width="260.90625" height="39"></rect><g class="label" style="" transform="translate(-122.953125, -12)"><rect></rect><foreignObject width="245.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">多品牌服务手册库 (ManualBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G2-56" data-node-id="G2" data-chain="L7" data-node="true" data-id="G2" transform="translate(465.03125, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-119.125" y="-19.5" width="238.25" height="39"></rect><g class="label" style="" transform="translate(-111.625, -12)"><rect></rect><foreignObject width="223.25" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">FSM 现场服务手册 (FSMBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G4-58" data-node-id="G4" data-chain="L7" data-node="true" data-id="G4" transform="translate(773.359375, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-139.203125" y="-19.5" width="278.40625" height="39"></rect><g class="label" style="" transform="translate(-131.703125, -12)"><rect></rect><foreignObject width="263.40625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">佳能XC/东芝Mx16/豪洛捷错误代码库</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G5-60" data-node-id="G5" data-chain="L7" data-node="true" data-id="G5" transform="translate(1101.2109375, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-138.6484375" y="-19.5" width="277.296875" height="39"></rect><g class="label" style="" transform="translate(-131.1484375, -12)"><rect></rect><foreignObject width="262.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">设备服务密码库 (AccessCodeBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-G6-63" data-node-id="G6" data-chain="L7" data-node="true" data-id="G6" transform="translate(155.9765625, 1326.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-29" width="223" height="58"></rect><g class="label" style="" transform="translate(-104, -21.5)"><rect></rect><foreignObject width="208" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">历史排故报告经验沉淀与归档<br>(document/ReportBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F2-47" data-node-id="F2" data-chain="L6" data-node="true" data-id="F2" transform="translate(1511.9765625, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-176.640625" y="-29" width="353.28125" height="58"></rect><g class="label" style="" transform="translate(-169.140625, -21.5)"><rect></rect><foreignObject width="338.28125" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">请假/调休/出差申请与主管审核<br>(hr/LeaveApply -&gt; audit/LeaveApplytobeAudit)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F1-46" data-node-id="F1" data-chain="L6" data-node="true" data-id="F1" transform="translate(1511.9765625, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-29" width="223" height="58"></rect><g class="label" style="" transform="translate(-104, -21.5)"><rect></rect><foreignObject width="208" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">全员工作日历维护与日程协同<br>(home/calander)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F3-49" data-node-id="F3" data-chain="L6" data-node="true" data-id="F3" transform="translate(1511.9765625, 1213.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-182.1171875" y="-31.5" width="364.234375" height="63"></rect><g class="label" style="" transform="translate(-174.6171875, -24)"><rect></rect><foreignObject width="349.234375" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">假勤余额自动折算与核销<br>(hr/LeaveBrowse 年假 / SwapLeaveBrowse 调休)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F4-51" data-node-id="F4" data-chain="L6" data-node="true" data-id="F4" transform="translate(1511.9765625, 1326.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-164.953125" y="-31.5" width="329.90625" height="63"></rect><g class="label" style="" transform="translate(-157.453125, -24)"><rect></rect><foreignObject width="314.90625" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">出差完工关联工单提报差旅报销<br>(dispatch/ReimburseDetail 交通/住宿/餐补)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-F5-53" data-node-id="F5" data-chain="L6" data-node="true" data-id="F5" transform="translate(1511.9765625, 1489.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-135.5" y="-31.5" width="271" height="63"></rect><g class="label" style="" transform="translate(-128, -24)"><rect></rect><foreignObject width="256" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">财务审核并通过个人银行卡打款核销<br>(home/PersonalInfo 绑定银行卡)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E2-35" data-node-id="E2" data-chain="L5" data-node="true" data-id="E2" transform="translate(923.46484375, 1958)"><polygon points="91,0 182,-91 91,-182 0,-91" class="label-container" transform="translate(-91,91)" style=""></polygon><g class="label" style="" transform="translate(-64, -12)"><rect></rect><foreignObject width="128" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">是否有收费费用？</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E1-34" data-node-id="E1" data-chain="L5" data-node="true" data-id="E1" transform="translate(923.46484375, 1763)"><rect class="basic label-container" style="" rx="0" ry="0" x="-119.5" y="-29" width="239" height="58"></rect><g class="label" style="" transform="translate(-112, -21.5)"><rect></rect><foreignObject width="224" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">工单完工报告自动生成收费单据<br>(finance/ChargesDetail)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E3-37" data-node-id="E3" data-chain="L5" data-node="true" data-id="E3" transform="translate(742.21484375, 2152)"><rect class="basic label-container" style="" rx="0" ry="0" x="-185" y="-29" width="370" height="58"></rect><g class="label" style="" transform="translate(-177.5, -21.5)"><rect></rect><foreignObject width="355" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">区域业务主管初审 (strSFDa) ➔ 财务终审 (strSFDf)<br>(audit/ChargestobeAudit)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E4-39" data-node-id="E4" data-chain="L5" data-node="true" data-id="E4" transform="translate(1104.71484375, 2152)"><rect class="basic label-container" style="" rx="0" ry="0" x="-127.5" y="-29" width="255" height="58"></rect><g class="label" style="" transform="translate(-120, -21.5)"><rect></rect><foreignObject width="240" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">区域主管确认无收费，防漏记应收<br>(audit/NoChargestobeAudit)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E5-41" data-node-id="E5" data-chain="L5" data-node="true" data-id="E5" transform="translate(742.21484375, 2260)"><rect class="basic label-container" style="" rx="0" ry="0" x="-153.796875" y="-29" width="307.59375" height="58"></rect><g class="label" style="" transform="translate(-146.296875, -21.5)"><rect></rect><foreignObject width="292.59375" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">关联收费单/合同申请开具发票<br>(finance/ReceiptApply -&gt; InvoiceBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E6-43" data-node-id="E6" data-chain="L5" data-node="true" data-id="E6" transform="translate(742.21484375, 2370.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-113.828125" y="-31.5" width="227.65625" height="63"></rect><g class="label" style="" transform="translate(-106.328125, -24)"><rect></rect><foreignObject width="212.65625" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">客户银行汇款到账登记<br>(finance/IncomeBrowse 水单)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-E7-45" data-node-id="E7" data-chain="L5" data-node="true" data-id="E7" transform="translate(742.21484375, 2508.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-124.2421875" y="-31.5" width="248.484375" height="63"></rect><g class="label" style="" transform="translate(-116.7421875, -24)"><rect></rect><foreignObject width="233.484375" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">销售/财务认领流水冲销应收账款<br>(finance/ClaimBrowse 资金闭环)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D2-23" data-node-id="D2" data-chain="L4" data-node="true" data-id="D2" transform="translate(2912.96875, 1627.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-95.5" y="-29" width="191" height="58"></rect><g class="label" style="" transform="translate(-88, -21.5)"><rect></rect><foreignObject width="176" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">关联派工单发起部品领用<br>(apply/PartsApply)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D1-22" data-node-id="D1" data-chain="L4" data-node="true" data-id="D1" transform="translate(2912.96875, 1489.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-165.3828125" y="-29" width="330.765625" height="58"></rect><g class="label" style="" transform="translate(-157.8828125, -21.5)"><rect></rect><foreignObject width="315.765625" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场排故确认备件型号<br>(part/canonPartsBrowse / PartStockBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D3-25" data-node-id="D3" data-chain="L4" data-node="true" data-id="D3" transform="translate(2912.96875, 1763)"><rect class="basic label-container" style="" rx="0" ry="0" x="-109.0859375" y="-29" width="218.171875" height="58"></rect><g class="label" style="" transform="translate(-101.5859375, -21.5)"><rect></rect><foreignObject width="203.171875" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">备件主管领用合规性审核<br>(audit/PartsApplytobeAudit)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D4-27" data-node-id="D4" data-chain="L4" data-node="true" data-id="D4" transform="translate(2912.96875, 1958)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-29" width="223" height="58"></rect><g class="label" style="" transform="translate(-104, -21.5)"><rect></rect><foreignObject width="208" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">库房扫码出库与快递物流发货<br>(part/PartsDeliverBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D5-29" data-node-id="D5" data-chain="L4" data-node="true" data-id="D5" transform="translate(2912.96875, 2152)"><rect class="basic label-container" style="" rx="0" ry="0" x="-119.5" y="-29" width="239" height="58"></rect><g class="label" style="" transform="translate(-112, -21.5)"><rect></rect><foreignObject width="224" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场工程师扫码签收与上机更换<br>(part/PartsDeliverDetail)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D6-31" data-node-id="D6" data-chain="L4" data-node="true" data-id="D6" transform="translate(2912.96875, 2260)"><rect class="basic label-container" style="" rx="0" ry="0" x="-124.03125" y="-29" width="248.0625" height="58"></rect><g class="label" style="" transform="translate(-116.53125, -21.5)"><rect></rect><foreignObject width="233.0625" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场故障旧件返厂维修与鉴定<br>(part/PartsRepairBrowse/Detail)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-D7-33" data-node-id="D7" data-chain="L4" data-node="true" data-id="D7" transform="translate(2912.96875, 2370.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-120.515625" y="-31.5" width="241.03125" height="63"></rect><g class="label" style="" transform="translate(-113.015625, -24)"><rect></rect><foreignObject width="226.03125" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">修复良品重新入库 / 不可修报废<br>(part/PartStockBrowse 闭环)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-C2-15" data-node-id="C2" data-chain="L3" data-node="true" data-id="C2" transform="translate(1981.66796875, 1326.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-147.09375" y="-29" width="294.1875" height="58"></rect><g class="label" style="" transform="translate(-139.59375, -21.5)"><rect></rect><foreignObject width="279.1875" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场故障诊断与原厂知识库支持<br>(document: Manual / FSM / ErrorCode)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-C1-14" data-node-id="C1" data-chain="L3" data-node="true" data-id="C1" transform="translate(1971.66796875, 1213.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-141.1328125" y="-31.5" width="282.265625" height="63"></rect><g class="label" style="" transform="translate(-133.6328125, -24)"><rect></rect><foreignObject width="267.265625" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">现场工程师接单与GPS行程打卡<br>(dispatch/DispatchDetail: 去程/到达)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-C3-17" data-node-id="C3" data-chain="L3" data-node="true" data-id="C3" transform="translate(1971.66796875, 1489.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-99.5546875" y="-29" width="199.109375" height="58"></rect><g class="label" style="" transform="translate(-92.0546875, -21.5)"><rect></rect><foreignObject width="184.109375" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">实施检修与填写服务报告<br>(dispatch/MaintainDetail)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-C4-19" data-node-id="C4" data-chain="L3" data-node="true" data-id="C4" transform="translate(1971.66796875, 1627.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-111.5" y="-31.5" width="223" height="63"></rect><g class="label" style="" transform="translate(-104, -24)"><rect></rect><foreignObject width="208" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">医院科室负责人电子签名确认<br>(工单关闭)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-C5-21" data-node-id="C5" data-chain="L3" data-node="true" data-id="C5" transform="translate(1981.66796875, 1763)"><rect class="basic label-container" style="" rx="0" ry="0" x="-127.5" y="-29" width="255" height="58"></rect><g class="label" style="" transform="translate(-120, -21.5)"><rect></rect><foreignObject width="240" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">派工质量综合评分与总结报告上传<br>(dispatch/DispatchScoreDetail)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-B2-9" data-node-id="B2" data-chain="L2" data-node="true" data-id="B2" transform="translate(1951.40625, 752)"><rect class="basic label-container" style="" rx="0" ry="0" x="-102.3984375" y="-29" width="204.796875" height="58"></rect><g class="label" style="" transform="translate(-94.8984375, -21.5)"><rect></rect><foreignObject width="189.796875" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">待办池与黑板报归集<br>(home/BlackBoardBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-B1-8" data-node-id="B1" data-chain="L2" data-node="true" data-id="B1" transform="translate(1951.40625, 644)"><rect class="basic label-container" style="" rx="0" ry="0" x="-126.9609375" y="-29" width="253.921875" height="58"></rect><g class="label" style="" transform="translate(-119.4609375, -21.5)"><rect></rect><foreignObject width="238.921875" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">报修/巡访/项目需求发起<br>(apply/Dispatch/NoServiceApply)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-B3-11" data-node-id="B3" data-chain="L2" data-node="true" data-id="B3" transform="translate(1951.40625, 887.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-167.3125" y="-29" width="334.625" height="58"></rect><g class="label" style="" transform="translate(-159.8125, -21.5)"><rect></rect><foreignObject width="319.625" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">调度中心多轨分流<br>(audit: OnlineSupport / BUManagerDispatch)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-B4-13" data-node-id="B4" data-chain="L2" data-node="true" data-id="B4" transform="translate(1971.66796875, 1050.5)"><rect class="basic label-container" style="" rx="0" ry="0" x="-126.7890625" y="-31.5" width="253.578125" height="63"></rect><g class="label" style="" transform="translate(-119.2890625, -24)"><rect></rect><foreignObject width="238.578125" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">指派主修工程师与任务下发<br>(结合 RealtimeEngneer 实时负荷)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-A2-1" data-node-id="A2" data-chain="L1" data-node="true" data-id="A2" transform="translate(1951.40625, 162)"><rect class="basic label-container" style="" rx="0" ry="0" x="-94.671875" y="-29" width="189.34375" height="58"></rect><g class="label" style="" transform="translate(-87.171875, -21.5)"><rect></rect><foreignObject width="174.34375" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">拜访计划申请与审核<br>(VisitPlanApply -&gt; audit)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-A1-0" data-node-id="A1" data-chain="L1" data-node="true" data-id="A1" transform="translate(1951.40625, 54)"><rect class="basic label-container" style="" rx="0" ry="0" x="-71.8828125" y="-29" width="143.765625" height="58"></rect><g class="label" style="" transform="translate(-64.3828125, -21.5)"><rect></rect><foreignObject width="128.765625" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">客户与设备档案<br>(crm/CRMBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-A3-3" data-node-id="A3" data-chain="L1" data-node="true" data-id="A3" transform="translate(1951.40625, 270)"><rect class="basic label-container" style="" rx="0" ry="0" x="-104.6875" y="-29" width="209.375" height="58"></rect><g class="label" style="" transform="translate(-97.1875, -21.5)"><rect></rect><foreignObject width="194.375" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">多品牌设备价格库检索<br>(UI / Philips / SIMENSPrice)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-A4-5" data-node-id="A4" data-chain="L1" data-node="true" data-id="A4" transform="translate(1951.40625, 378)"><rect class="basic label-container" style="" rx="0" ry="0" x="-80.8046875" y="-29" width="161.609375" height="58"></rect><g class="label" style="" transform="translate(-73.3046875, -21.5)"><rect></rect><foreignObject width="146.609375" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">推进销售漏斗赢单<br>(crm/FunnelBrowse)</span></div></foreignObject></g></g><g class="node default default flowchart-label" id="flowchart-A5-7" data-node-id="A5" data-chain="L1" data-node="true" data-id="A5" transform="translate(1951.40625, 486)"><rect class="basic label-container" style="" rx="0" ry="0" x="-105.5859375" y="-29" width="211.171875" height="58"></rect><g class="label" style="" transform="translate(-98.0859375, -21.5)"><rect></rect><foreignObject width="196.171875" height="43"><div xmlns="http://www.w3.org/1999/xhtml" style="display: inline-block; white-space: nowrap;"><span class="nodeLabel">维保/销售合同立项审批<br>(finance/Contract -&gt; audit)</span></div></foreignObject></g></g></g></g></g></svg>
+    </div>
+
+    <!-- Canvas Navigation HUD -->
+    <div class="canvas-hud">
+      <button class="hud-btn" id="zoomInBtn" title="放大">+</button>
+      <button class="hud-btn" id="zoomOutBtn" title="缩小">-</button>
+      <button class="hud-btn" id="resetZoomBtn" title="重置视角">⟲</button>
+      <div class="hud-divider"></div>
+      <span class="hud-hint">按住拖动画布 · 滚轮缩放 · 单击节点查看代码穿透</span>
+    </div>
+
+    <!-- Slide-Out Inspector Drawer -->
+    <aside class="inspector-drawer" id="inspectorDrawer">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-chain-badge" id="drawerChainBadge">链路分类</div>
+          <div class="drawer-title" id="drawerTitle">节点标题</div>
+        </div>
+        <button class="drawer-close-btn" id="drawerCloseBtn" title="关闭抽屉">&times;</button>
+      </div>
+
+      <div class="drawer-content">
+        <div class="drawer-section">
+          <div class="section-title">📌 核心业务职责与定义</div>
+          <div class="section-body" id="drawerPurpose">-</div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">🛡️ 关键控制与权限规则</div>
+          <div class="section-body" id="drawerRule">-</div>
+          <div style="margin-top: 10px;">
+            <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 4px;">授权操作角色：</div>
+            <div class="code-tag-list" id="drawerRoles"></div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">📂 待移植源码与后台映射</div>
+          <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 4px;">前端页面 (HTML):</div>
+          <div class="code-tag-list" id="drawerPages"></div>
+
+          <div style="font-size: 11px; color: var(--text-dim); margin-top: 10px; margin-bottom: 4px;">后台处理器 (ASHX):</div>
+          <div class="code-tag-list" id="drawerHandlers"></div>
+
+          <div style="font-size: 11px; color: var(--text-dim); margin-top: 10px; margin-bottom: 4px;">数据库表/视图:</div>
+          <div class="code-tag-list" id="drawerTables"></div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">🔄 闭环上下游流转联动</div>
+          <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 4px;">前置流转来源：</div>
+          <div id="drawerUpstream"></div>
+
+          <div style="font-size: 11px; color: var(--text-dim); margin-top: 10px; margin-bottom: 4px;">后续推动流向：</div>
+          <div id="drawerDownstream"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast-notice" id="toast">操作成功</div>
+
+  <!-- Runtime Application Logic -->
+  <script>
+    const NODES_DATA = {
+  "A1": {
+    "id": "A1",
+    "title": "客户与设备档案",
+    "chain": "链路一：CRM营销与商机计划",
+    "chainId": "L1",
+    "chainColor": "#6366f1",
+    "pages": [
+      "crm/CRMBrowse.html",
+      "crm/CRMBrowseDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerCRM.ashx?action=CRMBrowse"
+    ],
+    "tables": [
+      "CRM_HospitalTable (医院)",
+      "CRM_EquipmentTable (装机)"
+    ],
+    "roles": [
+      "销售业务员",
+      "区域经理 (M)",
+      "大区总监 (GM)"
+    ],
+    "purpose": "建立并维护全国医院客户档案、装机设备型号、序列号、装机科室及保修状态，作为维保商机发掘的基础事实源头。",
+    "rule": "新立项维保合同必须绑定唯一的装机客户档案；系统按省份、BU分类隔离数据权限。",
+    "upstream": [
+      "- (业务起点)"
+    ],
+    "downstream": [
+      "A2 (拜访计划申请与审核)"
+    ]
+  },
+  "A2": {
+    "id": "A2",
+    "title": "拜访计划申请与审核",
+    "chain": "链路一：CRM营销与商机计划",
+    "chainId": "L1",
+    "chainColor": "#6366f1",
+    "pages": [
+      "crm/VisitPlanApply.html",
+      "audit/VisitPlanApplytobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerCRM.ashx?action=VisitPlanApply",
+      "tools/HandlerAudit.ashx?action=VisitPlanApplytobeAudit"
+    ],
+    "tables": [
+      "CRM_VisitPlanTable",
+      "CRM_VisitPlanDetailTable"
+    ],
+    "roles": [
+      "销售业务员 (提报)",
+      "区域经理 (M 审批)"
+    ],
+    "purpose": "销售人员按周/月提报目标医院拜访计划、洽谈意向及预计差旅，由直属主管审核通过后方可执行。",
+    "rule": "未审批通过的拜访计划不可关联后续出差报销；计划完结后需填报拜访小结。",
+    "upstream": [
+      "A1 (客户与设备档案)"
+    ],
+    "downstream": [
+      "A3 (多品牌设备价格库检索)"
+    ]
+  },
+  "A3": {
+    "id": "A3",
+    "title": "多品牌设备价格库检索",
+    "chain": "链路一：CRM营销与商机计划",
+    "chainId": "L1",
+    "chainColor": "#6366f1",
+    "pages": [
+      "crm/UIPriceBrowse.html",
+      "crm/PhilipsPriceBrowse.html",
+      "crm/SIMENSPriceBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerCRM.ashx?action=GetPriceList"
+    ],
+    "tables": [
+      "Price_UI_Table (联影)",
+      "Price_Philips_Table (飞利浦)",
+      "Price_SIMENS_Table (西门子)"
+    ],
+    "roles": [
+      "销售业务员",
+      "商务专员",
+      "定价管理员"
+    ],
+    "purpose": "查询多品牌医疗影像设备（CT/MR/DR等）的标准保修年费、备件选配件价格基准，为商务谈判提供定价支撑。",
+    "rule": "低于标准指导价85%的折扣方案必须触发特批流程；价格库数据按季度由产品部集中更新。",
+    "upstream": [
+      "A2 (拜访计划申请与审核)"
+    ],
+    "downstream": [
+      "A4 (推进销售漏斗赢单)"
+    ]
+  },
+  "A4": {
+    "id": "A4",
+    "title": "推进销售漏斗赢单",
+    "chain": "链路一：CRM营销与商机计划",
+    "chainId": "L1",
+    "chainColor": "#6366f1",
+    "pages": [
+      "crm/FunnelBrowse.html",
+      "crm/FunnelDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerCRM.ashx?action=FunnelBrowse"
+    ],
+    "tables": [
+      "CRM_FunnelTable",
+      "CRM_OpportunityTable"
+    ],
+    "roles": [
+      "销售业务员",
+      "大区销售总监"
+    ],
+    "purpose": "跟踪商机生命周期阶段（初步接触 -> 需求确认 -> 方案报价 -> 招投标 -> 商务谈判 -> 赢单签约），动态统计加权预期业绩。",
+    "rule": "进入“赢单签约”阶段后自动允许发起合同立项申请；阶段退回或输单需记录归因说明。",
+    "upstream": [
+      "A3 (多品牌设备价格库检索)"
+    ],
+    "downstream": [
+      "A5 (维保/销售合同立项审批)"
+    ]
+  },
+  "A5": {
+    "id": "A5",
+    "title": "维保/销售合同立项审批",
+    "chain": "链路一：CRM营销与商机计划",
+    "chainId": "L1",
+    "chainColor": "#6366f1",
+    "pages": [
+      "finance/ContractBrowse.html",
+      "audit/ContracttobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=ContractApply",
+      "tools/HandlerAudit.ashx?action=ContracttobeAudit"
+    ],
+    "tables": [
+      "ContractMainTable",
+      "ContractAuditLogTable"
+    ],
+    "roles": [
+      "商务提报",
+      "法务初审",
+      "财务终审",
+      "总经理签批"
+    ],
+    "purpose": "维保服务合同、配件销售合同的标准化录入、电子附件上传及多级会签流转，锁定保修范围与付款里程碑。",
+    "rule": "合同生效后，对应设备自动点亮“保内”或“全保”标志；当设备发生故障报修时（B1），直接核验合同有效性。",
+    "upstream": [
+      "A4 (推进销售漏斗赢单)"
+    ],
+    "downstream": [
+      "B1 (多轨受付发起 - 跨链路联动)"
+    ]
+  },
+  "B1": {
+    "id": "B1",
+    "title": "报修/巡访/项目需求发起",
+    "chain": "链路二：多轨受付与调度派工",
+    "chainId": "L2",
+    "chainColor": "#0ea5e9",
+    "pages": [
+      "apply/DispatchApply.html",
+      "apply/NoServiceApply.html"
+    ],
+    "handlers": [
+      "tools/HandlerApply.ashx?action=DispatchApply",
+      "tools/HandlerApply.ashx?action=NoServiceApply"
+    ],
+    "tables": [
+      "Dispatch_MainTable (维修工单)",
+      "NoService_MainTable (非维修配合)"
+    ],
+    "roles": [
+      "医院客户",
+      "客服专员",
+      "驻场工程师",
+      "销售协同"
+    ],
+    "purpose": "多轨接入服务诉求：紧急突发报修、定期巡检保养、临床培训支持、安装移机等，生成系统唯一工单号。",
+    "rule": "工单状态初始为“未受付”；支持输入机型错误码与现场照片；合同期内自动带出维保级别。",
+    "upstream": [
+      "A5 (合同签署生效触发)"
+    ],
+    "downstream": [
+      "B2 (待办池与黑板报归集)"
+    ]
+  },
+  "B2": {
+    "id": "B2",
+    "title": "待办池与黑板报归集",
+    "chain": "链路二：多轨受付与调度派工",
+    "chainId": "L2",
+    "chainColor": "#0ea5e9",
+    "pages": [
+      "home/BlackBoardBrowse.html",
+      "home/index.html"
+    ],
+    "handlers": [
+      "tools/HandlerBlackBoard.ashx?action=GetPendingList"
+    ],
+    "tables": [
+      "PendingTask_View",
+      "BlackBoard_NoticeTable"
+    ],
+    "roles": [
+      "调度员",
+      "BU主管",
+      "区域经理"
+    ],
+    "purpose": "多源待办实时汇聚看板，重点监控未受付、未指派、滞留超期工单，并在全域小黑板中滚动黄色/红色告警。",
+    "rule": "超过30分钟未受付的工单在黑板报置顶闪烁提示；联动驱动调度中心快速派单分流。",
+    "upstream": [
+      "B1 (报修需求发起)"
+    ],
+    "downstream": [
+      "B3 (调度中心多轨分流)"
+    ]
+  },
+  "B3": {
+    "id": "B3",
+    "title": "调度中心多轨分流",
+    "chain": "链路二：多轨受付与调度派工",
+    "chainId": "L2",
+    "chainColor": "#0ea5e9",
+    "pages": [
+      "audit/OnlineSupport.html",
+      "audit/BUManagerDispatch.html"
+    ],
+    "handlers": [
+      "tools/HandlerAudit.ashx?action=BUManagerDispatch",
+      "tools/HandlerAudit.ashx?action=OnlineSupport"
+    ],
+    "tables": [
+      "Dispatch_MainTable",
+      "Engineer_Workload_View"
+    ],
+    "roles": [
+      "BU主管 (分流权限)",
+      "远程专家 (在线支持)"
+    ],
+    "purpose": "调度中心评估故障等级：能通过电话/远程排查的进入“在线支持”快速闭单；需上门的指派至对应区域或技术BU。",
+    "rule": "重大设备停机（Down Time）故障必须在15分钟内完成主管初派；结合大屏监控（H2）查看空闲工程师。",
+    "upstream": [
+      "B2 (待办池归集)"
+    ],
+    "downstream": [
+      "B4 (指派主修工程师与任务下发)"
+    ]
+  },
+  "B4": {
+    "id": "B4",
+    "title": "指派主修工程师与任务下发",
+    "chain": "链路二：多轨受付与调度派工",
+    "chainId": "L2",
+    "chainColor": "#0ea5e9",
+    "pages": [
+      "audit/BUManagerDispatch.html",
+      "home/RealtimeEngneer.html"
+    ],
+    "handlers": [
+      "tools/HandlerAudit.ashx?action=ConfirmDispatchEngineer"
+    ],
+    "tables": [
+      "Dispatch_MainTable",
+      "Dispatch_Engineer_RelTable"
+    ],
+    "roles": [
+      "BU主管",
+      "服务总监"
+    ],
+    "purpose": "指派主修工程师（第一责任人）与辅修工程师，下发任务至工程师移动端，状态推进为“已派工·待接单”。",
+    "rule": "实时联动全国工程师位置大屏（H2），综合考量地理距离、机型认证资质、当前在途负荷进行精准匹配。",
+    "upstream": [
+      "B3 (多轨分流)"
+    ],
+    "downstream": [
+      "C1 (现场工程师接单与行程打卡 - 跨链路执行)"
+    ]
+  },
+  "C1": {
+    "id": "C1",
+    "title": "现场工程师接单与GPS行程打卡",
+    "chain": "链路三：现场工程服务与维保报告履约",
+    "chainId": "L3",
+    "chainColor": "#10b981",
+    "pages": [
+      "dispatch/DispatchDetail.html",
+      "dispatch/getlocation.html"
+    ],
+    "handlers": [
+      "tools/HandlerDispatch.ashx?action=SaveLocation",
+      "tools/HandlerDispatch.ashx?action=AcceptOrder"
+    ],
+    "tables": [
+      "dz_location (打卡轨迹表)",
+      "Dispatch_MainTable"
+    ],
+    "roles": [
+      "主修工程师",
+      "辅修工程师"
+    ],
+    "purpose": "移动端接单确认，分阶段记录出发（去程打卡）、到达现场（到场打卡）、离开打卡，记录高精度GPS经纬度及地址水印。",
+    "rule": "到达现场打卡点与医院预设坐标偏差超过5公里时，系统要求强制填报偏差原因说明并标黄预警。",
+    "upstream": [
+      "B4 (主管派工任务下发)"
+    ],
+    "downstream": [
+      "C2 (现场故障诊断与原厂知识库支持)",
+      "F4 (出差行程提报差旅报销)"
+    ]
+  },
+  "C2": {
+    "id": "C2",
+    "title": "现场故障诊断与原厂知识库支持",
+    "chain": "链路三：现场工程服务与维保报告履约",
+    "chainId": "L3",
+    "chainColor": "#10b981",
+    "pages": [
+      "document/ManualBrowse.html",
+      "document/FSMBrowse.html",
+      "document/ErrorCodeBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=SearchKnowledge"
+    ],
+    "tables": [
+      "Doc_ManualTable",
+      "Doc_ErrorCodeTable",
+      "Doc_FSMTable"
+    ],
+    "roles": [
+      "现场工程师",
+      "远程技术专家"
+    ],
+    "purpose": "排故过程中现场调阅多品牌原厂维修手册、FSM手册、错误代码库与服务密码库，匹配标准检修排故树方案。",
+    "rule": "若排故发现存在硬件损毁坏件，触发备件申领闭环（D1）；若为参数调整或纯技术支持，则继续推进报告填报。",
+    "upstream": [
+      "C1 (到场打卡)",
+      "G3 (技术知识实时赋能)"
+    ],
+    "downstream": [
+      "C3 (实施检修与填写服务报告)",
+      "D1 (备件供应链闭环互锁)"
+    ]
+  },
+  "C3": {
+    "id": "C3",
+    "title": "实施检修与填写服务报告",
+    "chain": "链路三：现场工程服务与维保报告履约",
+    "chainId": "L3",
+    "chainColor": "#10b981",
+    "pages": [
+      "dispatch/MaintainDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerDispatch.ashx?action=SaveMaintainDetail"
+    ],
+    "tables": [
+      "Maintain_DetailTable",
+      "Maintain_PartChangeTable"
+    ],
+    "roles": [
+      "现场主修工程师"
+    ],
+    "purpose": "录入故障现象详细描述、排故诊断分析、维修解决步骤、更换部品清单、人工工时及设备恢复运行正常参数。",
+    "rule": "所有必填项目均通过前端校验；如果发生了备件更换，备件序列号必须与备件出库扫码单（D4）一致。",
+    "upstream": [
+      "C2 (故障诊断与知识支持)"
+    ],
+    "downstream": [
+      "C4 (医院科室负责人电子签名确认)"
+    ]
+  },
+  "C4": {
+    "id": "C4",
+    "title": "医院科室负责人电子签名确认",
+    "chain": "链路三：现场工程服务与维保报告履约",
+    "chainId": "L3",
+    "chainColor": "#10b981",
+    "pages": [
+      "dispatch/MaintainDetail.html",
+      "dispatch/signature.html"
+    ],
+    "handlers": [
+      "tools/HandlerDispatch.ashx?action=UploadSignature"
+    ],
+    "tables": [
+      "Maintain_DetailTable",
+      "Signature_FileTable"
+    ],
+    "roles": [
+      "医院科室主任/设备科主管",
+      "现场工程师"
+    ],
+    "purpose": "工程师现场展示完整服务报告，由医院负责人在手机屏幕电子手写板签名确认，生成防篡改电子证据。",
+    "rule": "签名图片生成后，服务报告状态锁定为“已完工”，禁止工程师单方修改报告内容；同时触发收费单生成（E1）。",
+    "upstream": [
+      "C3 (填写服务报告)"
+    ],
+    "downstream": [
+      "C5 (派工质量综合评分与总结报告上传)",
+      "E1 (工单完工报告自动生成收费单据)"
+    ]
+  },
+  "C5": {
+    "id": "C5",
+    "title": "派工质量综合评分与总结报告上传",
+    "chain": "链路三：现场工程服务与维保报告履约",
+    "chainId": "L3",
+    "chainColor": "#10b981",
+    "pages": [
+      "dispatch/DispatchScoreDetail.html",
+      "document/ReportBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDispatch.ashx?action=SaveScore",
+      "tools/HandlerDocument.ashx?action=ArchiveReport"
+    ],
+    "tables": [
+      "Dispatch_ScoreTable",
+      "Document_ReportTable"
+    ],
+    "roles": [
+      "医院客户 (评分)",
+      "质量主管 (归档审查)"
+    ],
+    "purpose": "医院对工程师响应时效、技术能力、服务态度进行5星评分；质控部门审查总结报告并归入知识档案库。",
+    "rule": "评分低于3星自动派发回访整改任务；归档报告作为原厂考核与技术案例库（G6）素材沉淀。",
+    "upstream": [
+      "C4 (客户签字确认)"
+    ],
+    "downstream": [
+      "G6 (案例沉淀与归档)"
+    ]
+  },
+  "D1": {
+    "id": "D1",
+    "title": "现场排故确认备件型号",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "part/canonPartsBrowse.html",
+      "part/PartStockBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerPart.ashx?action=SearchCanonParts",
+      "tools/HandlerPart.ashx?action=GetStock"
+    ],
+    "tables": [
+      "Parts_CanonCatalogTable",
+      "Parts_StockTable"
+    ],
+    "roles": [
+      "现场工程师",
+      "备件管理员"
+    ],
+    "purpose": "工程师根据故障定位，检索佳能原厂备件目录，确认所需配件图号、规格代码及北京/上海中心库库存余量。",
+    "rule": "优先领用各区域前置库现有备件；若无库存则自动提示走紧急申购流程。",
+    "upstream": [
+      "C2 (现场排故支持)"
+    ],
+    "downstream": [
+      "D2 (关联派工单发起部品领用)"
+    ]
+  },
+  "D2": {
+    "id": "D2",
+    "title": "关联派工单发起部品领用",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "apply/PartsApply.html",
+      "apply/PartsApplyDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerApply.ashx?action=PartsApply"
+    ],
+    "tables": [
+      "PartsApply_MainTable",
+      "PartsApply_DetailTable"
+    ],
+    "roles": [
+      "现场工程师"
+    ],
+    "purpose": "强关联当前派工号，填报申请备件清单、数量、是否为急件、收货地址与预期到货时间。",
+    "rule": "备件申领必须挂靠未完结的有效派工单，严禁无工单虚拟领料。",
+    "upstream": [
+      "D1 (排故确认型号)"
+    ],
+    "downstream": [
+      "D3 (备件主管领用合规性审核)"
+    ]
+  },
+  "D3": {
+    "id": "D3",
+    "title": "备件主管领用合规性审核",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "audit/PartsApplytobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerAudit.ashx?action=PartsApplytobeAudit"
+    ],
+    "tables": [
+      "PartsApply_MainTable",
+      "PartsAuditLogTable"
+    ],
+    "roles": [
+      "BU备件主管",
+      "技术服务总监"
+    ],
+    "purpose": "审核备件领用的技术合理性（排故依据是否充分）、合同保修范围（保内免费或保外计费），核准出库权限。",
+    "rule": "高价值核心部件（如CT球管、探测器、高压发生器）需经过技术总监二级特批。",
+    "upstream": [
+      "D2 (发起领用)"
+    ],
+    "downstream": [
+      "D4 (库房扫码出库与快递物流发货)"
+    ]
+  },
+  "D4": {
+    "id": "D4",
+    "title": "库房扫码出库与快递物流发货",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "part/PartsDeliverBrowse.html",
+      "part/PartsDeliverDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerPart.ashx?action=OutStockDeliver"
+    ],
+    "tables": [
+      "PartsStockTable",
+      "PartsDeliverTable",
+      "PartsSerialTable"
+    ],
+    "roles": [
+      "中心库房管理员",
+      "顺丰物流对接人"
+    ],
+    "purpose": "库管员核对出库单，条码枪扫描备件唯一出厂序列号（S/N），绑定顺丰运单号生成发货物流记录。",
+    "rule": "出库后系统自动扣减物理库存，增加“在途备件”；短信自动推送运单号至现场工程师。",
+    "upstream": [
+      "D3 (主管审核核准)"
+    ],
+    "downstream": [
+      "D5 (现场工程师扫码签收与上机更换)"
+    ]
+  },
+  "D5": {
+    "id": "D5",
+    "title": "现场工程师扫码签收与上机更换",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "part/PartsDeliverDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerPart.ashx?action=EngineerReceivePart"
+    ],
+    "tables": [
+      "PartsDeliverTable",
+      "Maintain_PartChangeTable"
+    ],
+    "roles": [
+      "现场工程师"
+    ],
+    "purpose": "工程师现场开箱验货，移动端扫描备件序列号确认签收，装机测试运行，将新件S/N绑定至服务报告。",
+    "rule": "签收后在途备件状态转为“已消耗”；系统强制提示：原旧件必须在15天内完成回寄返修。",
+    "upstream": [
+      "D4 (出库物流发货)"
+    ],
+    "downstream": [
+      "D6 (现场故障旧件返厂维修与鉴定)"
+    ]
+  },
+  "D6": {
+    "id": "D6",
+    "title": "现场故障旧件返厂维修与鉴定",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "part/PartsRepairBrowse.html",
+      "part/PartsRepairDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerPart.ashx?action=PartsRepairBrowse"
+    ],
+    "tables": [
+      "PartsRepair_MainTable",
+      "PartsRepair_DetailTable"
+    ],
+    "roles": [
+      "返修中心测试工程师",
+      "第三方维修厂商"
+    ],
+    "purpose": "拆机故障旧件逆向回寄至返修库，专业技师检测旧件损毁原因、评估可修复性及维修成本。",
+    "rule": "每件返修品必须追溯关联原始派工单与申领出库单，建立“一物一码”全生命周期流转档案。",
+    "upstream": [
+      "D5 (新件更换装机)"
+    ],
+    "downstream": [
+      "D7 (修复良品重新入库 / 不可修报废)"
+    ]
+  },
+  "D7": {
+    "id": "D7",
+    "title": "修复良品重新入库 / 不可修报废",
+    "chain": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "chainId": "L4",
+    "chainColor": "#06b6d4",
+    "pages": [
+      "part/PartStockBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerPart.ashx?action=RestockOrScrap"
+    ],
+    "tables": [
+      "Parts_StockTable",
+      "Parts_ScrapTable"
+    ],
+    "roles": [
+      "返修主管",
+      "仓库管理员"
+    ],
+    "purpose": "经检测修复达标的良品重新登记入库充抵备用库存；不可修复或老化严重的旧件经批准后走资产报废流程。",
+    "rule": "良品入库后自动释放该备件的安全库存阈值；报废旧件需生成报废核销单备查，至此备件全生命周期闭环。",
+    "upstream": [
+      "D6 (返厂检测鉴定)"
+    ],
+    "downstream": [
+      "- (备件闭环达成)"
+    ]
+  },
+  "E1": {
+    "id": "E1",
+    "title": "工单完工报告自动生成收费单据",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "finance/ChargesDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=GenerateChargesByDispatch"
+    ],
+    "tables": [
+      "ChargesDetailTable",
+      "ChargesMainTable"
+    ],
+    "roles": [
+      "系统自动触发",
+      "现场工程师填报"
+    ],
+    "purpose": "工单完成客户签名封存后，系统根据服务类型、备件消耗、人工工时、差旅交通费自动生成待审核收费单草稿。",
+    "rule": "若设备在有效全保合同内，备件费人工费自动计算为0并标记“免收”；否则自动按报价基准带入收费金额。",
+    "upstream": [
+      "C4 (服务报告客户签字封存)"
+    ],
+    "downstream": [
+      "E2 (是否有收费费用？- 决策分流)"
+    ]
+  },
+  "E2": {
+    "id": "E2",
+    "title": "是否有收费费用？",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "finance/ChargesDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=CheckChargesType"
+    ],
+    "tables": [
+      "ChargesMainTable"
+    ],
+    "roles": [
+      "系统逻辑判定"
+    ],
+    "purpose": "财务单据分流枢纽：根据工单总金额是否大于0，以及收费原因（保内/合同全保/保外自费/坏件索赔）分流进入不同审核轨。",
+    "rule": "系统硬性约束：无论是收费还是免收工单，均必须经过审核，彻底杜绝一线工程私自给客户免单逃费漏洞。",
+    "upstream": [
+      "E1 (生成收费单据)"
+    ],
+    "downstream": [
+      "E3 (有收费 ➔ 区域初审与财务终审)",
+      "E4 (免收/全保 ➔ 区域主管无收费确认)"
+    ]
+  },
+  "E3": {
+    "id": "E3",
+    "title": "区域业务主管初审 ➔ 财务终审",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "audit/ChargestobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerAudit.ashx?action=ChargestobeAudit",
+      "tools/HandlerU.ashx?action=ChargestobeAudit"
+    ],
+    "tables": [
+      "ChargesView",
+      "ChargesAuditLogTable"
+    ],
+    "roles": [
+      "区域业务主管 (strSFDa 初审)",
+      "总部财务专员 (strSFDf 终审)"
+    ],
+    "purpose": "严格两级串行审核：区域主管初审人工费与备件折扣合理性；财务专员终审发票税率、付款周期与账期额度。",
+    "rule": "代码过滤条件：初审条件 Manager_confirm为空；终审条件 Manager_confirm非空且Finance_confirm为空，状态机严密闭环。",
+    "upstream": [
+      "E2 (有收费分支)"
+    ],
+    "downstream": [
+      "E5 (关联收费单/合同申请开具发票)"
+    ]
+  },
+  "E4": {
+    "id": "E4",
+    "title": "区域主管确认无收费，防漏记应收",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "audit/NoChargestobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerAudit.ashx?action=NoChargestobeAudit"
+    ],
+    "tables": [
+      "NoChargesView",
+      "Dispatch_MainTable"
+    ],
+    "roles": [
+      "区域业务经理 (M)",
+      "大区经理 (GM)"
+    ],
+    "purpose": "针对0元完工工单的专项防腐防漏审机制。主管复核该次服务是否真正属于合同覆盖范围，杜绝违规擅自免单。",
+    "rule": "主管确认通过后，工单归档结案，不再生成应收账款账簿；若主管驳回，则退回工程师补充收费单。",
+    "upstream": [
+      "E2 (免收分支)"
+    ],
+    "downstream": [
+      "- (免收结算完成)"
+    ]
+  },
+  "E5": {
+    "id": "E5",
+    "title": "关联收费单/合同申请开具发票",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "finance/ReceiptApply.html",
+      "finance/InvoiceBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=ReceiptApply",
+      "tools/HandlerFinance.ashx?action=InvoiceBrowse"
+    ],
+    "tables": [
+      "ReceiptApplyTable",
+      "InvoiceMainTable"
+    ],
+    "roles": [
+      "商务专员 (申请)",
+      "开票会计 (开具)"
+    ],
+    "purpose": "根据审核通过的收费单或合同付款阶段，核对医院税号、开户行信息，开具增值税专用发票/普通发票并登记税控发票号。",
+    "rule": "开票金额必须等于或小于对应收费单未开票净额；发票开具后自动生成待核销应收账款（AR）。",
+    "upstream": [
+      "E3 (双级审核通过)"
+    ],
+    "downstream": [
+      "E6 (客户银行汇款到账登记)"
+    ]
+  },
+  "E6": {
+    "id": "E6",
+    "title": "客户银行汇款到账登记",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "finance/IncomeBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=IncomeBrowse"
+    ],
+    "tables": [
+      "IncomeWaterTable (银行流水)",
+      "IncomeVoucherTable (凭证)"
+    ],
+    "roles": [
+      "出纳",
+      "资金会计"
+    ],
+    "purpose": "每日抓取公司企业网银对公来款流水，登记医院汇款付款方户名、银行账号、打款金额、汇款时间及水单凭证截图。",
+    "rule": "未认领的银行来款在资金待办池滚动预警，防止不明款项长期悬账。",
+    "upstream": [
+      "E5 (发票开具后客户付款)"
+    ],
+    "downstream": [
+      "E7 (销售/财务认领流水冲销应收账款)"
+    ]
+  },
+  "E7": {
+    "id": "E7",
+    "title": "销售/财务认领流水冲销应收账款",
+    "chain": "链路五：财务核算、双级审核与资金对账闭环",
+    "chainId": "L5",
+    "chainColor": "#a855f7",
+    "pages": [
+      "finance/ClaimBrowse.html",
+      "finance/ClaimDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=ClaimBrowse"
+    ],
+    "tables": [
+      "Claim_RelationTable",
+      "AccountsReceivableTable"
+    ],
+    "roles": [
+      "责任销售业务员 (发起认领)",
+      "核销会计 (终审冲账)"
+    ],
+    "purpose": "销售确认对应客户打款后发起流水认领，关联具体的收费单或合同期数，财务审核后自动冲销应收账款余额。",
+    "rule": "单张水单支持拆分认领多笔收费单；核销完成后工单全链路财务资金彻底闭环。",
+    "upstream": [
+      "E6 (银行到款登记)"
+    ],
+    "downstream": [
+      "- (财务闭环达成)"
+    ]
+  },
+  "F1": {
+    "id": "F1",
+    "title": "全员工作日历维护与日程协同",
+    "chain": "链路六：考勤勤怠、差旅与报销核销",
+    "chainId": "L6",
+    "chainColor": "#f59e0b",
+    "pages": [
+      "home/calander.html"
+    ],
+    "handlers": [
+      "tools/HandlerHome.ashx?action=GetCalendarEvents"
+    ],
+    "tables": [
+      "HR_CalendarTable",
+      "HR_ScheduleTable"
+    ],
+    "roles": [
+      "全体员工",
+      "部门考勤员"
+    ],
+    "purpose": "员工个人及部门级工作日程规划：标记正常出勤、法定假日、出差外派、值班及调休安排，支持日历视图多维度展示。",
+    "rule": "日历日程直接与调度派工系统联动，主管派工时自动标记员工当前排程状态。",
+    "upstream": [
+      "- (日常考勤)"
+    ],
+    "downstream": [
+      "F2 (请假/调休/出差申请与主管审核)"
+    ]
+  },
+  "F2": {
+    "id": "F2",
+    "title": "请假/调休/出差申请与主管审核",
+    "chain": "链路六：考勤勤怠、差旅与报销核销",
+    "chainId": "L6",
+    "chainColor": "#f59e0b",
+    "pages": [
+      "hr/LeaveApply.html",
+      "audit/LeaveApplytobeAudit.html"
+    ],
+    "handlers": [
+      "tools/HandlerHR.ashx?action=LeaveApply",
+      "tools/HandlerAudit.ashx?action=LeaveApplytobeAudit"
+    ],
+    "tables": [
+      "HR_LeaveApplyTable",
+      "HR_LeaveAuditTable"
+    ],
+    "roles": [
+      "申请人 (员工)",
+      "直属主管 (M)",
+      "部门总监 (GM)"
+    ],
+    "purpose": "移动端提报请假（年假/病假/事假/婚育假）、出差申请或加班调休申请，由主管线上审批。",
+    "rule": "跨天请假需提前一天提报；出差申请需填写关联出差事由（支持关联特定派工单号）。",
+    "upstream": [
+      "F1 (工作日历协同)"
+    ],
+    "downstream": [
+      "F3 (假勤余额自动折算与核销)"
+    ]
+  },
+  "F3": {
+    "id": "F3",
+    "title": "假勤余额自动折算与核销",
+    "chain": "链路六：考勤勤怠、差旅与报销核销",
+    "chainId": "L6",
+    "chainColor": "#f59e0b",
+    "pages": [
+      "hr/LeaveBrowse.html",
+      "hr/SwapLeaveBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerHR.ashx?action=GetLeaveBalance"
+    ],
+    "tables": [
+      "HR_EmployeeBalanceTable",
+      "HR_SwapRecordTable"
+    ],
+    "roles": [
+      "人事专员",
+      "系统自动扣减"
+    ],
+    "purpose": "根据审核通过的单据，系统自动扣减员工当年可用年休假天数，或结存周末节假日加班调休额度。",
+    "rule": "年假余额不足时系统拦截请假提交并提示转为事假；调休额度有效期为6个月，超期自动失效。",
+    "upstream": [
+      "F2 (请假申请审核)"
+    ],
+    "downstream": [
+      "F4 (出差完工关联工单提报差旅报销)"
+    ]
+  },
+  "F4": {
+    "id": "F4",
+    "title": "出差完工关联工单提报差旅报销",
+    "chain": "链路六：考勤勤怠、差旅与报销核销",
+    "chainId": "L6",
+    "chainColor": "#f59e0b",
+    "pages": [
+      "dispatch/ReimburseDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerDispatch.ashx?action=ReimburseApply"
+    ],
+    "tables": [
+      "ReimburseMainTable",
+      "ReimburseDetailTable",
+      "dz_location (核验)"
+    ],
+    "roles": [
+      "出差工程师 (提报)",
+      "区域经理 (初审)",
+      "财务审计 (终审)"
+    ],
+    "purpose": "工程师现场出差完工后，按工单提报城际交通（高铁/机票）、市内交通、酒店住宿费及出差餐补补贴。",
+    "rule": "系统自动提取对应工单的GPS行程打卡数据（C1）进行时空一致性校验，防止虚报差旅天数与行程。",
+    "upstream": [
+      "C1 (现场GPS行程打卡联动)",
+      "F3 (出差计划审核)"
+    ],
+    "downstream": [
+      "F5 (财务审核并通过个人银行卡打款核销)"
+    ]
+  },
+  "F5": {
+    "id": "F5",
+    "title": "财务审核并通过个人银行卡打款核销",
+    "chain": "链路六：考勤勤怠、差旅与报销核销",
+    "chainId": "L6",
+    "chainColor": "#f59e0b",
+    "pages": [
+      "home/PersonalInfo.html"
+    ],
+    "handlers": [
+      "tools/HandlerFinance.ashx?action=PayReimbursement"
+    ],
+    "tables": [
+      "HR_PersonalInfoTable",
+      "Payment_RecordTable"
+    ],
+    "roles": [
+      "财务出纳",
+      "打款会计"
+    ],
+    "purpose": "财务复核电子发票真伪与报销标准，通过员工在个人中心绑定的开户银行卡直联打款，更新报销状态为“已支付”。",
+    "rule": "单张发票查验全国统一税务发票底账库防止重复报销；打款后短信推送至员工个人手机。",
+    "upstream": [
+      "F4 (报销单提报审核)"
+    ],
+    "downstream": [
+      "- (报销闭环达成)"
+    ]
+  },
+  "G1": {
+    "id": "G1",
+    "title": "多品牌服务手册库",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/ManualBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=ManualBrowse"
+    ],
+    "tables": [
+      "Doc_ManualTable"
+    ],
+    "roles": [
+      "现场工程师",
+      "技术专家"
+    ],
+    "purpose": "汇总佳能、东芝、西门子、联影等多品牌医疗设备的官方维修手册（Service Manual）PDF与电路图纸在线阅读。",
+    "rule": "支持按设备机型（CT/MR/X-Ray）、部件子系统关键词快速检索与离线缓存。",
+    "upstream": [
+      "- (原厂技术输入)"
+    ],
+    "downstream": [
+      "G3 (现场工程师排故实时调用赋能)"
+    ]
+  },
+  "G2": {
+    "id": "G2",
+    "title": "FSM 现场服务手册",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/FSMBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=FSMBrowse"
+    ],
+    "tables": [
+      "Doc_FSMTable"
+    ],
+    "roles": [
+      "一线维护工程师",
+      "技术培训师"
+    ],
+    "purpose": "Field Service Manual 现场维修指导手册，专注于现场可更换单元（FRU）拆装步骤、校准调校规范及安全防护要求。",
+    "rule": "高压系统与球管更换必须严格参照FSM章节校准步骤执行。",
+    "upstream": [
+      "- (原厂标准规范)"
+    ],
+    "downstream": [
+      "G3 (现场工程师排故实时调用赋能)"
+    ]
+  },
+  "G4": {
+    "id": "G4",
+    "title": "设备错误代码库",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/ErrorCodeBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=ErrorCodeBrowse"
+    ],
+    "tables": [
+      "Doc_ErrorCodeTable"
+    ],
+    "roles": [
+      "工程师",
+      "远程支持坐席"
+    ],
+    "purpose": "建立佳能XC、东芝Mx16、豪洛捷等主流机型数万条机器报错代码（Error Code）字典，直达故障排查指南。",
+    "rule": "输入错误码即可调出可能损坏的板卡部件、测试点电压基准及推荐替换备件号。",
+    "upstream": [
+      "- (机器告警代码)"
+    ],
+    "downstream": [
+      "G3 (现场工程师排故实时调用赋能)"
+    ]
+  },
+  "G5": {
+    "id": "G5",
+    "title": "设备服务密码库",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/AccessCodeBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=AccessCodeBrowse"
+    ],
+    "tables": [
+      "Doc_AccessCodeTable"
+    ],
+    "roles": [
+      "持证高级工程师 (权限受控)"
+    ],
+    "purpose": "管理进入医疗设备高级服务模式（Service Mode）所需的超级用户密码、动态计算密钥及特权授权。",
+    "rule": "密码调阅记录必须记录操作人与工单号审计日志，严禁未授权私自外传。",
+    "upstream": [
+      "- (厂家安全授权)"
+    ],
+    "downstream": [
+      "G3 (现场工程师排故实时调用赋能)"
+    ]
+  },
+  "G3": {
+    "id": "G3",
+    "title": "现场工程师排故实时调用赋能",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/ManualBrowse.html",
+      "dispatch/MaintainDetail.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=GetDirectAdvice"
+    ],
+    "tables": [
+      "Doc_KnowledgeBase_View"
+    ],
+    "roles": [
+      "现场工程师",
+      "远程技术专家"
+    ],
+    "purpose": "整合手册、错误码、密码与排故树的聚合调用中心，通过移动端一键为现场作业赋能。",
+    "rule": "现场排故阶段（C2）实时双向互通，赋能排故效率缩短平均修复时间（MTTR）。",
+    "upstream": [
+      "G1 (手册库)",
+      "G2 (FSM手册)",
+      "G4 (错误代码库)",
+      "G5 (服务密码库)"
+    ],
+    "downstream": [
+      "C2 (赋能现场排故诊断 - 跨链路联动)",
+      "G6 (历史排故报告经验沉淀与归档)"
+    ]
+  },
+  "G6": {
+    "id": "G6",
+    "title": "历史排故报告经验沉淀与归档",
+    "chain": "链路七：技术资料与排故知识赋能",
+    "chainId": "L7",
+    "chainColor": "#f43f5e",
+    "pages": [
+      "document/ReportBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerDocument.ashx?action=ReportBrowse"
+    ],
+    "tables": [
+      "Document_ReportTable",
+      "Knowledge_CaseTable"
+    ],
+    "roles": [
+      "质量总监",
+      "专家委员会"
+    ],
+    "purpose": "对已完工归档的疑难故障维修报告进行结构化提取与清洗，形成企业专属的内部故障排除案例库。",
+    "rule": "优质案例库定期作为新人带教与AI知识库问答的持续学习源头，完成技术闭环沉淀。",
+    "upstream": [
+      "C5 (派工报告归档审核)",
+      "G3 (技术知识支持)"
+    ],
+    "downstream": [
+      "- (知识沉淀闭环达成)"
+    ]
+  },
+  "H1": {
+    "id": "H1",
+    "title": "首页工作台多维待办预警红点",
+    "chain": "链路八：全员门户与全域实时运营监控",
+    "chainId": "L8",
+    "chainColor": "#3b82f6",
+    "pages": [
+      "home/index.html"
+    ],
+    "handlers": [
+      "tools/HandlerHome.ashx?action=GetPendingBadges"
+    ],
+    "tables": [
+      "PendingStats_View"
+    ],
+    "roles": [
+      "全员各角色"
+    ],
+    "purpose": "登录系统首屏核心工作台，展示4大核心履约指标徽标预警：未受付、未派工、未到达、未完工。",
+    "rule": "红点徽标实时联动数据库视图，点击即可直接穿透下钻至对应业务审核列表。",
+    "upstream": [
+      "- (全域业务状态归集)"
+    ],
+    "downstream": [
+      "- (穿透至各业务列表)"
+    ]
+  },
+  "H2": {
+    "id": "H2",
+    "title": "全国维修工程师在场/在途实时大屏",
+    "chain": "链路八：全员门户与全域实时运营监控",
+    "chainId": "L8",
+    "chainColor": "#3b82f6",
+    "pages": [
+      "home/RealtimeEngneer.html"
+    ],
+    "handlers": [
+      "tools/HandlerHome.ashx?action=GetRealtimeEngineerLocation"
+    ],
+    "tables": [
+      "dz_location (最新经纬度)",
+      "Engineer_Status_View"
+    ],
+    "roles": [
+      "调度总监",
+      "大区服务经理",
+      "高管层"
+    ],
+    "purpose": "集成高德/腾讯地图，大屏直观展示全国数百位工程师当前动态分布：空闲待命（绿色）、在途移动（黄色）、在场作业（蓝色）。",
+    "rule": "每隔60秒自动拉取最新GPS打卡坐标；调度中心（B4）直接据此进行就近应急调派。",
+    "upstream": [
+      "C1 (工程师GPS实时打卡上传)"
+    ],
+    "downstream": [
+      "B4 (实时辅助派工决策 - 跨链路联动)"
+    ]
+  },
+  "H3": {
+    "id": "H3",
+    "title": "销售业务客户在场巡访实时大屏",
+    "chain": "链路八：全员门户与全域实时运营监控",
+    "chainId": "L8",
+    "chainColor": "#3b82f6",
+    "pages": [
+      "home/RealtimeBusiness.html"
+    ],
+    "handlers": [
+      "tools/HandlerHome.ashx?action=GetRealtimeBusinessLocation"
+    ],
+    "tables": [
+      "CRM_VisitPlanTable",
+      "dz_location (销售签到)"
+    ],
+    "roles": [
+      "销售VP",
+      "大区销售总监"
+    ],
+    "purpose": "实时大屏呈现各省份销售代表的拜访签到动态、客户在场覆盖率及当月重点项目推进轨迹。",
+    "rule": "结合CRM销售漏斗（A4），评估业务员客户跟进密度与产出比。",
+    "upstream": [
+      "A2 (拜访计划实施签到)"
+    ],
+    "downstream": [
+      "- (营销全景监控)"
+    ]
+  },
+  "H4": {
+    "id": "H4",
+    "title": "各区域滞留与待协调小黑板看板",
+    "chain": "链路八：全员门户与全域实时运营监控",
+    "chainId": "L8",
+    "chainColor": "#3b82f6",
+    "pages": [
+      "home/BlackBoardBrowse.html"
+    ],
+    "handlers": [
+      "tools/HandlerBlackBoard.ashx?action=GetBlackBoardList"
+    ],
+    "tables": [
+      "BlackBoard_NoticeTable",
+      "Stagnant_Order_View"
+    ],
+    "roles": [
+      "各区域服务站长",
+      "备件协调员",
+      "质量督导"
+    ],
+    "purpose": "区域级协同黑板报：记录停工待件、疑难复杂会诊、跨区域工程师借调等需要多方协同的疑难工单。",
+    "rule": "每日站会必刷看板，所有黑板报协同事项必须有责任人及预计解决闭环时间。",
+    "upstream": [
+      "B2 (待办池归集)"
+    ],
+    "downstream": [
+      "- (区域跨部门协同解决)"
+    ]
+  },
+  "H5": {
+    "id": "H5",
+    "title": "全员紧急通知与公司公告广播",
+    "chain": "链路八：全员门户与全域实时运营监控",
+    "chainId": "L8",
+    "chainColor": "#3b82f6",
+    "pages": [
+      "home/Announcement.html"
+    ],
+    "handlers": [
+      "tools/HandlerHome.ashx?action=GetAnnouncements"
+    ],
+    "tables": [
+      "Sys_AnnouncementTable"
+    ],
+    "roles": [
+      "行政运营",
+      "公司管理层 (发布)",
+      "全员 (接收)"
+    ],
+    "purpose": "发布原厂紧急技术召回通告、假期作息调整、防疫安全防范要求及公司月度通报广播。",
+    "rule": "重要公告设置强制阅读弹窗确认，未确认前阻断其他业务操作，确保政策必达。",
+    "upstream": [
+      "- (管理层发布)"
+    ],
+    "downstream": [
+      "- (全员广播触达)"
+    ]
+  }
+};
+    const CHAINS_DATA = {
+  "L1": {
+    "name": "链路一：CRM营销与商机计划",
+    "color": "#6366f1",
+    "count": 5,
+    "nodes": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ]
+  },
+  "L2": {
+    "name": "链路二：多轨受付与调度派工",
+    "color": "#0ea5e9",
+    "count": 4,
+    "nodes": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ]
+  },
+  "L3": {
+    "name": "链路三：现场工程服务与维保报告履约",
+    "color": "#10b981",
+    "count": 5,
+    "nodes": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "L4": {
+    "name": "链路四：备件供应链闭环（正向领用与逆向返修）",
+    "color": "#06b6d4",
+    "count": 7,
+    "nodes": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ]
+  },
+  "L5": {
+    "name": "链路五：财务核算、双级审核与资金对账闭环",
+    "color": "#a855f7",
+    "count": 7,
+    "nodes": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+    ]
+  },
+  "L6": {
+    "name": "链路六：考勤勤怠、差旅与报销核销",
+    "color": "#f59e0b",
+    "count": 5,
+    "nodes": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ]
+  },
+  "L7": {
+    "name": "链路七：技术资料与排故知识赋能",
+    "color": "#f43f5e",
+    "count": 6,
+    "nodes": [
+      "G1",
+      "G2",
+      "G4",
+      "G5",
+      "G3",
+      "G6"
+    ]
+  },
+  "L8": {
+    "name": "链路八：全员门户与全域实时运营监控",
+    "color": "#3b82f6",
+    "count": 5,
+    "nodes": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ]
+  }
+};
+
+    const svgWidth = 3668;
+    const svgHeight = 2581;
+
+    let currentScale = 0.28;
+    let translateX = 0;
+    let translateY = 0;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+
+    const svgElement = document.getElementById('diagram-svg');
+    const viewport = document.getElementById('canvasViewport');
+    const workspace = document.getElementById('workspace');
+    const drawer = document.getElementById('inspectorDrawer');
+
+    function fitToScreen() {
+      const rect = workspace.getBoundingClientRect();
+      const paddingX = 40;
+      const paddingY = 30;
+
+      const availW = rect.width - paddingX * 2;
+      const availH = rect.height - paddingY * 2;
+
+      const scaleX = availW / svgWidth;
+      const scaleY = availH / svgHeight;
+      currentScale = Math.min(scaleX, scaleY) * 0.90;
+
+      translateX = (rect.width - svgWidth * currentScale) / 2;
+      translateY = (rect.height - svgHeight * currentScale) / 2;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      svgElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
+    }
+
+    // Pan interactions
+    workspace.addEventListener('mousedown', (e) => {
+      if (e.target.closest('#inspectorDrawer') || e.target.closest('.canvas-hud')) return;
+      isPanning = true;
+      startX = e.clientX - translateX;
+      startY = e.clientY - translateY;
+      workspace.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isPanning = false;
+      workspace.style.cursor = 'default';
+    });
+
+    // Zoom via wheel
+    workspace.addEventListener('wheel', (e) => {
+      if (e.target.closest('#inspectorDrawer')) return;
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+
+      const newScale = Math.max(0.12, Math.min(2.5, currentScale * zoomFactor));
+      translateX = mouseX - (mouseX - translateX) * (newScale / currentScale);
+      translateY = mouseY - (mouseY - translateY) * (newScale / currentScale);
+      currentScale = newScale;
+      applyTransform();
+    }, { passive: false });
+
+    // HUD buttons
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      currentScale = Math.min(2.5, currentScale * 1.25);
+      applyTransform();
+    });
+
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      currentScale = Math.max(0.12, currentScale * 0.8);
+      applyTransform();
+    });
+
+    document.getElementById('resetZoomBtn').addEventListener('click', fitToScreen);
+
+    // Filter Chips Ribbon Click
+    const ribbonButtons = document.querySelectorAll('#filterRibbon .chip-btn');
+    ribbonButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        ribbonButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const chainFilter = btn.dataset.chainFilter;
+        applyChainFilter(chainFilter);
+      });
+    });
+
+    function applyChainFilter(chainId) {
+      const allClusters = document.querySelectorAll('.cluster');
+      const allNodes = document.querySelectorAll('.node');
+
+      if (chainId === 'ALL') {
+        allClusters.forEach(c => { c.classList.remove('dimmed'); c.classList.remove('spotlight'); });
+        allNodes.forEach(n => { n.classList.remove('dimmed'); });
+        fitToScreen();
+        return;
+      }
+
+      allClusters.forEach(c => {
+        if (c.id === chainId) {
+          c.classList.remove('dimmed');
+          c.classList.add('spotlight');
+        } else {
+          c.classList.remove('spotlight');
+          c.classList.add('dimmed');
+        }
+      });
+
+      allNodes.forEach(n => {
+        if (n.dataset.chain === chainId) {
+          n.classList.remove('dimmed');
+        } else {
+          n.classList.add('dimmed');
+        }
+      });
+
+      const targetCluster = document.getElementById(chainId);
+      if (targetCluster && targetCluster.getBBox) {
+        const box = targetCluster.getBBox();
+        const wsRect = workspace.getBoundingClientRect();
+        const padding = 80;
+        const scaleX = (wsRect.width - padding * 2) / box.width;
+        const scaleY = (wsRect.height - padding * 2) / box.height;
+        currentScale = Math.min(scaleX, scaleY, 0.95);
+        translateX = (wsRect.width - box.width * currentScale) / 2 - box.x * currentScale;
+        translateY = (wsRect.height - box.height * currentScale) / 2 - box.y * currentScale;
+        applyTransform();
+      }
+    }
+
+    // Node Click & Inspector Drawer
+    document.querySelectorAll('.node').forEach(nodeEl => {
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nodeId = nodeEl.dataset.nodeId;
+        if (!nodeId || !NODES_DATA[nodeId]) return;
+
+        document.querySelectorAll('.node').forEach(n => n.classList.remove('active-selected'));
+        nodeEl.classList.add('active-selected');
+        openDrawer(nodeId);
+      });
+    });
+
+    function openDrawer(nodeId) {
+      const data = NODES_DATA[nodeId];
+      if (!data) return;
+
+      const badge = document.getElementById('drawerChainBadge');
+      badge.textContent = data.chain;
+      badge.style.background = data.chainColor + '25';
+      badge.style.color = data.chainColor;
+      badge.style.border = '1px solid ' + data.chainColor;
+
+      document.getElementById('drawerTitle').textContent = data.id + ' · ' + data.title;
+      document.getElementById('drawerPurpose').textContent = data.purpose;
+      document.getElementById('drawerRule').textContent = data.rule;
+
+      const rolesContainer = document.getElementById('drawerRoles');
+      rolesContainer.innerHTML = data.roles.map(r => `<span class="code-tag" style="color:#10b981;">${r}</span>`).join('');
+
+      const pagesContainer = document.getElementById('drawerPages');
+      pagesContainer.innerHTML = data.pages.map(p => `<span class="code-tag">${p}</span>`).join('');
+
+      const handlersContainer = document.getElementById('drawerHandlers');
+      handlersContainer.innerHTML = data.handlers.map(h => `<span class="code-tag" style="color:#a855f7;">${h}</span>`).join('');
+
+      const tablesContainer = document.getElementById('drawerTables');
+      tablesContainer.innerHTML = data.tables.map(t => `<span class="code-tag" style="color:#06b6d4;">${t}</span>`).join('');
+
+      const upContainer = document.getElementById('drawerUpstream');
+      upContainer.innerHTML = data.upstream.map(u => `
+        <div class="nav-link-box" onclick="jumpToNode('${u.split(' ')[0]}')">
+          <span class="nav-link-label">${u}</span>
+          <span class="nav-link-arrow">↗</span>
+        </div>
+      `).join('');
+
+      const downContainer = document.getElementById('drawerDownstream');
+      downContainer.innerHTML = data.downstream.map(d => `
+        <div class="nav-link-box" onclick="jumpToNode('${d.split(' ')[0]}')">
+          <span class="nav-link-label">${d}</span>
+          <span class="nav-link-arrow">➔</span>
+        </div>
+      `).join('');
+
+      drawer.classList.add('open');
+    }
+
+    window.jumpToNode = function(nodeId) {
+      if (!nodeId || !NODES_DATA[nodeId]) return;
+      const targetNode = document.querySelector(`.node[data-node-id="${nodeId}"]`);
+      if (targetNode) {
+        document.querySelectorAll('.node').forEach(n => n.classList.remove('active-selected'));
+        targetNode.classList.add('active-selected');
+        openDrawer(nodeId);
+
+        if (targetNode.getBBox) {
+          const box = targetNode.getBBox();
+          const wsRect = workspace.getBoundingClientRect();
+          currentScale = Math.max(currentScale, 0.75);
+          translateX = wsRect.width / 2 - (box.x + box.width / 2) * currentScale;
+          translateY = wsRect.height / 2 - (box.y + box.height / 2) * currentScale;
+          applyTransform();
+        }
+      }
+    };
+
+    document.getElementById('drawerCloseBtn').addEventListener('click', () => {
+      drawer.classList.remove('open');
+      document.querySelectorAll('.node').forEach(n => n.classList.remove('active-selected'));
+    });
+
+    workspace.addEventListener('click', (e) => {
+      if (!e.target.closest('.node') && !e.target.closest('#inspectorDrawer')) {
+        drawer.classList.remove('open');
+        document.querySelectorAll('.node').forEach(n => n.classList.remove('active-selected'));
+      }
+    });
+
+    // Realtime Search Box
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        document.querySelectorAll('.node').forEach(n => n.classList.remove('dimmed'));
+        return;
+      }
+
+      let matchCount = 0;
+      let firstMatchNode = null;
+      document.querySelectorAll('.node').forEach(n => {
+        const id = n.dataset.nodeId;
+        const meta = NODES_DATA[id];
+        if (!meta) return;
+
+        const hay = (id + ' ' + meta.title + ' ' + meta.pages.join(' ') + ' ' + meta.handlers.join(' ') + ' ' + meta.purpose).toLowerCase();
+        if (hay.includes(q)) {
+          n.classList.remove('dimmed');
+          matchCount++;
+          if (!firstMatchNode) firstMatchNode = n;
+        } else {
+          n.classList.add('dimmed');
+        }
+      });
+
+      if (firstMatchNode && matchCount === 1) {
+        const id = firstMatchNode.dataset.nodeId;
+        jumpToNode(id);
+      }
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+      if (document.body.classList.contains('theme-dark')) {
+        document.body.classList.remove('theme-dark');
+        document.body.classList.add('theme-light');
+        themeBtn.textContent = '🌙 深色';
+      } else {
+        document.body.classList.remove('theme-light');
+        document.body.classList.add('theme-dark');
+        themeBtn.textContent = '☀️ 浅色';
+      }
+    });
+
+    // Fullscreen
+    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Export Handler
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([svgElement.outerHTML], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '待移植系统端到端8大核心业务闭环架构图.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出高清 SVG 矢量架构图！');
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Initialize layout
+    window.addEventListener('load', () => {
+      setTimeout(fitToScreen, 50);
+    });
+    window.addEventListener('resize', fitToScreen);
+  </script>
+</body>
+</html>

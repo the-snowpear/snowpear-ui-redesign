@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "维修受付与正式派工",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "业务页面"
+        },
+        "backend": {
+          "label": "业务处理"
+        },
+        "security": {
+          "label": "条件与审批"
+        },
+        "database": {
+          "label": "业务数据"
+        },
+        "messagebus": {
+          "label": "通知消息"
+        },
+        "external": {
+          "label": "关联结果"
+        },
+        "cloud": {
+          "label": "外部资料"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "intake",
+      "label": "申请与在线支持"
+    },
+    {
+      "id": "dispatch",
+      "label": "派工与执行"
+    },
+    {
+      "id": "followup",
+      "label": "通知与例外"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "online",
+    "manager",
+    "task",
+    "execution"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "intake",
+      "col": 0,
+      "type": "frontend",
+      "label": "维修受付申请",
+      "sublabel": "DispatchApply.html",
+      "width": 172
+    },
+    {
+      "id": "online",
+      "lane": "intake",
+      "col": 1,
+      "type": "backend",
+      "label": "在线支持处理",
+      "sublabel": "OnlineSupportDetail.html",
+      "width": 172
+    },
+    {
+      "id": "manager",
+      "lane": "dispatch",
+      "col": 1,
+      "type": "security",
+      "label": "经理分配工程师",
+      "sublabel": "BUManagerDispatch.html",
+      "width": 172
+    },
+    {
+      "id": "task",
+      "lane": "dispatch",
+      "col": 2,
+      "type": "database",
+      "label": "正式派工记录",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "execution",
+      "lane": "dispatch",
+      "col": 3,
+      "type": "frontend",
+      "label": "工程师执行",
+      "sublabel": "DispatchDetail.html",
+      "width": 172
+    },
+    {
+      "id": "notice",
+      "lane": "followup",
+      "col": 2,
+      "type": "messagebus",
+      "label": "派工通知",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "online_end",
+      "lane": "followup",
+      "col": 0,
+      "type": "backend",
+      "label": "在线处理结果",
+      "sublabel": "OnlineSupportDetail.html",
+      "width": 172
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "online",
+      "label": "关联CCNo"
+    },
+    {
+      "from": "online",
+      "to": "manager",
+      "label": "待派工"
+    },
+    {
+      "from": "manager",
+      "to": "task",
+      "label": "保存派工"
+    },
+    {
+      "from": "task",
+      "to": "execution",
+      "label": "RefNo"
+    },
+    {
+      "from": "task",
+      "to": "notice",
+      "label": "入通知队列",
+      "role": "async"
+    },
+    {
+      "from": "online",
+      "to": "online_end",
+      "label": "保存处理",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "关联键",
+      "items": [
+        "CCNo 关联受付；OriRefNo 表示原故障母号",
+        "RefNo 串联派工、报告、收费与部品"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "旧系统边界",
+      "items": [
+        "列表可见范围与派工操作资格分别判断",
+        "通知队列写入可见；实际发送消费者未提供"
+      ]
+    }
+  ]
+}

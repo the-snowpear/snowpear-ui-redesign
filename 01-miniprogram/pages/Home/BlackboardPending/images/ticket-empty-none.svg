@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="128" viewBox="0 0 176 128" aria-hidden="true">
+    <defs><pattern id="artDots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#CBD2D9"/></pattern></defs>
+    <rect x="16" y="10" width="144" height="96" rx="20" fill="#FFFFFF"/>
+    <rect x="16" y="10" width="144" height="96" rx="20" fill="url(#artDots)" opacity=".75"/>
+    <rect x="16.5" y="10.5" width="143" height="95" rx="19.5" fill="none" stroke="#DCE1E6"/>
+    <g transform="rotate(-7 70 54)">
+      <rect x="36" y="37" width="70" height="34" rx="8" fill="#FFFFFF" stroke="#D2D8DE"/>
+      <path d="M44 37h9v34h-9a8 8 0 0 1-8-8V45a8 8 0 0 1 8-8Z" fill="#E1F0E7"/>
+      <path d="M62 49h32M62 58h19" stroke="#C4CBD2" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(5 110 78)">
+      <rect x="74" y="61" width="70" height="34" rx="8" fill="#FFFFFF" stroke="#D2D8DE"/>
+      <path d="M82 61h9v34h-9a8 8 0 0 1-8-8V69a8 8 0 0 1 8-8Z" fill="#F9EACD"/>
+      <path d="M100 73h32M100 82h19" stroke="#C4CBD2" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(148 100)"><circle r="17" fill="#131B23"/><path d="M0 -7v14M-7 0h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+  </svg>

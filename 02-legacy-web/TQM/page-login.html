@@ -1,0 +1,283 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>天勤安捷</title>
+    <meta name="description" content="Sufee Admin - HTML5 Admin Template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+
+
+    <link rel="stylesheet" href="../vendors/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../vendors/themify-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/flag-icon-css/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../vendors/selectFX/css/cs-skin-elastic.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+
+
+
+</head>
+
+<body class="bg-dark">
+
+
+    <div class="sufee-login d-flex align-content-center flex-wrap">
+        <div class="container">
+            <div class="login-content">
+                <div class="login-logo">
+                    <a href="#">
+                        <img class="align-content" src="../images/logod.gif" alt="">
+                    </a>
+                </div>
+                <div class="login-form">
+                    <form>
+                        <div class="form-group">
+                            <label>登录名</label>
+                            <input type="text" class="form-control" placeholder="login" id="login">
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <input type="password" class="form-control" placeholder="Password" id="strPassWord">
+                        </div>
+                        <div class="social-login-content">
+                            <div class="social-button">
+
+                                <button type="button" class="btn btn-success btn-flat m-b-30 m-t-30" id="btn_Sign" onclick="signin()">登    录</button>
+                            </div>
+                        </div>
+                        <div class="register-link m-t-15 text-center">
+                            <p>忘记密码？ <a href="#"> Sign Up Here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../vendors/jquery/dist/jquery.min.js"></script>
+    <script src="../vendors/popper.js/dist/umd/popper.min.js"></script>
+    <script src="../vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../js/UntitledTQ.js"></script>
+
+    <script type="text/javascript">
+        // 使用示例  
+
+        console.log(localStorage.getItem('currentUrl')); 
+        function signin() {
+            (function($){
+                var PassWords = document.getElementById("strPassWord");
+                var strPassWord = PassWords.value;
+                var strlogin = document.getElementById("login");
+                var login = strlogin.value;
+                var password = "";
+            //        let strPassWord = $("#strPassWord").val();
+                if (login === ""){
+                    alert("请输入登录名！");
+                    return;
+                }
+                if (strPassWord !== "") {
+                    password = SHA256(strPassWord);
+                    console.log(password);
+            //     hashPassword(strPassWord).then(hash => console.log(hash));
+                }
+                else {
+                    alert("请输入密码！");
+                    return;
+                }
+                var pd = { "t": "LoginCheck", "login": login, "password": password }
+                $.ajax({
+                    type: "post",
+                    url: "../tools/tqaj.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.count === "1")
+                        {
+                            localStorage.setItem('login', login);                       // 更新本地存储的login
+                        //    var loginDate = new Date();
+                            localStorage.setItem('loginDate', new Date());              // 更新本地存储的登录时间
+                            var dataobj = eval("(" + data.signIn + ")");
+                            $.each(dataobj.root, function (i, item) {
+                                localStorage.setItem('name', item.name);                // 更新本地存储的姓名
+                                localStorage.setItem('Authority', item.Authority);      // 更新本地存储的权限
+                                localStorage.setItem('area', item.area);                // 更新本地存储的区域
+                                localStorage.setItem('myarea', item.myarea);            // 更新本地存储的负责区域
+                                localStorage.setItem('department', item.department);    // 更新本地存储的部门
+                                localStorage.setItem('phone', item.phone);              // 更新本地存储的电话
+                                localStorage.setItem('post', item.post);                // 更新本地存储的职务
+                                localStorage.setItem('PhotoFile', item.PhotoFile);      // 更新本地存储的头像
+                            })
+                        //    alert(localStorage.getItem('login'));
+                            var currentUrl = localStorage.getItem('currentUrl');
+                            currentUrl = currentUrl ?? "";               //空值合并算法，值为null default时，赋值All
+                        //    BU = BU.toString();
+                            if (currentUrl)
+                            {
+                            //    if (currentUrl.indexOf("TQM") !== -1){
+                            //        window.location.replace("index.html");
+                            //    }
+                            //    else{
+                                    window.location.replace(currentUrl); 
+                            //    }
+                            }
+                            else{
+                                window.location.replace("index.html"); 
+                            } 
+                        }
+                        else if(data.count === "0"){
+                            alert("密码不正确！");
+                        }
+                        else{
+                            alert("登录名不存在！");
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            
+            })(jQuery)
+        }
+
+        /**
+ * Secure Hash Algorithm (SHA256)
+ * Original code by Angel Marin, Paul Johnston.
+ */
+/*
+function SHA256(s) {
+    const chrsz = 8;
+    const hexcase = 0;
+
+    function safe_add(x, y) {
+        const lsw = (x & 0xFFFF) + (y & 0xFFFF);
+        const msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xFFFF);
+    }
+
+    function S(X, n) { return (X >>> n) | (X << (32 - n)); }
+    function R(X, n) { return (X >>> n); }
+    function Ch(x, y, z) { return ((x & y) ^ ((~x) & z)); }
+    function Maj(x, y, z) { return ((x & y) ^ (x & z) ^ (y & z)); }
+    function Sigma0256(x) { return (S(x, 2) ^ S(x, 13) ^ S(x, 22)); }
+    function Sigma1256(x) { return (S(x, 6) ^ S(x, 11) ^ S(x, 25)); }
+    function Gamma0256(x) { return (S(x, 7) ^ S(x, 18) ^ R(x, 3)); }
+    function Gamma1256(x) { return (S(x, 17) ^ S(x, 19) ^ R(x, 10)); }
+
+    function core_sha256(m, l) {
+        const K = [
+            0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 
+            0x923F82A4, 0xAB1C5ED5, 0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 
+            0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174, 0xE49B69C1, 0xEFBE4786, 
+            0xFC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA, 
+            0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 
+            0x6CA6351, 0x14292967, 0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 
+            0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85, 0xA2BFE8A1, 0xA81A664B, 
+            0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070, 
+            0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 
+            0x5B9CCA4F, 0x682E6FF3, 0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 
+            0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2
+        ];
+        
+        const HASH = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19];
+        const W = new Array(64);
+        
+        m[l >> 5] |= 0x80 << (24 - l % 32);
+        m[((l + 64 >> 9) << 4) + 15] = l;
+
+        for (let i = 0; i < m.length; i += 16) {
+            let a = HASH[0], b = HASH[1], c = HASH[2], d = HASH[3];
+            let e = HASH[4], f = HASH[5], g = HASH[6], h = HASH[7];
+
+            for (let j = 0; j < 64; j++) {
+                if (j < 16) W[j] = m[j + i];
+                else W[j] = safe_add(safe_add(safe_add(Gamma1256(W[j - 2]), W[j - 7]), Gamma0256(W[j - 15])), W[j - 16]);
+
+                const T1 = safe_add(safe_add(safe_add(safe_add(h, Sigma1256(e)), Ch(e, f, g)), K[j]), W[j]);
+                const T2 = safe_add(Sigma0256(a), Maj(a, b, c));
+
+                h = g;
+                g = f;
+                f = e;
+                e = safe_add(d, T1);
+                d = c;
+                c = b;
+                b = a;
+                a = safe_add(T1, T2);
+            }
+
+            HASH[0] = safe_add(a, HASH[0]);
+            HASH[1] = safe_add(b, HASH[1]);
+            HASH[2] = safe_add(c, HASH[2]);
+            HASH[3] = safe_add(d, HASH[3]);
+            HASH[4] = safe_add(e, HASH[4]);
+            HASH[5] = safe_add(f, HASH[5]);
+            HASH[6] = safe_add(g, HASH[6]);
+            HASH[7] = safe_add(h, HASH[7]);
+        }
+        return HASH;
+    }
+
+    function str2binb(str) {
+        const bin = [];
+        const mask = (1 << chrsz) - 1;
+        
+        for (let i = 0; i < str.length * chrsz; i += chrsz) {
+            bin[i >> 5] |= (str.charCodeAt(i / chrsz) & mask) << (24 - i % 32);
+        }
+        return bin;
+    }
+
+    function Utf8Encode(string) {
+        string = string.replace(/\r\n/g, '\n');
+        let utfText = '';
+        
+        for (let n = 0; n < string.length; n++) {
+            const c = string.charCodeAt(n);
+            
+            if (c < 128) {
+                utfText += String.fromCharCode(c);
+            } else if ((c > 127) && (c < 2048)) {
+                utfText += String.fromCharCode((c >> 6) | 192);
+                utfText += String.fromCharCode((c & 63) | 128);
+            } else {
+                utfText += String.fromCharCode((c >> 12) | 224);
+                utfText += String.fromCharCode(((c >> 6) & 63) | 128);
+                utfText += String.fromCharCode((c & 63) | 128);
+            }
+        }
+        return utfText;
+    }
+
+    function binb2hex(binarray) {
+        const hex_tab = hexcase ? '0123456789ABCDEF' : '0123456789abcdef';
+        let str = '';
+        
+        for (let i = 0; i < binarray.length * 4; i++) {
+            str += hex_tab.charAt((binarray[i >> 2] >> ((3 - i % 4) * 8 + 4)) & 0xF) +
+                   hex_tab.charAt((binarray[i >> 2] >> ((3 - i % 4) * 8)) & 0xF);
+        }
+        return str;
+    }
+
+    s = Utf8Encode(s);
+    return binb2hex(core_sha256(str2binb(s), s.length * chrsz));
+}  */
+    </script>
+</body>
+
+</html>

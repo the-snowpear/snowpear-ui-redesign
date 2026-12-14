@@ -1,0 +1,542 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle || ((showEntryModal || showStatsModal) ? 'overflow:hidden;height:100vh;' : '')}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="directory-page" style="{{pageContentLockStyle}}">
+  <view class="directory-ambient ambient-a"></view>
+  <view class="directory-ambient ambient-b"></view>
+  <view class="directory-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="directory-content">
+    <view class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="hero-card">
+        <view class="hero-head">
+          <text class="hero-title">{{texts.heroTitle}}</text>
+          <text class="hero-subtitle">{{permissionHint}}</text>
+        </view>
+
+        <view class="query-toolbar">
+          <view class="query-group">
+            <picker
+              bindchange="onWorkerChange"
+              value="{{workerIndex}}"
+              range="{{workerOptions}}"
+              range-key="label"
+              disabled="{{!canManage}}"
+              class="query-picker"
+            >
+              <view class="hero-worker-chip {{canManage ? '' : 'is-disabled'}}">
+                <text class="hero-worker-chip-text">{{workerOptions.length ? workerOptions[workerIndex].label : texts.loading}}</text>
+                <text class="picker-arrow"></text>
+              </view>
+            </picker>
+            <view class="hero-action-btn primary compact {{canManage ? '' : 'is-disabled'}}" bindtap="onSearch">
+              <text class="hero-action-text">{{texts.query}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="hero-secondary-row">
+          <view class="hero-action-btn secondary compact {{canManage ? '' : 'is-disabled'}}" bindtap="showStats">
+            <text class="hero-action-text secondary-text">{{texts.stats}}</text>
+          </view>
+          <view class="hero-action-btn accent compact" bindtap="showAdd">
+            <text class="hero-action-text">{{texts.add}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 80ms;">
+      <view class="calendar-card" style="{{calendarCardStyle}}">
+        <view class="calendar-toolbar">
+          <view class="calendar-toolbar-left">
+            <view class="calendar-nav-btn" bindtap="prevMonth">
+              <view class="nav-arrow left"></view>
+            </view>
+            <view class="calendar-today-btn" bindtap="goToday">
+              <text class="calendar-today-text">{{texts.today}}</text>
+            </view>
+            <view class="calendar-nav-btn" bindtap="nextMonth">
+              <view class="nav-arrow right"></view>
+            </view>
+          </view>
+          <picker wx:if="{{currentView == 'month'}}" mode="date" fields="month" value="{{monthPickerValue}}" bindchange="onQuickMonthChange" class="calendar-title-picker">
+            <view class="calendar-title-picker-inner">
+              <text class="calendar-month-title">{{currentMonthTitle}}</text>
+              <text class="calendar-title-picker-arrow"></text>
+            </view>
+          </picker>
+          <picker wx:elif="{{currentView == 'week'}}" mode="selector" value="{{weekPickerIndex}}" range="{{weekPickerOptions}}" range-key="label" bindchange="onQuickWeekChange" class="calendar-title-picker">
+            <view class="calendar-title-picker-inner">
+              <text class="calendar-month-title is-week">{{currentMonthTitle}}</text>
+              <text class="calendar-title-picker-arrow"></text>
+            </view>
+          </picker>
+          <picker wx:else mode="date" fields="day" value="{{selectedDate}}" bindchange="onQuickDayChange" class="calendar-title-picker">
+            <view class="calendar-title-picker-inner">
+              <text class="calendar-month-title is-day">{{currentMonthTitle}}</text>
+              <text class="calendar-title-picker-arrow"></text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="calendar-view-switch">
+          <block wx:for="{{viewOptions}}" wx:key="value">
+            <view
+              class="view-switch-pill {{currentView == item.value ? 'is-active' : ''}}"
+              data-view="{{item.value}}"
+              bindtap="onViewChange"
+            >
+              <text class="view-switch-text">{{item.label}}</text>
+            </view>
+          </block>
+        </view>
+
+        <view wx:if="{{isLoading && !hasLoaded}}" class="calendar-empty-card">
+          <text class="calendar-empty-title">{{texts.loading}}</text>
+        </view>
+
+        <block wx:elif="{{currentView == 'month'}}">
+          <view class="calendar-weekdays">
+            <view class="weekday" wx:for="{{weekdayLabels}}" wx:key="*this">{{item}}</view>
+          </view>
+
+          <view wx:if="{{monthCells.length}}" class="calendar-grid">
+            <block wx:for="{{monthCells}}" wx:key="date">
+              <view
+                class="calendar-cell {{item.isCurrentMonth ? '' : 'not-current'}} {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-selected' : ''}}"
+                data-date="{{item.date}}"
+                data-current-month="{{item.isCurrentMonth}}"
+                bindtap="onDayTap"
+              >
+                <text class="day-number">{{item.day}}</text>
+                <view class="cell-events">
+                  <block wx:for="{{item.preview}}" wx:key="id">
+                    <view class="cell-event-chip" style="background-color: {{item.color}}">
+                      <text class="cell-event-chip-text">{{item.title}}</text>
+                    </view>
+                  </block>
+                  <text wx:if="{{item.extra > 0}}" class="cell-event-more">+{{item.extra}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+
+          <view wx:else class="calendar-empty-card">
+            <text class="calendar-empty-title">{{texts.noData}}</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{currentView == 'week'}}">
+          <scroll-view scroll-x class="week-scroll">
+            <view class="week-grid">
+              <block wx:for="{{weekColumns}}" wx:key="date" wx:for-item="day">
+                <view
+                  class="week-column {{day.isToday ? 'is-today' : ''}} {{day.isSelected ? 'is-selected' : ''}}"
+                  data-date="{{day.date}}"
+                  bindtap="onWeekDayTap"
+                >
+                  <view class="week-column-head">
+                    <text class="week-column-weekday">{{day.weekday}}</text>
+                    <text class="week-column-date">{{day.label}}</text>
+                  </view>
+                  <view class="week-all-day">
+                    <text class="week-all-day-label">{{texts.allDay}}</text>
+                    <view class="week-all-day-list">
+                      <block wx:for="{{day.allDayEvents}}" wx:key="id" wx:for-item="event">
+                        <view
+                          class="week-all-day-chip"
+                          style="border-left-color: {{event.color}};"
+                          data-event-id="{{event.id}}"
+                          catchtap="onEventTap"
+                        >
+                          <text class="week-all-day-chip-text">{{event.title}}</text>
+                        </view>
+                      </block>
+                    </view>
+                  </view>
+                  <view class="week-timeline">
+                    <block wx:for="{{timeSlotOptions}}" wx:key="key">
+                      <view class="week-time-row">
+                        <text class="week-time-label">{{item.label}}</text>
+                      </view>
+                    </block>
+                    <view class="week-events-overlay">
+                      <block wx:for="{{day.timelineEvents}}" wx:key="id" wx:for-item="event">
+                        <view
+                          class="week-timeline-event"
+                          style="top: {{event.topStyle}}; height: {{event.heightStyle}}; border-left-color: {{event.color}};"
+                          data-event-id="{{event.id}}"
+                          catchtap="onEventTap"
+                        >
+                          <text class="week-event-time">{{event.timeRangeLabel}}</text>
+                          <text class="week-event-title">{{event.title}}</text>
+                        </view>
+                      </block>
+                    </view>
+                  </view>
+                </view>
+              </block>
+            </view>
+          </scroll-view>
+        </block>
+
+        <block wx:else>
+          <view class="day-panel">
+            <view class="calendar-detail-head">
+              <view>
+                <text class="section-title">{{selectedDateLabel}}</text>
+                <text class="section-subtitle">{{texts.detailTitleSuffix}}</text>
+              </view>
+              <text class="section-count">{{selectedEvents.length}}</text>
+            </view>
+
+            <view class="day-all-day">
+              <text class="day-all-day-label">{{texts.allDay}}</text>
+              <view class="day-all-day-list">
+                <block wx:for="{{dayAllDayEvents}}" wx:key="id">
+                  <view
+                    class="day-all-day-chip"
+                    style="border-left-color: {{item.color}};"
+                    data-event-id="{{item.id}}"
+                    catchtap="onEventTap"
+                  >
+                    <text class="day-all-day-chip-text">{{item.title}}</text>
+                  </view>
+                </block>
+              </view>
+            </view>
+
+            <view class="day-timeline-shell">
+              <view class="day-time-axis">
+                <block wx:for="{{timeSlotOptions}}" wx:key="key">
+                  <view class="day-time-row">
+                    <text class="day-time-label">{{item.label}}</text>
+                  </view>
+                </block>
+              </view>
+              <view class="day-time-board">
+                <block wx:for="{{timeSlotOptions}}" wx:key="key">
+                  <view class="day-grid-row"></view>
+                </block>
+                <view class="day-events-overlay">
+                  <block wx:for="{{dayTimelineEvents}}" wx:key="id">
+                    <view
+                      class="day-timeline-event"
+                      style="top: {{item.topStyle}}; height: {{item.heightStyle}}; border-left-color: {{item.color}};"
+                      data-event-id="{{item.id}}"
+                      catchtap="onEventTap"
+                    >
+                      <text class="day-event-time">{{item.timeRangeLabel}}</text>
+                      <text class="day-event-title">{{item.title}}</text>
+                      <text wx:if="{{item.workAddress}}" class="day-event-desc">{{item.workAddress}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </view>
+
+            <view wx:if="{{selectedEvents.length}}" class="event-list calendar-inline-list">
+              <block wx:for="{{selectedEvents}}" wx:key="id">
+                <view class="event-card" data-event-id="{{item.id}}" bindtap="onEventTap">
+                  <view class="event-card-strip" style="background-color: {{item.color}}"></view>
+                  <view class="event-card-main">
+                    <view class="event-card-head">
+                      <text class="event-card-title">{{item.title}}</text>
+                      <text class="event-card-time">{{item.displayTimeLabel || item.timeLabel}}</text>
+                    </view>
+                    <view class="event-meta-row">
+                      <text wx:if="{{item.daysLabel}}" class="event-meta-tag">{{item.daysLabel}}</text>
+                      <text wx:if="{{item.refNo}}" class="event-meta-tag">{{item.refNo}}</text>
+                      <text wx:if="{{item.localText}}" class="event-meta-tag">{{item.localText}}</text>
+                    </view>
+                    <text wx:if="{{item.workAddress}}" class="event-desc">{{item.workAddress}}</text>
+                    <text wx:if="{{item.report}}" class="event-desc">{{item.report}}</text>
+                  </view>
+                  <view class="event-card-arrow">
+                    <view class="event-card-arrow-icon"></view>
+                  </view>
+                </view>
+              </block>
+            </view>
+
+            <view wx:else class="empty-card inline-empty-card">
+              <text class="empty-card-title">{{texts.noDayData}}</text>
+            </view>
+          </view>
+        </block>
+
+        <view wx:if="{{currentView != 'day'}}" class="calendar-detail-panel">
+          <view class="calendar-detail-head">
+            <view>
+              <text class="section-title">{{selectedDateLabel}}</text>
+              <text class="section-subtitle">{{texts.detailTitleSuffix}}</text>
+            </view>
+            <text class="section-count">{{selectedEvents.length}}</text>
+          </view>
+
+          <view wx:if="{{selectedEvents.length}}" class="event-list calendar-inline-list">
+            <block wx:for="{{selectedEvents}}" wx:key="id">
+              <view class="event-card" data-event-id="{{item.id}}" bindtap="onEventTap">
+                <view class="event-card-strip" style="background-color: {{item.color}}"></view>
+                <view class="event-card-main">
+                  <view class="event-card-head">
+                    <text class="event-card-title">{{item.title}}</text>
+                    <text class="event-card-time">{{item.displayTimeLabel || item.timeLabel}}</text>
+                  </view>
+                  <view class="event-meta-row">
+                    <text wx:if="{{item.daysLabel}}" class="event-meta-tag">{{item.daysLabel}}</text>
+                    <text wx:if="{{item.refNo}}" class="event-meta-tag">{{item.refNo}}</text>
+                    <text wx:if="{{item.localText}}" class="event-meta-tag">{{item.localText}}</text>
+                  </view>
+                  <text wx:if="{{item.workAddress}}" class="event-desc">{{item.workAddress}}</text>
+                  <text wx:if="{{item.report}}" class="event-desc">{{item.report}}</text>
+                </view>
+                <view class="event-card-arrow">
+                  <view class="event-card-arrow-icon"></view>
+                </view>
+              </view>
+            </block>
+          </view>
+
+          <view wx:else class="empty-card inline-empty-card">
+            <text class="empty-card-title">{{texts.noDayData}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="guide-card">
+        <text class="guide-title">{{texts.guideTitle}}</text>
+        <block wx:for="{{guideItems}}" wx:key="*this">
+          <text class="guide-item">{{item}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="modal-mask {{entryModalEntered ? 'is-visible' : ''}}" wx:if="{{showEntryModal}}" style="{{entryModalBackdropStyle}}" bindtap="hideEntry" catchtouchmove="noop"></view>
+<view class="modal-sheet {{entryModalEntered ? 'is-visible' : ''}}" wx:if="{{showEntryModal}}" style="{{entryModalPanelStyle}}" catchtap="noop">
+  <view
+    class="modal-top-shell"
+    data-drawer="entry"
+    catchtouchstart="noop"
+    catchtouchmove="handleModalTouchMove"
+    catchtouchend="handleModalTouchEnd"
+    catchtouchcancel="handleModalTouchCancel"
+  >
+    <view
+      class="modal-drag-bar"
+      data-drawer="entry"
+      catchtouchstart="handleModalTouchStart"
+      catchtouchmove="handleModalTouchMove"
+      catchtouchend="handleModalTouchEnd"
+      catchtouchcancel="handleModalTouchCancel"
+    >
+      <view class="modal-drag-indicator"></view>
+    </view>
+    <view class="modal-header">
+      <text class="modal-title">{{entryTitle}}</text>
+      <view
+        class="modal-close"
+        catchtouchstart="noop"
+        catchtouchend="hideEntry"
+        catchtap="hideEntry"
+      >&#215;</view>
+    </view>
+  </view>
+  <scroll-view scroll-y enable-flex="true" show-scrollbar="false" class="modal-body">
+    <view class="modal-scroll-inner">
+    <view class="modal-info-card">
+      <text class="modal-info-label">{{texts.dateLabel}}</text>
+      <text class="modal-info-value">{{entryDateLabel}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.statusLabel}}</text>
+      <picker bindchange="onStatusChange" value="{{entryStatusIndex}}" range="{{statusOptions}}" range-key="label">
+        <view class="form-picker">{{statusOptions[entryStatusIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <view wx:if="{{showRefNo}}" class="form-col">
+        <text class="form-label">{{texts.localLabel}}</text>
+        <checkbox-group bindchange="onLocalChange">
+          <label class="checkbox-chip">
+            <checkbox value="Y" checked="{{entryForm.isLocal}}" color="#2563EB" />
+            <text class="checkbox-chip-text">{{texts.yes}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+      <view class="form-col">
+        <text class="form-label">{{texts.timeLabel}}</text>
+        <view class="form-picker is-readonly">{{entryForm.timeLabel}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{showRefNo}}" class="form-group">
+      <text class="form-label">{{texts.refNoLabel}}</text>
+      <picker bindchange="onRefNoChange" value="{{entryRefNoIndex}}" range="{{refNoOptions}}" range-key="label">
+        <view class="form-picker">{{refNoOptions[entryRefNoIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.daysLabel}}</text>
+      <input class="form-input" type="digit" value="{{entryForm.days}}" bindinput="onDaysInput" disabled="{{!canEditDays}}" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.addressLabel}}</text>
+      <input class="form-input" value="{{entryForm.workAddress}}" data-field="workAddress" bindinput="onInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.reportLabel}}</text>
+      <textarea class="form-textarea" value="{{entryForm.report}}" data-field="report" bindinput="onInput"></textarea>
+    </view>
+
+    <view wx:if="{{showResult}}" class="form-group">
+      <text class="form-label">{{texts.resultLabel}}</text>
+      <textarea class="form-textarea" value="{{entryForm.result}}" data-field="result" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.planLabel}}</text>
+      <textarea class="form-textarea" value="{{entryForm.plan}}" data-field="plan" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.noteLabel}}</text>
+      <textarea class="form-textarea" value="{{entryForm.note}}" data-field="note" bindinput="onInput"></textarea>
+    </view>
+    </view>
+  </scroll-view>
+  <view class="modal-footer">
+    <view class="modal-btn cancel" bindtap="hideEntry">{{texts.cancel}}</view>
+    <view class="modal-btn confirm {{isSubmitting ? 'is-disabled' : ''}}" bindtap="submitEntry">{{texts.confirm}}</view>
+  </view>
+</view>
+
+<view class="modal-mask {{statsModalEntered ? 'is-visible' : ''}}" wx:if="{{showStatsModal}}" style="{{statsModalBackdropStyle}}" bindtap="hideStats" catchtouchmove="noop"></view>
+<view class="modal-sheet {{statsModalEntered ? 'is-visible' : ''}}" wx:if="{{showStatsModal}}" style="{{statsModalPanelStyle}}" catchtap="noop">
+  <view
+    class="modal-top-shell"
+    data-drawer="stats"
+    catchtouchstart="noop"
+    catchtouchmove="handleModalTouchMove"
+    catchtouchend="handleModalTouchEnd"
+    catchtouchcancel="handleModalTouchCancel"
+  >
+    <view
+      class="modal-drag-bar"
+      data-drawer="stats"
+      catchtouchstart="handleModalTouchStart"
+      catchtouchmove="handleModalTouchMove"
+      catchtouchend="handleModalTouchEnd"
+      catchtouchcancel="handleModalTouchCancel"
+    >
+      <view class="modal-drag-indicator"></view>
+    </view>
+    <view class="modal-header">
+      <text class="modal-title">{{texts.statsTitle}}</text>
+      <view
+        class="modal-close"
+        catchtouchstart="noop"
+        catchtouchend="hideStats"
+        catchtap="hideStats"
+      >&#215;</view>
+    </view>
+  </view>
+  <scroll-view scroll-y enable-flex="true" show-scrollbar="false" class="modal-body">
+    <view class="modal-scroll-inner">
+    <view class="stats-form-grid">
+      <view class="form-group">
+        <text class="form-label">{{texts.startDate}}</text>
+        <picker mode="date" value="{{statsStartDate}}" bindchange="onStatsDateChange" data-field="startDate">
+          <view class="form-picker">{{statsStartDate || texts.select}}</view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">{{texts.endDate}}</text>
+        <picker mode="date" value="{{statsEndDate}}" bindchange="onStatsDateChange" data-field="endDate">
+          <view class="form-picker">{{statsEndDate || texts.select}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">{{texts.areaLabel}}</text>
+      <picker bindchange="onStatsAreaChange" value="{{statsAreaIndex}}" range="{{areaOptions}}" range-key="label">
+        <view class="form-picker">{{areaOptions[statsAreaIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="hero-action-btn primary full-width {{isStatsLoading ? 'is-disabled' : ''}}" bindtap="runStats">
+      <text class="hero-action-text">{{texts.stats}}</text>
+    </view>
+
+    <view wx:if="{{statsRows.length}}" class="stats-table-shell">
+      <scroll-view scroll-x class="stats-scroll">
+        <view class="stats-table">
+          <view class="stats-table-row stats-table-head">
+            <text class="stats-cell stats-cell-name {{statsSortKey == 'name' ? 'stats-cell-sorted' : ''}}" bindtap="onStatsSortTap" data-key="name">{{texts.name}}{{statsSortKey == 'name' ? (statsSortAsc ? ' \u2191' : ' \u2193') : ''}}</text>
+            <block wx:for="{{statsColumns}}" wx:key="key">
+              <text class="stats-cell {{statsSortKey == item.key ? 'stats-cell-sorted' : ''}}" bindtap="onStatsSortTap" data-key="{{item.key}}">{{item.label}}{{statsSortKey == item.key ? (statsSortAsc ? ' \u2191' : ' \u2193') : ''}}</text>
+            </block>
+            <text class="stats-cell stats-cell-total {{statsSortKey == 'total' ? 'stats-cell-sorted' : ''}}" bindtap="onStatsSortTap" data-key="total">{{texts.total}}{{statsSortKey == 'total' ? (statsSortAsc ? ' \u2191' : ' \u2193') : ''}}</text>
+          </view>
+          <block wx:for="{{statsRows}}" wx:key="id">
+            <view class="stats-table-row">
+              <text class="stats-cell stats-cell-name">{{item.name}}</text>
+              <block wx:for="{{item.metrics}}" wx:key="label" wx:for-item="metric">
+                <text class="stats-cell">{{metric.value}}</text>
+              </block>
+              <text class="stats-cell stats-cell-total">{{item.total}}</text>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

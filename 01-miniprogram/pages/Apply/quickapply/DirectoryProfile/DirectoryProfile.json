@@ -1,0 +1,8 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "Directory Profile",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true
+}

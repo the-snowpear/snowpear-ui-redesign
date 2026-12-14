@@ -1,0 +1,1927 @@
+<!doctype html>
+<html lang="en">
+
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="/js/lightbox2-dev/dist/css/lightbox.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-4">
+            <div class="row">
+                <div class="col-12 text-center"><h4 class="modal-title">部品库存查询</h4></div>
+            </div>
+            <div class="row">
+                <div class="col page-subtitle">
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="AddClick()">入库</a>
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-danger btn-sm text-white" onclick="OutClick()" id="out_btn">出库&nbsp;<span class="badge badge-primary badge-pill" id="OutCount"></span></a>
+                </div>
+                <div class="col-auto page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索&nbsp;<span class="badge badge-danger badge-pill" id="SearchCount"></span></button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="false">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">部品库存查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="PartsSelecter" class="form-control selectpicker input-group-text ">
+                                        <option value="PartsNo">PartsNo包含</option>
+                                        <option value="PartsName">PartsName包含</option>
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="Name">
+                            </div>
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="SNSelecter" class="form-control selectpicker input-group-text text-primary">
+                                        <option value="CAPTCHA">防伪号包含</option>
+                                        <option value="SeriesNo">序列号包含</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="SNo">
+                            </div>
+
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>适用机型</b></label>
+                                    <select class="form-control selectpicker" id="selectSystemName" multiple title="可多选">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>适用部位</b></label>
+                                    <select class="form-control selectpicker" id="selectUnitName" multiple title="可多选">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>库存状态</b></label>
+                                    <select class="form-control selectpicker" id="selectStockStatus" >
+                                        <option value="All">All</option>
+                                        <option value="ZK">在库</option>
+                                        <option value="DC">贷出</option>
+                                        <option value="WK">无库存</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>部品状态</b></label>
+                                    <select class="selectpicker form-control" id="selectStatus" multiple title="可多选">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>摘要</b></label>
+                                    <select class="selectpicker form-control" id="selectAbstract" multiple title="可多选">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>所在仓库</b></label>
+                                    <select class="selectpicker form-control" id="selectStoreHouse" multiple title="可多选">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>棚架（存放位置）</b></label>
+                                    <select class="selectpicker form-control" id="selectAddress" multiple title="可多选">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>归属</b></label>
+                                    <select class="selectpicker form-control" id="selectOwner" multiple title="可多选">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>入库时间</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="Datefrom" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="Dateto" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-item item-line" >
+                                    <label class="text-primary small"><b>关键字</b></label>
+                                    <input type="text" class="form-control " required=""  id="Keyword" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <br>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal fade" id="PartsInModal" tabindex="-1" role="dialog" aria-labelledby="PartsInModalLabel" aria-hidden="false">
+            <div class="modal-dialog   modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="PartsInModalLabel">部品入库&nbsp;&nbsp;<small><span class="text-danger small" id="OldPartsspan"></span></small></h4>
+                        
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-1">
+                            <div class="form-group  input-group col">
+                                <div class="input-group-prepend">
+                                    <select id="SCSelecter" class="form-control selectpicker input-group-text">
+                                        <option value="SC">序列或防伪号</option>
+                                        <option value="CAPTCHA">防伪号</option>
+                                        <option value="SeriesNo">序列号</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="SCkeyword">
+                            </div>
+                            <div class="col-auto">
+                                    <button class="btn  btn-outline-warning btn-info" type="button" id="ZKSearch">在库查询</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group  input-group col">
+                                <div class="input-group-prepend">
+                                    <select id="Selecter" class="form-control selectpicker input-group-text">
+                                        <option value="PartsName">PartsName包含</option>
+                                        <option value="PartsNo">PartsNo包含</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="Partskeyword">
+                            </div>
+                            <div class="col-auto">
+                                    <button class="btn  btn-info" type="button" id="PartsSearch">部品查询</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>选择入库部品</b></span>
+                                    <select class="form-control selectpicker" id="Partsselect">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>PartsName</b></span>
+                                    <input type="text" class="form-control" required="" id="PartsNameIn" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>PartsNo</b></span>
+                                    <input type="text" class="form-control" required="" id="PartsNoIn" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>SystemName</b></span>
+                                    <input type="text" class="form-control" required="" id="SystemNameIn">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>SystemUnit</b></span>
+                                    <input type="text" class="form-control" required="" id="SystemUnitIn">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>制造商Name</b></span>
+                                    <input type="text" class="form-control" required="" id="ProducerName">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>制造商Model</b></span>
+                                    <input type="text" class="form-control" required="" id="ProducerModel">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>制造商P/N</b></span>
+                                    <input type="text" class="form-control" required="" id="PN">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>部品来源</b></span>
+                                    <input type="text" class="form-control" required="" id="Source">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-warning small"><b>序列号</b></span>
+                                    <input type="text" class="form-control" required="" id="SN" onblur="SNCheck()">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+                                <div class="form-item item-line" >
+                                    <span class="text-warning small"><b>防伪号</b></span>
+                                    <input type="text" class="form-control" required="" id="FW" onblur="FWCheck()">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-5 col-xl-5 col-xxl-5">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>部品类别</b></span>
+                                    <select class="selectpicker form-control" id="PartsType">
+                                        <option value="select">请选择</option>
+                                        <option value="CG">常规(有序列号，唯一)</option>
+                                        <option value="GJ">工具</option>
+                                        <option value="SL">小零件(多个)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>入库摘要</b></span>
+                                    <select class="selectpicker form-control" id="AbstractIn">
+                                        <option value="select">请选择</option>
+                                        <option>进货</option>
+                                        <option>借用</option>
+                                        <option>暂存</option>
+                                        <option>购买</option>
+                                        <option>返修</option>
+                                        <option>返回</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-3 col-xl-3 col-xxl-3">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>入库数量</b></span>
+                                    <input type="text" class="form-control" required="" id="Num" value="1">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-5 col-xl-5 col-xxl-5">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>入库库房</b></span>
+                                    <select class="selectpicker form-control" id="StoreHouseIn">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>棚架</b></span>
+                                    <input type="text" class="form-control" required="" id="AddressIn">
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-3 col-xl-3 col-xxl-3">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>部品状态</b></span>
+                                    <select class="selectpicker form-control" id="PartsStatus">
+                                        <option value="select">请选择</option>
+                                        <option>良</option>
+                                        <option>不良</option>
+                                        <option>DOA</option>
+                                        <option>待试</option>
+                                        <option>未知</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-5 col-xl-5 col-xxl-5">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>受付单号</b></span>
+                                    <input type="text" class="form-control" required="" id="RefNo">
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>是否CMC部品</b></span>
+                                    <select class="selectpicker form-control" id="CMCParts">
+                                        <option value="select">选择</option>
+                                        <option value="N">否</option>
+                                        <option value="T">是，TQ直接申请</option>
+                                        <option value="Q">是，从区域购买</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-3 col-xl-3 col-xxl-3">
+                                <div class="form-item item-line" >
+                                    <span class="text-danger small"><b>部品归属</b></span>
+                                    <select class="selectpicker form-control" id="PartsOwner">
+                                        <option value="select">选择</option>
+                                        <option >北京</option>
+                                        <option >上海</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-danger small">注：返回的不良品填派工单号，TMC部品填TMC受付号！</span>
+                            </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-item item-line" >
+                                    <span class="text-primary small"><b>相关说明</b></span>
+                                    <textarea class="form-control" id="Remarks" rows="2" placeholder=""></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <a href="#" id="Partsbtn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="PartInputSave()"><span>保存</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"></div>
+                </div>
+            </div>
+	    </div>
+        <div class="modal fade" id="PartsOutModal" tabindex="-1" role="dialog" aria-labelledby="PartsOutModalLabel">
+            <div class="modal-dialog   modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="PartsOutModalLabel">部品出库</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">出库类型</span>
+                                    <label class="radio-inline form-control">&nbsp;&nbsp;
+                                        <input type="radio" value="lend" name="radioout" checked>&nbsp;借出&nbsp;&nbsp;&nbsp;
+                                        <input type="radio" value="repair" name="radioout">&nbsp;返修&nbsp;&nbsp;&nbsp;
+                                        <input type="radio" value="return" name="radioout">&nbsp;归还&nbsp;&nbsp;&nbsp;
+                                        <input type="radio" value="move" name="radioout" >&nbsp;移库
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="keywordsdiv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">关键字</span>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="text" class="form-control" required="" id="keywords">
+                                        </div>
+                                        <div class="col-auto">
+                                            <button class="btn  btn-info" type="button" id="keywordSearch">查询</button>
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="customerdiv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">用户名称</span>
+                                    <select class="form-control selectpicker" id="customerselect">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="AppIDdiv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">借用申请</span>
+                                    <select class="form-control selectpicker" id="AppIDSelect">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="dStoreHousediv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">目标库房</span>
+                                    <select class="form-control selectpicker" id="StoreHouseSelect">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="ReceiveDdiv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">接收单位</span>
+                                    <input type="text" class="form-control" id="ReceiveD" list="ReceiverDlist" placeholder="可输入，可选择。" >
+                                    <datalist id="ReceiverDlist" >
+                                    </datalist>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="Receiverdiv">
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">接收人</span>
+                                    <input type="text" class="form-control" id="Receiver" list="Receiverlist" placeholder="可输入，可选择。" >
+                                    <datalist id="Receiverlist" >
+                                    </datalist>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" >
+                            <div class="col">
+                                <div class="form-item item-line">
+                                    <span class="text-primary small">相关说明</span>
+                                    <textarea class="form-control" id="memos" rows="2" placeholder="请输入借出、归还需备注事项，或移库原因等"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container" id="PartsOutList">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="PartsOutbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+	    </div>
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+	<script src="/vendors/pdfjs-3.6/build/pdf.js" type="text/javascript"></script>
+	<script src="/vendors/pdfjs-3.6/build/pdf.worker.js" type="text/javascript"></script>
+    <script src="/js/jsQR-master/dist/jsQR.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/lightbox2-dev/dist/js/lightbox.js"></script>
+     <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script> 
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,strSearch
+        var name_id = '', NeworOld = '', SNold = '', CAPold = '', nowStock = 0, strBU = ''
+        var OrderArray = new Array();
+        var strID, workerajax,department,strTitle,Amount = "", FilePath = "",FileName,FileType,Status_old=""
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
+
+        $(document).ready(function() { 
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+        //    getMyProsition();
+            SearchCondition();
+            getStoreHouseselect();
+            
+        });
+    // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('PartStockMVersion');
+            const newVersion = '1.2.260106.01'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('PartStockMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+//选择框改变时，获取
+	$("[id^='select']").on('change', function () {
+		SearchCondition();
+	});
+    //搜索条件
+    function SearchCondition(){
+        var SystemName = $('#selectSystemName').val().toString();
+        var UnitName = $('#selectUnitName').val().toString();
+        var StockStatus = $('#selectStockStatus').val();
+        var StoreHouse = $('#selectStoreHouse').val().toString();
+        var Address = $('#selectAddress').val().toString();
+        var Owner = $('#selectOwner').val().toString();
+        var Status = $('#selectStatus').val().toString();
+        var Abstract = $('#selectAbstract').val().toString();
+        var pd = { "t": "GetPartsStockCondition",
+                     "SystemName": SystemName, 
+                     "UnitName": UnitName, 
+                     "StockStatus": StockStatus, 
+                     "StoreHouse": StoreHouse, 
+                     "Address": Address, 
+                     "Owner": Owner, 
+                     "Status": Status, 
+                     "Abstract": Abstract}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerPart.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj;
+                if (SystemName.indexOf("All") != -1 || SystemName == "")
+                {
+                    $('#selectSystemName').html("");
+                    $("#selectSystemName").append('<option value="All" >All</option>');
+                    dataobj = eval("(" + data.statussn + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.SystemName !== ''){
+                            $('#selectSystemName').append('<option value="' + item.SystemName + '">' + item.SystemName + '</option>');
+                        }
+                    });
+                }
+                if (UnitName.indexOf("All") != -1 || UnitName == "")
+                {
+                    $('#selectUnitName').html("");
+                    $("#selectUnitName").append('<option value="All" >All</option>');
+                    dataobj = eval("(" + data.statussu + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.SystemUnit !== ''){
+                            $('#selectUnitName').append('<option value="' + item.SystemUnit + '">' + item.SystemUnit + '</option>');
+                        }
+                    });
+                }
+                if (StoreHouse.indexOf("All") != -1 || StoreHouse == "")
+                {
+                    $('#selectStoreHouse').html("");
+                    $("#selectStoreHouse").append('<option value="All" >All</option>');
+                    dataobj = eval("(" + data.statussh + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.StoreHouse !== ''){
+                            $('#selectStoreHouse').append('<option value="' + item.StoreHouse + '">' + item.StoreHouse + '</option>');
+                        }
+                    });
+                }
+                if (Address.indexOf("All") != -1 || Address == "")
+                {
+                    $('#selectAddress').html("");
+                    $("#selectAddress").append('<option value="All" >All</option>');
+                    dataobj = eval("(" + data.statusad + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.address !== ''){
+                            $('#selectAddress').append('<option value="' + item.address + '">' + item.address + '</option>');
+                        }
+                    });
+                }
+                if (Owner.indexOf("All") != -1 || Owner == "")
+                {
+                    $('#selectOwner').html("");
+                    $("#selectOwner").append('<option value="All" >All</option>');
+                    dataobj = eval("(" + data.statuso + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.Owner !== ''){
+                            $('#selectOwner').append('<option value="' + item.Owner + '">' + item.Owner + '</option>');
+                        }
+                    });
+                }
+                if (Status.indexOf("All") != -1 || Status == "")
+                {
+                    $('#selectStatus').html("");
+                    $("#selectStatus").append('<option value="All" >All</option>');
+                    var dataobj = eval("(" + data.statuss + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.Status !== ''){
+                            $('#selectStatus').append('<option value="' + item.Status + '">' + item.Status + '</option>');
+                        }
+                    });
+                }
+                if (Abstract.indexOf("All") != -1 || Abstract == "")
+                {
+                    $('#selectAbstract').html("");
+                    $("#selectAbstract").append('<option value="All" >All</option>');
+                    var dataobj = eval("(" + data.statusab + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        if(item.Abstract !== ''){
+                            $('#selectAbstract').append('<option value="' + item.Abstract + '">' + item.Abstract + '</option>');
+                        }
+                    });
+                }
+                $("[id^='select']").selectpicker('refresh');    
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("查询搜索条件时出错！");
+            }
+        });
+    }
+//获取库房列表
+	function getStoreHouseselect() {
+		$("[id^='StoreHouse']").html("");
+		var strSQL = "select id, Name, Code from StorehouseTable order by Name asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $("[id^='StoreHouse']").append('<option value="select" >请选择</option>');
+                    $.each(dataobj.root, function (i, item) {
+                        $("[id^='StoreHouse']").append('<option value="' + item.Code + '">' + item.Name +'('+ item.Code +')</option>'); 
+                    }
+                    );
+                    $("[id^='StoreHouse']").selectpicker('refresh');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取查询结果
+    function GetPartsList() {
+    //    $('#searchtitle').html("查到部品");
+        let strSQL = "select name_id,PartsName,PartsNo,SeriesNo,CAPTCHA,SystemName,SystemUnit,Owner,StoreHouse,address,now_stock,last_stock,Abstract,Status,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(memos, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as memos1,last_stock1,Picture from PartsStockTable ";
+        if (strSearch !== ""){
+            strSQL += " where " + strSearch;   
+        }
+        strSQL += " order by PartsName asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#SearchCount').html(data.tatol);
+                if (data.tatol > 100)            
+                {
+                    alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                }
+                var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $("#listcontent").empty();       //清空DIV
+                $.each(DataObj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    let Picture = '';
+                    if (item.Picture === ''){
+                        Picture = "/TQM/assets/img/noimege.jpg";//https://www.tqaj.online:8000/tqm/undefined
+                    }
+                    else{
+                        Picture = item.Picture;
+                    }
+                    var html = '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                                    '<div class="card border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +                                     
+                                                '<div class="col" style="display:flex">'+
+                                                    '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                '<img style="cursor:pointer;width:50px;height:50px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                    '</a>&nbsp;&nbsp;' +
+                                                    '<div>'+
+                                                        '<h5 class="mb-1 text-primary">' + item.PartsName + '</h5>'+
+                                                        '<p class="text-mute">' + item.PartsNo +'</p>'+
+                                                    '</div>'+
+                                                '</div>'+
+                                                '<div class="col-auto">';
+                    if (Number(item.now_stock) > 0){
+                        html += '<a class="btn btn-outline-default btn-40 shadow-sm" onclick="PKClick(this)" id="PKClick'+ item.name_id +'" type="' + item.name_id + ','+ item.PartsName +',' + item.PartsNo +',' + item.SeriesNo +',' + item.CAPTCHA +',' + item.now_stock +'" title="出库"><i class="material-icons">repeat</i></a>';
+                    }
+                    html +='<button class="btn btn-outline-warning btn-40 shadow-sm ml-2" onclick="DetailClick(this)" id="'+ item.name_id +'" title="编辑"><i class="material-icons">description</i></button>'+
+                                                '</div>'+
+                                            //    '<div class="col-12"><h5 class="mb-1"><span class="text-primary">' + item.PartsName + '</span>---' + item.PartsNo + 
+                                            //        '<a class="mb-0 mr-0 btn-rounded-circle float-right px-0 shadow btn btn-sm btn-40 text-primary" onclick="DetailClick(this)" type="'+ item.name_id +'" title="编辑"><i class="material-icons">description</i></a>'+ 
+                                            //        '<a class="mb-0 mr-0 btn-rounded-circle float-right px-0 shadow btn btn-sm btn-40 text-danger" onclick="PKClick(this)" id="PKClick'+ item.name_id +'" title="盘库"><i class="material-icons">details</i></a></h5>'+
+                                            //    '</div>'+
+                                            '</div>'+                                            
+                                            '<hr>';
+                                        /*    '<div class="media">'+
+                                                '<figure class="avatar avatar-40 mr-3">'+
+                                                    '<img src="' + Picture + '" alt="Generic placeholder image">'+
+                                                '</figure>'+
+                                                '<div class="media-body">';*/
+
+                                        //    '<div class="row" >' +
+                                            /*    '<div class="col-auto w-100px pr-0 align-self-center">' +
+                                                    '<div class="h-80 position-relative">' +
+                                                        '<div class="background background-h-100">' +
+                                                            '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                '<img style="cursor:pointer;width:80px;height:80px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                            '</a>' +
+                                                        '</div>' +
+                                                    '</div>' +
+                                                '</div>' +*/
+                                            //    '<div class="col">' ;
+                    if (Number(item.now_stock) > 0 )
+                    {
+                        html +=  '<div class="row bg-success text-white" >';
+                    }
+                    else if (Number(item.last_stock) > 0 )
+                    {
+                        html +=  '<div class="row bg-warning text-white" >';
+                    }
+                    else {
+                        html +=  '<div class="row" >';
+                    }
+                    html += '<div class="col-6"><h6 class="small"><span class="text-mute">SN：</span><span>' + item.SeriesNo +'</span></h6></div>' +
+                            '<div class="col-6"><h6 class="small"><span class="text-mute">防伪：</span><span>' + item.CAPTCHA + '</span></h6></div>' +
+                            '<div class="col-6"><h6 class="small"><span class="text-mute">系统：</span><span>' + item.SystemName +'</span></h6></div>' +
+                            '<div class="col-6"><h6 class="small"><span class="text-mute">部位：</span><span>' + item.SystemUnit + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">状态：</span><span>' + item.Status + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">库房：</span><span>' + item.StoreHouse + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">棚架：</span><span>' + item.address + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">库存：</span><span>' + item.now_stock + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">贷出：</span><span>' + item.last_stock + '</span></h6></div>' +
+                            '<div class="col-4"><h6 class="small"><span class="text-mute">摘要：</span><span>' + item.Abstract + '</span></h6></div>' ;
+                    if (item.memos1 != "")
+                    {
+                        html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注：</span><span>' + item.memos1 + '</span></h6></div>';
+                    }
+                    html += '</div>' +
+                        //    '</div>' +
+                      //  '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击，获取ID，跳转详情页面
+    function PKClick(data){
+        let str = data.type;
+        let array = str.split(",");    //$(this).data('parts-name'); 
+        console.log(containsString(OrderArray, array[0]));
+        if (containsString(OrderArray, array[0])){      //判断该部品是否已经加入出库列表
+            alert("该部品已经加入出库列表！！");
+        }
+        else{
+            if(confirm("确定将该部品加入出库列表吗？")){
+                OrderArray.push([array[0],array[1],array[2],array[3],array[4],array[5],array[5],'']);
+                $("#OutCount").html(OrderArray.length);
+            }
+        }
+    }
+    //点击，获取ID，跳转详情页面
+    function DetailClick(data){
+        window.location.href = "PartDetail.html?name_id=" + encodeURIComponent(data.id);
+    }
+    //点击搜索按键，显示搜索弹窗，
+    function SearchClick(){
+        $('#SearchModal').modal();
+        $("#SearchModalTitle").text("部品库存查询条件");
+    }
+    //点击新增按键，显示新增弹窗，
+    function AddClick(){
+        $('#PartsInModal').modal();
+        $("#PartsInModalTitle").text("部品入库");
+        $("#Partskeyword").val("");
+        $("#PartsNameIn").val("");
+    //    $("[id^='Edit']").val('');
+    //    $("[id^='select']").selectpicker('val', "select").trigger("change");       //默认勾选
+    //    $("[id^='select']").selectpicker('refresh');
+    }
+//搜索确认按键
+    function SearchSumbit(){
+        let PartsSelecter = $('#PartsSelecter').val();
+        let Name = $('#Name').val();
+        Name = Name.replace(/\s+/g,"");         //去除所有空格
+        let SNSelecter = $('#SNSelecter').val();
+        let SNo = $('#SNo').val();
+        SNo = SNo.replace(/\s+/g,"");         //去除所有空格
+        let SystemName = $('#selectSystemName').val().toString();
+        let UnitName = $('#selectUnitName').val().toString();
+        let StoreHouse = $('#selectStoreHouse').val().toString();
+        let Address = $('#selectAddress').val().toString();
+        let StockStatus = $('#selectStockStatus').val();
+        let Status = $('#selectStatus').val().toString();
+        let Owner = $('#selectOwner').val().toString();
+        let Abstract = $('#selectAbstract').val().toString();
+        let Datefrom = $('#Datefrom').val().toString();
+        let Dateto = $('#Dateto').val().toString();
+        let Keyword = $('#Keyword').val();
+        Keyword = Keyword.replace(/\s+/g,"");         //去除所有空格
+
+        let strCondition = ''; 
+        strSearch = "";
+        let sArray = new Array(); 
+        if (Name !== "")
+        {
+            strSearch += " and "+ PartsSelecter + " like '%"+ Name +"%'";
+        }
+        if (SNo !== "")
+        {
+            strSearch += " and "+ SNSelecter + " like '%"+ SNo +"%'";
+        }
+        if (SystemName.length > 0 && SystemName.indexOf("All") === -1)
+        {
+            strtitle = "SystemName";
+            strSelected = SystemName;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (UnitName.length > 0 && UnitName.indexOf("All") === -1)
+        {
+            strtitle = "SystemUnit";
+            strSelected = UnitName;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (StoreHouse.length > 0 && StoreHouse.indexOf("All") === -1)
+        {
+            strtitle = "StoreHouse";
+            strSelected = StoreHouse;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (Address.length > 0 && Address.indexOf("All") === -1)
+        {
+            strtitle = "address";
+            strSelected = Address;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (Status.length > 0 && Status.indexOf("All") === -1)
+        {
+            strtitle = "Status";
+            strSelected = Status;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (Owner.length > 0 && Owner.indexOf("All") === -1)
+        {
+            strtitle = "Owner";
+            strSelected = Owner;
+            strCondition = getSelected(strtitle,strSelected);
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (Abstract.length > 0 && Abstract.indexOf("All") === -1)
+        {
+            strtitle = "Abstract";
+            strSelected = Abstract;
+            strCondition = getSelected(strtitle,strSelected);
+        /*    sArray = strSelected.split(','); 
+            for (var i = 0; i < sArray.length; i++ )
+            {
+                if (i < 1)
+                {
+                    strCondition = strtitle + " like '%" + sArray[i] + "%'";
+                }
+                else{
+                    strCondition += " or " + strtitle + " like '%" + sArray[i] + "%'";
+                }
+            }*/
+            strSearch += " and (" + strCondition + ")";
+        }
+        if (StockStatus === "ZK")                       //在库
+        {
+            strSearch += " and now_stock > 0 ";
+        }
+        if (StockStatus === "WK")                       //无库存
+        {
+            strSearch += " and now_stock < 1 ";
+        }
+        if (StockStatus === "DC")                       //贷出
+        {
+            strSearch += " and last_stock > 0 ";
+        }
+        if (Datefrom != "")
+        {
+            strSearch += " and CONVERT(varchar(100), pic, 23) >= '" + Datefrom + "'";
+        }
+        if (Dateto != "")
+        {
+            strSearch += " and CONVERT(varchar(100), pic, 23) <= '" + Dateto + "'";
+        }
+        if (Keyword != "")
+        {
+            strSearch += " and (PartsName like '%"+ Keyword +"%' or PartsNo like '%"+ Keyword +"%' or SeriesNo like '%"+ Keyword +"%' or CAPTCHA like '%"+ Keyword +"%' or memos like '%"+ Keyword +"%' or 制造商Name like '%"+ Keyword +"%' or 制造商Model like '%"+ Keyword +"%' or 制造商PN like '%"+ Keyword +"%' or Description like '%"+ Keyword +"%')";
+        }
+        if (strSearch != "")
+        {
+            strSearch = strSearch.substring('4');
+        }
+        GetPartsList();
+        $('#SearchModal').modal('hide');
+    }
+      
+    //在库部品查询
+    $("#ZKSearch").click(function () {
+        let Selecter = $("#SCSelecter").val();
+        let keyword = $("#SCkeyword").val();
+		keyword = keyword.replace(/\s+/g,"");                           //去除所有空格
+        var strS = '';
+        if (Selecter === 'SC')
+        {
+            strS += " and (SeriesNo = '"+ keyword +"' or CAPTCHA = '"+ keyword +"')";
+        }
+        else
+        {
+            strS += " and "+ Selecter +" = '"+ keyword +"'";
+        }
+        if (strS != '')
+        {
+            strS = strS.substring('4');
+            NeworOld = '';
+            warehouseCancel();
+            var strSQL = "select PartsName,PartsNo,SeriesNo,name_id,CAPTCHA,SystemName,SystemUnit,type,CMCpart,now_stock,last_stock,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(memos, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as memos1,StoreHouse,address,制造商Name,制造商Model,制造商PN,label,Owner,BelongTo,Class FROM PartsStockTable where " + strS;
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+            var strajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            name_id = item.name_id;
+                            NeworOld = 'Old';
+                            nowStock = item.now_stock;
+                            $("#PartsNameIn").val(item.PartsName); 
+                            $("#PartsNoIn").val(item.PartsNo); 
+                            $("#SN").val(item.SeriesNo); 
+                            SNold = item.SeriesNo;
+                            $("#FW").val(item.CAPTCHA);
+                            CAPold = item.CAPTCHA; 
+                            $("#SystemNameIn").val(item.SystemName); 
+                            $("#SystemUnitIn").val(item.SystemUnit); 
+                            $("#ProducerName").val(item.制造商Name); 
+                            $("#ProducerModel").val(item.制造商Model); 
+                            $("#PN").val(item.制造商PN); 
+                            $("#Source").val(item.Owner); 
+                            $("#AddressIn").val(item.address); 
+                            $("#Remarks").val(item.memos1);
+                            if (Number(item.now_stock) > 0 || Number(item.last_stock) > 0 ){
+                                $("#OldPartsspan").html("该部品目前在库，当前库存为"+ item.now_stock +"，贷出为"+ item.last_stock +"。不能从这里入库！");
+                                $("#Partsbtn-Sumbit").hide();
+                            }
+                            else{
+                                $("#OldPartsspan").html("该部品目前在库，当前库存为"+item.now_stock +"。修改相应项目，保存！");
+                                $("#Partsbtn-Sumbit").show();
+                            }
+                            $('#StoreHouseIn').selectpicker('val', item.StoreHouse).trigger("change");      //默认勾选
+                            $('#StoreHouseIn').selectpicker('refresh');
+                            strBU = item.type;
+                        //    $('#PartsBU').selectpicker('val', item.type).trigger("change");       //默认勾选
+                        //    $('#PartsBU').selectpicker('refresh');
+                            if (item.CMCpart == "")
+                            {
+                                $('#CMCParts').selectpicker('val', "select").trigger("change");             //默认勾选
+                            }
+                            else{
+                                $('#CMCParts').selectpicker('val', item.CMCpart).trigger("change");         //默认勾选
+                            }
+                            $('#CMCParts').selectpicker('refresh'); 
+                            if (item.BelongTo == "")
+                            {
+                                $('#PartsOwner').selectpicker('val', "select").trigger("change");             //默认勾选选
+                            }
+                            else{
+                                $('#PartsOwner').selectpicker('val', item.BelongTo).trigger("change");         //默认勾选选
+                            }
+                            $('#PartsOwner').selectpicker('refresh'); 
+                            if (item.Class == "")
+                            {
+                                $('#PartsType').selectpicker('val', "select").trigger("change");             //默认勾选选
+                            }
+                            else{
+                                $('#PartsType').selectpicker('val', item.Class).trigger("change");         //默认勾选选
+                            }
+                            $('#PartsType').selectpicker('refresh'); 
+                        }
+                        );
+                    }
+                    else{
+                        $("#Partsbtn-Sumbit").show();
+                        NeworOld = 'New';
+                        name_id = '';
+                        nowStock = '0';
+                        $("#OldPartsspan").html("该部品不在库，请输入关键字查询部品型号选择入库！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            $.when(strajax).done(function(){
+                console.log('NeworOld:'+NeworOld);
+		    });
+            
+        }
+        else{
+            alert("请输入序列号或者防伪号后再查询！");
+        }
+    })
+    //入库初始化
+    function warehouseCancel(){
+        $("#OldPartsspan").html("");
+        $("#PartsNameIn").val("");
+        $("#PartsNoIn").val("");
+        $("#SystemNameIn").val("");
+        $("#SystemUnitIn").val("");
+        $("#ProducerName").val("");
+        $("#ProducerModel").val("");
+        $("#PN").val("");
+        $("#SN").val("");
+        $("#FW").val("");
+        $("#Source").val("");
+        $("#Num").val("");
+        $("#AddressIn").val("");
+        $("#RefNo").val("");
+        $("#Remarks").val("");
+        $('#PartsType').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#PartsType').selectpicker('refresh');
+        $('#AbstractIn').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#AbstractIn').selectpicker('refresh');
+        $('#StoreHouseIn').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#StoreHouseIn').selectpicker('refresh');
+        $('#PartsStatus').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#PartsStatus').selectpicker('refresh');
+        $('#PartsOwner').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#PartsOwner').selectpicker('refresh');
+    //    $('#PartsBU').selectpicker('val', 'select').trigger("change");       //默认勾选选
+    //    $('#PartsBU').selectpicker('refresh');
+        $('#CMCParts').selectpicker('val', 'select').trigger("change");       //默认勾选选
+        $('#CMCParts').selectpicker('refresh');
+    } 
+    //部品查询
+    $("#PartsSearch").click(function () {
+        var selecter = $("#Selecter").val();
+        var keyword = $("#Partskeyword").val();
+        var strS = selecter + " like '" + keyword +"%'"; 
+        $("#Partsselect").html("");
+		var strSQL = "select PartsName +'('+ PartsNo + ')' as model, ID FROM PartsModelTMSCLastTable where " + strS + " order by model asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $("#Partsselect").append('<option value="select" >请选择</option>');
+                    $.each(dataobj.root, function (i, item) {
+                        $("#Partsselect").append('<option value="' + item.ID + '">' + item.model +'</option>'); 
+                    }
+                    );
+                    $("#Partsselect").selectpicker('refresh');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    })
+    //入库弹窗, 部品选择框改变时，获取部品信息
+    $("#Partsselect").on('change', function () { 
+        NeworOld = '';
+        warehouseCancel();
+    //    $("#SN").val('');
+    //    $("#FW").val('');
+        var strID = $("#Partsselect").val();
+        if (strID != "select")
+        {
+            var strSQL = "select PartsName,PartsNo,ID,SystemName,SystemUnit,Modality FROM PartsModelTMSCLastTable where ID = '" + strID + "'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+            var strajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            $("#PartsNameIn").val(item.PartsName); 
+                            $("#PartsNoIn").val(item.PartsNo); 
+                            $("#SystemNameIn").val(item.SystemName); 
+                            $("#SystemUnitIn").val(item.SystemUnit);
+                            strBU = item.Modality;
+                        //    $('#PartsBU').selectpicker('val', item.Modality).trigger("change");       //默认勾选选
+                        //    $('#PartsBU').selectpicker('refresh');
+                            NeworOld = 'New';
+                        }
+                        );
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        $.when(strajax).done(function(){
+            console.log('NeworOld:'+NeworOld);
+        });
+    }) 
+    //检查序列号、防伪号唯一
+    function SNCheck(){
+        let SN = $("#SN").val();
+        SN = SN.replace(/\s+/g,"");                           //去除所有空格
+        if (SN != ""){
+            var strSQL = "select name_id FROM PartsStockTable where SeriesNo = '"+ SN +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0") {
+                        alert("该序列号的部品已在库，请确认清楚后再入库！！");
+                        $("#SN").val("");
+                    }
+                }
+            })
+        }
+    }
+    function FWCheck(){
+        let FW = $("#FW").val();
+        FW = FW.replace(/\s+/g,"");                           //去除所有空格
+        if (FW != ""){
+            var strSQL = "select name_id FROM PartsStockTable where CAPTCHA = '"+ FW +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0") {
+                        alert("该防伪号的部品已在库，请确认清楚后再入库！！");
+                        $("#FW").val("");
+                    }
+                }
+            })
+        }
+    }
+//部品入库保存
+    function PartInputSave(){
+        let str = '',strA = '', strMess = "";
+        alert("ok");
+        if (NeworOld != '')
+        {
+            if(confirm("确认保存吗？")){
+                var SN = $("#SN").val();
+                SN = SN.replace(/\s+/g,"");                           //去除所有空格
+                var FW = $("#FW").val();
+                FW = FW.replace(/\s+/g,"");       
+                var PartsName = $("#PartsNameIn").val();
+                var PartsNo = $("#PartsNoIn").val();
+                var SystemName = $("#SystemNameIn").val();
+                var SystemUnit = $("#SystemUnitIn").val();
+                var ProducerName = $("#ProducerName").val();
+                var ProducerModel = $("#ProducerModel").val();
+                var PN = $("#PN").val();
+                var Source = $("#Source").val();
+                var PartsType = $("#PartsType").val();
+                var Abstract = $("#AbstractIn").val();
+                var Num = $("#Num").val();
+                var StoreHouse = $("#StoreHouseIn").val();
+                var Address = $("#AddressIn").val();
+                var PartsStatus = $("#PartsStatus").val();
+                var RefNo = $("#RefNo").val();
+                var PartsOwner = $("#PartsOwner").val();
+        //        var BU = $("#PartsBU").val();
+                var CMCParts = $("#CMCParts").val();
+                var Remarks = $("#Remarks").val();
+                if (PartsName ==='' || PartsNo === '')
+                {
+                    strMess += '必须选择部品！';
+                }
+                if (SN === '' && FW === '')
+                {
+                    if (PartsType === 'CG' || PartsType == 'select')
+                    {
+                        strMess += '非工具或者小零件的常规部品，必须输入序列号、防伪号或者二者之一！';
+                    }
+                }
+                if (PartsType == 'select')
+                {
+                    strMess += '必须选择部品类别！';
+                }
+                if (Abstract == 'select')
+                {
+                    strMess += '必须选择入库摘要！';
+                }
+                if (Num !== ''){
+                    if (Number(Num) < 1)
+                    {
+                        strMess += '入库数量必须大于等于1！';
+                    }
+                    if (Number(Num) > 1)
+                    {
+                        if (PartsType == 'CG' || PartsType == 'select')
+                        {
+                            strMess += '非工具或者小零件的常规部品，入库数量只能为1！';
+                        }
+                    }
+                }
+                else{
+                    strMess += '必须输入入库数量！';
+                }
+                if (StoreHouse == 'select')
+                {
+                    strMess += '必须选择入库库房！';
+                }
+                if (Address == '')
+                {
+                    strMess += '必须输入棚架号！';
+                }
+                if (PartsStatus == 'select')
+                {
+                    strMess += '必须选择部品状态！';
+                }
+                if (PartsOwner == 'select')
+                {
+                    strMess += '必须选择部品归属！';
+                }
+                if (CMCParts == 'select')
+                {
+                    strMess += '必须选择是否CMC部品！';
+                }
+                if (PartsType == 'CG' || PartsType == 'select')
+                {
+                    if (nowStock != "0")
+                    {
+                        strMess += '该部品已在库，无需重复入库！';
+                    }
+                }
+                if (strMess === '')
+                {
+                    var pd = { "t": "PartsInSave","name_id": name_id, "NeworOld": NeworOld, "nowStock": nowStock, "RefNo": RefNo, "SN": SN, "Remarks": encodeURI(Remarks), "FW": FW, "diliname": diliname, "PartsName": PartsName,"PartsNo": PartsNo,"SystemName": SystemName,"SystemUnit": SystemUnit,"ProducerName": ProducerName,"ProducerModel": ProducerModel,"PN": PN,"Source": Source,"PartsType": PartsType,"Abstract": Abstract,"Num": Num,"StoreHouse": StoreHouse,"Address": Address,"PartsStatus": PartsStatus,"PartsOwner": PartsOwner,"CMCParts": CMCParts,"SNold": SNold,"CAPold": CAPold,"BU": strBU, "item": 'PartStockBrowse.html(Mobile)'};
+                    $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerPart.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert("部品入库成功！");
+                                warehouseCancel();
+                                $('#PartsInModal').modal('hide');
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                    });
+                }
+                else{
+                    alert(strMess);
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        }
+        else{
+            alert("请先在库查询，确认是否在库；不在库，请部品查询，选择部品入库！");
+        }
+	}
+    //出库按键   总经理和部品人员有权限
+	function OutClick() {
+        if (diliauthority.indexOf("GM") != -1 || diliauthority.indexOf("PD") != -1)                      
+        {
+            if (OrderArray.length > 0)
+            {
+                $('#PartsOutModal').modal();
+                OrderArrayDisplay();
+                var OutType = $('input:radio[name="radioout"]:checked').val();;
+                displayOutType(OutType);
+                RefreshAppdetail();
+                GetReceiverselect();
+                $("#Receiver").val("");
+                $("#ReceiveD").val("");
+                $("#memos").val("");
+            }
+            else{
+                alert("请先选择部品并加入列表！");
+            }
+        }
+        else{
+            alert("你无权限操作！")
+        }
+	}     
+    //遍历数组显示
+    function OrderArrayDisplay(){
+        console.log(OrderArray);
+        $("#PartsOutList").empty();       //清空DIV
+        let html = '<div class="row">';
+        for (let i = 0; i < OrderArray.length; i++) {
+            html += '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                        '<div class="card border-0 shadow-light mb-2">' +
+                            '<div class="card-body position-relative">' +
+                                '<div class="row" >' +                                     
+                                    '<div class="col" >'+
+                                        '<h5 class="mb-1 text-primary">' + OrderArray[i][1] + '</h5>'+
+                                        '<p class="text-mute">' + OrderArray[i][2] +'</p>'+
+                                    '</div>'+
+                                    '<div class="col-auto">'+
+                                        '<button class="btn btn-outline-danger btn-40 shadow-sm ml-2"  onclick="DeleteClick(this)" type="' + i + '" title="删除"><i class="material-icons">clear</i></button>'+
+                                    '</div>'+
+                                '</div><hr>'+ 
+                                '<div class="row" >' +                                     
+                                    '<div class="col" >'+
+                                        '<h6 class="mb-1 text-primary">SN：' + OrderArray[i][3] + '</h6>'+
+                                        '<p class="text-mute">防伪：' + OrderArray[i][4] +'</p>'+
+                                    '</div>'+
+                                    '<div class="col-auto">'+
+                                        '<div class="input-group mt-2 text-center increasenumber">' +
+                                            '<div class="input-group-prepend">'+
+                                                '<a  class="btn btn-sm btn-outline-warning px-3 remove" onclick="RemoveClick(this)" type="' + i + '">-</a>'+
+                                            '</div>'+
+                                            '<input type="text" class="form-control form-control-sm text-center w-50px" placeholder="" value="' + OrderArray[i][5] + '">' +
+                                            '<div class="input-group-append">'+
+                                                '<a  class="btn btn-sm btn-outline-warning px-3 add" onclick="AddoneClick(this)" type="' + i + '">+</a>'+
+                                            '</div>'+
+                                        '</div>'+
+                                    '</div>'+
+                                '</div><hr>'+
+                                '<div class="row" >' +                                     
+                                    '<div class="col" >'+
+                                        '<h5 class="mb-1 text-primary">AppDetailID</h5>'+
+                                    '</div>'+
+                                    '<div class="col-auto">'+
+                                        '<select class="selectpicker" id="Appdetailselect'+ i +'">' +
+                                            '<option value="select">请选择</option>'+
+                                        '</select>' +
+                                    '</div>'+
+                                '</div>'+  
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+        }
+        html += '</div>';
+        $('#PartsOutList').append(html); 
+        $("[id^='Appdetailselect']").selectpicker('refresh');    
+    }
+    
+    //删除部品，
+    function DeleteClick(data){
+        if(confirm("确实要移出该部品吗？")){
+            var i = data.type;
+            OrderArray.splice(i,1);       //数组中删除
+            OrderArrayDisplay();
+            RefreshAppdetail();
+            $("#OutCount").html(OrderArray.length);
+        }
+        else{
+            alert("你已取消移出该部品！！");
+        }
+    }
+    //部品数量加1，
+    function AddoneClick(data){
+        var i = data.type;
+        var Qty = OrderArray[i][5];
+        Qty = parseInt(Qty) + 1;
+        if (Qty > parseInt(OrderArray[i][6]))
+        {
+            alert("该部品库存不足，申请数量不能超过库存！");
+        }
+        else{
+            OrderArray[i][5] = Qty;        //给数组中某一元素赋值
+            OrderArrayDisplay();
+            RefreshAppdetail();
+        }
+    }
+    //部品数量减1，
+    function RemoveClick(data){
+        var i = data.type;
+        var Qty = OrderArray[i][5];
+        if (Qty != '1')
+        {
+            Qty = parseInt(Qty) - 1;
+            OrderArray[i][5] = Qty;
+            OrderArrayDisplay();
+            RefreshAppdetail();
+        }
+        else{
+            alert("部品数量最少1件，如不申请该部品，请点击删除按钮！");
+        }
+    }
+    //出库类型切换，radio事件
+	$('input[type=radio][name=radioout]').change(function() {
+        var OutType = this.value;
+        $("[id^='Appdetailselect']").html("");
+        $("[id^='Appdetailselect']").append('<option value="select" >请选择</option>');
+        $("[id^='Appdetailselect']").selectpicker('refresh');
+        displayOutType(OutType);
+    });
+    //出库类型隐藏显示
+    function displayOutType(OutType){
+        if (OutType === 'lend' || OutType === 'repair') {
+            $("#keywordsdiv").show();
+            $("#customerdiv").show();
+            $("#AppIDdiv").show();
+            $("#dStoreHousediv").hide();
+            $("#Receiverdiv").hide();
+            $("#ReceiveDdiv").hide();
+            GetAppID();
+        }
+        else if (OutType == 'return')
+        {
+            $("#keywordsdiv").show();
+            $("#customerdiv").hide();
+            $("#AppIDdiv").hide();
+            $("#dStoreHousediv").hide();
+            $("#Receiverdiv").show();
+            $("#ReceiveDdiv").show();
+        }
+        else if (OutType == 'move')
+        {
+            $("#keywordsdiv").hide();
+            $("#customerdiv").hide();
+            $("#AppIDdiv").hide();
+            $("#dStoreHousediv").show();
+            $("#Receiverdiv").show();
+            $("#ReceiveDdiv").hide();
+        }
+        else{
+            $("#keywordsdiv").hide();
+            $("#customerdiv").hide();
+            $("#AppIDdiv").hide();
+            $("#dStoreHousediv").hide();
+            $("#Receiverdiv").hide();
+            $("#ReceiveDdiv").hide();
+        }
+    } 
+    //关键字搜索
+	$('#keywordSearch').click(function () {
+        var keywords = $('#keywords').val();
+        if (keywords.length != 0){
+            $('select[id="customerselect"]').html("");
+            $('select[id="AppIDSelect"]').html("");
+            $('#ReceiveDlist').html("");
+            $('#AppIDSelect').append('<option value="select" >请选择</option>');
+            $('#AppIDSelect').selectpicker('refresh');
+            var pd = { "t": "GetCustomerNameSelectList", "keyword": keywords }
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                    $('#customerselect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Customer;
+                            var value = item.CustomerID;
+                            $('#customerselect').append('<option value="' + value + '">' + title + '</option>');
+                            $('#ReceiveDlist').append('<option>'+ title +'</option>');
+                        }
+                        );
+                        $('#customerselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        else{
+            $('select[id="customerselect"]').html("");
+            $('#customerselect').append('<option value="select" >请选择</option>');
+            $('#customerselect').selectpicker('refresh');
+        }
+    });
+    //出库弹窗, 用户选择框改变时，获取AJAX值，列出借用申请
+    $('#customerselect').on('change', function () {
+        GetAppID();
+    })
+    //获取AJAX值，列出借用申请。如果没有选择用户，则列出最近10条派工未关闭且审批合格的申请
+    function GetAppID(){  
+        var userselected = $('#customerselect').val();
+        var keywords = $('#keywords').val();
+        $('select[id="AppIDSelect"]').html("");
+    //    if (userselected != "select")
+    //    {
+            var pd = { "t": "GetAppIDList", "CustomerID": userselected, "keywords": keywords }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerPart.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#AppIDSelect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var strItem = item.CustomerName;
+                            if (item.ApparatusModelSELECT == "")
+                            {
+                            //    strItem = item.CustomerName;
+                            }
+                            else{
+                                strItem += '---'+ item.ApparatusModelSELECT;
+                            }
+                            $('#AppIDSelect').append('<option value="' + item.ID + '">' + item.RefNo + '--' + item.申请人 + '--' + strItem + '</option>');
+                        }
+                        );
+                        $('#AppIDSelect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+    //    }
+    }
+    function RefreshAppdetail(){
+        var AppID = $('#AppIDSelect').val();
+            if (AppID != "select")
+            { 
+                getAppDetailID();
+            }
+    } 
+    //出库弹窗, 借用申请选择框改变时，获取AJAX值，列出借用明细ID
+    $('#AppIDSelect').on('change', function () { 
+        getAppDetailID();
+    })
+    function getAppDetailID(){
+        var AppID = $('#AppIDSelect').val();
+        $("[id^='Appdetailselect']").html("");
+        $("[id^='Appdetailselect']").append('<option value="select" >请选择</option>');
+        if (AppID != "select")
+        { 
+            var pd = { "t": "GetAppdetailIDList", "AppID": AppID }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerPart.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            $("[id^='Appdetailselect']").append('<option value="' + item.ID + '">' + item.PartsName + '--' + item.PartsNo + '</option>');
+                        }
+                        );
+                        $("[id^='Appdetailselect']").selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        $("[id^='Appdetailselect']").selectpicker('refresh');
+    }
+//获取员工列表
+	function GetReceiverselect() {
+	//	$('select[id="Receiver"]').html("");
+        $('#Receiverlist').html('');
+    //    ReceiverArray = [];
+		var strSQL = "select distinct name from HRPersonalInfoTable where 在职状态 <> '离职' and 在职状态 <> '退休' order by name asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                    var dataobj = eval("(" + data.status + ")");
+                //    $('#Producer').append('<option value="All" >All</option>');
+                    $.each(dataobj.root, function (i, item) {
+                        var title = item.name;
+                    //    ProducerArray.push(title);  
+                    //    $('#Producer').append('<option value="' + title + '">' + title + '</option>');  
+                        $('#Receiverlist').append('<option>'+ title +'</option>');
+                    }
+                    );
+                //    $('#Producer').selectpicker('refresh');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }    
+//部品出库保存
+	$("#PartsOutbtn_submit").click(function () {
+        var str = '',strA = '', strMess = "";
+		if(confirm("确认保存吗？")){
+			var Type = $('input:radio[name="radioout"]:checked').val();
+            var options = $("#customerselect option:selected");            //获取当前选中项
+			var Customer = options.text();
+			var Receiver = $('#Receiver').val();
+			var memos = $('#memos').val().toString();
+			memos = memos.replace(/\s+/g,"");                           //去除所有空格
+            var AppID = '';
+            var RefNo = '';
+            var AppDetailID = '';
+            if (Type == "lend" || Type == "repair")
+            {
+                AppID = $('#AppIDSelect').val();
+                options = $("#AppIDSelect option:selected");            //获取当前选中项
+                var sArray = options.text().split('--');                    //获取当前选择项的文本，并按符号（--）截取到数组sArray.
+                RefNo = sArray[0];
+                Receiver = '';
+            }
+            if (Type == 'return')
+            {
+                AppID = '33';
+                RefNo = '33';
+                AppDetailID = '33';
+                Customer = $('#ReceiverD').val();
+                if (Customer == "")
+                {
+                    strMess += "请输入或选择接收单位！";
+                }
+                if (Receiver == "")
+                {
+                    strMess += "请输入或选择接收人！";
+                }
+            }
+            if (Type == 'move')
+            {
+                AppID = '11';
+                RefNo = '11';
+                AppDetailID = '11';
+                Customer = $('#StoreHouseSelect').val();
+                if (Customer == "select")
+                {
+                    strMess += "请选择目标库房！";
+                }
+                if (Receiver == "")
+                {
+                    strMess += "请输入或选择接收人！";
+                }
+                if (memos == "")
+                {
+                    strMess += "请输入移库说明！";
+                }
+            }
+            var PartsArray = new Array();
+            for (let i = 0; i < OrderArray.length; i++) {
+                if (AppDetailID == "")
+                {
+                    str = $("#Appdetailselect"+i).val();
+                    strA += str;
+                    PartsArray.push([OrderArray[i][0],OrderArray[i][1],OrderArray[i][2],OrderArray[i][5],str]);
+                }
+                else{
+                    PartsArray.push([OrderArray[i][0],OrderArray[i][1],OrderArray[i][2],OrderArray[i][5],AppDetailID]);
+                }
+            }
+            if (Type == "lend" || Type == "repair"){
+                if (AppID == "select")
+                {
+                    strMess += "请选择借用申请！";
+                }
+                if (strA.indexOf("select") != "-1")
+                {
+                    strMess += "请选择每个部品的AppDetailID！";
+                }
+            }
+            if (PartsArray.length == 0)
+            {
+                strMess += "请选择部品！";
+            }
+			if (strMess === "")   //       ScheduleDate.length != 0 && ScheduleInfo.length != 0  &&  ScheduleObjective.length != 0 && SApparatusID != "select" )
+			{
+				var pd = { "t": "PartsOutSave","AppID": AppID, "Type": Type, "Customer": Customer, "RefNo": RefNo, "PartsArray": encodeURI(PartsArray), "memos": encodeURI(memos), "Receiver": Receiver, "diliname": diliname, "num": PartsArray.length, "item": 'PartStockBrowse.html(PC)'};
+				$.ajax({
+						type: "post",
+						url: "/tools/HandlerPart.ashx",
+						data: pd,
+						dataType: "Json",
+						success: function (data) {
+							alert("部品出库成功！");
+                            OrderArray = [];
+                            $("#OutCount").html(OrderArray.length);
+                            $('#PartsOutModal').modal('hide');
+                            Search_Click();
+						},
+						error: function (XMLHttpRequest, textStatus, errorThrown) {
+							alert("保存时出错！请刷新页面，重新操作。");
+						}
+				});
+			}
+			else{
+				alert(strMess);
+			}
+		}
+		else {
+			alert("已经取消了保存操作。");
+		}
+	})
+    //多维数组中是否包含某个字符串
+    // // 示例使用
+//const multiDimensionalArray = [['apple', 'banana'], ['carrot', ['lettuce', 'tomato']], 'pear'];
+//console.log(containsString(multiDimensionalArray, 'tomato')); // 输出: true
+//console.log(containsString(multiDimensionalArray, 'grape')); // 输出: false
+function containsString(arr, str) {
+        for (let i = 0; i < arr.length; i++) {
+            if (Array.isArray(arr[i])) {
+                // 如果当前元素是数组，递归调用
+                if (containsString(arr[i], str)) {
+                    return true;
+                }
+            } else if (typeof arr[i] === 'string') {
+                // 如果当前元素是字符串，检查是否等于目标字符串
+                if (arr[i] === str) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    </script>
+</body>
+</html>

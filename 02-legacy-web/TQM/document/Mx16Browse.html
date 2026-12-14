@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">Error Code<small><span class="badge badge-primary badge-pill" id="ErrorCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">FRU EOL<small><span class="badge badge-primary badge-pill" id="EOLCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">FRU LIST<small><span class="badge badge-primary badge-pill" id="PartsCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6 ">
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="ErrorSearchClick()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="Errorlistcontent">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3 ">
+                            </div>
+                            <div class="col-6 ">
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="EOLSearchClick()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="EOLlistcontent">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6 ">
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="PartsSearchClick()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="Partslistcontent">
+                        </div>           
+                    </div>
+                </div>  
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">Mx-16错误代码查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Severity</b></label>
+                                    <select class="form-control selectpicker" id="Severity">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Catalog</b></label>
+                                    <select class="form-control selectpicker" id="Catalog">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>ErrorCode</b></label>
+                                    <input type="text" class="form-control" id="ErrorCode" >
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Define</b></label>
+                                    <input type="text" class="form-control" id="Define" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>Cause</b></label>
+                                    <input type="text" class="form-control " required="" id="Cause" >
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Measure</b></label>
+                                    <input type="text" class="form-control" id="Measure" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="EOLModal" tabindex="-1" role="dialog" aria-labelledby="EOLModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="EOLModalTitle">FRU EOL Appendix查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Acion</b></label>
+                                    <select class="form-control selectpicker" id="Action">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Number</b></label>
+                                    <input type="text" class="form-control" id="Number" >
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Successor</b></label>
+                                    <input type="text" class="form-control" id="Successor" >
+                                </div>
+                            </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Number Description</b></label>
+                                    <input type="text" class="form-control" id="NDescription" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>Successor Description</b></label>
+                                    <input type="text" class="form-control " required="" id="SDescription" >
+                                </div>
+                            </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Comments</b></label>
+                                    <input type="text" class="form-control" id="Comments" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="EOLSearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="PartsModal" tabindex="-1" role="dialog" aria-labelledby="PartsModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="PartsModalTitle">FRU Parts List查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Number</b></label>
+                                    <input type="text" class="form-control" id="PNumber" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>PartDescription</b></label>
+                                    <input type="text" class="form-control" id="PartDescription" >
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Critical</b></label>
+                                    <select class="form-control selectpicker" id="Critical">
+                                        <option value="All">All</option>
+                                        <option value="A">A</option>
+                                        <option value="N">N</option>
+                                        <option value="R">R</option>
+                                        <option value="Y">Y</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>SBOM</b></label>
+                                    <select class="form-control selectpicker" id="SBOM">
+                                        <option value="All">All</option>
+                                        <option value="A">A</option>
+                                        <option value="N">N</option>
+                                        <option value="R">R</option>
+                                        <option value="Y">Y</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>eSPF</b></label>
+                                    <select class="form-control selectpicker" id="eSPF">
+                                        <option value="All">All</option>
+                                        <option value="A">A</option>
+                                        <option value="N">N</option>
+                                        <option value="R">R</option>
+                                        <option value="Y">Y</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>Physical View - Main Block</b></label>
+                                    <select class="form-control selectpicker" id="PVMB">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>ICG & LHG Combination</b></label>
+                                    <select class="form-control selectpicker" id="ICGLHGC">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>BU Approval Required</b></label>
+                                    <select class="form-control selectpicker" id="BUAR">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>关键字</b></label>
+                                    <input type="text" class="form-control" id="Keywords">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="PartsSearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords,areaajax,strSearch
+        var strID, workerajax,department,strTitle
+        var CustomerName,strSTA
+        var strAuthority,strInit,strArea
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            GetCatalogList();
+            Uselog();
+         //   GetAuthority();
+            GetSeverityList();
+            $('#SearchModal').modal();
+            strTitle = "Mx-16错误代码查询结果";
+            strSearch = "";
+            strSTA = "";
+            strInit = "";
+        //    FSMdisplay();
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+    //获取Model列表，
+    function GetCatalogList() {        
+        var strSQL = "select distinct Catalog from Mx16ErrorListTable where Catalog is not null order by Catalog asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        areaajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Catalog"]').html("");
+                        $('#Catalog').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#Catalog').append('<option value="' + item.Catalog + '">' + item.Catalog + '</option>');
+                        });
+                }
+                $('#Catalog').selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取Model列表，
+    function GetSeverityList() {        
+        var strSQL = "select distinct Severity from Mx16ErrorListTable order by Severity asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        areaajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Severity"]').html("");
+                        $('#Severity').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            if (item.Severity != "")
+                            {
+                                $('#Severity').append('<option value="' + item.Severity + '">' + item.Severity + '</option>');
+                            }
+                        });
+                }
+                $('#Severity').selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    function FSMdisplay(){
+
+        var strSQL = strInit;
+        if (strSearch != "")
+        {
+            strSQL += " where " + strSearch;
+        } 
+        strSQL += " order by ErrorCode asc";
+        var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pds,
+            dataType: "Json",
+            success: function (data) {
+                $('#ErrorCount').html(data.tatol);
+                if (data.tatol < 50)
+                {
+                    var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $("#Errorlistcontent").empty();       //清空DIV
+                    $.each(DataObj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-12 col-md-6">' ;
+                            var str = item.Severity;
+                            if ( str.indexOf("Info") != "-1")
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                            }
+                            else if (str.indexOf("Warning") != "-1")
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                            }
+                            else {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-danger text-white">';
+                            }
+                                //        '<div class="card border-0 shadow-light mb-2 ">' +
+                                        html += '<div class="card-body position-relative">' +
+                                                '<div class="row">' +
+                                                    '<div class="col-12">' +
+                                                        '<h5 class="mb-1">' + item.Severity + ': ' + item.Catalog + '--' + item.ErrorCode + '</h5>' +
+                                                    '</div>' +
+                                                    '<div class="col-2"><h6 class="text-right">Define</h6></div>' +
+                                                    '<div class="col-10"><p class="small text-mute">' + item.DefineENG +'（' + item.DefineCHN +'）</p></div>' +
+                                                    '<div class="col-2"><h6 class="text-right">Cause</h6></div>' +
+                                                    '<div class="col-10"><p class="small text-mute">' + item.CauseENG +'（' + item.CauseCHN +'）</p></div>' +
+                                                    '<div class="col-2"><h6 class="text-right">Measure</h6></div>' +
+                                                    '<div class="col-10"><p class="small text-mute">' + item.MeasureENG +'（' + item.MeasureCHN +'）</p></div>';
+                       
+                        html += '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                        $('#Errorlistcontent').append(html);               //向DIV中添加html
+                    });
+                }
+                else{
+                    alert("查询结果超过50，请缩小条件查询，以免影响浏览！");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击搜索按键一次，显示搜索弹窗，
+    function ErrorSearchClick(){
+        $('#SearchModal').modal();
+    //    $("#SearchModalTitle").text("FSM查询条件");
+    //    $("[id^='searchcontent']").show();
+        $('#btn-Sumbit').text("查询");
+    }
+//搜索确认按键
+        function SearchSumbit(){
+            var Catalog = $('#Catalog').val();
+            var Severity = $('#Severity').val();
+            var ErrorCode = $('#ErrorCode').val();
+            var Define = $('#Define').val();
+            var Cause = $('#Cause').val();
+            var Measure = $('#Measure').val();
+                strTitle = "Mx-16错误代码";
+                strSTA = "search";
+                strSearch = "";
+                strInit = "select ErrorCode,Catalog,Severity,DefineENG,CauseENG,MeasureENG,DefineCHN,CauseCHN,MeasureCHN from Mx16ErrorListTable ";
+            //strSQL += strAuthority;
+                if (ErrorCode != "")
+                {
+                    strSearch += " and ErrorCode like '%" + ErrorCode + "%'";
+                }
+                if (Severity != "All")
+                {
+                    strSearch += " and Severity like '%" + Severity + "%'";
+                }
+                if (Catalog != "All")
+                {
+                    strSearch += " and Catalog like '%" + Catalog + "%'";
+                }
+                if (Define != "")
+                {
+                    strSearch += " and (DefineENG like '%" + Define + "%' or DefineCHN like '%" + Define + "%')";
+                }
+                if (Cause != "")
+                {
+                    strSearch += " and (CauseENG like '%" + Cause + "%' or CauseCHN like '%" + Cause + "%')";
+                }
+                if (Measure != "")
+                {
+                    strSearch += " and (MeasureENG like '%" + Measure + "%' or MeasureCHN like '%" + Measure + "%')";
+                }
+                if (strSearch != "")
+                {
+                    strSearch = strSearch.substring(4);
+                }
+                FSMdisplay();
+            
+                $('#SearchModal').modal('hide');
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+    function EOLSearchClick(){
+        $('#EOLModal').modal();
+        GetActionList();
+    }
+    //获取EOL action列表，
+    function GetActionList() {        
+        var strSQL = "select distinct action from MX16_FRU_EOL_Appendix order by action asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        areaajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Action"]').html("");
+                        $('#Action').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            if (item.action != "")
+                            {
+                                $('#Action').append('<option value="' + item.action + '">' + item.action + '</option>');
+                            }
+                        });
+                }
+                $('#Action').selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//搜索确认按键
+    function EOLSearchSumbit(){
+        var Action = $('#Action').val();
+        var Number = $('#Number').val();
+        var Successor = $('#Successor').val();
+        var NDescription = $('#NDescription').val();
+        var SDescription = $('#SDescription').val();
+        var Comments = $('#Comments').val();
+        strSearch = "";
+        strInit = "select Number,Description,REPLACE(REPLACE(REPLACE(SLISSD, '\\', '|'), '\r', '\\\r'),  '\n', '\\\n') as SLISSD1,action,Successor,Description1,Comments from MX16_FRU_EOL_Appendix ";
+    //strSQL += strAuthority;
+        if (Number != "")
+        {
+            strSearch += " and Number like '%" + Number + "%'";
+        }
+        if (Action != "All")
+        {
+            strSearch += " and action like '%" + Action + "%'";
+        }
+        if (Successor != "")
+        {
+            strSearch += " and Successor like '%" + Successor + "%'";
+        }
+        if (NDescription != "")
+        {
+            strSearch += " and Description like '%" + NDescription + "%'";
+        }
+        if (SDescription != "")
+        {
+            strSearch += " and Description1 like '%" + SDescription + "%'";
+        }
+        if (Comments != "")
+        {
+            strSearch += " and Comments like '%" + Comments + "%'";
+        }
+        var strSQL = strInit;
+        if (strSearch != "")
+        {
+            strSearch = strSearch.substring(4);
+            strSQL += " where " + strSearch;
+        } 
+        strSQL += " order by Number asc";
+        var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pds,
+            dataType: "Json",
+            success: function (data) {
+                $('#EOLCount').html(data.tatol);
+                if (data.tatol < 50)
+                {
+                    var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $("#EOLlistcontent").empty();       //清空DIV
+                    $.each(DataObj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-12 col-md-6">' +
+                                        '<div class="card  border-0 shadow-light mb-2 bg-info text-white">' +
+                                //        '<div class="card border-0 shadow-light mb-2 ">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<div class="row">' +
+                                                    '<div class="col-12">' +
+                                                        '<h5 class="mb-1">' + item.Number + '</h5>' +
+                                                    '</div>' +
+                                                    '<div class="col-3"><h6 class="text-right">Description</h6></div>' +
+                                                    '<div class="col-9"><p class="small text-mute">' + item.Description +'</p></div>' ;
+                        if (item.SLISSD1 != "")
+                        {
+                            html += '<div class="col-3"><h6 class="text-right">SLISSD</h6></div>' +
+                                        '<div class="col-9"><p class="small text-mute">' + item.SLISSD1 +'</p></div>' ;
+                        }
+                        html += '<div class="col-3"><h6 class="text-right">action</h6></div>' +
+                                    '<div class="col-9"><p class="small text-mute">' + item.action +'</p></div>' ;
+                        if (item.Successor != "")
+                        {
+                            html += '<div class="col-3"><h6 class="text-right">Successor</h6></div>' +
+                                        '<div class="col-9"><p class="small text-mute">' + item.Successor +'</p></div>' ;
+                        }if (item.Description1 != "")
+                        {
+                            html += '<div class="col-3"><h6 class="text-right">SuccessorDescription</h6></div>' +
+                                        '<div class="col-9"><p class="small text-mute">' + item.Description1 +'</p></div>' ;
+                        }if (item.Comments != "")
+                        {
+                            html += '<div class="col-3"><h6 class="text-right">Comments</h6></div>' +
+                                        '<div class="col-9"><p class="small text-mute">' + item.Comments +'</p></div>' ;
+                        }
+                        html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                        $('#EOLlistcontent').append(html);               //向DIV中添加html
+                    });
+                }
+                else{
+                    alert("查询结果超过50，请缩小条件查询，以免影响浏览！");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("查询出错，请缩小条件查询试试！");
+            }
+        });
+        $('#EOLModal').modal('hide');
+    }
+    //点击搜索按键一次，显示搜索弹窗，
+    function PartsSearchClick(){
+        $('#PartsModal').modal();
+        GetPartsSearchList();
+    }
+    //获取Parts 搜索条件列表，
+    function GetPartsSearchList() {        
+        var strSQL = "select PhysicalViewMainBlock,ICGLHGCombination,BUApprovalRequired from MX16_FRU_LIST";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        areaajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                    var varryP = [],varryI = [],varryB = [];
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                            varryP.push(item.PhysicalViewMainBlock); 
+                            varryI.push(item.ICGLHGCombination); 
+                            varryB.push(item.BUApprovalRequired); 
+                    })
+                    var varry = [...new Set(varryP)];       // noRepeat(gcsarry);
+                //    $('#realtimebusiness').html(varryd.length);
+                    $('#PVMB').html("");
+                    $('#PVMB').append('<option value="All" >All</option>');
+                    for ( var i = 0; i < varry.length; i++)
+                    {
+                        $('#PVMB').append('<option value="' + varry[i] + '">' + varry[i] + '</option>');
+                    }
+                    $('#PVMB').selectpicker('refresh');
+                    varry = [...new Set(varryI)];       // noRepeat(gcsarry);
+                    $('#ICGLHGC').html("");
+                    $('#ICGLHGC').append('<option value="All" >All</option>');
+                    for ( var i = 0; i < varry.length; i++)
+                    {
+                        $('#ICGLHGC').append('<option value="' + varry[i] + '">' + varry[i] + '</option>');
+                    }
+                    $('#ICGLHGC').selectpicker('refresh');
+                    varry = [...new Set(varryB)];       // noRepeat(gcsarry);
+                    $('#BUAR').html("");
+                    $('#BUAR').append('<option value="All" >All</option>');
+                    for ( var i = 0; i < varry.length; i++)
+                    {
+                        $('#BUAR').append('<option value="' + varry[i] + '">' + varry[i] + '</option>');
+                    }
+                    $('#BUAR').selectpicker('refresh');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//搜索确认按键
+    function PartsSearchSumbit(){
+        var PartDescription = $('#PartDescription').val();
+        var Number = $('#PNumber').val();
+        var Critical = $('#Critical').val();
+        var SBOM = $('#SBOM').val();
+        var eSPF = $('#eSPF').val();
+        var PVMB = $('#PVMB').val();
+        var ICGLHGC = $('#ICGLHGC').val();
+        var BUAR = $('#BUAR').val();
+        var Keywords = $('#Keywords').val();    //REPLACE(REPLACE(REPLACE(SLISSD, '\\', '|'), '\r', '\\\r'),  '\n', '\\\n') as SLISSD1,
+        strSearch = "";
+        strInit = "select Number,PartDescription,Critical,SBOM,eSPF,PhysicalViewMainBlock,PhysicalViewSubBlock,TechnicalData,ICGLHGCombination,PredecessorMaterial,DispositionofPredecessor,QtyperSystem,BUApprovalRequired from MX16_FRU_LIST ";
+    //strSQL += strAuthority;
+        if (Number != "")
+        {
+            strSearch += " and Number like '%" + Number + "%'";
+        }
+        if (PartDescription != "")
+        {
+            strSearch += " and PartDescription like '%" + PartDescription + "%'";
+        }
+        if (Critical != "All")
+        {
+            strSearch += " and Critical like '%" + Critical + "%'";
+        }
+        if (SBOM != "All")
+        {
+            strSearch += " and SBOM like '%" + SBOM + "%'";
+        }
+        if (eSPF != "All")
+        {
+            strSearch += " and eSPF like '%" + eSPF + "%'";
+        }
+        if (PVMB != "All")
+        {
+            strSearch += " and PhysicalViewMainBlock like '%" + PVMB + "%'";
+        }
+        if (ICGLHGC != "All")
+        {
+            strSearch += " and ICGLHGCombination like '%" + ICGLHGC + "%'";
+        }
+        if (BUAR != "All")
+        {
+            strSearch += " and BUApprovalRequired like '%" + BUAR + "%'";
+        }
+        if (Keywords != "")
+        {
+            strSearch += " and (Number like '%" + Keywords + "%' or PartDescription like '%" + Keywords + "%' or PhysicalViewMainBlock like '%" + Keywords + "%' or PhysicalViewSubBlock like '%" + Keywords + "%' or TechnicalData like '%" + Keywords + "%' or ICGLHGCombination like '%" + Keywords + "%' or PredecessorMaterial like '%" + Keywords + "%' or DispositionofPredecessor like '%" + Keywords + "%' or BUApprovalRequired like '%" + Keywords + "%')";
+        }
+        var strSQL = strInit;
+        if (strSearch != "")
+        {
+            strSearch = strSearch.substring(4);
+            strSQL += " where " + strSearch;
+        } 
+        strSQL += " order by Number asc";
+        var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pds,
+            dataType: "Json",
+            success: function (data) {
+                $('#PartsCount').html(data.tatol);
+                if (data.tatol > 50)
+                {
+                    alert("查询结果超过50，请缩小条件查询，以免影响浏览！");
+                }
+                    var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $("#Partslistcontent").empty();       //清空DIV
+                    $.each(DataObj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-12 col-md-6">' +
+                                        '<div class="card  border-0 shadow-light mb-2 bg-info text-white">' +
+                                //        '<div class="card border-0 shadow-light mb-2 ">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<div class="row">' +
+                                                    '<div class="col-12">' +
+                                                        '<h5 class="mb-1">' + item.Number + '</h5>' +
+                                                    '</div>' +
+                                                    '<div class="col-12">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-mute small"><b>Part Description - with package</b></label>'+
+                                                            '<p type="text" class="small" >'+ item.PartDescription +'</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                    '<div class="col-4">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-mute small"><b>Critical(A/R/Y/N)</b></label>'+
+                                                            '<p type="text" class="small" >'+ item.Critical +'</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                    '<div class="col-4">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-mute small"><b>SBOM(A/R/Y/N)</b></label>'+
+                                                            '<p type="text" class="small" >'+ item.SBOM +'</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                    '<div class="col-4">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-mute small"><b>eSPF(A/R/Y/N)</b></label>'+
+                                                            '<p type="text" class="small" >'+ item.eSPF +'</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                    '<div class="col-12">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-mute small"><b>Physical View - Main Block</b></label>'+
+                                                            '<p type="text" class="small" >'+ item.PhysicalViewMainBlock +'</p>'+
+                                                        '</div>'+
+                                                    '</div>';
+                        if (item.TechnicalData != "")
+                        {
+                            html += '<div class="col-12">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>Technical Data</b></label>'+
+                                            '<p type="text" class="small" >'+ item.TechnicalData +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        if (item.DispositionofPredecessor != "")
+                        {
+                            html += '<div class="col-12">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>Disposition of Predecessor Material</b></label>'+
+                                            '<p type="text" class="small" >'+ item.DispositionofPredecessor +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        if (item.ICGLHGCombination != "")
+                        {
+                            html += '<div class="col-6">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>ICG & LHG Combination</b></label>'+
+                                            '<p type="text" class="small" >'+ item.ICGLHGCombination +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        if (item.PredecessorMaterial != "")
+                        {
+                            html += '<div class="col-6">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>Predecessor Material</b></label>'+
+                                            '<p type="text" class="small" >'+ item.PredecessorMaterial +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        if (item.QtyperSystem != "")
+                        {
+                            html += '<div class="col-6">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>Qty per System</b></label>'+
+                                            '<p type="text" class="small" >'+ item.QtyperSystem +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        if (item.BUApprovalRequired != "")
+                        {
+                            html += '<div class="col-6">'+
+                                        '<div class="form-group">'+
+                                            '<label class="text-mute small"><b>BU Approval Required</b></label>'+
+                                            '<p type="text" class="small" >'+ item.BUApprovalRequired +'</p>'+
+                                        '</div>'+
+                                    '</div>';
+                        }
+                        html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                        $('#Partslistcontent').append(html);               //向DIV中添加html
+                    });
+            //    }
+            //    else{
+            //        alert("查询结果超过50，请缩小条件查询，以免影响浏览！");
+            //    }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("查询出错，请缩小条件查询试试！");
+            }
+        });
+        $('#PartsModal').modal('hide');
+    }
+    </script>
+</body>
+</html>

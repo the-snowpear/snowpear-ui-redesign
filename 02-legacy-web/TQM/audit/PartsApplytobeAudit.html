@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="allSearchClick()">所有</button>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle">待审核部品</span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="mySearchClick()">本人</button>
+                </div>
+            </div>
+            <div class="" id="listcontent">
+                <div class="col-12 col-md-6">
+                    <div class="card  border-0 shadow-light mb-4">
+                        <div class="card-body position-relative">
+                            <h4>无可操作数据！</h4> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="AuditModal" tabindex="-1" role="dialog" aria-labelledby="AuditModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="AuditModalTitle">维修案件</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">部品审批</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">部品履历<small><span class="badge badge-primary badge-pill" id="PartsHistoryCount"></span></small></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">费用履历<small><span class="badge badge-primary badge-pill" id="ChargesHistoryCount"></span></small></a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                                    <div class="form-group">
+                                        <div class="row">                                            
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small" id="Auditcx">审核人</label>
+                                                    <p id="Auditor"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核结果</label>
+                                                    <select class="form-control selectpicker" id="AuditResult">
+                                                        <option value="select">请选择</option>
+                                                        <option >同意</option>
+                                                        <option >不同意</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核意见</label>
+                                                    <textarea class="form-control" aria-label="With textarea" id="AuditAdvice" ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="AuditSumbit()"><span>确     认</span></a>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="text-info">部品信息</label>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="row" id="Partscontent">                                            
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="text-info">审核信息</label>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="row" id="Auditcontent">                                            
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="text-info">申请信息</label>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">医院名称</span>
+                                                    <p id="CustomerName"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">设备型号</span>
+                                                    <p id="ApparatusModel"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">区域</span>
+                                                    <p id="Area"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">省份</span>
+                                                    <p id="Region"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请人</span>
+                                                    <p id="Applyer"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请时间</span>
+                                                    <p id="ApplyDate"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">发货地址</span>
+                                                    <p id="发货地址"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">收货人</span>
+                                                    <p id="收货人"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">收货人电话</span>
+                                                    <p id="收货人电话"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">发货方式</span>
+                                                    <p id="发货方式"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">希望到货时间</span>
+                                                    <p id="希望到货时间"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">Device</span>
+                                                    <p id="Device"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">SeriesNo</span>
+                                                    <p id="SeriesNo"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">英文故障描述</span>
+                                                    <p id="英文故障描述"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">备注</span>
+                                                    <p id="备注"></p>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                                    <div class="form-group">
+                                        <div class="row" id="ChargesHistoryList">
+                                            
+                                        </div>
+                                    </div>
+                                </div>   
+                                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                                    <div class="container my-4">
+                                        <div class="tab-content">
+                                            <div class="row">
+                                                <div class="form-inline">
+                                                    <span class="checkbox-inline text-warning">
+                                                        显示选择：&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox1" id="PartsHistoryCheckbox1" value="sell">售出&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox2" id="PartsHistoryCheckbox2" value="return">返回&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox3" id="PartsHistoryCheckbox3" value="doa">DOA&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        <div class="row" id="Historycontent">
+                                                                 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,Adultajax
+        var strID,strSApparatusID,strAuditcx,strCustomerName,strApparatusModel,strAuditor,strRefNo,strSearch='',strDispatch=""
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+        //    GetAuthority();
+            Uselog();
+        //    $.when(authajax).done(function(){
+                GetPartsApplytobeAdultList();
+		//    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //由关键字查询待审核部品列表
+        function btnsearchclick() {
+            var keywords = $("#searchkeywords").val();
+            strDispatch = "";
+            if (keywords != "")
+            {
+                strDispatch = " and ( RefNo like '%"+keywords+"%' or CustomerName like '%"+keywords+"%' or 审核人 like '%"+keywords+"%' or 审核次序 like '%"+keywords+"%' or 审核人登录名 like '%"+keywords+"%' or Area like '%"+keywords+"%' or Region like '%"+keywords+"%' or 申请人 like '%"+keywords+"%' or ApparatusModel like '%"+keywords+"%' or 英文故障描述 like '%"+keywords+"%' or 发货地址 like '%"+keywords+"%' or 收货人 like '%"+keywords+"%' or 收货人身份证号码 like '%"+keywords+"%' or 收货人电话 like '%"+keywords+"%' or 发货方式 like '%"+keywords+"%')";
+                GetPartsApplytobeAdultList() ;
+            }
+            else{
+                alert("请输入关键字查询！")
+            }
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+        //本人审核按键
+        function mySearchClick(){
+            strDispatch = " and 审核人 = '"+ diliname +"'";
+            GetPartsApplytobeAdultList();
+        }
+        //所有人审核按键
+        function allSearchClick(){
+            strDispatch = "";
+            GetPartsApplytobeAdultList();
+        }
+    //获取待审核部品申请列表
+        function GetPartsApplytobeAdultList() {
+            var pd = { "t": "GetPartsApplytobeAdultList", "area": diliarea, "name": diliname, "department": diliauthority, "strDispatch": strDispatch}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#listcontent").empty();       //清空DIV
+                    $('#SearchCount').html(data.tatol);
+                     //设置html文本
+                    var html = '<div class="row">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row"  onclick="AuditClick(this)" type="' + item.AppID + '">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                                    '<h6 class="text-mute">派工：<span>' + item.RefNo + ', ' + item.ApparatusModel + '</span></h6>' +
+                                                    '<h6 class="text-mute">申请：<span>' + item.申请人 + ', ' + item.申请日期1 + '</span></h6>' +
+                                                    '<h6 class="text-mute"><span>' + item.审核次序 + ': ' + item.审核人 + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    html += '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //弹窗，获取部品申请信息
+        function AuditClick(data){
+            strID = data.type;
+            if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("TP") != -1)
+            {
+                $('#AuditModalTitle').text("部品申请审批__"+ strID);
+                $('#AuditModal').modal();
+                $("#Historycontent").empty();       //清空部品出库历史DIV
+            //    var date = new Date();                    //获取当前时间
+            //    $("#AuditDate").html(date.toLocaleString());
+                $('#AuditResult').selectpicker('val', 'select').trigger("change");       //默认勾选
+                $('#AuditAdvice').val("");
+                $('#Audit-tab').tab("show");                           //页签选中
+                $('.nav-tabs a').removeClass("text-primary");
+                $('#Audit-tab').addClass("text-primary");
+                var pd = { "t": "GetPartsApplyDetailList", "ID": strID}    //获取部品明细
+                Adultajax = $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        $("#Partscontent").empty();       //清空DIV
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html = '<div class="col-12 col-md-6">' +
+                                        '<div class="card  border-0 shadow-light mb-1">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<div class="row" >' +
+                                                    '<div class="col">' +
+                                                        '<h5 class="mb-1">' + item.PartsName + '</h5>' +
+                                                        '<h6 class="text-mute"><span>' + item.PartsNo + '</span></h6>' +
+                                                    '</div>' +
+                                                    '<div class="col-auto">' +
+                                                        '<h6 class="text-mute"><span>' + item.Qty + '</span></h6>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                            $('#Partscontent').append(html);               //向DIV中添加html
+                        });
+                        $("#Auditcontent").empty();       //清空DIV
+                        dataobj = eval("(" + data.audit + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html = '<div class="col-12 col-md-6">' +
+                                        '<div class="card  border-0 shadow-light mb-1">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<div class="row" >' +
+                                                    '<div class="col">' +
+                                                        '<span class="text-mute small">' + item.审核次序 + '&nbsp;&nbsp;&nbsp;&nbsp;'+ item.审核人 + '&nbsp;&nbsp;&nbsp;&nbsp;'+ item.状态 +'</span>' ;
+                            if (item.审核结果 != "")
+                            {
+                                                    html  +='<h6 class="text-mute">' + item.审核结果 + '&nbsp;&nbsp;&nbsp;&nbsp;'+ item.审核意见 + '</h6>' ;
+                            }
+                                            html += '</div>' +
+                                                    '<div class="col-auto">' +
+                                                        '<span class="text-mute small">' + formatTime(item.审核时间) + '</span>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                            $('#Auditcontent').append(html);               //向DIV中添加html
+                        });
+                        dataobj = eval("(" + data.info + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) { 
+                            $("#Auditcx").html(item.审核次序);
+                            strAuditcx = item.审核次序;
+                            $("#Auditor").html(item.审核人);
+                            $("#ApparatusModel").html(item.ApparatusModel);
+                            strApparatusModel = item.ApparatusModel;
+                            $("#CustomerName").html(item.CustomerName);
+                            strCustomerName = item.CustomerName;
+                            strSApparatusID = item.SApparatusID;
+                            $("#Area").html(item.Area);
+                            $("#Region").html(item.Region);
+                            $("#Applyer").html(item.申请人);
+                            strAuditor = item.申请人;
+                            $("#ApplyDate").html(item.申请日期);
+                            $("#英文故障描述").html(item.英文故障描述);
+                            $("#收货人").html(item.收货人);
+                            $("#收货人电话").html(item.收货人电话);
+                            $("#发货地址").html(item.发货地址);
+                            strRefNo = item.RefNo;
+                            $("#发货方式").html(item.发货方式);
+                            $("#希望到货时间").html(item.希望到货时间);
+                            if (item.Device != "请选择")
+                            {
+                                $("#Device").html(item.Device);
+                            }
+                            $("#SeriesNo").html(item.SeriesNo);
+                            $("#备注").html(item.备注);
+                
+                        })                    
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+                $.when(Adultajax).done(function(){
+                    GetPartsApplyHistoryList();
+                    GetChargesHistory();
+		    });
+            }
+            else{
+                alert("你没有审批的权限！");
+            }
+	    }
+        
+    //获取部品履历页签的checkbox
+    function GetPartsHistorycheckboxs() {
+            var type1 = $('input:checkbox[name="PartsHistoryCheckbox1"]:checked').val(); 
+            var type2 = $('input:checkbox[name="PartsHistoryCheckbox2"]:checked').val(); 
+            var type3 = $('input:checkbox[name="PartsHistoryCheckbox3"]:checked').val();
+            strSearch = "";
+            if (type1 == 'sell')
+            {
+                strSearch += " or 消账类型 like '%售%'";
+            }
+            if (type2 == 'return')
+            {
+                strSearch += " or (消账类型 like '%原返%' or 消账类型 like '%良返%')";
+            }
+            if (type3 == 'doa')
+            {
+                strSearch += " or 消账类型 like '%DOA%'";
+            }
+            if (strSearch != "") 
+            {
+                strSearch = strSearch.substring(3);
+            }
+	    }
+    //GetPartsHistory---显示选择
+    $("input[name='PartsHistoryCheckbox1']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsApplyHistoryList();
+    });
+    $("input[name='PartsHistoryCheckbox2']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsApplyHistoryList();
+    });
+    $("input[name='PartsHistoryCheckbox3']:checkbox").click(function () {
+        GetPartsHistorycheckboxs();
+        GetPartsApplyHistoryList();
+    });
+        //获取部品借用列表
+        function GetPartsApplyHistoryList() {
+        var strPartsSearch = " where SApparatusID = '"+ strSApparatusID +"' ";
+        if (strSearch != "")
+        {
+            strPartsSearch += " and " + strSearch;
+        }
+        var strSQL = "select ID,RefNo,Engineer1,PartsName,PartsNo,SeriesNo,CAPTCHA,消账类型,ReceiveDate,消账日期 from PartsDeliver_DetailUsedView ";
+	    strSQL += strPartsSearch + " order by ReceiveDate desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#PartsHistoryCount').html(data.tatol);
+					$("#Historycontent").empty();       //清空DIV
+			        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">';
+                        var strS = item.消账类型;           //想给售出的部品标注一下，未实现
+                        if (strS.indexOf("售") != -1)
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                        //    var strD = "PH"+item.ID;
+                        //    var div = document.getElementById(strD);
+                        //    div.className += "bg-info";
+                        }
+                        else{
+                            html +=  '<div class="card  border-0 shadow-light mb-2">';
+                        }         
+                                  html += '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.PartsName + ', ' + item.PartsNo + '</h5>' +
+                                                    '<h6 class="text-mute small">编号：<span>' + item.SeriesNo + ', ' + item.CAPTCHA + '</span></h6>' +
+                                                    '<h6 class="text-mute small">申请：<span>' + item.RefNo + ', ' + item.Engineer1 + ', ' + formatTime(item.ReceiveDate) + '</span></h6>' ;
+                                if (item.消账类型 != "")
+                                {
+                                                html +=    '<h6 class="text-mute small">销账：<span>' + item.消账类型 + '，' + formatTime(item.消账日期) + '</span></h6>' ;
+                                }
+                                else{
+                                    html +=    '<h6 class="text-mute small">销账：未销账。</span></h6>' ;
+                                }
+                                        html +=       '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#Historycontent').append(html);               //向DIV中添加html
+                   
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //页签点击事件
+        $('.nav-tabs a').click(function(){
+	        var _id = $(this).attr('id');
+            $('.nav-tabs a').removeClass("text-primary");
+	        switch(_id){
+                case "Audit-tab":
+                    $('#Audit-tab').addClass("text-primary");
+                break;
+                case "History-tab":
+                    $('#History-tab').addClass("text-primary");
+                    GetPartsApplyHistoryList();
+                break;
+                case "Cost-tab":
+                    $('#Cost-tab').addClass("text-primary");
+                    GetChargesHistory();
+                break;
+
+            }
+        });
+        //审核保存
+        function AuditSumbit() {
+            var strOk = "OK";
+            if (strAuditcx == "第三审核人")
+            {
+                if (diliauthority.indexOf("M") != -1 )
+                {
+                    strOk = "OK";
+                }
+                else{
+                    strOk = "noOK";
+                }
+            }
+            if (strOk == "OK")
+            {
+                if(confirm("确实要保存审核吗？")){
+                    var AuditResult = $('#AuditResult').val();
+                    var AuditAdvice = $('#AuditAdvice').val();
+                
+                    if (AuditResult != "select")
+                    {
+                        var pd = { "t": "PartsApplyAuditSave", "ID": strID, "AuditAdvice": AuditAdvice, "AuditResult": AuditResult, "AuditSequence": strAuditcx, "CustomerName": strCustomerName, "ApparatusModel": strApparatusModel, "PersonInChargeSales": strAuditor, "RefNo": strRefNo,"login": dililogin,"name": diliname}  
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerU.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert("已完成审核！");
+                                $('#AuditModal').modal('hide');
+                                GetPartsApplytobeAdultList();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错，请刷新页面重试！");
+                            }
+                        });
+                    }
+                    else{
+                        alert("请选择审核结果！！");
+                    }
+                }
+                else{
+                    alert("你已取消保存！！");
+                }
+            }
+            else{
+                alert("你没有第三审核人审核权限！！");
+            }
+        }
+    //获取收费单履历
+    function GetChargesHistory() {
+        var strSQL = "select ID,RefNo,recoder,recoder_date,Finance_confirm_date,Manager_confirm_date,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Note, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as Note1,CONVERT(DEC(18,2),FeeSUM) as FeeSUM1,CONVERT(DEC(18,2),fpsum) as fpsum1,CONVERT(DEC(18,2),daokuan) as daokuan1 from ShoufeidanDetailView where SApparatusID = '" + strSApparatusID + "' order by recoder_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#ChargesHistoryList").empty();       //清空DIV
+                $('#ChargesHistoryCount').html(data.tatol);
+                if (data.tatol != "0")
+                {
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        var quyu;
+                        if (item.Manager_confirm_date == "" || item.Manager_confirm_date.indexOf('1905') != -1)
+                        {
+                            quyu = "未确认";
+                        }
+                        else{
+                            quyu = formatTime(item.Manager_confirm_date);
+                        }
+                        var caiwu;
+                        if (item.Finance_confirm_date == "" || item.Finance_confirm_date.indexOf('1905') != -1)
+                        {
+                            caiwu = "未确认";
+                        }
+                        else{
+                            caiwu = formatTime(item.Finance_confirm_date);
+                        }
+                        var html = '<div class="col-12 col-md-6">' ;
+                        if ( item.fpsum1 != "")                     //已开票
+                        {
+                    //        html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                            if (item.daokuan1 != "")               //已付款
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+                            }
+                            if (item.daokuan1 == "")               //未付款
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                            }
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2">';
+                        }
+                        html += '<a class="card-body position-relative" onclick="ChargesHistoryClick(this)" type="' + item.ID + '">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">RefNo：' + item.RefNo + '----' + item.FeeSUM1 + '元</h5>' +
+                                                    '<h6 class="text-mute small">';
+                        if (item.fpsum1 != "")
+                        {
+                            html += '开票：' + item.fpsum1 + '元；';
+                        }
+                        if (item.daokuan1 != "")
+                        {
+                            html += '到款：' + item.daokuan1 + '元；';
+                        }
+                        html += '</h6>' +
+                                    '<h6 class="text-mute small">提交：' + item.recoder + "，" + formatTime(item.recoder_date) + '</h6>' +
+                                                    '<h6 class="text-mute small">区域确认：' + quyu + "，财务确认：" + caiwu + '</h6>' ;
+                        if (item.Note1 != "")
+                        {
+                            html += '<h6 class="text-mute small">备注：' + item.Note1 + '</h6>' ;
+                        }
+                        html += '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#ChargesHistoryList').append(html);               //向DIV中添加html
+                    });
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //日期格式化
+    function formatTime(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day) + ' ' +
+                    (preArr[hour]||hour) + ':' +
+                    (preArr[min]||min);
+            //		(preArr[min]||min) + ':' +
+            //		(preArr[sec]||sec);
+
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }
+    </script>
+</body>
+</html>

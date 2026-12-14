@@ -1,0 +1,41 @@
+page {
+  background: #0B1826;
+}
+
+.weather-preview-page {
+  min-height: 100vh;
+  background: #0B1826;
+  color: #E6EDF5;
+}
+
+/* 与首页天气底层相同的深色底，图片未就绪时不露白。 */
+.weather-preview-sky {
+  position: relative;
+  overflow: hidden;
+  background: #0B1826;
+}
+
+.weather-preview-panel {
+  padding: 32rpx;
+}
+
+.weather-preview-status {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.weather-preview-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.weather-preview-button {
+  width: 48%;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 28rpx;
+  text-align: center;
+}

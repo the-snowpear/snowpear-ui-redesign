@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datetimepicker-master/css/bootstrap-datetimepicker.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <div class="tab-content">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-center"><span id="">差旅报销单</span></h4>
+                            </div>
+                            <div class="col-3" id="">
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-primary btn-sm" onclick="PrintClick()" id="btn-Print">打印</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-success btn-sm" onclick="VerifyClick()" id="btn-Verify">审核</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-info btn-sm" onclick="AuditClick()" id="btn-Audit">审批</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-warning btn-sm" onclick="ReimburseClick()" id="btn-Reimburse">报销</button>
+                            </div>
+                            <br>
+                            <div class="col-12">
+                                <span class="text-mute small" id="Xiangmu"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="CustomerName"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="Recoder"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="RecoderDate"></span>
+                            </div>
+                        </div>
+                        <div class="row" id="">
+                            <div class="col-3 ">
+                            </div>
+                            <div class="col-6"  id="">
+                                <h5 class="text-center">行程交通</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="ltqcAddSumbit()" id="btn-xcjtAdd"><i class="icon_plus"></i></a>
+                            </div>
+                            <div class="col-12" id="XCJTdiv">
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <span class="text-mute small">合计</span>
+                            </div>
+                            <div class="col-4 align-self-center text-center" >
+                                <span class="text-mute small" id="spanxcjtReceipt"></span>
+                            </div>
+                            <div class="col-5 align-self-center text-center" >
+                                <span class="text-mute small" id="spanxcjtAmount"></span>
+                            </div>
+                            <div class="col-12" id="LTXCdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="ddqrlabel">
+                                <h5 class="text-center">差旅补贴</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6 class="">天补</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">天数</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyDDay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">天</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyADay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>住宿补贴</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">天数</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyDStay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">天</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyAStay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>交通补贴</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">天数</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyDTraffic">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">天</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyATraffic">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>其它补贴</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">天数</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyDOther">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">天</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyAOther">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>加班费</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">天数</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyDOvertime">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">天</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="SubsidyAOvertime">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <span class="text-mute small">合计</span>
+                            </div>
+                            <div class="col-4" >
+                                <span class="text-mute small" id="spanSubsidyReceipt"></span>
+                            </div>
+                            <div class="col-5 align-self-center text-center" >
+                                <span class="text-mute small" id="spanSubsidyAmount"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6" id="gzsjlabel">
+                                <h5 class="text-center">其它费用</h5>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>住宿费</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">单据</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="ReceiptStay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">张</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="AmountStay">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>市内车费</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">单据</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="ReceiptTaxi">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">张</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="AmountTaxi">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>邮电费</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">单据</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="ReceiptPost">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">张</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="AmountPost">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>办公用品</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">单据</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="ReceiptOffice">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">张</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="AmountOffice">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <h6>其它费</h6>
+                            </div>
+                            <div class="col-4" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">单据</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="ReceiptOther">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">张</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-5" id="">
+                                <div class="row">
+                                    <div class="form-group input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-mute">金额</span>
+                                        </div>
+                                        <input type="text" class="form-control" required="" id="AmountOther">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text text-mute">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <span class="text-mute small">合计</span>
+                            </div>
+                            <div class="col-4 align-self-center text-center" >
+                                <span class="text-mute small" id="spanOtherReceipt"></span>
+                            </div>
+                            <div class="col-5 align-self-center text-center" >
+                                <span class="text-mute small" id="OtherAmount"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <span class="text-mute small" id="SumBXAmount"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="SumBXReceipt"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="SumBXAmountbig"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="Verify"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="Audit"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="Reimburse"></span>
+                            </div>
+                        </div>
+                        <div class="row" >
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="btnSumbit()" id="btn-Sumbit"><span>确     认</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="xcjtModal" tabindex="-1" role="dialog" aria-labelledby="xcjtModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="xcjtModalLabel">行程交通</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">出发时间</label>
+                                    <input type="text" class="form-control" id="dateStart" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">出发地点</label>
+                                    <input type="text" class="form-control" id="addressStart" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">到达时间</label>
+                                    <input type="text" class="form-control" id="dateArrive" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">到达地点</label>
+                                    <input type="text" class="form-control" id="addressArrive" >
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="form-group ">
+                                    <label class="text-mute small">交通工具</label>
+                                    <input type="text" class="form-control" id="addTraffic" >
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group ">
+                                    <label class="text-mute small">单据（张）</label>
+                                    <input type="text" class="form-control" id="Receiptadd" >
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">金额（元）</label>
+                                    <input type="text" class="form-control" id="Amountadd" >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="xcjtbtn_delete" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>删除</button>
+                        <button type="button" id="xcjtbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script> <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datetimepicker-master/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="/js/bootstrap-datetimepicker-master/js/locales/bootstrap-datetimepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, suozaiarea,SApparatusID,department,diliphone
+        var BXID,strID,detailajax,RefNo,xcjtReceipt=0,xcjtAmount=0,SubsidyAmount=0,OtherReceipt=0,OtherAmount=0
+        var EditorNew,strSQL,LVTUajax,Reimburse,AppID,clock,XCDatestar='',XCDateend = '',LTDatestar='',LTDateend = '',XCCount = 0
+        var XCArray = new Array(), XCArray_old = new Array(),J = 0;
+        var SubsidyD_old,SubsidyA_old,ReceiptOt_old,AmountOt_old,AmountSum = 0,XCajax
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            
+                if (diliauthority.indexOf("AM") != -1 || diliauthority.indexOf("AS") != -1 || diliauthority.indexOf("FD") != -1 || diliname == '田秀万')
+                {
+                    $('#SubsidyADay').prop('disabled', false);
+                }
+                else{
+                    $('#SubsidyADay').prop('disabled', true);
+                }
+            
+            BXID = getQueryVariable("ID");
+            RefNo = getQueryVariable("RefNo");
+            console.log("RefNo:"+RefNo + ";ID:"+BXID);
+        //    selectXMlist();
+            if (RefNo != false)
+            {
+                BXID = "";
+            }
+            else if (BXID != false)
+            {
+                RefNo = "";
+            }
+            else{
+                BXID = "";
+                RefNo = "";
+            }
+         //   GetAuthority();
+            Uselog();
+            GetReimburseforRefNo();
+            var date = new Date();
+            var year = date.getFullYear();
+            var month = date.getMonth() + 1;
+            var day = date.getDate();
+            var hh = date.getHours();
+            var mm = date.getMinutes();
+            clock = year + "-";
+            if (month < 10)
+            {
+                clock += "0";
+            }
+            clock += month + "-";
+            if (day < 10)
+            {
+                clock += "0";
+            }
+            clock += day + " ";
+            if (hh < 10)
+            {
+                clock += "0";
+            }
+            clock += hh + ":";
+            if (mm < 10)
+            {
+                clock += "0";
+            }
+            clock += mm;
+        });
+
+//日期输入框初始化为可拾取日期
+    $("[id^='date']").datetimepicker({
+        format:'yyyy-mm-dd hh:ii',
+        language:'zh-CN',
+        weekStart: 0,
+        autoclose: true
+    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+    function getQueryVariable(variable)
+    {
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i=0;i<vars.length;i++) {
+            var pair = vars[i].split("=");
+            if(pair[0] == variable){return pair[1];}
+        }
+        return(false);
+    }
+//由RefNo获取报销数据
+    function GetReimburseforRefNo(){
+        var strSQL = "";
+        var pd = { "t": "GetReimburseDetail", "RefNo": RefNo, "ID": BXID  }
+        detailajax = $.ajax({
+            type: "post",
+            url: "/tools/tqaj.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.Reimburse == "detail")    //已经提交，则获取详细数据
+                {
+                    Reimburse = "detail";
+                    SubsidyAmount=0;
+                    OtherReceipt=0;
+                    OtherAmount=0;
+                    var dataobj = eval("(" + data.ReimburseDetail + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        BXID = item.ID;
+                        $('#Xiangmu').html("部门：" + item.baoxiaocode + "/" + RefNo);
+                        $('#CustomerName').html("事由：" + item.事由);
+                        $('#Recoder').html("出差人：" + item.姓名);
+                        $('#RecoderDate').html("日期：" + item.date.substring(0,item.date.length - 3));
+                        $('#SubsidyDDay').val(item.天数);
+                        $('#SubsidyADay').val(item.天补1);
+                        $('#SubsidyDStay').val(item.住数);
+                        $('#SubsidyAStay').val(item.住补1);
+                        $('#SubsidyDTraffic').val(item.交数);
+                        $('#SubsidyATraffic').val(item.交补1);
+                        $('#SubsidyDOther').val(item.other);
+                        $('#SubsidyAOther').val(item.other费1);
+                        $('#SubsidyDOvertime').val(item.加数);
+                        $('#SubsidyAOvertime').val(item.加班费1);
+                        $('#ReceiptStay').val(item.住单据数);
+                        $('#AmountStay').val(item.住宿费1);
+                        $('#ReceiptTaxi').val(item.车单据数);
+                        $('#AmountTaxi').val(item.市内车费1);
+                        $('#ReceiptPost').val(item.邮单据数);
+                        $('#AmountPost').val(item.邮电费1);
+                        $('#ReceiptOffice').val(item.办单据数);
+                        $('#AmountOffice').val(item.办公用品费1);
+                        $('#ReceiptOther').val(item.其它单据数);
+                        $('#AmountOther').val(item.其它费用1); 
+                        SubsidyD_old = item.天数 +"&"+ item.住数 +"&"+ item.交数 +"&"+ item.加数 +"&"+ item.other;
+                        SubsidyA_old = item.天补1 +"&"+ item.住补1 +"&"+ item.交补1 +"&"+ item.加班费1 +"&"+ item.other费1;
+                        ReceiptOt_old = item.住单据数 +"&"+ item.车单据数 +"&"+ item.邮单据数 +"&"+ item.办单据数 +"&"+ item.其它单据数;
+                        AmountOt_old = item.住宿费1 +"&"+ item.市内车费1 +"&"+ item.邮电费1 +"&"+ item.办公用品费1 +"&"+ item.其它费用1;
+                        if (item.审核人 != "")
+                        {
+                            $('#Verify').html("审核：" + item.审核人 + "，" + item.审核时间);
+                        }
+                        if (item.审批人 != "")
+                        {
+                            $('#Audit').html("审批：" + item.审批人 + "，" + item.审批时间);
+                        }
+                        if (item.报销人 != "")
+                        {
+                            $('#Reimburse').html("报销：" + item.报销人 + "，" + item.报销时间);
+                            $('#btn-Sumbit').hide();
+                            $('#btn-Verify').prop('disabled', true);
+                            $('#btn-Audit').prop('disabled', true);
+                            $('#btn-xcjtAdd').hide();
+                            $('#xcjtbtn_submit').prop('disabled', true);
+                        }
+                        else{
+                            $('#btn-Sumbit').show();
+                            $('#btn-Sumbit').text("修改保存");
+                            $('#btn-Verify').prop('disabled', false);
+                            $('#btn-Audit').prop('disabled', false);
+                            $('#btn-xcjtAdd').show();
+                            $('#xcjtbtn_submit').prop('disabled', false);
+                        }
+                    });
+                    SumSubsidy();
+                    SumOtherReceipt();
+                    SumOtherAmount();
+                    Getxcjtdata();
+                    Getlvtustarend();
+                    $.when(XCajax).done(function(){
+                        XCArrayDisplay();
+		            });
+                }
+                else if (data.Reimburse == "add")                   //如何未提交则生成相关数据，并获取旅途明细数据
+                {
+                    Reimburse = "add";
+                    $('#Xiangmu').html("部门：" + data.xiangmu + "/" + RefNo);
+                    $('#CustomerName').html("事由：" + data.CusName + "/" + data.TQCode.trim());
+                    $('#Recoder').html("出差人：" + data.RequesterBy);
+                    AppID = data.AppID;
+                    if (AppID != "")
+                    {
+                        AppID = AppID.substring(0,8);
+                    }
+                    
+                    $('#RecoderDate').html("日期：" + clock);
+                    Getlvtudata();
+                    $.when(LVTUajax).done(function(){
+                        XCArrayDisplay();
+		            });
+                    $('#btn-Sumbit').show();
+                    $('#btn-Sumbit').text("保存提交");
+                    $('#btn-Verify').prop('disabled', true);
+                    $('#btn-Audit').prop('disabled', true);
+                    $('#btn-Print').prop('disabled', true);
+                    $('#btn-Reimburse').prop('disabled', true);
+                    $('#btn-xcjtAdd').show();
+                    $('#xcjtbtn_submit').prop('disabled', false);
+                }
+                else{
+                    Reimburse == "";
+                    alert("未获取到相关数据，请刷新页面再试！");
+                    $('#btn-Sumbit').hide();
+                    $('#btn-Verify').prop('disabled', true);
+                    $('#btn-Audit').prop('disabled', true);
+                    $('#btn-xcjtAdd').hide();
+                    $('#xcjtbtn_submit').prop('disabled', true);
+                }
+                
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+
+//行程交通ADD按键
+    function ltqcAddSumbit(){
+        $("#xcjtModalLabel").text("新增行程交通数据");
+        $('#xcjtModal').modal();
+        $("[id^='date']").val("");
+        $("[id^='add']").val("");
+        $('#Receiptadd').val('');
+        $('#Amountadd').val('');
+        EditorNew = "Add";
+        $("#xcjtbtn_delete").hide();
+    }
+    //点击行程交通后弹窗可编辑
+    function XCJTClick(data){
+        var strType = data.type;
+        var array = strType.split('&');
+        strID = array[0];
+        $("#xcjtModalLabel").text("修改行程交通数据");
+        $('#xcjtModal').modal();
+        EditorNew = "Edit";
+        $('#dateStart').val(array[1].substring(0,array[1].length - 3));
+        $('#addressStart').val(array[2]);
+        $('#dateArrive').val(array[3].substring(0,array[3].length - 3));
+        $('#addressArrive').val(array[4]);
+        $('#addTraffic').val(array[5]);
+        $('#Receiptadd').val(array[6]);
+        $('#Amountadd').val(array[7]);
+        $("#xcjtbtn_delete").show();
+    }
+    //行程交通删除按键
+    $("#xcjtbtn_delete").click(function () {
+        if(confirm("确实要删除该行程吗？")){
+            var strSQL = "delete ReimburseTrafficTable where id ='" + strID + "'";
+            var pd = { "t": "execstrSQL", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status == "True")
+                    {
+                        alert("已成功删除！");
+                        Getxcjtdata();
+                    }
+                    else{
+                        alert("删除时出错！请刷新页面，重新操作。！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("删除时出错！请刷新页面，重新操作。");
+                }
+            });
+        }
+    })
+    //行程交通保存按键
+    $("#xcjtbtn_submit").click(function () {
+        var dateStart = $('#dateStart').val();
+        var addressStart = $('#addressStart').val();
+        var dateArrive = $('#dateArrive').val();
+        var addressArrive = $('#addressArrive').val();
+        var addTraffic = $('#addTraffic').val();
+        var Receiptadd = $('#Receiptadd').val();
+        var Amountadd = $('#Amountadd').val();
+        addressStart = addressStart.replace(/,/g,"");         //去除所有逗号
+        addressArrive = addressArrive.replace(/,/g,"");         //去除所有逗号
+        if (dateStart != "" && addressStart != "" && dateArrive != "" && addressArrive != "")
+        {
+            if (EditorNew == "Array")
+            {
+                XCArray[J][0] = dateStart;        //给数组中某一元素赋值
+                XCArray[J][1] = addressStart;        //给数组中某一元素赋值
+                XCArray[J][2] = dateArrive;        //给数组中某一元素赋值
+                XCArray[J][3] = addressArrive;        //给数组中某一元素赋值
+                XCArray[J][4] = addTraffic;        //给数组中某一元素赋值
+                XCArray[J][5] = Receiptadd;        //给数组中某一元素赋值
+                XCArray[J][6] = Amountadd;        //给数组中某一元素赋值
+                alert("数据已保存！");
+                XCArrayDisplay();
+            }
+            if (EditorNew == "Add")  // && Reimburse == "add")
+            {                    
+                XCArray.push([dateStart,addressStart,dateArrive,addressArrive,addTraffic,Receiptadd,Amountadd]);
+                XCArray.sort(function(a, b){
+                    const date1 = new Date(a[2]);
+                    const date2 = new Date(b[2]);
+                    return date1 - date2;
+                });
+                alert("数据已添加！");
+                XCArrayDisplay();
+            }
+        }
+        else{
+            alert("出发、到达数据不能为空！！");
+        }
+        $('#xcjtModal').modal('hide');
+    });	
+
+//查询行程交通，计算总额
+    function Getxcjtdata(){ 
+        XCArray_old = []; 
+        XCArray = [];      
+        strSQL = "select id,StartDate,StartAddress,ArriveDate,ArriveAddress,Traffic,Receipt,CONVERT(DEC(18,2),Amount) as Amount1 from ReimburseTrafficTable  where RefNo='" + RefNo + "' order by id asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        XCajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+            //    xcjtReceipt = 0;
+            //    xcjtAmount = 0;
+            //    XCCount = data.tatol;
+                $("#XCJTdiv").empty();       //清空DIV
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    var star = formatDate(item.StartDate);
+                    var end = formatDate(item.ArriveDate);                    
+                    XCArray.push([star,item.StartAddress,end,item.ArriveAddress,item.Traffic,item.Receipt,item.Amount1]);
+                    XCArray_old.push([star,item.StartAddress,end,item.ArriveAddress,item.Traffic,item.Receipt,item.Amount1]);
+                
+                });
+                console.log(XCArray.toString());
+                console.log(XCArray.join());
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//查询旅途明细,存入数组XCArray
+    function Getlvtudata(){        
+        strSQL = "select 出发时间,出发地点,到达时间,到达地点,交通工具,单据数量,CONVERT(DEC(18,2),交通金额) as Amount from 旅途明细表  where RefNo='" + RefNo + "' order by ID asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        LVTUajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var j = data.tatol;
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    var star = formatDate(item.出发时间);
+                    var end = formatDate(item.到达时间);
+                    var staradd = item.出发地点.replace(/,/g,"");         //去除所有逗号
+                    var endadd = item.到达地点.replace(/,/g,"");         //去除所有逗号
+                    var jiaotong = item.交通工具;
+                    if (jiaotong == "请选择")
+                    {
+                        jiaotong = "";
+                    }                    
+                    XCArray.push([star,staradd,end,endadd,jiaotong,item.单据数量,item.Amount]);
+                    if ( i == 0)
+                    {
+                        LTDatestar = star;
+                    }
+                    if ( i + 1 == j)
+                    {
+                        LTDateend = end;
+                    }
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //遍历数组显示
+    function XCArrayDisplay(){
+        xcjtReceipt = 0;
+        xcjtAmount = 0;
+        $("#XCJTdiv").empty();       //清空DIV
+        for (let i = 0; i < XCArray.length; i++) {
+        var html =  '<div class="card  border-0 shadow-light mb-2">' +
+                        '<div class="card-body position-relative">' +
+                            '<div class="row" >' +
+                                '<div class="col">' +
+                                    '<h6 ><span class="text-mute small">出发：' + XCArray[i][0] + "，"+ XCArray[i][1] + '</span></h6>' +
+                                '</div>' +
+                                '<div class="col-auto">' +
+                                    '<a class="mb-2 mr-2 shadow btn btn-sm btn-danger" onclick="ArrayDeleteClick(this)" type="' + i + '"><i class="icon_close"></i></a>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="row" >' +
+                                '<div class="col">' +
+                                    '<h6 ><span class="text-mute small">到达：' + XCArray[i][2] + "，"+ XCArray[i][3] + '</span></h6>' +
+                                '</div>' +
+                                '<div class="col-auto">' +
+                                    '<a class="mb-2 mr-2 shadow btn btn-sm btn-success" onclick="ArraySaveClick(this)" type="' + i + '"><i class="icon_check"></i></a>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="row" >' +
+                                '<div class="col">' +
+                                    '<h6 ><span class="text-mute small">交通工具：' + XCArray[i][4] + "，单据数："+ XCArray[i][5] + "张，金额："+ XCArray[i][6] + '元</span></h6>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            $('#XCJTdiv').append(html);               //向DIV中添加html
+            xcjtReceipt += Number(XCArray[i][5]);
+            xcjtAmount += Number(XCArray[i][6]);
+        }
+        xcjtAmount = xcjtAmount.toFixed(2);
+        $('#spanxcjtReceipt').html("单据：" + xcjtReceipt + "张");
+        $('#spanxcjtAmount').html("金额：" + xcjtAmount + "元");
+        SumAmount();
+        SumReceipt();
+    }
+    //删除行程，
+    function ArrayDeleteClick(data){
+        if(confirm("确实要移出该行程吗？")){
+            var i = data.type;
+            XCArray.splice(i,1);       //数组中删除
+            XCArrayDisplay();
+        }
+        else{
+            alert("你已取消移出该行程！！");
+        }
+    }
+    //修改行程，
+    function ArraySaveClick(data){
+        var i = data.type;
+        J = i;
+        $("#xcjtModalLabel").text("修改行程交通数据");
+        $('#xcjtModal').modal();
+        EditorNew = "Array";
+        $('#dateStart').val(XCArray[i][0]);
+        $('#addressStart').val(XCArray[i][1]);
+        $('#dateArrive').val(XCArray[i][2]);
+        $('#addressArrive').val(XCArray[i][3]);
+        $('#addTraffic').val(XCArray[i][4]);
+        $('#Receiptadd').val(XCArray[i][5]);
+        $('#Amountadd').val(XCArray[i][6]);
+    //        XCArrayDisplay();
+    }
+//查询旅途去程出发、返程到达日期,
+    function Getlvtustarend(){        
+        strSQL = "select 出发时间,到达时间 from 旅途明细表  where RefNo='" + RefNo + "' order by ID asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        LVTUajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var j = data.tatol;
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    var star = formatDate(item.出发时间);
+                    var end = formatDate(item.到达时间);
+                    if ( i == 0)
+                    {
+                        LTDatestar = star;
+                    }
+                    if ( i + 1 == j)
+                    {
+                        LTDateend = end;
+                    }
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+
+	//差旅补助改变时，计算总额
+	$("[id^='SubsidyA']").on('change', function () {
+    	var c=$(this);
+    	if(/[^\d.]/.test(c.val())){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			alert("错误：金额输入框只能输入数字！");
+    	}
+        var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+        temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+//   		temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+        temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+        if (temp.indexOf(".") < 0 && temp != "")      //如果没有小数点，首位不能为0
+        {
+            temp = parseFloat(temp);
+        }
+        $(this).val(temp);
+		SumSubsidy();
+	});
+	//差旅补助天数改变时，计算总额
+	$("[id^='SubsidyD']").on('change', function () {
+    	var c=$(this);
+    	if(/[^\d.]/.test(c.val())){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			alert("错误：天数输入框只能输入数字！");
+    	}
+        var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+        temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+//   		temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+        temp = temp.replace(/^(\-)*(\d+)\.(\d).*$/,"$1$2.$3");    //只能输入两个小数
+        if (temp.indexOf(".") < 0 && temp != "")      //如果没有小数点，首位不能为0
+        {
+            temp = parseFloat(temp);
+        }
+        $(this).val(temp);
+		SumSubsidy();
+	});
+	//其它单据数改变时，计算总单据数量
+	$("[id^='Receipt']").on('change', function () {
+    	var c=$(this);
+    	if(/[^\d]/.test(c.val())){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			alert("错误：单据张数输入框只能输入整数数字！");
+    	}
+        var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+    //    temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+//   		temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+    //    temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+        if (temp.indexOf(".") > 0 )      //如果没有小数点，首位不能为0
+        {
+            var array = temp.split('.');
+            temp = array[0];
+        }
+        $(this).val(temp);
+		SumOtherReceipt();
+	});
+	//其它金额改变时，计算总额
+	$("[id^='Amount']").on('change', function () {
+    	var c=$(this);
+    	if(/[^\d.]/.test(c.val())){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			alert("错误：金额输入框只能输入数字！");
+    	}
+        var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+        temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+//   		temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+        temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+        if (temp.indexOf(".") < 0 && temp != "")      //如果没有小数点，首位不能为0
+        {
+            temp = parseFloat(temp);
+        }
+        $(this).val(temp);
+		SumOtherAmount();
+	});
+//计算补助总额
+    function SumSubsidy(){
+        var Sum = $('#SubsidyADay').val();
+        var Tatol = Number(Sum);
+		Sum = $('#SubsidyAStay').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#SubsidyATraffic').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#SubsidyAOther').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#SubsidyAOvertime').val();
+        Tatol = Tatol + Number(Sum);
+		if (Tatol != "0")
+		{
+			Tatol = Tatol.toFixed(2);
+            SubsidyAmount = Tatol;
+			$('#spanSubsidyAmount').html("补助金额："+ Tatol + "元");
+		}
+		else{
+			$('#spanSubsidyAmount').html('');
+            SubsidyAmount = 0;
+		}
+        SumAmount();
+    }	
+//计算其它费用单据数
+    function SumOtherReceipt(){
+        var Sum = $('#ReceiptStay').val();
+        var Tatol = Number(Sum);
+		Sum = $('#ReceiptTaxi').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#ReceiptPost').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#ReceiptOffice').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#ReceiptOther').val();
+        Tatol = Tatol + Number(Sum);
+		if (Tatol != "0")
+		{
+		//	Tatol = Tatol.toFixed(2);
+            OtherReceipt = Tatol;
+			$('#spanOtherReceipt').html("单据共："+ Tatol + "张");
+		}
+		else{
+			$('#spanOtherReceipt').html('');
+            OtherReceipt = 0;
+		}
+        SumReceipt();
+    }	
+//计算其它费用总额
+    function SumOtherAmount(){
+        var Sum = $('#AmountStay').val();
+        var Tatol = Number(Sum);
+		Sum = $('#AmountTaxi').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#AmountPost').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#AmountOffice').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#AmountOther').val();
+        Tatol = Tatol + Number(Sum);
+		if (Tatol != "0")
+		{
+			Tatol = Tatol.toFixed(2);
+            OtherAmount = Tatol;
+			$('#OtherAmount').html("金额共计："+ Tatol + "元");
+		}
+		else{
+			$('#OtherAmount').html('');
+            OtherAmount = 0;
+		}
+        SumAmount();
+    }	
+//计算费用总额，并大写
+    function SumAmount(){
+        var Tatol = Number(OtherAmount) + Number(SubsidyAmount) + Number(xcjtAmount);
+        AmountSum = Tatol;
+		if (Tatol != "0")
+		{
+			Tatol = Tatol.toFixed(2);
+			var strsum = changeNumMoneyToChinese(Tatol);
+			$('#SumBXAmount').html("报销总额：" + Tatol +"元");
+			$('#SumBXAmountbig').html("报销总额（大写）：" + strsum);
+		}
+		else{
+			$('#SumBXAmount').html('');
+			$('#SumBXAmountbig').html('');
+            OtherAmount = 0;
+		}
+    }	
+//计算单据总张数
+    function SumReceipt(){
+        var Tatol = Number(OtherReceipt) + Number(xcjtReceipt) + 1;
+		if (Tatol != 1)
+		{
+			$('#SumBXReceipt').html("单据总数：" + Tatol +"张");
+		}
+		else{
+			$('#SumBXReceipt').html('');
+		}
+    }	
+	//差旅天数改变时，计算补助及总额
+	$("#SubsidyDDay").on('change', function () {
+    	var c=$(this).val();
+        var str = RefNo.substring(0,3);
+        var i = 0;
+        if (str == "TQC" || str == "TQD" || str == "TQP" || str == "TQU" || str == "TQX" || str == "TQI")
+        {
+            i = 150;
+        }
+        else if (str == "TQV"){
+            i = 100;
+        }
+        var b = Number(i) * Number(c);
+        b = b.toFixed(2);
+        $("#SubsidyADay").val(b);
+		SumSubsidy();
+	});		
+//修改、提交保存
+    function btnSumbit(){
+        var SubsidyD = $('#SubsidyDDay').val() +"&"+ $('#SubsidyDStay').val() +"&"+ $('#SubsidyDTraffic').val() +"&"+ $('#SubsidyDOther').val() +"&"+ $('#SubsidyDOvertime').val();
+        var SubsidyA = $('#SubsidyADay').val() +"&"+ $('#SubsidyAStay').val() +"&"+ $('#SubsidyATraffic').val() +"&"+ $('#SubsidyAOther').val() +"&"+ $('#SubsidyAOvertime').val();
+        var ReceiptOt = $('#ReceiptStay').val() +"&"+ $('#ReceiptTaxi').val() +"&"+ $('#ReceiptPost').val() +"&"+ $('#ReceiptOffice').val() +"&"+ $('#ReceiptOther').val();
+        var AmountOt = $('#AmountStay').val() +"&"+ $('#AmountTaxi').val() +"&"+ $('#AmountPost').val() +"&"+ $('#AmountOffice').val() +"&"+ $('#AmountOther').val();
+        
+        var Xiangmu = $('#Xiangmu').html().toString();
+        var CustomerName = $('#CustomerName').html().toString();
+        var Recoder = $('#Recoder').html().toString();
+        Xiangmu = Xiangmu.substring(3);
+        var array = Xiangmu.split("/");
+        var RefNo = array[1];
+        Xiangmu = array[0];
+        CustomerName = CustomerName.substring(3);
+        Recoder = Recoder.substring(4);
+        var strOK = "";
+        var strMessage = "确定要保存差旅报销单吗？"
+        var strChange = "";
+        var i = XCArray.length - 1;
+        XCDatestar = formatDate(XCArray[0][0]);
+        XCDateend = formatDate(XCArray[i][2]);
+        if (i < 1)
+        {
+            strOK += "差旅报销行程信息不完整，无法提交！！";
+        }
+        XCDatestar = XCDatestar.substring(0,10);
+        XCDateend = XCDateend.substring(0,10);
+        LTDatestar = LTDatestar.substring(0,10);
+        LTDateend = LTDateend.substring(0,10);
+        if (Reimburse == "add")
+        { 
+            var strMessage = "确定要提交差旅报销单吗？"
+            if (RefNo == "" || Xiangmu == "" || CustomerName == "" || Recoder == "")
+            {
+                strOK += "差旅报销数据不全，无法提交！！";
+            }
+        /*    var i = XCArray.length - 1;
+            XCDatestar = formatDate(XCArray[0][0]);
+            XCDateend = formatDate(XCArray[i][2]);
+            if (i < 1)
+            {
+                strOK += "差旅报销行程信息不完整，无法提交！！";
+            }*/
+        }
+        else if (Reimburse == "detail")
+        {
+            if (SubsidyD != SubsidyD_old || SubsidyA != SubsidyA_old || ReceiptOt != ReceiptOt_old || AmountOt != AmountOt_old)
+            {
+                strChange += "SO";
+            }
+            else if (XCArray.join() !== XCArray_old.join())
+            {
+                strChange += "XC";
+            }
+            else{
+                strOK += "差旅信息未改变！！无须保存！！";
+            }
+        /*    if (XCCount < 2)
+            {
+                strOK += "差旅报销行程信息不完整，无法提交！！";
+            }*/
+        }
+        else{
+            strOK += "未获取到正确信息，无法提交！！";
+        }
+        if (XCDatestar != LTDatestar)
+        {
+            strOK += "报销单行程和旅途行程的起始日期不是同一天，无法提交！！请修改有误的行程后再提交！！";
+        }
+        console.log(XCDateend+','+LTDateend);
+        if (XCDateend != LTDateend)
+        {
+            strOK += "报销单行程和旅途行程的最后到达日期不是同一天，无法提交！！请修改有误的行程后再提交！！";
+        }
+        if (AmountSum == 0){
+            strOK += "报销费用为0，无须提交！！";
+        }
+        if (strOK == "")
+        {
+            if(confirm(strMessage)){
+                var pd = { "t": "ReimburseSave", "BXID": BXID, "RefNo": RefNo, 
+                            "Reimburse": Reimburse, "AppID": AppID, "Xiangmu": Xiangmu, 
+                            "CustomerName": CustomerName, "Recoder": Recoder, "SubsidyD": SubsidyD, 
+                            "SubsidyA": SubsidyA,"ReceiptOt": ReceiptOt,"AmountOt": AmountOt, 
+                            "num": XCArray.length, "XCArray":XCArray, "strChange": strChange}  
+                $.ajax({
+                    type: "post",   
+                    url: "/tools/tqaj.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    traditional:"true",
+                    success: function (data) {
+                        alert(data.status);
+                        GetReimburseforRefNo();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存时出错！请刷新页面，重新操作。");
+                    }
+                });
+            }
+        }
+        else{
+            alert(strOK);
+        }
+    }
+//打印
+    function PrintClick(){
+        window.location.href = "dispatch_baoxiao_detailprn.html?RefNo="+ RefNo;
+    }
+//审核
+    function VerifyClick(){
+        if(confirm("确实要审核吗？")){
+            var strSQL = "update baoxiao set 审核人='"+ diliname +"', 审核时间= '"+ clock +"' where RefNo='" + RefNo + "'";
+            var pd = { "t": "execstrSQL", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status == "True")
+                    {
+                        alert("已成功审核！");
+                        GetReimburseforRefNo();
+                    }
+                    else{
+                        alert("审核保存时出错！请刷新页面，重新操作。！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("审核时出错！请刷新页面，重新操作。");
+                }
+            });
+        }
+    }
+//审批
+    function AuditClick(){
+        if(confirm("确实要审批吗？")){
+            var strSQL = "update baoxiao set 审批人='"+ diliname +"', 审批时间= '"+ clock +"' where RefNo='" + RefNo + "'";
+            var pd = { "t": "execstrSQL", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status == "True")
+                    {
+                        alert("已成功审批！");
+                        GetReimburseforRefNo();
+                    }
+                    else{
+                        alert("审批保存时出错！请刷新页面，重新操作。！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("审批时出错！请刷新页面，重新操作。");
+                }
+            });
+        }       
+    }
+//报销
+    function ReimburseClick(){
+        if(confirm("确实要报销吗？")){
+            var strSQL = "update baoxiao set 报销人='"+ diliname +"', 报销时间= '"+ clock +"' where RefNo='" + RefNo + "'";
+            var pd = { "t": "execstrSQL", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status == "True")
+                    {
+                        alert("已成功报销！");
+                        GetReimburseforRefNo();
+                    }
+                    else{
+                        alert("报销保存时出错！请刷新页面，重新操作。！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("报销时出错！请刷新页面，重新操作。");
+                }
+            });
+        }
+        
+    }
+								
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

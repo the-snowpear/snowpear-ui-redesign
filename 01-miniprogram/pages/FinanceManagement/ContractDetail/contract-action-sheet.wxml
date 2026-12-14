@@ -1,0 +1,77 @@
+<!-- 与看板抽屉一致：遮罩阻止穿透，头部守卫与把手分离，底部操作固定在 scroll-view 外。 -->
+<view wx:if="{{actionVisible}}" class="contract-sheet-mask" catchtap="closeActionSheet" catchtouchmove="noop">
+  <view class="contract-sheet-backdrop" style="{{actionBackdropStyle}}"></view>
+  <view class="contract-sheet-panel is-{{actionKind}}" style="{{actionPanelStyle}}" catchtap="noop">
+    <view class="contract-sheet-top" catchtouchmove="onActionHandleMove" catchtouchend="onActionHandleEnd" catchtouchcancel="onActionHandleCancel">
+      <view class="contract-sheet-handle" catchtouchstart="onActionHandleStart" catchtouchmove="onActionHandleMove" catchtouchend="onActionHandleEnd" catchtouchcancel="onActionHandleCancel"><view class="contract-sheet-handle-line"></view></view>
+      <view class="contract-sheet-heading">
+        <view class="contract-sheet-heading-copy">
+          <text class="contract-sheet-eyebrow">{{actionSubtitle}}</text>
+          <text class="contract-sheet-title">{{actionTitle}}</text>
+        </view>
+        <view class="contract-sheet-close" catchtouchstart="noop" catchtouchend="closeActionSheet" catchtap="closeActionSheet"><text>×</text></view>
+      </view>
+    </view>
+    <scroll-view class="contract-sheet-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="contract-sheet-content">
+        <view wx:if="{{actionKind === 'audit'}}">
+          <view class="contract-audit-identity">
+            <view class="contract-audit-step"><text>{{actionForm.sequence}}</text></view>
+            <view><text class="contract-sheet-field-label">审核人</text><text class="contract-audit-person">{{actionForm.auditor}}</text></view>
+          </view>
+          <text class="contract-sheet-section-title">审核结果</text>
+          <view class="contract-audit-choices">
+            <view class="contract-audit-choice {{actionForm.result === '同意' ? 'is-selected' : ''}}" data-result="同意" bindtap="onAuditChoice"><text class="contract-choice-symbol">✓</text><text>同意</text></view>
+            <view class="contract-audit-choice is-reject {{actionForm.result === '不同意' ? 'is-selected' : ''}}" data-result="不同意" bindtap="onAuditChoice"><text class="contract-choice-symbol">－</text><text>不同意</text></view>
+          </view>
+          <view class="contract-sheet-field">
+            <text class="contract-sheet-field-label">审核意见</text>
+            <textarea class="contract-sheet-textarea" value="{{actionForm.advice}}" data-field="advice" bindinput="onActionInput" placeholder="填写审核意见" maxlength="150" disabled="{{actionSaving}}" adjust-position cursor-spacing="24" />
+          </view>
+        </view>
+
+        <view wx:elif="{{actionKind === 'payment'}}">
+          <view class="contract-payment-amount">
+            <text class="contract-sheet-field-label">申请付款金额</text>
+            <view class="contract-payment-amount-row"><text class="contract-payment-currency">¥</text><input class="contract-payment-input" type="text" value="{{actionForm.amount}}" data-field="amount" bindinput="onActionInput" placeholder="0.00" maxlength="20" disabled="{{actionSaving}}" /></view>
+            <text class="contract-payment-caption">{{header.CustomerName || header.customerName}}</text>
+          </view>
+          <text class="contract-sheet-section-title">付款安排</text>
+          <view class="contract-sheet-two-columns">
+            <view class="contract-sheet-field"><text class="contract-sheet-field-label">付款区域</text><picker mode="selector" range="{{paymentAreas}}" data-field="area" data-options="paymentAreas" bindchange="onActionPicker" disabled="{{actionSaving}}"><view class="contract-sheet-select"><text>{{actionForm.area}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+            <view class="contract-sheet-field"><text class="contract-sheet-field-label">付款截止日期</text><picker mode="date" value="{{actionForm.deadline}}" data-field="deadline" bindchange="onActionInput" disabled="{{actionSaving}}"><view class="contract-sheet-select"><text class="{{actionForm.deadline ? '' : 'is-placeholder'}}">{{actionForm.deadline || '请选择日期'}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+          </view>
+          <view class="contract-sheet-two-columns">
+            <view class="contract-sheet-field"><text class="contract-sheet-field-label">付款方式</text><picker range="{{paymentTypes}}" data-field="paymentType" data-options="paymentTypes" bindchange="onActionPicker" disabled="{{actionSaving}}"><view class="contract-sheet-select"><text>{{actionForm.paymentType}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+            <view class="contract-sheet-field"><text class="contract-sheet-field-label">交易类型</text><picker range="{{purchaseTypes}}" data-field="purchaseType" data-options="purchaseTypes" bindchange="onActionPicker" disabled="{{actionSaving}}"><view class="contract-sheet-select"><text>{{actionForm.purchaseType}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+          </view>
+          <text class="contract-sheet-section-title">收款信息</text>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">收款方名称</text><input class="contract-sheet-input" value="{{actionForm.acceptName}}" data-field="acceptName" bindinput="onActionInput" placeholder="填写收款方名称" maxlength="50" disabled="{{actionSaving}}" /></view>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">开户银行</text><input class="contract-sheet-input" value="{{actionForm.acceptBank}}" data-field="acceptBank" bindinput="onActionInput" placeholder="填写银行及支行名称" maxlength="50" disabled="{{actionSaving}}" /></view>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">银行账号</text><input class="contract-sheet-input" value="{{actionForm.acceptAccount}}" data-field="acceptAccount" bindinput="onActionInput" placeholder="填写收款账号" maxlength="30" disabled="{{actionSaving}}" /></view>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">发票信息</text><textarea class="contract-sheet-textarea is-short" value="{{actionForm.receiptInfo}}" data-field="receiptInfo" bindinput="onActionInput" placeholder="发票号码、内容等信息（选填）" maxlength="100" disabled="{{actionSaving}}" /></view>
+        </view>
+
+        <view wx:else>
+          <view class="contract-relation-intro"><text class="contract-sheet-section-title">选择关联的合同</text><text class="contract-payment-caption">按用户查找合同，已有关联可在下方管理。</text></view>
+          <view class="contract-relation-search"><input class="contract-relation-search-input" value="{{relationKeyword}}" bindinput="onRelationKeyword" bindconfirm="searchRelationCustomers" confirm-type="search" placeholder="用户名称关键字" maxlength="100" disabled="{{actionSaving}}" /><view class="contract-relation-search-button" bindtap="searchRelationCustomers"><text>查询</text></view></view>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">用户</text><picker range="{{relationCustomers}}" range-key="customerName" value="{{relationCustomerIndex}}" bindchange="onRelationCustomerChange" disabled="{{actionSaving || actionLoading}}"><view class="contract-sheet-select"><text class="{{relationCustomerName ? '' : 'is-placeholder'}}">{{relationCustomerName || (actionLoading ? '正在查询…' : '请选择用户')}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+          <view class="contract-sheet-field"><text class="contract-sheet-field-label">合同号码</text><picker range="{{relationContracts}}" range-key="contractNo" value="{{relationContractIndex}}" bindchange="onRelationContractChange" disabled="{{actionSaving || actionLoading}}"><view class="contract-sheet-select"><text class="{{relationContractNo ? '' : 'is-placeholder'}}">{{relationContractNo || (actionLoading ? '正在查询…' : '请选择合同')}}</text><text class="contract-select-arrow">⌄</text></view></picker></view>
+          <text wx:if="{{!actionLoading && relationCustomerName && !relationContracts.length}}" class="contract-payment-caption">该用户暂无可选择的合同</text>
+          <view class="contract-relation-existing-head"><text class="contract-sheet-section-title">已有关联</text><text class="contract-relation-count">{{relationItems.length}}</text></view>
+          <view wx:for="{{relationItems}}" wx:key="index" class="contract-relation-row">
+            <view class="contract-relation-row-copy"><text class="contract-relation-kind">{{item.type === 'SF' ? '收费单' : '合同'}}</text><text class="contract-relation-number">{{item.contractNo}}</text></view>
+            <view class="contract-relation-remove {{actionSaving ? 'is-disabled' : ''}}" data-index="{{index}}" bindtap="removeContractRelation"><text>解除</text></view>
+          </view>
+          <text wx:if="{{!relationItems.length}}" class="contract-relation-empty">暂无已关联合同</text>
+        </view>
+        <view wx:if="{{actionError}}" class="contract-action-error"><text>{{actionError}}</text><text wx:if="{{actionKind === 'relation'}}" class="contract-inline-retry" bindtap="retryRelationOptions">重试</text></view>
+      </view>
+    </scroll-view>
+    <view class="contract-sheet-footer">
+      <view class="contract-sheet-secondary {{actionSaving ? 'is-disabled' : ''}}" bindtap="closeActionSheet"><text>取消</text></view>
+      <view class="contract-sheet-primary {{actionSaving || actionLoading ? 'is-disabled' : ''}}" bindtap="submitActionSheet"><text>{{actionSaving ? '提交中…' : actionSubmitText}}</text></view>
+    </view>
+  </view>
+</view>
+<page-container show="{{backInterceptShow}}" overlay="{{false}}" duration="{{0}}" position="center" z-index="1" custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;" bind:beforeleave="onOverlayBackBeforeLeave" bind:afterleave="onOverlayBackAfterLeave" />

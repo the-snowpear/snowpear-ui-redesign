@@ -1,0 +1,453 @@
+<!-- 抽屉打开期间锁定页面滚动：overflow:hidden 只禁止滚动，布局和滚动位置都不变。
+     锁随 drawerToggleActive 在开始收起时解除：点菜单项要在收起动画期间滚到对应分组，滚动在关闭的 setData 回调里发起，此时锁已撤掉；
+     收起期间仍挂载的全屏遮罩 catchtouchmove 继续挡住手势。 -->
+<page-meta root-background-color="#EEF1F5" background-color="#EEF1F5" page-style="{{drawerToggleActive ? 'overflow:hidden;' : ''}}"></page-meta>
+<view class="home-page {{weatherLoading || weatherVisible ? 'has-weather' : ''}} {{(weatherLoading || weatherVisible) && weatherDisplayed && (weatherDisplayed.scene === 'clear' || weatherDisplayed.scene === 'cloudy') ? 'has-fair-weather' : ''}}">
+  <!-- 天气仅作背景，独立于业务内容的入场挂载。抽屉挂载期间天空动画照常播放（按用户要求），遮罩模糊会逐帧重采样移动的云层。 -->
+  <view class="home-weather-background" style="height:{{weatherHeight}}px;{{weatherFallbackStyle}}">
+    <weather-sky wx:if="{{weatherSnapshot}}" weather="{{weatherSnapshot}}" presentation="{{weatherPresentation}}" current-time="{{weatherTime}}" active="{{weatherActive}}" height="{{weatherHeight}}" surface="{{weatherSurface}}" pixel-ratio="{{weatherPixelRatio}}" bind:availability="onWeatherAvailability" bind:transition="onWeatherTransition" />
+  </view>
+  <!-- 自定义导航与参考稿的深色仪器面板保持连贯；抽屉挂载期间导航行只保留 × 可点，其余点击落到下方遮罩 -->
+  <view class="home-top-nav-shell {{drawerVisible ? 'is-drawer-open' : ''}}" style="{{topNavShellStyle}}--weather-nav-opacity:{{weatherNavOpacity}};">
+    <view class="home-top-nav-row" style="{{topNavRowStyle}}">
+      <view class="home-top-nav-side" style="{{topNavSideStyle}}">
+        <view
+          class="home-drawer-toggle {{drawerToggleActive ? 'is-active' : ''}}"
+          style="{{drawerToggleStyle}}"
+          bindtap="toggleDrawer"
+          hover-class="nav-press"
+          hover-stay-time="80"
+        >
+          <view class="home-drawer-toggle-plate">
+            <view class="home-drawer-toggle-line line-a"></view>
+            <view class="home-drawer-toggle-line line-b"></view>
+            <view class="home-drawer-toggle-line line-c"></view>
+          </view>
+        </view>
+      </view>
+      <view class="home-top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="home-top-nav-title">{{navBarTitle}}</text>
+      </view>
+      <view class="home-top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="home-top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <!-- 页面同一次入场提交撤掉底壳，避免子组件稍晚隐藏时撑开正文或提前露出导航。 -->
+  <view wx:if="{{authState !== 'authenticated' || !isEntered}}" class="home-auth-shell">
+    <view style="{{topNavPlaceholderStyle}}"></view>
+    <auth-state state="{{authState === 'authenticated' && !isEntered ? 'checking' : authState}}" message="{{authMessage}}" bind:retry="retryAuth" />
+  </view>
+
+  <!-- 左侧业务导航保留原有锚点、返回拦截和滚动逻辑 -->
+  <!-- 全屏遮罩位于导航壳下方，天空随页面一起压暗；模糊压暗在底层 home-drawer-backdrop 上只过渡 opacity，面板是导航下方的悬浮卡片 -->
+  <view
+    wx:if="{{drawerVisible}}"
+    class="home-drawer-mask {{drawerEntered ? 'is-visible' : ''}}"
+    bindtap="closeDrawer"
+    catchtouchmove="noopTap"
+  >
+    <view class="home-drawer-backdrop"></view>
+    <view
+      class="home-drawer-panel {{drawerEntered ? 'is-visible' : ''}}"
+      style="{{drawerPanelStyle}}"
+      catchtap="noopTap"
+    >
+      <view class="home-drawer-head">
+        <view class="home-drawer-rings">
+          <view class="home-drawer-ring ring-one"></view>
+          <view class="home-drawer-ring ring-two"></view>
+          <view class="home-drawer-ring ring-three"></view>
+        </view>
+        <view class="home-drawer-brand-row">
+          <view class="home-drawer-avatar-wrap">
+            <image class="home-drawer-avatar" src="{{user.avatarUrl}}" mode="aspectFill" bindload="onHomeAvatarLoad" binderror="onHomeAvatarError"></image>
+          </view>
+          <view class="home-drawer-copy">
+            <text class="home-drawer-name">{{user.name}} · {{user.area}}</text>
+            <text class="home-drawer-meta">{{user.role}}</text>
+            <text wx:if="{{authState === 'authenticated' && techSupportLabel}}" class="home-drawer-meta home-drawer-tech" selectable="{{true}}">技术支持：{{techSupportLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view class="home-drawer-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <block wx:for="{{drawerMenuItems}}" wx:key="key" wx:for-item="item">
+          <view
+            class="home-drawer-item {{drawerActiveKey === item.key ? 'is-active' : ''}}"
+            bindtap="handleDrawerMenuTap"
+            data-key="{{item.key}}"
+            hover-class="home-drawer-item-hover"
+            hover-stay-time="80"
+          >
+            <view class="home-drawer-item-icon">
+              <text class="home-drawer-item-icon-text">{{item.symbol}}</text>
+            </view>
+            <text class="home-drawer-item-label">{{item.label}}</text>
+            <text class="home-drawer-item-arrow">›</text>
+          </view>
+        </block>
+      </scroll-view>
+      <!-- 会话控制：退出登录固定在抽屉底部，虚线撕口把可滚动菜单与脚部控制区分开 -->
+      <view class="home-drawer-session">
+        <view class="home-drawer-session-line"></view>
+        <view
+          class="home-drawer-logout"
+          bindtap="openLogoutDialog"
+          hover-class="home-drawer-logout-hover"
+          hover-stay-time="80"
+        >
+          <view class="home-drawer-logout-plate">
+            <view class="home-drawer-logout-power"></view>
+          </view>
+          <view class="home-drawer-logout-copy">
+            <text class="home-drawer-logout-label">退出登录</text>
+            <text class="home-drawer-logout-meta">SIGN OUT</text>
+          </view>
+          <view class="home-drawer-logout-key">
+            <text>ESC</text>
+          </view>
+        </view>
+      </view>
+      <view class="home-drawer-foot">
+        <text>V2.4.0</text>
+        <text>INTERNAL</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{isContentMounted}}">
+    <view id="drawer-anchor-home" class="drawer-anchor"></view>
+
+    <!-- A. 深色 Hero：用户、实时钟表与工作日历 -->
+    <view class="enter-block hero-enter {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="header-card">
+        <view class="hero-rings">
+          <view class="hero-cross hero-cross-horizontal"></view>
+          <view class="hero-cross hero-cross-vertical"></view>
+          <view class="hero-ring ring-one"></view>
+          <view class="hero-ring ring-two"></view>
+          <view class="hero-ring ring-three"></view>
+          <view class="hero-ring ring-four"></view>
+          <view class="hero-ring-signal"></view>
+        </view>
+
+        <view class="hero-user-row" bindtap="openProfile" hover-class="hero-press" hover-stay-time="80">
+          <view class="avatar-wrap">
+            <image class="avatar" src="{{user.avatarUrl}}" mode="aspectFill" bindload="onHomeAvatarLoad" binderror="onHomeAvatarError"></image>
+          </view>
+          <view class="hero-user-copy">
+            <view class="hero-greeting-row">
+              <text class="greeting">{{greetText}}，{{user.name}}</text>
+              <view class="duty-pill">
+                <view class="duty-dot"></view>
+                <text>在岗</text>
+              </view>
+            </view>
+            <text class="header-meta">{{user.area}}　|　{{user.role}}</text>
+          </view>
+          <text class="hero-chevron">›</text>
+        </view>
+
+        <view class="hero-clock-row">
+          <view class="hero-clock-block">
+            <text class="hero-clock-label">CURRENT TIME</text>
+            <view class="hero-clock-value">
+              <text>{{lastUpdatedText}}</text>
+              <text class="hero-clock-seconds">{{timeSecondsText}}</text>
+            </view>
+          </view>
+          <view
+            class="hero-date-block"
+            catchtap="openWorkCalendar"
+            hover-class="hero-press"
+            hover-stop-propagation="true"
+            hover-stay-time="80"
+          >
+            <text class="hero-date-main">{{todayDateLabel}}</text>
+            <text class="hero-date-week">{{todayWeekLabel}}</text>
+            <view class="calendar-pill">
+              <text>工作日历</text>
+              <text class="calendar-pill-arrow">›</text>
+            </view>
+          </view>
+        </view>
+        <view class="hero-beam"></view>
+      </view>
+    </view>
+
+    <!-- B. 三项实时统计合并为一张悬浮卡 -->
+    <view class="enter-block stats-enter {{isEntered ? 'entered' : ''}}" style="transition-delay: 100ms;">
+      <view class="stats-row">
+        <block wx:for="{{heroStats}}" wx:key="key" wx:for-item="stat" wx:for-index="statIndex">
+          <view
+            class="stat-card stat-{{stat.key}} {{statIndex ? 'has-divider' : ''}}"
+            bindtap="handleFeatureTap"
+            data-label="{{stat.label}}"
+            data-page="{{stat.page}}"
+            data-legacy="{{stat.legacy}}"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="stat-icon-wrap">
+              <text class="stat-icon-text">{{stat.icon}}</text>
+            </view>
+            <view class="stat-copy">
+              <text class="stat-value">{{stat.value}}</text>
+              <text class="stat-label">{{stat.label}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- C. 待办概览继续使用真实数据与原 Swiper 交互 -->
+    <view class="home-section enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 200ms;">
+      <view class="section-bar">
+        <text class="section-title">待办概览</text>
+        <text class="section-more">左右滑动查看</text>
+      </view>
+      <swiper
+        class="pending-swiper"
+        circular
+        autoplay
+        interval="3800"
+        duration="420"
+        next-margin="132rpx"
+        bindchange="onPendingChange"
+      >
+        <block wx:for="{{pendingCards}}" wx:key="key" wx:for-item="card">
+          <swiper-item>
+            <view
+              class="pending-card"
+              style="--pending-color: {{card.accentColor || card.color}}; --pending-accent: {{card.accentColor || card.color}}; --pending-glow: {{card.glowColor}};"
+              bindtap="handleFeatureTap"
+              data-label="{{card.label}}"
+              data-page="{{card.page}}"
+              data-legacy="{{card.legacy}}"
+              hover-class="card-hover"
+              hover-stay-time="80"
+            >
+              <text class="pending-label">{{card.label}}</text>
+              <text class="pending-badge">{{card.value}}</text>
+              <text class="pending-detail">{{card.detail}}</text>
+              <view class="pending-footer">
+                <view class="pending-metric">
+                  <text class="pending-value">{{card.value}}</text>
+                  <text class="pending-unit">项</text>
+                </view>
+                <view class="pending-go">
+                  <text class="pending-go-label">去处理</text>
+                  <text class="pending-go-arrow">›</text>
+                </view>
+              </view>
+            </view>
+          </swiper-item>
+        </block>
+      </swiper>
+      <view class="pending-dots">
+        <view class="pending-dot-blob pending-dot-blob-{{currentPending}}" style="{{pendingBlobStyle}}"></view>
+        <block wx:for="{{pendingCards}}" wx:key="key" wx:for-index="dotIndex">
+          <view class="pending-dot {{currentPending === dotIndex ? 'active' : ''}}"></view>
+        </block>
+      </view>
+    </view>
+
+    <!-- D. 快捷入口：保留本人代办弹窗入口及全部现有路由 -->
+    <view class="home-section enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 320ms;">
+      <view class="section-bar quick-section-bar">
+        <text class="section-title">快捷入口</text>
+        <view class="refresh-btn" bindtap="refreshMockData" hover-class="icon-hover" hover-stay-time="80">
+          <text class="refresh-text">刷新</text>
+        </view>
+      </view>
+      <view class="quick-grid">
+        <block wx:for="{{quickActions}}" wx:key="key" wx:for-item="action">
+          <view
+            class="quick-item quick-{{action.key}}"
+            bindtap="handleFeatureTap"
+            data-label="{{action.label}}"
+            data-page="{{action.page}}"
+            data-legacy="{{action.legacy}}"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="quick-icon-wrap">
+              <view class="quick-icon">
+                <image wx:if="{{action.imageSrc}}" class="quick-icon-image" src="{{action.imageSrc}}" mode="aspectFit"></image>
+                <text wx:else class="quick-icon-text">{{action.icon}}</text>
+              </view>
+              <text wx:if="{{action.badge}}" class="quick-badge">{{action.badge}}</text>
+            </view>
+            <text class="quick-label">{{action.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- E. 业务模块统一为工程工作台的克制白卡 -->
+    <view class="module-groups">
+      <block wx:for="{{moduleGroups}}" wx:key="title" wx:for-item="group" wx:for-index="gIdx">
+        <view id="{{group.anchorId}}" class="home-section enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: {{440 + gIdx * 80}}ms;">
+          <view class="module-group">
+            <view class="module-group-head">
+              <view class="module-group-heading">
+                <view class="module-group-copy">
+                  <text class="module-group-title" style="color: {{group.accent}};">{{group.title}}</text>
+                  <text class="module-group-note">{{group.note}}</text>
+                </view>
+              </view>
+              <view class="module-group-count" style="color: {{group.accent}}; background: {{group.bodyTint}};">
+                <text class="module-group-count-value">{{group.items.length}}</text>
+                <text>项</text>
+              </view>
+            </view>
+
+            <view class="module-grid">
+              <block wx:for="{{group.items}}" wx:key="key" wx:for-item="entry">
+                <view
+                  class="module-item"
+                  bindtap="handleFeatureTap"
+                  data-label="{{entry.label}}"
+                  data-page="{{entry.page}}"
+                  data-legacy="{{entry.legacy}}"
+                  hover-class="icon-hover"
+                  hover-stay-time="80"
+                >
+                  <view class="module-icon-wrap">
+                    <view class="module-icon" style="color: {{group.accent}}; background: {{group.bodyTint}};">
+                      <text class="module-icon-text">{{entry.icon}}</text>
+                    </view>
+                    <text wx:if="{{entry.leftBadge}}" class="module-badge module-badge-left">{{entry.leftBadge}}</text>
+                    <text wx:if="{{entry.rightBadge}}" class="module-badge module-badge-right">{{entry.rightBadge}}</text>
+                  </view>
+                  <text class="module-item-label">{{entry.label}}</text>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="page-footer enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 1160ms;">
+      <view class="page-footer-line"></view>
+      <text>服务工作台 · 企业内部系统</text>
+      <text wx:if="{{weatherVisible}}" class="weather-source" bindtap="openWeatherSource">天气服务由和风天气驱动 · qweather.com</text>
+    </view>
+  </block>
+
+  <!-- 本人待办按需求保持居中弹窗，不采用参考稿的底部抽屉 -->
+  <view wx:if="{{pendingDialogVisible}}" class="pending-dialog-mask {{pendingDialogEntered ? 'is-visible' : ''}}" bindtap="closeMyPendingDialog">
+    <view class="pending-dialog-panel {{pendingDialogEntered ? 'is-visible' : ''}}" catchtap="noopTap">
+      <view class="pending-dialog-signal"></view>
+      <view class="pending-dialog-head">
+        <view class="pending-dialog-copy">
+          <text class="pending-dialog-eyebrow">PERSONAL TASKS</text>
+          <text class="pending-dialog-title">本人待办</text>
+          <text class="pending-dialog-subtitle">当前共有 {{pendingDialogTotal}} 条待办提醒</text>
+        </view>
+        <view class="pending-dialog-close" bindtap="closeMyPendingDialog" hover-class="icon-hover" hover-stay-time="80">
+          <text class="pending-dialog-close-text">×</text>
+        </view>
+      </view>
+
+      <view class="pending-dialog-list">
+        <block wx:for="{{pendingDialogItems}}" wx:key="key" wx:for-item="item">
+          <view
+            class="pending-dialog-item {{pendingDialogEntered ? 'is-visible' : ''}}"
+            style="transition-delay: {{pendingDialogEntered ? item.motionDelay : 0}}ms;"
+            bindtap="handlePendingDialogItemTap"
+            data-label="{{item.title}}"
+            data-page="{{item.page}}"
+            data-legacy="{{item.legacy}}"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="pending-dialog-item-icon">
+              <text class="pending-dialog-item-icon-text">{{item.icon}}</text>
+            </view>
+            <view class="pending-dialog-item-copy">
+              <text class="pending-dialog-item-title">{{item.title}}</text>
+              <text class="pending-dialog-item-note">{{item.note}}</text>
+            </view>
+            <view class="pending-dialog-count-pill">
+              <text class="pending-dialog-count-text">{{item.count}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view class="pending-dialog-btn" bindtap="closeMyPendingDialog" hover-class="pending-dialog-btn-hover" hover-stay-time="80">
+        <text class="pending-dialog-btn-text">我知道了</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录确认：深色仪器面板头部延续抽屉风格，朱红信号条标识破坏性操作 -->
+  <view
+    wx:if="{{logoutDialogVisible}}"
+    class="logout-dialog-mask {{logoutDialogEntered ? 'is-visible' : ''}}"
+    bindtap="closeLogoutDialog"
+  >
+    <view class="logout-dialog-panel {{logoutDialogEntered ? 'is-visible' : ''}}" catchtap="noopTap">
+      <view class="logout-dialog-signal"></view>
+      <view class="logout-dialog-head">
+        <view class="logout-dialog-rings">
+          <view class="logout-dialog-ring ring-one"></view>
+          <view class="logout-dialog-ring ring-two"></view>
+          <view class="logout-dialog-ring ring-three"></view>
+        </view>
+        <view class="logout-dialog-power">
+          <view class="logout-dialog-power-glyph"></view>
+        </view>
+        <view class="logout-dialog-head-copy">
+          <text class="logout-dialog-eyebrow">SESSION · SIGN OUT</text>
+          <text class="logout-dialog-title">退出当前账号？</text>
+        </view>
+      </view>
+      <view class="logout-dialog-body">
+        <text class="logout-dialog-message">退出后将回到员工登录页，需要重新输入账号和密码；本机缓存的页面数据会一并清理。</text>
+        <view class="logout-dialog-account">
+          <text class="logout-dialog-account-label">当前账号</text>
+          <text class="logout-dialog-account-value">{{user.name}} · {{user.area}}</text>
+        </view>
+        <view class="logout-dialog-actions">
+          <view class="logout-dialog-btn logout-dialog-btn-cancel" bindtap="closeLogoutDialog" hover-class="logout-dialog-btn-hover" hover-stay-time="80">
+            <text class="logout-dialog-btn-text logout-dialog-btn-text-cancel">取消</text>
+          </view>
+          <view class="logout-dialog-btn logout-dialog-btn-confirm" bindtap="confirmLogout" hover-class="logout-dialog-btn-hover" hover-stay-time="80">
+            <text class="logout-dialog-btn-text">退出登录</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{locationDialogVisible}}" class="location-dialog-mask">
+    <view class="location-dialog-panel" catchtap="noopTap">
+      <view class="location-dialog-signal"></view>
+      <text class="location-dialog-title">{{locationDialogTitle}}</text>
+      <text class="location-dialog-message">{{locationDialogMessage}}</text>
+      <view class="location-dialog-actions">
+        <view class="location-dialog-btn location-dialog-btn-retry" bindtap="handleLocationDialogRetry" hover-class="card-hover" hover-stay-time="80">
+          <text class="location-dialog-btn-text">重试</text>
+        </view>
+        <view class="location-dialog-btn location-dialog-btn-confirm" bindtap="handleLocationDialogClose" hover-class="card-hover" hover-stay-time="80">
+          <text class="location-dialog-btn-text location-dialog-btn-text-dark">确定</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：遮罩打开时先关闭顶层弹窗或抽屉 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>

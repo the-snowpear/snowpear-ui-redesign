@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker",
+    "auth-state": "/components/auth-state/auth-state"
+  }
+}

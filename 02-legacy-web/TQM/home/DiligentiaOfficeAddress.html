@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <h4 class="page-subtitle text-center">办事处地址</h4>
+            <div class="row" id="listcontent">
+                <div class="col-12 col-md-6">
+                    <div class="card  border-0 shadow-light mb-4">
+                        <div class="card-body position-relative">
+                            <a class="row" href="OnlineSupportDetail.html?id=s-14401">
+                                <div class="col">
+                                    <h5 class="mb-1">S-14401</h5>
+                                    <h6 class="small text-mute">用户：<span class="badge" id="">2 Pizzaa, 2 Drinks</span></h6>
+                                    <h6 class="small text-mute">设备：<span class="badge" id="">2 Pizzaa, 2 Drinks</span></h6>
+                                    <h6 class="small text-mute">时间：<span class="badge" id="">2 Pizzaa, 2 Drinks</span></h6>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-outline-default btn-44 shadow-sm"><i class="material-icons">chevron_right</i></button>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/TQM/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/TQM/assets/js/popper.min.js"></script>
+    <script src="/TQM/assets/vendor/bootstrap-4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    <script src="/TQM/assets/vendor/swiper/js/swiper.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            Uselog();
+        //    $.when(authajax).done(function(){
+                GetDiligentiaOfficeAddress();
+		//    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取待审核合同列表
+        function GetDiligentiaOfficeAddress() {
+            var pd = { "t": "GetDiligentiaOfficeAddress"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					$("#listcontent").empty();       //清空DIV
+			        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.UnitName + '</h5>' +
+                                                    '<h6 class="text-mute">经理：<span>' + item.Manager + '</span></h6>' +
+                                                    '<h6 class="text-mute">电话：<span>' + item.Telephone + '</span></h6>' +
+                                                    '<h6 class="text-mute">免费：<span>' + item.OtherNo + '</span></h6>' +
+                                                    '<h6 class="text-mute">传真：<span>' + item.Fax + '</span></h6>' +
+                                                    '<h6 class="text-mute">邮编：<span>' + item.Postcode + '</span></h6>' +
+                                                    '<h6 class="text-mute">地址：<span>' + item.Address + '</span></h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#listcontent').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    </script>
+</body>
+</html>

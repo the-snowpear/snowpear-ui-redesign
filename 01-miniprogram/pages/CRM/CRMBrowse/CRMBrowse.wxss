@@ -1,0 +1,211 @@
+@import '../cross-package-page-styles.wxss';
+
+/* 责任人锁定时视觉弱化（功能上 picker disabled） */
+.crm-travel-page .filter-picker.is-disabled {
+  opacity: 0.62;
+}
+
+/* 搜索条件选择栏：空心下三角（对齐 charges/add-picker 描边箭头，替换实心 border 三角） */
+.crm-travel-page .filter-picker-arrow {
+  width: 12rpx;
+  height: 12rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+  border-left: 0;
+  border-right: 3rpx solid #94A3B8;
+  border-top: 0;
+  border-bottom: 3rpx solid #94A3B8;
+  background: transparent;
+  opacity: 0.9;
+  transform: rotate(45deg) translateY(-2rpx);
+  transform-origin: center;
+}
+
+.crm-travel-page {
+  background: linear-gradient(168deg, #F0F6FF 0%, #F7F9FC 38%, #F4F8FB 100%);
+}
+
+.crm-travel-page .ambient-a {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.10) 0%, transparent 70%);
+}
+
+.crm-travel-page .ambient-b {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+}
+
+.crm-travel-page .ambient-c {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+}
+
+.crm-section-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(96, 165, 250, 0.10) 100%);
+}
+
+.travel-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.travel-section-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.crm-travel-page .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(37, 99, 235, 0.16);
+}
+
+.crm-travel-page .review-section-action {
+  border: 1rpx solid rgba(37, 99, 235, 0.20);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(37, 99, 235, 0.10);
+}
+
+.crm-travel-page .review-section-action.is-active {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.crm-travel-page .review-section-icon-handle {
+  background: #1D4ED8;
+}
+
+.crm-travel-page .review-section-icon-lens {
+  border-color: #1D4ED8;
+}
+
+.crm-travel-page .travel-card-pill {
+  justify-content: center;
+}
+
+.crm-travel-page .travel-card-title-row {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 12rpx;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.crm-travel-page .travel-card-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 420rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-travel-card {
+  border-color: rgba(191, 219, 254, 0.72);
+}
+
+.crm-card-accent-bar {
+  background: linear-gradient(180deg, #94A3B8 0%, #CBD5E1 100%);
+}
+
+.crm-travel-card.level-normal .crm-card-accent-bar {
+  background: linear-gradient(180deg, #06B6D4 0%, #38BDF8 100%);
+}
+
+.crm-travel-card.level-important .crm-card-accent-bar {
+  background: linear-gradient(180deg, #22C55E 0%, #4ADE80 100%);
+}
+
+.crm-travel-card.level-urgent .crm-card-accent-bar {
+  background: linear-gradient(180deg, #F59E0B 0%, #FBBF24 100%);
+}
+
+.crm-travel-card.level-normal {
+  background: linear-gradient(145deg, rgba(248, 253, 255, 0.98) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.crm-travel-card.level-important {
+  background: linear-gradient(145deg, rgba(248, 253, 250, 0.98) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.crm-travel-card.level-urgent {
+  background: linear-gradient(145deg, rgba(255, 252, 247, 0.99) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+
+.crm-status-pill {
+  margin-left: 0;
+  flex-shrink: 0;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.20);
+}
+
+.crm-travel-card.level-normal .crm-status-pill {
+  color: #0E7490;
+  background: rgba(6, 182, 212, 0.16);
+}
+
+.crm-travel-card.level-important .crm-status-pill {
+  color: #15803D;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.crm-travel-card.level-urgent .crm-status-pill {
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.20);
+}
+
+.crm-travel-page .travel-field-label {
+  width: 92rpx;
+}
+
+/* 超 100 条提示气泡：对齐旧页 alert（CRMBrowse.html:500-502），分页后改为标题卡片下的常驻提示 */
+.crm-travel-page .crm-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.crm-travel-page .crm-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 首屏失败重试（对齐 VisitPlanBrowse） */
+.crm-travel-page .crm-empty-retry {
+  margin-top: 24rpx;
+  min-height: 72rpx;
+  padding: 0 36rpx;
+  border-radius: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(96, 165, 250, 0.2) 100%);
+  border: 1rpx solid rgba(37, 99, 235, 0.2);
+}
+
+.crm-travel-page .crm-empty-retry.is-disabled {
+  opacity: 0.6;
+}
+
+.crm-travel-page .crm-empty-retry-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1D4ED8;
+}
+
+.crm-empty-card {
+  gap: 14rpx;
+}
+
+.crm-travel-page .filter-input {
+  padding-right: 58rpx;
+}

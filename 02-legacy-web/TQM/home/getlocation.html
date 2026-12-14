@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/elements/calander.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:37 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, shrink-to-fit=no">
+    <meta name="description" content="天勤安捷医疗">
+    <meta name="author" content="天勤e维">
+    <title>天勤e维</title>
+
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- material font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!--高德地图样式-->
+    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css"/>
+    
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <style>
+ 
+       #DTcontainer{
+           width: 100%;
+           height: 500px;
+        }
+        .info{
+            width:26rem;
+        }
+    </style>
+</head>
+
+<body class="ui-rounded">
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+         </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-5 text-center">
+            <h2 class="font-weight-bold">我的位置</h2>
+        </div>
+
+        <div class="row">
+            <div id='DTcontainer' ></div>
+        </div>
+        <div class="info">
+            <h4 id='status'></h4><hr>
+            <p id='result'></p><hr>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+    </footer>
+    <!-- Footer ends -->
+   
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script>   
+    <script>
+        'use strict'
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,workerajax
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            var map = new AMap.Map('DTcontainer', {
+  //              resizeEnable: true, //是否监控地图容器尺寸变化
+                zoom:11, //初始化地图层级
+  //              center: [116.397428, 39.90923] //初始化地图中心点
+            });
+
+            AMap.plugin('AMap.Geolocation', function() {
+                var geolocation = new AMap.Geolocation({
+                    enableHighAccuracy: true,//是否使用高精度定位，默认:true
+                    timeout: 10000,          //超过10秒后停止定位，默认：5s
+                    buttonPosition:'RB',    //定位按钮的停靠位置
+                    buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+                    zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+
+                });
+                map.addControl(geolocation);
+                geolocation.getCurrentPosition(function(status,result){
+                    if(status=='complete'){
+                        onComplete(result)
+                    }else{
+                        onError(result)
+                    }
+                });
+            });
+    //解析定位结果
+            function onComplete(data) {
+                var geocoder = new AMap.Geocoder({
+                    city: "010", //城市设为北京，默认：“全国”
+                    radius: 1000 //范围，默认：500
+                });
+                document.getElementById('status').innerHTML='定位成功'
+                var str = [];
+                str.push('定位结果：' + data.position);
+                str.push('定位类别：' + data.location_type);
+                if(data.accuracy){
+                    str.push('精度：' + data.accuracy + ' 米');
+                }//如为IP精确定位结果则没有精度信息
+                str.push('是否经过偏移：' + (data.isConverted ? '是' : '否'));
+
+          //      var marker = new AMap.Marker();
+                var strlan = data.position;
+                strlan = String(strlan);
+                var lnglat  = strlan.split(',');
+          //      map.add(marker);
+         //       marker.setPosition(lnglat);
+         //保存定位信息
+        // 经度
+                var longitude = lnglat[0];
+        // 纬度
+                var latitude = lnglat[1];
+                var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": "no position", "str": "myPositiongaode" }
+					$.ajax({
+                        type: "post",
+                        url: "/tools/Handler.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(str);
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                        }
+					});
+       
+                geocoder.getAddress(lnglat, function(status, result) {
+                    if (status === 'complete'&&result.regeocode) {
+                        var address = result.regeocode.formattedAddress;
+   //                     alert(address);
+                        str.push('地理位置：' + address);
+                    }else{
+                        str.push('根据经纬度查询地址失败');
+                    }
+                    var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": address, "str": "myPositiongaode" }
+					$.ajax({
+                        type: "post",
+                        url: "/tools/Handler.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(address);
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                        }
+					});                    
+                    document.getElementById('result').innerHTML = str.join('<br>');
+                });
+          //      alert(str);
+          //      document.getElementById('result').innerHTML = str.join('<br>');
+            }
+    //解析定位错误信息
+            function onError(data) {
+                document.getElementById('status').innerHTML='定位失败'
+                document.getElementById('result').innerHTML = '失败原因排查信息:'+data.message;
+            }
+
+        });
+        //获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;
+                    
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    </script>
+</body>
+</html>

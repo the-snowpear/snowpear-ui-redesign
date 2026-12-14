@@ -1,0 +1,207 @@
+<page-meta
+  root-background-color="#EEF5FF"
+  background-color="#EEF5FF"
+  background-text-style="dark"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+
+<view class="announcement-page announcement-publish-page">
+  <view class="announcement-ambient announcement-ambient-a"></view>
+  <view class="announcement-ambient announcement-ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="announcement-tap">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">发布信息</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="announcement-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="publish-loading announcement-section-card announcement-skeleton">
+      <view class="announcement-skeleton-line"></view>
+      <view class="announcement-skeleton-line"></view>
+      <view class="announcement-skeleton-line"></view>
+    </view>
+
+    <block wx:elif="{{canPublish}}">
+      <view class="publish-intro">
+        <text class="publish-intro-kicker">EDITORIAL DESK</text>
+        <text class="publish-intro-title">让重要信息被看见</text>
+        <text class="publish-intro-copy">发布后将为每位接收人建立独立阅读状态，附件会沿用公告业务存储路径。</text>
+      </view>
+
+      <view class="announcement-section-card publish-form-card">
+        <view class="publish-section-head">
+          <text class="publish-section-number">01</text>
+          <view class="publish-section-copy">
+            <text class="publish-section-title">信息内容</text>
+            <text class="publish-section-subtitle">标题、正文与通知方式</text>
+          </view>
+        </view>
+
+        <view class="publish-field">
+          <view class="publish-label-line">
+            <text class="publish-label">信息标题</text>
+            <text class="publish-counter">{{title.length}} / 500</text>
+          </view>
+          <input
+            class="publish-input"
+            value="{{title}}"
+            bindinput="onTitleInput"
+            maxlength="500"
+            placeholder="请输入清晰、可识别的标题"
+            placeholder-class="publish-placeholder"
+          />
+        </view>
+
+        <view class="publish-field">
+          <view class="publish-label-line">
+            <text class="publish-label">信息内容</text>
+            <text class="publish-counter">{{contents.length}}</text>
+          </view>
+          <textarea
+            class="publish-textarea"
+            value="{{contents}}"
+            bindinput="onContentsInput"
+            maxlength="-1"
+            placeholder="请输入完整正文，可使用换行组织内容"
+            placeholder-class="publish-placeholder"
+            show-confirm-bar="{{false}}"
+          ></textarea>
+        </view>
+
+        <view class="publish-dual-grid">
+          <view class="publish-field">
+            <text class="publish-label">信息类别</text>
+            <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+              <view class="publish-picker">
+                <text>{{typeOptions[typeIndex].label || '请选择'}}</text>
+                <text class="publish-picker-arrow">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <view class="publish-field">
+            <text class="publish-label">提醒方式</text>
+            <picker mode="selector" range="{{noticeOptions}}" range-key="label" value="{{noticeIndex}}" bindchange="onNoticeChange">
+              <view class="publish-picker">
+                <text>{{noticeOptions[noticeIndex].label || '请选择'}}</text>
+                <text class="publish-picker-arrow">⌄</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="announcement-section-card publish-form-card">
+        <view class="publish-section-head">
+          <text class="publish-section-number">02</text>
+          <view class="publish-section-copy">
+            <text class="publish-section-title">接收人员</text>
+            <text class="publish-section-subtitle">按部门检索并多选</text>
+          </view>
+          <text class="publish-selected-count">已选 {{selectedCount}}</text>
+        </view>
+
+        <view class="worker-search-shell">
+          <text class="worker-search-mark">⌕</text>
+          <input
+            class="worker-search-input"
+            value="{{workerQuery}}"
+            bindinput="onWorkerSearchInput"
+            placeholder="搜索姓名或登录名"
+            placeholder-class="publish-placeholder"
+          />
+        </view>
+
+        <view class="worker-quick-actions">
+          <view class="worker-quick-btn" bindtap="selectAllVisible"><text>全选当前结果</text></view>
+          <view class="worker-quick-btn is-clear" bindtap="clearSelected"><text>清空已选</text></view>
+        </view>
+
+        <view class="worker-groups">
+          <view wx:for="{{workerGroups}}" wx:key="department" class="worker-group">
+            <view class="worker-group-head" data-department="{{item.department}}" bindtap="toggleGroup">
+              <view class="worker-group-title-line">
+                <text class="worker-group-title">{{item.department}}</text>
+                <text class="worker-group-count">{{item.selectedCount}} / {{item.allWorkers.length}}</text>
+              </view>
+              <text class="worker-group-arrow {{item.expanded ? 'is-open' : ''}}">⌄</text>
+            </view>
+            <checkbox-group
+              wx:if="{{item.expanded}}"
+              class="worker-list"
+              data-department="{{item.department}}"
+              bindchange="onRecipientChange"
+            >
+              <label wx:for="{{item.visibleWorkers}}" wx:key="login" wx:for-item="worker" class="worker-row">
+                <view class="worker-avatar"><text>{{worker.initial}}</text></view>
+                <view class="worker-main">
+                  <text class="worker-name">{{worker.name}}</text>
+                  <text class="worker-login">{{worker.login}}</text>
+                </view>
+                <checkbox value="{{worker.login}}" checked="{{worker.checked}}" color="#2563EB" />
+              </label>
+            </checkbox-group>
+          </view>
+          <view wx:if="{{!workerGroups.length}}" class="detail-empty-inline">
+            <text>没有匹配的在职人员</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="announcement-section-card publish-form-card">
+        <view class="publish-section-head">
+          <text class="publish-section-number">03</text>
+          <view class="publish-section-copy">
+            <text class="publish-section-title">附件</text>
+            <text class="publish-section-subtitle">最多 {{9}} 个，单个不超过 20MB</text>
+          </view>
+          <text class="publish-selected-count">{{attachments.length}}</text>
+        </view>
+
+        <file-upload-picker
+          text="选择公告附件"
+          count="{{9 - attachments.length}}"
+          disabled="{{isSaving || attachments.length >= 9}}"
+          bindselect="onAttachmentSelect"
+        ></file-upload-picker>
+
+        <view wx:if="{{attachments.length}}" class="publish-attachment-list">
+          <view wx:for="{{attachments}}" wx:key="id" class="publish-attachment-row">
+            <view class="publish-file-mark"><text>{{index + 1}}</text></view>
+            <view class="publish-file-main">
+              <text class="publish-file-name">{{item.name}}</text>
+              <text class="publish-file-size">{{item.displaySize}}</text>
+            </view>
+            <text class="publish-file-remove" data-index="{{index}}" bindtap="removeAttachment">移除</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:elif="{{hasLoaded}}" class="announcement-section-card announcement-empty">
+      <view class="announcement-empty-mark"><text>锁</text></view>
+      <text class="announcement-empty-title">当前账号不能发布</text>
+      <text class="announcement-empty-copy">发布权限沿用旧页面 Authority 包含 M 的判断。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{canPublish}}" class="publish-bottom-action">
+    <view class="announcement-secondary-btn" bindtap="goBack"><text>取消</text></view>
+    <view class="announcement-primary-btn {{isSaving ? 'is-disabled' : ''}}" bindtap="submit">
+      <text>{{isSaving ? '发布中…' : '确认发布'}}</text>
+    </view>
+  </view>
+</view>
+
+</block>

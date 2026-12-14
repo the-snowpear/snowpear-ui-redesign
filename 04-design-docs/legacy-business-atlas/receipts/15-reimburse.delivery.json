@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\15-reimburse.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\15-reimburse.html",
+  "specification": {
+    "sha256": "72793a0766234bebc2b89e58c5db141bcc5f9f233e70cf5a930f562f7e03b636",
+    "bytes": 3111
+  },
+  "artifact": {
+    "sha256": "e6f88aebd884914ec77d98baf54d198fb19cf4e7a4ef50187967eabfddd291dd",
+    "bytes": 707397
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

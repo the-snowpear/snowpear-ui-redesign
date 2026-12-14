@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <br>
+            <div id="listcontent">
+              
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="myModalTitle">无收费确认</h5>
+                        <button type="button" class="close " data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit" aria-selected="true">收费单确认</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="lInfo-tab" data-toggle="tab" href="#Info" role="tab" aria-controls="Info" aria-selected="false">详情</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History" aria-selected="false">费用履历</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">提交人</label>
+                                                    <input type="text" class="form-control" aria-label="Small" id="JDEImportPerson" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">提交时间</label>
+                                                    <input type="text" class="form-control" aria-label="Small" id="JDEImportDate" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-danger small">不收费理由</label>
+                                                    <textarea class="form-control" aria-label="With textarea" id="noChargeReason" ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-danger small">故障内容</label>
+                                                    <textarea class="form-control" aria-label="With textarea" id="TroubleDescription" ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="AuditSumbit()"><span>确     认</span></a>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="form-group text-center">
+                                                    <h5>相关信息</h5>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">医院名称</label>
+                                                    <p id="CustomerName"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">设备型号</label>
+                                                    <p id="ApparatusModel"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">区域</label>
+                                                    <p id="Area"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">省份</label>
+                                                    <p id="Region"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">城市</label>
+                                                    <p id="City"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">BU</label>
+                                                    <p id="BU"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">派工日期</label>
+                                                    <p id="RequestDate"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">维修类型</label>
+                                                    <p id="ServiceType"></p>
+                                                </div>
+                                            </div>
+                                            
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                                    <div class="form-group" id="Historycontent">
+                                        
+                                    </div>
+                                    
+                                </div>   
+                                <div class="tab-pane fade " id="Info" role="tabpanel" aria-labelledby="Info-tab">
+                                    <div class="form-group" id="Funnelcontent">
+                                        
+                                    </div>
+                                </div>
+             
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords
+        var strID, strSApparatusID, VPDetailajax,department,RefNo,arrayID,arrayPartFee,strAudit
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            
+            Uselog();
+        
+            $.when(authajax).done(function(){
+                keywords = "";
+                GetNoChargestobeAuditList();
+		    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取待确认无收费列表：总经理，全国；区域经理一级、文员，本区域；其它人员，本人。
+        function GetNoChargestobeAuditList() {
+            
+            var pd = { "t": "GetNoChargestobeAuditList", "department": diliauthority, "area": suozaiarea, "keywords": keywords, "name": diliname}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					$("#listcontent").empty();       //清空DIV
+                    //设置html文本
+                    var html = '<div  class="form-group" id="AMlistlabel">' +
+                                '<h4 class="text-center text-info">待区域确认无收费<small><span class="badge badge-primary badge-pill">'+ data.tatol +'</span></small></h4>' +
+                            '</div>' +
+                            '<div class="row">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //循环设置html文本
+                    html += '<div class="col-12 col-md-6">' +
+                                '<div class="card  border-0 shadow-light mb-2">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<a class="row" onclick="NoChargesClick(this)" type="' + item.RefNo + ','+ item.CustomerName +','+ item.ApparatusModel +','+ item.JDEImportPerson +','+ item.JDEImportDate +','+ item.TroubleDescription1 +','+ item.BU +','+ item.Area +','+ item.Region +','+ item.City +','+ item.SApparatusID +','+ item.ServiceType +','+ item.RequestDate +','+ item.noChargeReason +'">' +
+                                            '<div class="col">' +
+                                                '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                                '<h6 class="text-mute">设备：<span>' + item.ApparatusModel + '</span></h6>' +
+                                                '<h6 class="text-mute">提交：<span>' + item.JDEImportPerson + "，" + item.JDEImportDate + '</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                    });
+                    html += '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+          
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //由关键字查询待确认无收费列表
+        function btnsearchclick() {
+            keywords = $("#searchkeywords").val();
+
+            GetNoChargestobeAuditList() ;
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+    //点击后弹窗，获取用户信息
+        function NoChargesClick(data){
+            var strType = data.type;
+            var array = strType.split(',');
+            strID = array[0];
+            var str = "无收费("+ array[0] +")确认";
+            
+            $('#myModalTitle').text(str);
+            $('#myModal').modal();
+
+            $("#JDEImportPerson").val(array[3]);
+            $("#JDEImportDate").val(array[4]);
+            $("#TroubleDescription").val(array[5]);
+            $("#CustomerName").html(array[1]);
+            $("#ApparatusModel").html(array[2]);
+            $("#Area").html(array[7]);
+            $("#BU").html(array[6]);
+            $("#City").html(array[9]);
+            $("#Region").html(array[8]);
+            $("#RequestDate").html(array[12]); 
+            $("#ServiceType").html(array[11]);  
+            $("#noChargeReason").html(array[13]); 
+        }
+
+//审核确认按键
+        function AuditSumbit(){
+            //审核保存
+       
+            if(confirm("确实要保存审核吗？")){
+                var pd = { "t": "NoChargesAdultSave", "ID": strID, "name": diliname}  
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        $('#myModal').modal('hide');
+                    //    window.history.go(-2);
+                        GetNoChargestobeAuditList();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存时出错，请刷新页面重试！");
+                    }
+                });
+                
+	        }
+	        else{
+		        alert("你已取消保存！！");
+	        }
+        }
+        
+
+    </script>
+</body>
+</html>

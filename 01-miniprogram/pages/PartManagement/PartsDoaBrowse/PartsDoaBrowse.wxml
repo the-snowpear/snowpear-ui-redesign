@@ -1,0 +1,15 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{false}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="repair-page">
+  <view class="travel-section-card"><view class="travel-section-head"><view class="travel-section-copy"><text class="travel-section-title">DOA部品</text><text class="travel-section-count">{{loading ? '正在查询' : '共 ' + totalCount + ' 份单据'}}</text></view></view></view>
+  <view class="doa-search"><input value="{{keyword}}" data-key="keyword" bindinput="onInput" placeholder="部品名称" confirm-type="search" bindconfirm="search"/><input value="{{refNo}}" data-key="refNo" bindinput="onInput" placeholder="工单号" confirm-type="search" bindconfirm="search"/><button class="primary-button" bindtap="search" loading="{{loading}}">查询</button></view>
+  <view class="section-caption"><text>不良部品跟进</text><text>DOA RECORDS</text></view>
+  <view wx:if="{{!list.length}}" class="empty-state"><text class="empty-title">{{error || (loading ? '正在加载部品记录' : '暂无匹配的DOA部品')}}</text><text class="empty-hint">按出库部品的DOA状态查询，可进入报告填写处理信息。</text><button wx:if="{{error}}" bindtap="retry" class="primary-button compact">重试刷新</button></view>
+  <view wx:for="{{list}}" wx:key="deliveryNo" class="record-card">
+    <view class="record-top"><text class="record-number">{{item.deliveryNo}}</text><view class="status-pill failed"><view></view><text>DOA</text></view></view>
+    <text class="part-name">{{item.customerName}}</text><text class="part-number">{{item.refNo}} · {{item.apparatusModel}}</text>
+    <view wx:for="{{item.parts}}" wx:for-item="part" wx:key="nameId" class="doa-part" data-id="{{part.nameId || item.deliveryNo}}" data-delivery="{{item.deliveryNo}}" data-detail="{{part.appDetailId}}" bindtap="openDetail" hover-class="card-hover"><view><text class="part-name">{{part.partsName}}</text><text class="field-label">{{part.partsNo}} · 数量 {{part.qty}}</text></view><text class="doa-link">填写报告 ↗</text></view>
+  </view>
+  <list-load-state state="{{listLoadState}}" bindretry="retry" />
+</view>
+</block>

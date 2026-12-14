@@ -1,0 +1,3369 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">计划详情</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">医院信息</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">人员设备</a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-primary btn-sm" onclick="EditClick()"><i class="icon_pencil-edit"></i><br>编辑</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-success btn-sm" onclick="RefNoClick()"><i class="icon_group"></i><br>派工</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-info btn-sm" onclick="ResultClick()"><i class="icon_mug"></i><br>小结</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-warning btn-sm" onclick="FPClick()"><i class="icon_printer"></i><br>F/P</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            
+                            <div class="col-12">
+                                <span class="text-mute small" id="GeneralTarget">总目标</span>
+                            </div>
+                            <div class="col-12" id="Edit_div1">
+                                <div class="form-group">
+                                    <span class="text-mute small">阶段性目标（痛点）</span>
+                                    <p id="PeriodicalTarget" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-5" id="Edit_div2">
+                                <div class="form-group">
+                                    <span class="text-mute small">计划时间</span>
+                                    <input type="text" class="form-control " required=""  id="ScheduleDate" disabled>
+                                </div>
+                            </div>
+                            <div class="col-4" >
+                                <div class="form-group">
+                                    <span class="text-mute small">计划状态</span>
+                                    <select class="form-control selectpicker" id="PlanStatus" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>进行中</option>
+                                        <option>未来</option>
+                                        <option>结束</option>
+                                        <option>取消</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-3" >
+                                <div class="form-group">
+                                    <span class="text-mute small">计划完成情况</span>
+                                    <select class="form-control selectpicker" id="CompleteStatus" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>10</option>
+                                        <option>9</option>
+                                        <option>8</option>
+                                        <option>7</option>
+                                        <option>6</option>
+                                        <option>5</option>
+                                        <option>4</option>
+                                        <option>3</option>
+                                        <option>2</option>
+                                        <option>1</option>
+                                        <option>0</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12" id="Edit_div3">
+                                <div class="form-group">
+                                    <span class="text-mute small">阻碍（医院当前情况、关键人、权利人）</span>
+                                    <p id="ScheduleInfo" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12"  id="Edit_div4">
+                                <div class="form-group">
+                                    <span class="text-mute small">执行措施（计划方案、价值和愿景）</span>
+                                    <p id="ScheduleObjective" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12" id="Result_div1">
+                                <div class="form-group">
+                                    <span class="text-mute small">公司意见</span>
+                                    <p id="Advice" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12" id="Result_div2">
+                                <div class="form-group">
+                                    <span class="text-mute small">结果</span>
+                                    <p id="ScheduleResult" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12" id="Result_div3">
+                                <div class="form-group">
+                                    <span class="text-mute small">策略</span>
+                                    <p id="SchedulePlan" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="btn_div">
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-info text-white btn-block btn-rounded shadow" onclick="CancelInput()" id="btn-VisitPlanCancel"><span>取消</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="VisitPlanSumbit()" id="btn-VisitPlanSumbit"><span>确     认</span></a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <br>
+                            <div class="col-12">
+                                <span class="text-mute small" id="CustomerName"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="ApparatusModel"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="Recoder"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="RecoderData"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="AuditDate"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="ReportDate"></span>
+                            </div>
+                            <div class="col-6">
+                                    <span class="text-mute small" id="RefNo">类别</span>
+                            </div>
+                            <div class="col-6">
+                                    <span class="text-mute small" id="CloseDate">结束时间</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="PersonInChargeSales"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="SeriesNo"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="container my-4">
+                        <div class="form-group">
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="baseinfo-tab" data-toggle="tab" href="#baseinfo" role="tab" aria-controls="baseinfo" aria-selected="true">
+                                        基本信息
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="otherinfo-tab" data-toggle="tab" href="#otherinfo" role="tab" aria-controls="otherinfo" aria-selected="false">
+                                        其他信息
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="baseinfo" role="tabpanel" aria-labelledby="baseinfo-tab">
+                                
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">医院等级</span>
+                                            <select id="basicdengji"  class="form-control selectpicker">
+                                                <option selected>请选择</option>
+                                                <option>未定级</option>
+                                                <option>三甲</option>
+                                                <option>三乙</option>
+                                                <option>三级</option>
+                                                <option>二甲</option>
+                                                <option>二乙</option>
+                                                <option>二级</option>
+                                                <option>一甲</option>
+                                                <option>一级</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">医院性质</span>
+                                            <select id="basicxingzhi" class="form-control selectpicker">
+                                                <option selected>请选择</option>
+                                                <option>公立</option>
+                                                <option>民营</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">医院年收入</span>
+                                            <div class="input-group input-group-sm mb-3">
+                                                <input type="text" class="form-control" aria-label="Small" id="basicnianshouru">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">万元</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">影像科年收入</span>
+                                            <div class="input-group input-group-sm mb-3">
+                                                <input type="text" class="form-control" aria-label="Small" id="basicYXnianshouru">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">万元</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">床位数</span>
+                                            <div class="input-group input-group-sm mb-3">
+                                                <input type="text" class="form-control" aria-label="Small" id="basicchuangweishu">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">张</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-group">
+                                            <span class="text-mute small">医院门诊量</span>
+                                            <div class="input-group input-group-sm mb-3">
+                                                <input type="text" class="form-control" aria-label="Small" id="basicmenzhenliang">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">人次</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">医院特色</span>
+                                            <p id="basictese" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">发展规划</span>
+                                            <p id="basicguihua" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">其它</span>
+                                            <p id="basicqita" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">账户税号</span>
+                                            <p id="basicshuihao" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">开户银行</span>
+                                            <p id="basicbank" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">银行帐号</span>
+                                            <p id="basicaccount" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">账户电话</span>
+                                            <p id="basicaccountphone" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">账户地址</span>
+                                            <p id="basicaccountaddress" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <span class="text-mute small">邮寄地址</span>
+                                            <p id="basicpostaddress" class="textcontainer" contenteditable="false" ></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="BasicEdit()" id="btn-BasicEdit"><span>添加修改</span></a>
+                                    </div>
+                                    <div class="row col-12" id="btnbasic_div">
+                                        <div class="col-6">
+                                            <a href="#" class="btn btn-lg btn-info text-white btn-block btn-rounded shadow" onclick="BasicCancel()" id="btn-BasicCancel"><span>取消</span></a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="BasicSumbit()" id="btn-BasicSumbit"><span>保存</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="otherinfo" role="tabpanel" aria-labelledby="otherinfo-tab">
+                                <div class="row">
+                                    <div class="col-3 page-subtitle">
+                                        <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm shadow text-white" onclick="ThirdInfoAddSumbit()"><i class="icon_plus"></i>Add</a>
+                                    </div>
+                                    <div class="col-7 ">
+                                        <h4 class="page-subtitle text-center">第三方信息<small><span class="badge badge-primary badge-pill" id="ThirdInfoCount"></span></small></h4>
+                                    </div>
+                                    <div class="col-2 page-subtitle pl-0 align-self-center text-right">
+                                        
+                                    </div>
+                                </div>
+                                <div class="row" id="ThirdInfodiv">
+                                </div>
+                                <div class="row">
+                                    <div class="col-3 page-subtitle">
+                                        <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm shadow text-white" onclick="PurchaseAddSumbit()"><i class="icon_plus"></i>Add</a>
+                                    </div>
+                                    <div class="col-7 ">
+                                        <h4 class="page-subtitle text-center">最新采购计划<small><span class="badge badge-primary badge-pill" id="PurchaseCount"></span></small></h4>
+                                    </div>
+                                </div>
+                                <div class="row" id="Purchasediv">
+                                </div>
+                                <div class="row">
+                                    <div class="col-3 page-subtitle">
+                                        <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm shadow text-white" onclick="OtherDepartmentAddSumbit()"><i class="icon_plus"></i>Add</a>
+                                    </div>
+                                    <div class="col-7 ">
+                                        <h4 class="page-subtitle text-center">其它科室情况<small><span class="badge badge-primary badge-pill" id="OtherDepartmentCount"></span></small></h4>
+                                    </div>
+                                    <div class="col-2 page-subtitle pl-0 align-self-center text-right">
+                                        
+                                    </div>
+                                </div>
+                                <div class="row" id="OtherDepartmentdiv">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="container my-4">
+                        <div class="form-group">
+                            <ul class="nav nav-tabs " role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="PersonInfo-tab" data-toggle="tab" href="#PersonInfo" role="tab" aria-controls="PersonInfo" aria-selected="true">
+                                        人员信息<small><span class="badge badge-primary badge-pill" id="PersonCount"></span></small>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="ModelInfo-tab" data-toggle="tab" href="#ModelInfo" role="tab" aria-controls="ModelInfo" aria-selected="false">
+                                        设备信息<small><span class="badge badge-primary badge-pill" id="ModelCount"></span></small>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="PersonInfo" role="tabpanel" aria-labelledby="PersonInfo-tab">
+                                <div class="row">
+                                        <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm shadow text-white" onclick="PersonAddSumbit()"><i class="icon_plus"></i>Add</a>
+                                 </div>
+                                <div class="row" id="PersonInfodiv">
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="ModelInfo" role="tabpanel" aria-labelledby="ModelInfo-tab">
+                                <div class="row" id="ModelInfodiv">
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="PlanRefnoModal" tabindex="-1" role="dialog" aria-labelledby="PlanRefnoModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="PlanRefnoModalLabel">派工</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+							<div class="col-12">
+								<div class="input-group mb-3">
+									<div class="input-group-prepend">
+										<span class="input-group-text">选择方式: </span>
+									</div>
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label class="radio-inline"><input type="radio" value="phone" name="radiorefno" checked>电话拜访</label>&nbsp;&nbsp;&nbsp;&nbsp;
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label class="radio-inline"><input type="radio" value="refno" name="radiorefno" >派工</label>
+								</div>
+							</div>
+                        </div>
+                        <div class="row" id="planrefnodiv">
+                            <div class="col-12">
+								<div class="form-group">
+									<span id="" class="text-danger" data-toggle="popover" data-title="财务项目说明" data-trigger="hover" data-html="true" data-content="
+										0101：佳能有偿：我们自己维修的佳能有偿维修业务；<br>
+										0102：佳能保修：我们自己维修的佳能保修业务；<br>
+										0201：豪洛捷有偿：我们自己维修的豪洛捷有偿维修业务；<br>
+										0202：豪洛捷保修：我们自主维修的豪洛捷保修业务；<br>
+										0301：飞利浦商务：从飞利浦进单的飞利浦维保代理业务；<br>
+										0401：科医人商务：科医人代理业务；<br>
+										0501：销售：所有产品销售，球管销售，纯商务的维保销售（飞利浦除外）；<br>
+										0601：其他品牌有偿：除佳能、豪洛捷外其他品牌的维修业务，包括不从飞利浦进单的维修业务；<br>
+										0602：其他品牌保修：除佳能、豪洛捷外其他品牌的保修业务，包括不从飞利浦进单的保修业务；<br>
+										0701：巡访佳能：佳能业务的商务拜访；<br>
+										0702：巡访豪洛捷：豪洛捷业务的商务拜访；<br>
+										0703：巡访飞利浦：飞利浦商务的商务拜访；<br>
+										0704：巡访科医人：科医人业务的商务拜访；<br>
+										0705：巡访销售：销售业务的商务拜访；<br>
+										0706：巡访其他：其他品牌维保业务的商务拜访；<br>
+										0901：其他：无明确用户的等；<br>" data-placement="right">财务项目</span>
+									<select class="selectpicker form-control" id="XMselect" >
+										<option value="select">请选择</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-12">
+								<div class="form-group">
+									<span class="text-info">RefNo</span>
+									<input type="text" class="form-control" id="planrefno" disabled>
+								</div>
+							</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="planrefnobtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="FunnelModal" tabindex="-1" role="dialog" aria-labelledby="FunnelModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="planFPModalLabel">Funnel</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPService_Type">成单类型</span>
+                                        <select class="form-control selectpicker" id="FPService_Type" >
+                                            <option value="select">请选择</option>
+                                            <option>Labor</option>
+                                            <option>Standard</option>
+                                            <option>Platinum</option>
+                                            <option>Tube</option>
+                                            <option>IBD</option>
+                                            <option>Spare Part</option>
+                                            <option>Playjob</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPMC_Target_Month">预计结单月份</span>
+                                        <input type="text" class="form-control " id="FPMC_Target_Month" onblur="inputFPBlur()">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPClass">F/P分级（重要程度）</span>
+                                        <select class="form-control selectpicker" id="FPClass">
+                                            <option value="select">请选择</option>
+                                            <option>紧急</option>
+                                            <option>重要</option>
+                                            <option>一般</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPProgress">成单概率</span>
+                                        <select class="form-control selectpicker" id="FPProgress" >
+                                            <option value="select">请选择</option>
+                                            <option>10%</option>
+                                            <option>20%</option>
+                                            <option>30%</option>
+                                            <option>40%</option>
+                                            <option>50%</option>
+                                            <option>60%</option>
+                                            <option>70%</option>
+                                            <option>80%</option>
+                                            <option>90%</option>
+                                            <option>100%</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPBenefit">预计进单金额（元）</span>
+                                        <input type="text" class="form-control" id="FPBenefit" onblur="inputFPBlur()">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small">合同金额（元）</span>
+                                        <input type="text" class="form-control" id="FPTotal_MC_w_VAT">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small">合同开始时间</span>
+                                        <input type="text" class="form-control" id="FPFC_MC_Start_Date" >
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small">合同结束时间</span>
+                                        <input type="text" class="form-control" id="FPFC_MC_End_Date">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPNeeds">客户需求</span>
+                                        <textarea class="form-control" id="FPNeeds" rows="2" onblur="inputFPBlur()"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPScheme">可提供解决方案</span>
+                                        <textarea class="form-control" id="FPScheme" rows="2" onblur="inputFPBlur()"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group">
+                                        <span class="text-mute small text-danger" id="spanFPStatus">F/P状态</span>
+                                        <select id="FPStatus" class="form-control selectpicker">
+                                            <option value="select">请选择</option>
+                                            <option>完成</option>
+                                            <option>进行中</option>
+                                            <option>延迟</option>
+                                            <option>取消</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6 form-group" >
+                                    <span class="text-mute small text-danger" id="spanFPBiddingProcedure">项目完成方式</span>
+                                    <select id="FPBiddingProcedure" class="form-control selectpicker">
+                                        <option value="select">请选择</option>
+                                        <option>公开招标</option>
+                                        <option>电子卖场</option>
+                                        <option>院内议标</option>
+                                        <option>直接采购</option>
+                                        <option>待定</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 form-group" id="divFPReason">
+                                    <span class="text-mute small text-danger" id="spanFPReason">延迟、取消原因</span>
+                                    <select id="FPReason" class="form-control selectpicker">
+                                        <option value="select">请选择</option>
+                                        <option>Lose - 丢单ISO</option>
+                                        <option>Lose - ISM托管医院</option>
+                                        <option>Lose - 设备报废</option>
+                                        <option>Lose - 项目取消</option>
+                                        <option>Lose - Warranty Issue</option>
+                                        <option>Lose - EOS/Producer不能维修</option>
+                                        <option>Lose - 设备自愈/诊断错误</option>
+                                        <option>Lose - 医院自行维修</option>
+                                        <option>Lose - 其他</option>
+                                        <option>Pending - 决策人变动</option>
+                                        <option>Pending - 意愿不急</option>
+                                        <option>Pending - 采购形式变化</option>
+                                        <option>Pending - 预算变化</option>
+                                        <option>Pending - 其他</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="text-mute small">备注</span>
+                                        <textarea class="form-control" id="FPRemarks" rows="2" placeholder=""></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <span class="text-mute small" id="FPlabel"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="planFPbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="DRPersonInfoAddModal" tabindex="-1" role="dialog" aria-labelledby="DRPersonInfoAddModalLabel">
+            <div class="modal-dialog  modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="DRPersonInfoAddModalLabel">医院人员信息</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">姓名</span>
+                                    <input type="text" class="form-control" id="SAppMessageH2" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系方式1</span>
+                                    <p id="SAppMessageH3" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">科室</span>
+                                    <select id="SAppMessageH12" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>院办</option>
+										<option>放射科</option>
+										<option>CT</option>
+										<option>MRI</option>
+										<option>血管机</option>
+										<option>DR</option>
+										<option>核医学</option>
+										<option>手术室</option>
+										<option>超声</option>
+										<option>设备科</option>
+										<option>财务科</option>
+										<option>临床科室</option>
+										<option>其他临床科室</option>
+										<option>其他</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">职务</span>
+                                    <select id="SAppMessageH13" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>院长级</option>
+										<option>主任级</option>
+										<option>科长级</option>
+										<option>医生</option>
+										<option>技术员</option>
+										<option>工程师</option>
+										<option>办事员</option>
+										<option>其他</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系方式2</span>
+                                    <p id="SAppMessageH17" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系方式3</span>
+                                    <p id="SAppMessageH18" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+							<div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">和公司关系</span>
+                                    <select id="SAppMessageH5" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>10</option>
+										<option>9</option>
+										<option>8</option>
+										<option>7</option>
+										<option>6</option>
+										<option>5</option>
+										<option>4</option>
+										<option>3</option>
+										<option>2</option>
+										<option>1</option>
+										<option>0</option>
+										<option>-2</option>
+										<option>-4</option>
+										<option>-6</option>
+										<option>-8</option>
+										<option>-10</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">项目中作用</span>
+                                    <select id="SAppMessageH4" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>10</option>
+										<option>9</option>
+										<option>8</option>
+										<option>7</option>
+										<option>6</option>
+										<option>5</option>
+										<option>4</option>
+										<option>3</option>
+										<option>2</option>
+										<option>1</option>
+										<option>0</option>
+										<option>-2</option>
+										<option>-4</option>
+										<option>-6</option>
+										<option>-8</option>
+										<option>-10</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系人生日</span>
+                                    <input type="datetime" class="form-control" id="SAppMessageH20" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">是否添加微信</span>
+                                    <select id="SAppMessageH19" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option value="Y">已添加</option>
+										<option value="N">未添加</option>
+									</select>
+                                </div>
+                            </div>
+							<div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">项目中角色</span>
+                                    <select id="SAppMessageH15" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>决策人+推动人+叫修人</option>
+										<option>决策人+推动人</option>
+										<option>决策人+叫修人</option>
+										<option>推动人+叫修人</option>
+										<option>决策人</option>
+										<option>推动人</option>
+										<option>叫修人</option>
+										<option>信息员</option>
+										<option>无</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系人个人详细信息</span>
+                                    <p id="SAppMessageH14" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">联系人和公司关系描述</span>
+                                    <p id="SAppMessageH6" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">该联系人有关系（或常联系）的公司（人）</span>
+                                    <p id="SAppMessageH16" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="DRPersonInfoAddbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+        <div class="modal fade" id="DRDeviceInfoEditModal" tabindex="-1" role="dialog" aria-labelledby="DRDeviceInfoEditModalLabel">
+            <div class="modal-dialog  modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="DRDeviceInfoEditModalLabel">医院设备信息</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备病人量(月)</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="SAppMessage2">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">人次</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">级别</span>
+                                    <select id="SAppMessage11" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>M1</option>
+										<option>M2</option>
+										<option>M3</option>
+										<option>M4</option>
+										<option>EOS(EOL)</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备安装时间</span>
+                                    <input type="datetime" class="form-control" id="SAppMessage20" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备质保结束时间</span>
+                                    <input type="datetime" class="form-control" id="SAppMessage22" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">工作站情况</span>
+                                </div>
+                                <label class="radio-inline"><input type="radio" value="W" name="DRWorkstation" checked>未知</label>&nbsp;&nbsp;
+                                <label class="radio-inline"><input type="radio" value="Y" name="DRWorkstation">有</label>&nbsp;&nbsp;
+                                <label class="radio-inline"><input type="radio" value="N" name="DRWorkstation">无</label>
+                            </div>
+                            <div class="col-4" id="workstationdiv1">
+                                <div class="form-group">
+                                    <span class="text-mute small">工作站品牌</span>
+                                    <input type="text" class="form-control" id="SAppMessage24" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-8" id="workstationdiv2">
+                                <div class="form-group">
+                                    <span class="text-mute small">工作站型号</span>
+                                    <input type="text" class="form-control" id="SAppMessage25" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备主要用途</span>
+                                    <p id="SAppMessage4" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备维修现状</span>
+                                    <p id="SAppMessage6" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+							<div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">保修情况</span>
+                                    <input type="text" class="form-control" id="SAppMessage19" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">保修价格</span>
+                                    <input type="text" class="form-control" id="SAppMessage7" >
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">保修结束时间</span>
+                                    <input type="datetime" class="form-control" id="SAppMessage21" >
+                                </div>
+                            </div>
+							<div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">保修公司（如为第三方保修）</span>
+                                    <p id="SAppMessage9" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备详细配置</span>
+                                    <p id="SAppMessage16" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备或者球管经销商</span>
+                                    <input type="text" class="form-control" id="SAppMessage14" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备或球管销售员</span>
+                                    <input type="text" class="form-control" id="SAppMessage15" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">备注（上述未列事项或者其他）</span>
+                                    <p id="Model_Meno" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+								<h6 class="modal-title" >球管信息</h6>
+							</div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">球管安装时间</span>
+                                    <input type="text" class="form-control" id="SAppMessage17" >
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">球管当前状态</span>
+                                    <select id="SAppMessage26" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>高危+</option>
+										<option>高危</option>
+										<option>关注</option>
+										<option>跟进</option>
+									</select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">球管当前曝光次数</span>
+                                    <input type="text" class="form-control" id="SAppMessage3" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">球管情况详细说明</span>
+                                    <p id="SAppMessage18" class="textcontainer" contenteditable="true" ></p>
+                                </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="DRModelEditbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+        <div class="modal fade" id="ThirdInfoModal" tabindex="-1" role="dialog" aria-labelledby="ThirdInfoModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="ThirdInfoModalLabel">第三方信息</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+                            <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">公司名称:</span>
+                                    <input type="text" class="form-control" id="ThirdCompanyName" placeholder="">
+							    </div>
+						    </div>
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">销售\工程师: </span>
+							        <input type="text" class="form-control" id="ThirdCompanyEngneer" placeholder="">
+                                </div>
+						    </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">该公司简介\背景: </span>
+							        <textarea class="form-control" id="ThirdCompanyDetail" rows="4" placeholder=""></textarea>
+						        </div>
+                            </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">该公司维修方案: </span>
+							        <textarea class="form-control" id="ThirdCompanyPlan" rows="5" placeholder=""></textarea>
+						        </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="thirdinfobtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="HospitalPurchaseInfoModal" tabindex="-1" role="dialog" aria-labelledby="HospitalPurchaseInfoModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="HospitalPurchaseInfoModalLabel">采购计划</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">计划采购产品:</span>
+                                    <input type="text" class="form-control" id="PurchaseProduct" placeholder="">
+							    </div>
+						    </div>
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">采购预算: </span>
+                                    <input type="text" class="form-control" id="PurchaseBudged" placeholder="">
+							    </div>
+						    </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">备注: </span>
+							        <textarea class="form-control" id="PurchaseMemo" rows="6" placeholder=""></textarea>
+						        </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="PurchaseInfobtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="HospitalOtherDepartmentModal" tabindex="-1" role="dialog" aria-labelledby="HospitalOtherDepartmentModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="HospitalOtherDepartmentModalLabel">其它科室</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">科室名称:</span>
+									<select id="OtherDepartment" class="form-control selectpicker">
+										<option selected>请选择</option>
+										<option>CT</option>
+										<option>DR</option>
+										<option>核磁</option>
+										<option>血管机</option>
+										<option>核医学</option>
+										<option>手术室</option>
+										<option>超声</option>
+										<option>介入</option>
+									</select>
+                                </div>
+						    </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">科室详细情况: </span>
+							        <textarea class="form-control" id="OtherDepartmentDetail" rows="6" placeholder=""></textarea>
+						        </div>
+                            </div>
+					    </div>
+                    </div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="OtherDepartmentbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department
+        var PeriodicalTarget_old,PeriodicalTarget_id,CustomerName,ApparatusModel,ScheduleDate
+        var strID,detailajax,EditorNew,PlanStatus,Recoder,RefNo,Area,AuditDate
+        var PeriodicalTarget_old,ScheduleDate_old,ScheduleInfo_old,ScheduleObjective_old,Advice_old,ScheduleResult_old,SchedulePlan_old,PlanStatus_old
+        var DRTemp,strVPID,strDRTemp,ID_Temp,strdataobj = ''
+
+        
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            strVPID = getQueryVariable("ID");
+        //    GetAuthority();
+            Uselog();
+            GetVisitPlanDetailforID();
+            $('#GeneralTarget').hide();
+            CancelInput();
+            $.when(detailajax).done(function(){
+                GetGeneralTarget();
+		    });
+            $('[data-toggle="popover"]').popover();
+            selectXMlist();
+
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //日期输入框初始化为可拾取日期
+        $('#ScheduleDate').datepicker({
+            language: "zh-CN"
+	    });
+        $('#SAppMessageH20').datepicker({
+            language: "zh-CN"
+	    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+        //
+        function selectXMlist(){
+            var pd = { "t": "Getfp_xiangmu" }  //列出项目分类
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerF.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")"); 
+                        $('select[id="XMselect"]').html("");
+                        $('#XMselect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#XMselect').append('<option value="' + item.Code + '">' + item.Code + '：'+ item.fpxm_name + '</option>');
+                        });
+                        $('#XMselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }       
+//由ID获取计划详情
+	    function GetVisitPlanDetailforID(){
+			var pd = { "t": "GetVisitPlanDetailforID", "ID": strVPID }
+			detailajax = $.ajax({
+				type: "post",
+				url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            $('#CustomerName').html(item.CustomerName);
+                            $('#ApparatusModel').html(item.Producer + '    ' + item.BU + '    ' +item.ApparatusModel);
+                            $('#Recoder').html('申请人：' + item.Recoder);
+                            $('#RecoderData').html('申请日期：' + item.RecoderDate1);
+                            $('#RefNo').html('类别：' + item.RefNo);
+                            $('#CloseDate').html('结束时间：' + item.CloseDate);
+                            $('#AuditDate').html('审核时间：' + item.AuditDate);
+                            $('#ReportDate').html('汇报时间：' + item.ReportDate);
+                            $('#PersonInChargeSales').html('业务员：' + item.PersonInChargeSales);
+                            $('#SeriesNo').html('序列号：' + item.SeriesNo);
+                            $('#PeriodicalTarget').html(item.PeriodicalTarget1);
+                            $('#ScheduleDate').val(item.ScheduleDate1);
+                            $('#ScheduleInfo').html(item.ScheduleInfo1);
+                            $('#ScheduleObjective').html(item.ScheduleObjective1);
+                            $('#Advice').html(item.AuditAdvice1);
+                            $('#ScheduleResult').html(item.ScheduleResult1);
+                            $('#SchedulePlan').html(item.SchedulePlan1);
+                            RefNo = item.RefNo;
+                            Area = item.Area;
+                            Recoder = item.Recoder;
+                            AuditDate = item.AuditDate;
+                            CustomerName = item.CustomerName;
+                            ApparatusModel = item.ApparatusModel;
+                            ScheduleDate = item.ScheduleDate;
+                       //     PeriodicalTarget_old = item.PeriodicalTarget1;
+                            ScheduleDate_old = item.ScheduleDate1;
+                            ScheduleInfo_old = item.ScheduleInfo1;
+                            ScheduleObjective_old = item.ScheduleObjective1;
+                            Advice_old = item.AuditAdvice1;
+                            ScheduleResult_old = item.ScheduleResult1;  //.replace(/[\r\n]/g,"");
+                            SchedulePlan_old = item.SchedulePlan1;  //.replace(/[\r\n]/g,"");
+                            PeriodicalTarget_old = item.PeriodicalTarget1;
+                            PeriodicalTarget_id = item.PeriodicalTarget_id;
+                            SApparatusID = item.SApparatusID;
+                            PlanStatus_old = item.PlanStatus;
+                            PlanStatus = item.PlanStatus;
+                            if (item.PlanStatus == "")
+                            {
+                                $('#PlanStatus').selectpicker('val', 'select').trigger("change");       //默认勾选
+                            }
+                            else{
+                                $('#PlanStatus').selectpicker('val', item.PlanStatus).trigger("change");       //默认勾选
+                            }
+                        }
+                        );
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }
+//由SApparatusID获取总目标
+        function GetGeneralTarget() {
+			var pd = { "t": "GetDRAddPlanGeneralTarget", "SApparatusID": SApparatusID};
+			$.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        if (item.GeneralTarget != "")
+                        {
+                            $('#GeneralTarget').html('总目标：' + item.GeneralTarget);
+                            $('#GeneralTarget').show();
+                        }
+                        else{
+                            $('#GeneralTarget').hide();
+                        }
+                    });
+				}
+			});
+        }
+    //编辑按键
+        function EditClick() {
+            if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+            {
+                EditorNew = "Edit";
+                CancelInput();
+                $("#PeriodicalTarget").prop('contenteditable',true);    //启用输入
+                $("#ScheduleDate").prop('disabled',false);    //启用输入
+                $("#PlanStatus").prop('disabled',false);    //启用输入
+                $("#ScheduleInfo").prop('contenteditable',true);    //启用输入
+                $("#ScheduleObjective").prop('contenteditable',true);    //启用输入
+                $("#PlanStatus").selectpicker('refresh');
+                $('#btn_div').show();
+                $("[id^='Result_div']").hide();
+             //   $('#Result_div1').hide();
+             //   $('#Result_div2').hide();
+             //   $('#Result_div3').hide();
+                $('#btn-VisitPlanSumbit').text("编辑保存");
+            }
+            else{
+                alert("只有申请者本人或者经理及文员有权限修改！！");
+            }
+        }
+    //小结按键
+        function ResultClick() {
+            if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+            {
+                EditorNew = "Result";
+                CancelInput();
+         //       $("#Advice").prop('disabled',false);    //启用输入
+                $("#ScheduleResult").prop('contenteditable',true);    //启用输入
+                $("#SchedulePlan").prop('contenteditable',true);    //启用输入
+                $("#PlanStatus").prop('disabled',false);    //启用输入
+                $("#PlanStatus").selectpicker('refresh');
+                $('#btn_div').show();
+                $("[id^='Edit_div']").hide();
+            //    $('#Edit_div1').hide();
+            //    $('#Edit_div2').hide();
+            //    $('#Edit_div3').hide();
+            //    $('#Edit_div4').hide();
+                $('#btn-VisitPlanSumbit').text("小结保存");
+            }
+            else{
+                alert("只有申请者本人或者经理及文员有权限小结！！");
+            }
+        }
+    //派工按键
+        function RefNoClick() {
+            if (RefNo == "")
+            {
+                if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+                {
+                    EditorNew = "RefNo";
+                    CancelInput();
+                    $('#PlanRefnoModalLabel').text("计划("+strVPID+")派工");
+                    $('#PlanRefnoModal').modal();
+                    $("#planrefnodiv").hide(); 
+                    $("input[type=radio][name=radiorefno][value=phone]").prop("checked","checked");   //默认选中电话拜访
+                }
+                else{
+                    alert("只有申请者本人或者经理及文员有权限派工！！");
+                }
+            }
+            else{
+                    alert("该计划已经派工！！");
+            }
+        }
+    //refno弹窗，派工、电话拜访切换，radio事件
+        $('input[type=radio][name=radiorefno]').change(function() {
+            if (this.value == 'refno') {
+            //   alert(strArea);
+                if (AuditDate != "")
+                {
+                    $("#planrefnodiv").show();
+                    var pd = { "t": "DRplanRefNo", "SApparatusID": SApparatusID, "Applyer": Recoder, "login": dililogin};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerU.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                if (data.status.indexOf("TQV") != -1)
+                                {
+                                    $('#planrefno').val(data.status);
+									let strXM = data.xmCode;
+									if( strXM === "")
+									{
+										$('#XMselect').selectpicker('val', 'select').trigger("change");       //默认勾选选
+									}
+									else{
+										let strXMCode = strXM.substring(0,2);
+										strXM = "07" + strXMCode;
+										$('#XMselect').selectpicker('val', strXM).trigger("change");       //默认勾选选
+									}
+									$('#XMselect').selectpicker('refresh');
+                                }
+                                else{
+                                    alert(data.status);
+                                }
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                }
+                else{
+                    alert("该计划未审核，请先联系经理审核后再申请派工！");
+                    $('#planrefno').val("");
+                }
+            }
+            else if (this.value == 'phone') {
+                $("#planrefnodiv").hide();
+            }
+        });
+    //refno弹窗,保存按键
+        $('#planrefnobtn_submit').click(function () {
+            if(confirm("确认保存派工吗？")){
+                var Planrefno = $('#planrefno').val().toString();
+                var LeiBie = $('input:radio[name="radiorefno"]:checked').val();
+                let xmCode = $('#XMselect').val();
+                if ( Planrefno != ""){
+                    var pd = { "t": "DRplanRefNoSave","IDRefNo": strVPID, "Planrefno": Planrefno, "LeiBie": LeiBie, "strApplyer": Recoder, 
+                                "name": diliname, "area": diliarea, "login": dililogin, "xmCode": xmCode};
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerT.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            $('#PlanRefnoModal').modal('hide');
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+                else{
+                    alert("派工号不能为空。");	
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+    //F/P按键
+    function FPClick() {
+        if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+        {
+            //查询该计划是否已经提交FP，如果提交，就显示详细信息。
+            var strSQL = "select SIMENSPipeline_id,SApparatusID,ApparatusModel,MC_Target_Month,Service_Type,Class,REPLACE(REPLACE(Remarks, '\r', '\\r'), '\n','\\n') as Remarks1,Total_MC_w_VAT,FC_MC_Start_Date,FC_MC_End_Date,REPLACE(REPLACE(Needs, '\r', '\\r'), '\n','\\n') as Needs1,Benefit,REPLACE(REPLACE(Scheme, '\r', '\\r'), '\n','\\n') as Scheme1,Status,Progress,Reason,BiddingProcedure,Recoder,RecoderDate from FunnelPipelineView where VP_id = '" + strVPID + "'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != '0')
+                    {
+                        $("#planFPModalLabel").html("计划("+strVPID+")Funnel/Pipeline详情");
+                        EditorNew = "Edit";
+                        strdataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        dateobjDisplay();
+                    }
+                    else{
+                        $("#planFPModalLabel").html("计划("+strVPID+")录入Funnel/Pipeline");
+                        $("[id^='FP']").val('');
+                        ID_Temp = strVPID;
+                        $("[id^='spanFP']").addClass("text-danger");
+                        $("[id^='FP']").selectpicker('val', "select").trigger("change");
+                        $("[id^='FP']").selectpicker('refresh');
+                        EditorNew = "New";
+                        strDRTemp = "|||||||||||||"; 
+                        $('#divFPReason').hide();  
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("获取数据时出差！请刷新页面，重新操作。");
+                }
+            });
+            $('#FunnelModal').modal();
+        }
+        else{
+            alert("只有申请者本人或者经理及文员有权限录入！！");
+        }
+        
+    }
+    //F/P详情dateobj显示
+    function dateobjDisplay(){
+        if ( strdataobj != "")
+        {
+            var DRTemp = "";
+            $.each(strdataobj.root, function (i, item) {
+				ID_Temp = item.SIMENSPipeline_id;
+                if (item.Service_Type == "")
+                {
+                    $('#FPService_Type').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPService_Type').selectpicker('val', item.Service_Type).trigger("change");       //默认勾选选
+                }
+                DRTemp += item.Service_Type;
+                if (item.Class == "")
+                {
+                    $('#FPClass').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPClass').selectpicker('val', item.Class).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Class;
+                if (item.Progress == "")
+                {
+                    $('#FPProgress').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPProgress').selectpicker('val', item.Progress).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Progress;
+                $('#FPMC_Target_Month').val(formatMonth(item.MC_Target_Month));
+                DRTemp += "|" + formatMonth(item.MC_Target_Month);
+                if (item.MC_Target_Month != '')
+                {
+                    $('#spanFPMC_Target_Month').removeClass("text-danger");
+                }
+                $('#FPBenefit').val(item.Benefit);
+                DRTemp += "|" + item.Benefit;
+                if (item.Benefit != '')
+                {
+                    $('#spanFPBenefit').removeClass("text-danger");
+                }
+                if (item.BiddingProcedure == "")
+                {
+                    $('#FPBiddingProcedure').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPBiddingProcedure').selectpicker('val', item.BiddingProcedure).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.BiddingProcedure;
+                $('#FPTotal_MC_w_VAT').val(formatTwo(item.Total_MC_w_VAT));
+                DRTemp += "|" + formatTwo(item.Total_MC_w_VAT);
+                $('#FPFC_MC_Start_Date').val(formatDate(item.FC_MC_Start_Date));
+                DRTemp += "|" + formatDate(item.FC_MC_Start_Date);
+                $('#FPFC_MC_End_Date').val(formatDate(item.FC_MC_End_Date));
+                DRTemp += "|" + formatDate(item.FC_MC_End_Date);
+                $('#FPNeeds').val(item.Needs1);
+                DRTemp += "|" + item.Needs1;
+                if (item.Needs1 != '')
+                {
+                    $('#spanFPNeeds').removeClass("text-danger");
+                }
+                $('#FPScheme').val(item.Scheme1);
+                DRTemp += "|" + item.Scheme1;
+                if (item.Scheme1 != '')
+                {
+                    $('#spanFPScheme').removeClass("text-danger");
+                }
+                if (item.Status == "")
+                {
+                    $('#FPStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPStatus').selectpicker('val', item.Status).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Status;
+                if (item.Reason == "")
+                {
+                    $('#FPReason').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPReason').selectpicker('val', item.Reason).trigger("change");       //默认勾选选
+                }
+                if (item.Status == "延迟" || item.Status == "取消")
+                {
+                    $('#divFPReason').show();
+                }
+                else{
+                    $('#divFPReason').hide();
+                }
+                DRTemp += "|" + item.Reason;
+                $('#FPRemarks').val(item.Remarks1);
+                DRTemp += "|" + item.Remarks1;
+                $("[id^='FP']").selectpicker('refresh');
+                $("#FPlabel").html(item.Recoder + "于" + formatDate(item.RecoderDate) + "提交；");
+                strDRTemp = DRTemp; 
+                if (diliname == item.Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)  
+                {
+                    $('#planFPbtn_submit').prop('disabled',false);
+                }
+                else{
+                    $('#planFPbtn_submit').prop('disabled',true);
+                }
+            });
+        }
+    }
+//FP弹框保存按键
+    $('#planFPbtn_submit').click(function () {
+		if(confirm("确认保存吗？")){
+            var Service_Type = $('#FPService_Type').val();
+            var Class = $('#FPClass').val();
+            var Progress = $('#FPProgress').val();
+            var MC_Target_Month = $('#FPMC_Target_Month').val();
+            var Benefit = $('#FPBenefit').val();
+            var BiddingProcedure = $('#FPBiddingProcedure').val();
+            var Total_MC_w_VAT = $('#FPTotal_MC_w_VAT').val();
+            var FC_MC_Start_Date = $('#FPFC_MC_Start_Date').val();
+            var FC_MC_End_Date = $('#FPFC_MC_End_Date').val();
+            var Needs = $('#FPNeeds').val().toString();
+        //    Needs = Needs.replace(/\s+/g,"");        //去除所有空格
+            Needs = getHtmlText(Needs);
+            var Scheme = $('#FPScheme').val().toString();
+        //    Scheme = Scheme.replace(/\s+/g,"");        //去除所有空格
+            Scheme = getHtmlText(Scheme);
+            var Status = $('#FPStatus').val();
+            var Reason = $('#FPReason').val();
+            if (Reason == "select")
+            {
+                Reason = "";
+            }
+            var Remarks = $('#FPRemarks').val().toString();
+        //    Remarks = Remarks.replace(/\s+/g,"");        //去除所有空格
+            Remarks = getHtmlText(Remarks);
+            var strTemp = "";
+            var str = "";
+			var vars = strDRTemp.split("|");
+            if (Service_Type != 'select')
+            {
+                if (vars[0] != Service_Type)
+                {
+                    strTemp += "成单类型：" + vars[0] + ">>>" + Service_Type + ";";
+                }
+            }
+            else{
+                str += "请选择成单类型；";
+            }
+            if (Class != 'select')
+            {
+                if (vars[1] != Class)
+                {
+                    strTemp += "FP分级：" + vars[1] + ">>>" + Class + ";";
+                }
+            }
+            else{
+                str += "请选择FP分级；";
+            }
+            if (Progress != 'select')
+            {
+                if (vars[2] != Progress)
+                {
+                    strTemp += "成单概率：" + vars[2] + ">>>" + Progress + ";";
+                }
+            }
+            else{
+                str += "请选择成单概率；";
+            }
+            if (MC_Target_Month != '')
+            {
+                if (vars[3] != MC_Target_Month)
+                {
+                    strTemp += "进单月份：" + vars[3] + ">>>" + MC_Target_Month + ";";
+                }
+                MC_Target_Month = MC_Target_Month + "-01";
+            }
+            else{
+                str += "请输入进单月份；";
+            }
+            if (Benefit != '')
+            {
+                if (vars[4] != Benefit)
+                {
+                    strTemp += "进单金额：" + vars[4] + ">>>" + Benefit + ";";
+                }
+            }
+            else{
+                str += "请输入进单金额；";
+            }
+            if (BiddingProcedure != 'select')
+            {
+                if (vars[5] != BiddingProcedure)
+                {
+                    strTemp += "完成方式：" + vars[5] + ">>>" + BiddingProcedure + ";";
+                }
+            }
+            else{
+                str += "请选择完成方式；";
+            }
+            if (vars[6] != Total_MC_w_VAT)
+            {
+                strTemp += "合同金额：" + vars[6] + ">>>" + Total_MC_w_VAT + ";";
+            }
+            if (vars[7] != FC_MC_Start_Date)
+            {
+                strTemp += "开始日期：" + vars[7] + ">>>" + FC_MC_Start_Date + ";";
+            }
+            if (vars[8] != FC_MC_End_Date)
+            {
+                strTemp += "结束日期：" + vars[8] + ">>>" + FC_MC_End_Date + ";";
+            }
+            if (Needs != '')
+            {
+                if (vars[9] != Needs)
+                {
+                    strTemp += "医院需求：" + vars[9] + ">>>" + Needs + ";";
+                }
+            }
+            else{
+                str += "请输入医院需求；";
+            }
+            if (Scheme != '')
+            {
+                if (vars[10] != Scheme)
+                {
+                    strTemp += "解决方案：" + vars[10] + ">>>" + Scheme + ";";
+                }
+            }
+            else{
+                str += "请输入解决方案；";
+            }
+            if (Status != 'select')
+            {
+                if (vars[11] != Status)
+                {
+                    strTemp += "FP状态：" + vars[11] + ">>>" + Status + ";";
+                }
+            }
+            else{
+                str += "请选择FP状态；";
+            }
+            if (Status == '延迟' || Status == "取消")
+            {
+                if (Reason == "")
+                {
+                    str += "请选择延迟或取消的原因；";
+                }
+				else{
+					if (vars[12] != Reason)
+					{
+						strTemp += "原因：" + vars[12] + ">>>" + Reason + ";";
+					}
+				}
+            }
+			else{
+				Reason = '';
+			}
+            if (vars[13] != Remarks)
+            {
+                strTemp += "备注：" + vars[13] + ">>>" + Remarks + ";";
+            }
+            if ( str == "")
+            {
+                if (strTemp == "" && EditorNew == "Edit")
+                {
+                    alert("所有值未修改！！");
+                }
+                else{
+                    var pd = { "t": "planFPsave","ID": ID_Temp, "SApparatusID": SApparatusID, "Service_Type": Service_Type, "Class": Class, "Progress": Progress, "MC_Target_Month": MC_Target_Month, "Benefit": Benefit, "BiddingProcedure": BiddingProcedure, "Total_MC_w_VAT": Total_MC_w_VAT, "FC_MC_Start_Date": FC_MC_Start_Date, "FC_MC_End_Date": FC_MC_End_Date, "Needs": encodeURI(Needs), "Scheme": encodeURI(Scheme), "Status": Status, "Reason": Reason, "Remarks": encodeURI(Remarks), "strTemp": encodeURI(strTemp), "EditorNew": EditorNew, "Name": diliname};
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerTemp.ashx", 
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            $('#FunnelModal').modal('hide');
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+            }
+            else{
+                alert(str);
+            }
+        }
+		else {
+            alert("已经取消了保存操作。");
+        }
+	})
+//F/P 输入框失去焦点时，改变标签颜色
+	function inputFPBlur() {
+        var str = event.target.id;      //获取当前元素id
+        var qqq = $("#"+str).val();
+        if (qqq != "" )
+        {
+            $('#span'+str).removeClass("text-danger");
+        }
+        else{
+            $('#span'+str).addClass("text-danger");
+        }
+        console.log(qqq);
+	}
+//F/P 选择框改变时，改变标签颜色
+	function changeSpanClass(strFP) {
+		var str = $("#FP"+strFP).val();
+        if (str != "select" || str == '')
+        {
+            $('#spanFP'+strFP).removeClass("text-danger");
+        }
+        else{
+            $('#spanFP'+strFP).addClass("text-danger");
+        }
+	}
+//F/P状态选择框改变时，原因使能
+	$('#FPStatus').on('change', function () {
+		var FPStatus = $("#FPStatus").val();
+        if (FPStatus == "延迟" || FPStatus == "取消")
+        {
+            $('#divFPReason').show();
+        }
+        else{
+            $('#divFPReason').hide();
+        }
+        var strFP = "Status";
+        changeSpanClass(strFP);
+	})
+//F/P Service_Type选择框改变时，改变标签颜色
+	$('#FPService_Type').on('change', function () {
+        var strFP = "Service_Type";
+        changeSpanClass(strFP);
+	})
+//F/P Class选择框改变时，改变标签颜色
+	$('#FPClass').on('change', function () {
+        var strFP = "Class";
+        changeSpanClass(strFP);
+	})
+//F/P Progress选择框改变时，改变标签颜色
+	$('#FPProgress').on('change', function () {
+        var strFP = "Progress";
+        changeSpanClass(strFP);
+	})
+//F/P FPBiddingProcedure选择框改变时，改变标签颜色
+	$('#FPBiddingProcedure').on('change', function () {
+        var strFP = "BiddingProcedure";
+        changeSpanClass(strFP);
+	})
+//F/P Reason选择框改变时，改变标签颜色
+	$('#FPReason').on('change', function () {
+        var strFP = "Reason";
+        changeSpanClass(strFP);
+	})
+    $.fn.datepicker.dates['cn'] = {   //切换为中文显示
+        days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+        daysShort: ["日", "一", "二", "三", "四", "五", "六", "七"],
+        daysMin: ["日", "一", "二", "三", "四", "五", "六", "七"],
+        months: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+        monthsShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一", "十二"],
+        today: "今天",
+        clear: "清除"
+    };
+    //日期输入框初始化为可拾取日期
+    $('#FPFC_MC_Start_Date').datepicker({
+        language: "zh-CN",
+        todayHighlight: true      // 今日高亮
+    });
+    $('#FPFC_MC_End_Date').datepicker({
+        language: "zh-CN",
+        todayHighlight: true      // 今日高亮
+    });
+    $('#FPMC_Target_Month').datepicker({
+        autoclose: true, //自动关闭
+        beforeShowDay: $.noop,    //在显示日期之前调用的函数
+        clearBtn: true,          //显示清除按钮
+        forceParse: true,         //是否强制转换不符合格式的字符串
+        format: 'yyyy-mm',     //日期格式
+        language: 'cn',           //语言
+        minViewMode: 1,   // 最小精度选择
+        startView: 1,             //开始显示
+        WeekHighlighted: true,      // 本周高亮
+        //   endDate:new Date() 
+    });
+    //取消按键    禁止输入框，原值填充
+    function CancelInput() {
+        $("#PeriodicalTarget").prop('contenteditable',false);    //禁用输入
+        $("#PeriodicalTarget").html(PeriodicalTarget_old);
+        $("#ScheduleDate").prop('disabled',true);    //禁用输入
+        $("#ScheduleDate").val(ScheduleDate_old);
+        $("#PlanStatus").prop('disabled',true);    //禁用输入
+        $("#PlanStatus").selectpicker('refresh');
+        $("#ScheduleInfo").prop('contenteditable',false);    //禁用输入
+        $("#ScheduleInfo").html(ScheduleInfo_old);
+        $("#ScheduleObjective").prop('contenteditable',false);    //禁用输入 
+        $("#ScheduleObjective").html(ScheduleObjective_old);
+    //     $("#Advice").prop('disabled',true);    //禁用输入
+        $("#ScheduleResult").prop('contenteditable',false);    //禁用输入
+        $("#ScheduleResult").html(ScheduleResult_old);
+        $("#SchedulePlan").prop('contenteditable',false);    //禁用输入
+        $("#SchedulePlan").html(SchedulePlan_old);
+        $('#btn_div').hide();
+        $("[id^='Edit_div']").show();
+        $("[id^='Result_div']").show();
+        $('#btn-VisitPlanSumbit').text("确认");
+    }
+    
+	//计划状态改变时检查,  已经派工的计划不能取消！
+	$('#PlanStatus').on('change', function () {
+		var PlanStatus = $('#PlanStatus').val();
+        if (PlanStatus == "取消")
+        {
+            if (RefNo != "")
+            {
+                alert("该计划已经派工，不能取消！！");
+                if (PlanStatus_old == "")
+                {
+                    $('#PlanStatus').selectpicker('val', 'select').trigger("change");       //默认勾选
+                }
+                else{
+                    $('#PlanStatus').selectpicker('val', PlanStatus_old).trigger("change");       //默认勾选
+                }
+                $("#PlanStatus").selectpicker('refresh');
+            }
+        }
+    });
+    //计划修改、小结保存
+    function VisitPlanSumbit() {
+        if(confirm("确认保存吗？")){
+            if (EditorNew == "Edit")
+            {
+                var ScheduleDate = $('#ScheduleDate').val();
+                var PeriodicalTarget = $('#PeriodicalTarget').html().toString();
+            //    PeriodicalTarget = encodeURI(PeriodicalTarget);
+                var ScheduleInfo = $('#ScheduleInfo').html().toString();
+            //    ScheduleInfo = ScheduleInfo.replace(/\s+/g,"");         //去除所有空格
+                ScheduleInfo = getHtmlText(ScheduleInfo);
+                var ScheduleObjective = $('#ScheduleObjective').html().toString();
+            //    ScheduleObjective = ScheduleObjective.replace(/\s+/g,"");         //去除所有空格
+                ScheduleObjective = getHtmlText(ScheduleObjective);
+
+                var strTemp = "";
+                if (ScheduleDate.length != 0 && ScheduleInfo.length != 0 && ScheduleObjective.length != 0 )
+                {
+                    if (PeriodicalTarget != PeriodicalTarget_old)
+                    {
+                        strTemp = strTemp + "阶段目标：" + PeriodicalTarget_old + ">>>" + PeriodicalTarget + ";";
+                    }
+                    if (ScheduleDate != ScheduleDate_old)
+                    {
+                        strTemp = strTemp + "计划日期：" + ScheduleDate_old + ">>>" + ScheduleDate + ";";
+                    }
+                    if (ScheduleInfo != ScheduleInfo_old)
+                    {
+                        strTemp = strTemp + "阻碍：" + ScheduleInfo_old + ">>>" + ScheduleInfo + ";";
+                    }
+                    if (ScheduleObjective != ScheduleObjective_old)
+                    {
+                        strTemp = strTemp + "具体措施：" + ScheduleObjective_old + ">>>" + ScheduleObjective + ";";
+                    }
+                    if (strTemp != "")
+                    {
+                    //    alert(strTemp);
+                        var pd = { "t": "editDRplansave","editID": strVPID, "editSApparatusID": SApparatusID, "ScheduleDateEdit": ScheduleDate, "PeriodicalTargetEdit": encodeURI(PeriodicalTarget), "ScheduleInfoEdit": encodeURI(ScheduleInfo), "ScheduleObjectiveEdit": encodeURI(ScheduleObjective), "strTemp": encodeURI(strTemp), "editPeriodicalTargetID": PeriodicalTarget_id};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetVisitPlanDetailforID();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert("计划时间、阻碍、具体执行措施不能为空！！");
+                }
+            }
+            else if (EditorNew == "Result")
+            {
+                var Schedule = $('#ScheduleResult').html().toString();
+            //    Schedule = Schedule.replace(/\s+/g,"");         //去除所有空格
+                Schedule = getHtmlText(Schedule);
+                var SchedulePlan = $('#SchedulePlan').html().toString();
+            //    SchedulePlan = SchedulePlan.replace(/\s+/g,"");         //去除所有空格
+                SchedulePlan = getHtmlText(SchedulePlan);
+                var strSchedulePlan = SchedulePlan.replace(/[\r\n]/g,"");         //去除回车换行符
+                var PlanStatus = $('#PlanStatus').val();
+                var strTemp = "";
+                var strMess = "";
+                if (Schedule.length == 0 && SchedulePlan.length == 0)
+                {
+                    strMess += "结果、策略不能为空！！";
+                }
+                if (PlanStatus == 'select')
+                {
+                    strMess += "必须选择计划状态！！";
+                }
+                if (strMess == "")
+                {
+                    if (Schedule != ScheduleResult_old)
+                    {
+                        strTemp = strTemp + "结果：" + ScheduleResult_old + ">>>" + Schedule + ";";
+                    }
+                    if (SchedulePlan != SchedulePlan_old)
+                    {
+                        strTemp = strTemp + "策略：" + SchedulePlan_old + ">>>" + SchedulePlan + ";";
+                    }
+                    if (PlanStatus != PlanStatus_old)
+                    {
+                        strTemp = strTemp + "状态：" + PlanStatus_old + ">>>" + PlanStatus + ";";
+                    }
+                    if (strTemp != "")
+                    {
+                    //  alert(strTemp);
+                        var pd = { "t": "resultDRplansave","IDResult": strVPID, "SApparatusIDResult": SApparatusID, "ScheduleResultResult": encodeURI(Schedule), "SchedulePlanResult": encodeURI(SchedulePlan), "strTemp": encodeURI(strTemp), "ScheduleStatus": PlanStatus,"RefNo": RefNo,"Applyer": Recoder, "Name": diliname};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetVisitPlanDetailforID();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert(strMess);
+                }
+            }
+            CancelInput();
+        }
+        else {
+            alert("已经取消了保存操作。");
+        }
+    }
+        //页签点击事件
+        $('.nav-tabs a').click(function(){
+	        var _id = $(this).attr('id');
+         //   alert(_id);
+	        switch(_id){
+                case "Cost-tab":                             //医院信息
+                    GetHospitalInfo();
+                    $('#btnbasic_div').hide();
+                    $('#btn-BasicEdit').show();
+                    $("[id^='basic']").prop('contenteditable',false);    //禁用输入框
+                    $("[id^='basic']").prop('disabled',true);    //禁用输入框
+                    GetDRHospitalThirdInfo();                        //第三方公司信息
+                    GetDRHospitalPurchaseInfo();                  //医院采购计划 
+                    GetDRHospitalOtherDepartment();               //其它科室情况
+                break;
+                case "History-tab":                          //人员科室
+                    GetDRHospitalPerson();
+                    GetDRHospitalModel();
+                break;
+            }
+        });
+        //基本信息编辑按键
+        function BasicEdit(){
+            $('#btnbasic_div').show();
+            $('#btn-BasicEdit').hide();
+            $("[id^='basic']").prop('contenteditable',true);    //启用输入框
+            $("[id^='basic']").prop('disabled',false);    //启用输入框
+            $("[id^='basic']").selectpicker('refresh');
+        }
+        //基本信息取消按键
+        function BasicCancel(){
+            $('#btnbasic_div').hide();
+            $('#btn-BasicEdit').show();
+            $("[id^='basic']").prop('contenteditable',false);    //禁用输入框
+            $("[id^='basic']").prop('disabled',true);    //禁用输入框
+            $("[id^='basic']").selectpicker('refresh');
+        }
+        //获取医院基本信息
+	    function GetHospitalInfo() {
+			var pd = { "t": "GetDRHospitalInfo", "SApparatusID": SApparatusID};
+			$.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+							if (item.医院级别 == "")
+							{
+								$('#basicdengji').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+							}
+							else{
+								$('#basicdengji').selectpicker('val', item.医院级别).trigger("change");       //默认勾选选
+							}
+							if (item.医院属性 == "")
+							{
+								$('#basicxingzhi').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+							}
+							else{
+								$('#basicxingzhi').selectpicker('val', item.医院属性).trigger("change");       //默认勾选选
+							}
+							$('#basicnianshouru').val(item.年收入);
+							$('#basicchuangweishu').val(item.床位数量);
+							$('#basicmenzhenliang').val(item.TotalCilnic);
+							$('#basicYXnianshouru').val(item.TotalImages);
+							$('#basictese').html(item.tese);
+							$('#basicguihua').html(item.guihua);
+							$('#basicqita').html(item.detail);
+							$('#basicshuihao').html(item.Tax_registration);
+							$('#basicbank').html(item.Bank_deposit);
+							$('#basicaccount').html(item.Bank_account);
+							$('#basicaccountphone').html(item.Receipt_phone);
+							$('#basicaccountaddress').html(item.Receipt_add);
+							$('#basicpostaddress').html(item.StreetApt);
+						});
+					}
+				}
+			});
+		}
+    //获取医院人员信息
+        function GetDRHospitalPerson(){
+            var pd = { "t": "GetDRHospitalPerson", "SApparatusID": SApparatusID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#PersonInfodiv").empty();       //清空DIV
+                    //设置html文本
+                    $('#PersonCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row" onclick="PersonClick(this)" type="' + item.SAppPerson_id +'&'+ item.SAppMessageH2 +'&'+ item.SAppMessageH3 +'&'+ item.SAppMessageH4A +'&'+ item.SAppMessageH5A +'&'+ item.SAppMessageH6 +'&'+ item.SAppMessageH12 +'&'+ item.SAppMessageH13 +'&'+ item.SAppMessageH14 +'&'+ item.SAppMessageH15 +'&'+ item.SAppMessageH16 +'&'+ item.SAppMessageH17 +'&'+ item.SAppMessageH18 +'&'+ item.SAppMessageH20A +'&'+ item.SAppMessageH19 +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.SAppMessageH2 + "--" + item.SAppMessageH3 + '</h5>' +
+                                                    '<h6 class="text-mute">角色：<span>' + item.SAppMessageH12 + "--" + item.SAppMessageH13 + "--" + item.SAppMessageH15 + '</span></h6>' +
+                                                    '<h6 class="text-mute">信息：<span>' + item.SAppMessageH14 + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#PersonInfodiv').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取医院设备信息
+        function GetDRHospitalModel() {
+            var pd = { "t": "GetDRHospitalModel", "SApparatusID": SApparatusID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#ModelInfodiv").empty();       //清空DIV
+                    //设置html文本
+                    $('#ModelCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<div class="col">' +
+                                            '<a class="row" onclick="ModelClick(this)" type="' + item.SApparatusID +','+ item.Producer +','+ item.SAppMessage2 +','+ item.SAppMessage11 +','+ item.SAppMessage3 +','+ item.SAppMessage6 +','+ item.SAppMessage4 +','+ item.SAppMessage7 +','+ item.SAppMessage9 +','+ item.SAppMessage14 +','+ item.SAppMessage15 +','+ item.SAppMessage16R +','+ item.SAppMessage17R +','+ item.SAppMessage18 +','+ item.SAppMessage19 +','+ item.SAppMessage20R +','+ item.SAppMessage21R +','+ item.SAppMessage22R +','+ item.SAppMessage23 +','+ item.SAppMessage24 +','+ item.SAppMessage25 +','+ item.SAppMessage26 +','+ item.OtherR +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.BU + "--" + item.ApparatusModel + '</h5>' +
+                                                    '<h6 class="text-mute">设备：<span>' + item.Producer + "--" + item.TYPE + "--" + item.SN + '</span></h6>' +
+                                                    '<h6 class="text-mute">维修：<span>' + item.SAppMessage6 + "--" + item.SAppMessage19 + "--" + item.SAppMessage21R + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#ModelInfodiv').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取医院第三方信息
+        function GetDRHospitalThirdInfo() {
+            var pd = { "t": "GetDRHospitalThirdInfo", "SApparatusID": SApparatusID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#ThirdInfodiv").empty();       //清空DIV
+                    $('#ThirdInfoCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<div class="col">' +
+                                            '<a class="row" onclick="ThirdInfoClick(this)" type="' + item.ThirdCompany_id +','+ item.ThirdCompanyName +','+ item.ThirdCompanyEngneer +','+ item.ThirdCompanyDetail +','+ item.ThirdCompanyPlan +','+ item.Recoder +','+ item.Recoderdate +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.ThirdCompanyName + "--" + item.ThirdCompanyEngneer + '</h5>' +
+                                                    '<h6 class="text-mute">设备：<span>' + item.ThirdCompanyDetail + '</span></h6>' +
+                                                    '<h6 class="text-mute">维修：<span>' + item.ThirdCompanyPlan + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#ThirdInfodiv').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取医院采购计划信息
+        function GetDRHospitalPurchaseInfo() {
+            var pd = { "t": "GetDRHospitalPurchaseInfo", "SApparatusID": SApparatusID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#Purchasediv").empty();       //清空DIV
+                    $('#PurchaseCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<div class="col">' +
+                                            '<a class="row" onclick="PurchaseInfoClick(this)" type="' + item.PurchasePlan_id +','+ item.PurchaseProduct +','+ item.PurchaseBudged +','+ item.PurchaseMemo +','+ item.ThirdCompanyPlan +','+ item.Recoder +','+ item.RecoderDate +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.PurchaseProduct + "--" + item.PurchaseBudged + '</h5>' +
+                                                    '<h6 class="text-mute">说明：<span>' + item.PurchaseMemo + '</span></h6>' +
+                                                    '<h6 class="text-mute">提交：<span>' + item.Recoder + '--' + item.RecoderDate +'</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#Purchasediv').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取医院其它科室信息
+        function GetDRHospitalOtherDepartment() {
+            var pd = { "t": "GetDRHospitalOtherDepartment", "SApparatusID": SApparatusID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#OtherDepartmentdiv").empty();       //清空DIV
+                    $('#OtherDepartmentCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-4">' +
+                                        '<div class="card-body position-relative">' +
+                                                '<div class="col">' +
+                                            '<a class="row" onclick="OtherDepartmentClick(this)" type="' + item.OtherDepartment_id +','+ item.OtherDepartment +','+ item.OtherDepartmentDetail +','+ item.Recoder +','+ item.RecoderDate +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.OtherDepartment + '</h5>' +
+                                                    '<h6 class="text-mute">详情：<span>' + item.OtherDepartmentDetail + '</span></h6>' +
+                                                    '<h6 class="text-mute">提交：<span>' + item.Recoder + '--' + item.RecoderDate +'</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#OtherDepartmentdiv').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //医院基本信息，保存按键
+        function BasicSumbit() {
+            if(confirm("确认保存吗？")){
+                var dengji = $('#basicdengji').val();
+                var xingzhi = $('#basicxingzhi').val();
+                var nianshouru = $('#basicnianshouru').val();
+                var chuangweishu = $('#basicchuangweishu').val();
+                var menzhenliang = $('#basicmenzhenliang').val();
+                var YXnianshouru = $('#basicYXnianshouru').val();
+                var tese = $('#basictese').html().toString();
+            //    tese = tese.replace(/\s+/g,"");         //去除所有空格
+                tese = getHtmlText(tese);
+                var guihua = $('#basicguihua').html().toString();
+            //    guihua = guihua.replace(/\s+/g,"");         //去除所有空格
+                guihua = getHtmlText(guihua);
+                var qita = $('#basicqita').html().toString();
+            //    qita = qita.replace(/\s+/g,"");         //去除所有空格
+                qita = getHtmlText(qita);
+                var shuihao = $('#basicshuihao').html();
+                var bank = $('#basicbank').html();
+                var account = $('#basicaccount').html();
+                var accountphone = $('#basicaccountphone').html();
+                var accountaddress = $('#basicaccountaddress').html();
+                var postaddress = $('#basicpostaddress').html();
+                    var pd = { "t": "DRHospitalInfoSave","dengji": dengji, "SApparatusID": SApparatusID, "xingzhi": xingzhi, "nianshouru": nianshouru, "chuangweishu": chuangweishu, "menzhenliang": menzhenliang, "YXnianshouru": YXnianshouru, "tese": encodeURI(tese), "guihua": encodeURI(guihua), "qita": encodeURI(qita), "shuihao": shuihao, "bank": bank, "account": account, "accountphone": accountphone, "accountaddress": accountaddress, "postaddress": postaddress};
+                    $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                BasicCancel();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                    });
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        }
+    //人员信息的按键  add按键
+        function PersonAddSumbit() {
+            $("#DRPersonInfoAddModalLabel").text("新增医院人员信息");
+            $('#DRPersonInfoAddModal').modal();
+            EditorNew = "New";
+            DRTemp = "|||||||||||||";  
+            $("[id^='SAppMessageH']").val("");    //清空输入框
+            $("[id^='SAppMessageH']").selectpicker('val', "请选择").trigger("change");       //默认勾选选
+            $("[id^='SAppMessageH']").selectpicker('refresh');    
+        }
+    //点击人员信息后弹窗，获取人员信息详情
+        function PersonClick(data){
+            var strType = data.type;
+            var array = strType.split('&');
+            strID = array[0];
+            $("#DRPersonInfoAddModalLabel").text("编辑医院人员信息");
+            $('#DRPersonInfoAddModal').modal();
+            EditorNew = "Edit";
+            DRTemp = "";
+            $('#SAppMessageH2').val(array[1]); 
+			DRTemp += array[1] + "|";
+			if (array[6] == "")
+			{
+				$('#SAppMessageH12').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH12').selectpicker('val', array[6]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[6] + "|";
+			if (array[7] == "")
+			{
+				$('#SAppMessageH13').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH13').selectpicker('val', array[7]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[7] + "|";
+			$('#SAppMessageH3').html(array[2]);      
+			DRTemp += array[2] + "|";
+			$('#SAppMessageH17').html(array[11]);      
+			DRTemp += array[11] + "|";
+			$('#SAppMessageH18').html(array[12]);      
+			DRTemp += array[12] + "|";
+			if (array[4] == "")
+			{
+				$('#SAppMessageH5').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH5').selectpicker('val', array[4]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[4] + "|";
+			if (array[3] == "")
+			{
+				$('#SAppMessageH4').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH4').selectpicker('val', array[3]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[3] + "|";
+			$('#SAppMessageH20').val(array[13]);      
+			DRTemp += array[13] + "|";
+			if (array[9] == "")
+			{
+				$('#SAppMessageH15').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH15').selectpicker('val', array[9]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[9] + "|";
+			$('#SAppMessageH14').html(array[8]);      
+			DRTemp += array[8] + "|";
+			$('#SAppMessageH6').html(array[5]);      
+			DRTemp += array[5] + "|";
+			$('#SAppMessageH16').html(array[10]);      
+			DRTemp += array[10] + "|"; 
+			if (array[14] == "")
+			{
+				$('#SAppMessageH19').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessageH19').selectpicker('val', array[14]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[14];   
+        }
+    //人员信息弹框保存按键
+        $('#DRPersonInfoAddbtn_submit').click(function () {
+            if(confirm("确认保存吗？")){
+                var SAppMessageH2 = $('#SAppMessageH2').val().toString();
+                SAppMessageH2 = getHtmlText(SAppMessageH2);
+            //    SAppMessageH2 = SAppMessageH2.replace(/\s+/g,"");         //去除所有空格
+            //    SAppMessageH2 = SAppMessageH2.replace(/[\r\n]/g,"");         //去除回车换行符
+                if (SAppMessageH2.length != 0)
+                {
+    //				var SApparatusID = $('#SApparatusID').val();
+         //           var EditorNew = $('#EditorNew').val().toString();
+         //           var ID_Temp = $('#ID_Temp').val().toString();
+          //          var DRTemp = $('#DRTemp').val().toString();
+                    var SAppMessageH12 = $('#SAppMessageH12').val();
+                    if (SAppMessageH12 == "请选择")
+                    {
+                        SAppMessageH12 = "";
+                    }
+                    var SAppMessageH13 = $('#SAppMessageH13').val();
+                    if (SAppMessageH13 == "请选择")
+                    {
+                        SAppMessageH13 = "";
+                    }
+                    var SAppMessageH3 = $('#SAppMessageH3').html();
+                    var SAppMessageH17 = $('#SAppMessageH17').html();
+                    var SAppMessageH18 = $('#SAppMessageH18').html();
+                    var SAppMessageH5 = $('#SAppMessageH5').val();
+                    if (SAppMessageH5 == "请选择")
+                    {
+                        SAppMessageH5 = "";
+                    }
+                    var SAppMessageH4 = $('#SAppMessageH4').val();
+                    if (SAppMessageH4 == "请选择")
+                    {
+                        SAppMessageH4 = "";
+                    }
+                    var SAppMessageH20 = $('#SAppMessageH20').val();
+                    var SAppMessageH15 = $('#SAppMessageH15').val();
+                    if (SAppMessageH15 == "请选择")
+                    {
+                        SAppMessageH15 = "";
+                    }
+                    var SAppMessageH14 = $('#SAppMessageH14').html().toString();
+                    SAppMessageH14 = getHtmlText(SAppMessageH14);
+                //    SAppMessageH14 = SAppMessageH14.replace(/\s+/g,"");         //去除所有空格
+                //    SAppMessageH14 = SAppMessageH14.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var SAppMessageH6 = $('#SAppMessageH6').html().toString();
+                    SAppMessageH6 = getHtmlText(SAppMessageH6);
+                //    SAppMessageH6 = SAppMessageH6.replace(/\s+/g,"");         //去除所有空格
+                //    SAppMessageH6 = SAppMessageH6.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var SAppMessageH16 = $('#SAppMessageH16').html().toString();
+                    SAppMessageH16 = getHtmlText(SAppMessageH16);
+                //    SAppMessageH16 = SAppMessageH16.replace(/\s+/g,"");         //去除所有空格
+                //    SAppMessageH16 = SAppMessageH16.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var SAppMessageH19 = $('#SAppMessageH19').val();
+                    if (SAppMessageH19 == "请选择")
+                    {
+                        SAppMessageH19 = "";
+                    }
+                    var strTemp = "";
+                    var vars = DRTemp.split("|");
+                    if (SAppMessageH2 != vars[0])
+                    {
+                        strTemp = strTemp + "姓名：" + vars[0] + ">>>" + SAppMessageH2 + ";";
+                    }
+                    if (SAppMessageH12 != vars[1])
+                    {
+                        strTemp = strTemp + "科室：" + vars[1] + ">>>" + SAppMessageH12 + ";";
+                    }
+                    if (SAppMessageH13 != vars[2])
+                    {
+                        strTemp = strTemp + "职务：" + vars[2] + ">>>" + SAppMessageH13 + ";";
+                    }
+                    if (SAppMessageH3 != vars[3])
+                    {
+                        strTemp = strTemp + "联系方式1：" + vars[3] + ">>>" + SAppMessageH3 + ";";
+                    }
+                    if (SAppMessageH17 != vars[4])
+                    {
+                        strTemp = strTemp + "联系方式2：" + vars[4] + ">>>" + SAppMessageH17 + ";";
+                    }
+                    if (SAppMessageH18 != vars[5])
+                    {
+                        strTemp = strTemp + "联系方式3：" + vars[5] + ">>>" + SAppMessageH18 + ";";
+                    }
+                    if (SAppMessageH5 != vars[6])
+                    {
+                        strTemp = strTemp + "和公司关系：" + vars[6] + ">>>" + SAppMessageH5 + ";";
+                    }
+                    if (SAppMessageH4 != vars[7])
+                    {
+                        strTemp = strTemp + "项目中作用：" + vars[7] + ">>>" + SAppMessageH4 + ";";
+                    }
+                    if (SAppMessageH20 != vars[8])
+                    {
+                        strTemp = strTemp + "生日：" + vars[8] + ">>>" + SAppMessageH20 + ";";
+                    }
+                    if (SAppMessageH15 != vars[9])
+                    {
+                        strTemp = strTemp + "项目中角色：" + vars[9] + ">>>" + SAppMessageH15 + ";";
+                    }
+                    if (SAppMessageH14 != vars[10])
+                    {
+                        strTemp = strTemp + "个人信息：" + vars[10] + ">>>" + SAppMessageH14 + ";";
+                    }
+                    if (SAppMessageH6 != vars[11])
+                    {
+                        strTemp = strTemp + "和公司关系描述：" + vars[11] + ">>>" + SAppMessageH6 + ";";
+                    }
+                    if (SAppMessageH16 != vars[12])
+                    {
+                        strTemp = strTemp + "关系公司：" + vars[12] + ">>>" + SAppMessageH16 + ";";
+                    }
+                    if (SAppMessageH19 != vars[13])
+                    {
+                        strTemp = strTemp + "是否添加微信：" + vars[13] + ">>>" + SAppMessageH19 + ";";
+                    }
+                    if (strTemp != "")
+                    {
+        //				alert(strTemp);
+                        var pd = { "t": "DRPersonInfosave", "SApparatusID": SApparatusID, "EditorNew": EditorNew, "ID_Temp": strID, "SAppMessageH2": SAppMessageH2, "SAppMessageH12": SAppMessageH12, "SAppMessageH13": SAppMessageH13, "strTemp": strTemp, "SAppMessageH3": SAppMessageH3, "SAppMessageH17": SAppMessageH17, "SAppMessageH18": SAppMessageH18, "SAppMessageH5": SAppMessageH5, "SAppMessageH4": SAppMessageH4, "SAppMessageH20": SAppMessageH20, "SAppMessageH15": SAppMessageH15, "SAppMessageH14": SAppMessageH14, "SAppMessageH6": SAppMessageH6, "SAppMessageH16": SAppMessageH16, "SAppMessageH19": SAppMessageH19};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetDRHospitalPerson();
+                                $('#DRPersonInfoAddModal').modal('hide');
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert("人员信息姓名不能为空！！");
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+    //点击后弹窗，获取设备详细信息
+        function ModelClick(data){
+            strID = data.type;
+            var strType = data.type;
+            var array = strType.split(',');
+            strID = array[0];
+            var Producer = array[1];
+            DRTemp = "";
+            $("#DRDeviceInfoEditModalLabel").text("编辑医院设备信息");
+            $('#DRDeviceInfoEditModal').modal();
+     //       EditorNew = "Edit";
+            $('#SAppMessage2').val(array[2]);        //病人量*
+			DRTemp += array[2] + "|";       
+			if (array[3] == "")                      //客户级别*
+			{
+				$('#SAppMessage11').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessage11').selectpicker('val', array[3]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[3] + "|";
+			if (array[4] == "")         //如果曝光次数为空，查询社保的曝光记录表，获取最后曝光次数。
+			{
+				var pd = { "t": "GetDRTubeSliceCount", "SApparatusID": strID};
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerT.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+                 //       $('#SAppMessage3').val(data.status);
+						if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								$('#SAppMessage3').val(item.slicecount);    
+
+							});
+						}
+					}
+				});
+			}
+			else{
+				$('#SAppMessage3').val(array[4]);    //当前球馆曝光次数*
+			}
+			DRTemp += array[4] + "|";
+			$('#SAppMessage6').html(array[5]);    //维修情况*   
+			DRTemp += array[5] + "|";
+			$('#SAppMessage4').html(array[6]);    //主要用途*    
+			DRTemp += array[6] + "|";
+			$('#SAppMessage7').val(array[7]);     //保修价格*    
+			DRTemp += array[7] + "|";
+			$('#SAppMessage9').html(array[8]);      //保修公司*
+			DRTemp += array[8] + "|";
+			$('#SAppMessage14').val(array[9]);     //经销商*     
+			DRTemp += array[9] + "|";
+			$('#SAppMessage15').val(array[10]);    //售前销售*    
+			DRTemp += array[10] + "|";
+			$('#SAppMessage16').html(array[11]);     //设备配置 
+			DRTemp += array[11] + "|";
+			$('#SAppMessage17').val(array[12]);     //球馆安装时间   
+			DRTemp += array[12] + "|";
+			$('#SAppMessage18').html(array[13]);     ///球馆说明    
+			DRTemp += array[13] + "|";
+			$('#SAppMessage19').val(array[14]);     //保修类型    
+			DRTemp += array[14] + "|";
+			if (array[15] == "")                   //设备安装时间
+			{
+				var pd = { "t": "GetDRInstallationCompleteDate", "SApparatusID": strID, "Producer": Producer};
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerT.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+                //        $('#SAppMessage20').val(data.status);   
+						if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								$('#SAppMessage20').val(item.InstallationCompleteDate);    
+							});
+						}
+					}
+				});
+			}
+			else{
+				$('#SAppMessage20').val(array[15]);    
+			}
+			DRTemp += array[15] + "|";
+			if (array[16] == "")                   //保修结束时间
+			{
+				var pd = { "t": "GetDRContactEndDate", "SApparatusID": strID, "Producer": Producer};
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerT.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+						if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								$('#SAppMessage21').val(item.EndDateR);    
+								if (array[14] == "")
+								{
+									$('#SAppMessage19').val(item.Type);    
+								}
+							});
+						}
+					}
+				});
+			}
+			else{
+				$('#SAppMessage21').val(array[16]);    
+			}
+			DRTemp += array[16] + "|";
+            
+			if (array[17] == "")                   //质保结束时间
+			{
+				var pd = { "t": "GetDRWarrantyDate", "SApparatusID": strID, "Producer": Producer};
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerT.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+               //         alert(data.status);
+               //         $('#SAppMessage22').val(data.status);
+						if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								$('#SAppMessage22').val(item.SWDate);    
+							});
+						}
+					}
+				});
+			}
+			else{
+				$('#SAppMessage22').val(array[17]);    
+			}
+			DRTemp += array[17] + "|";
+			var strGZZ ="";
+			if (array[18] == "")         ////有无工作站
+			{
+				strGZZ = "W";
+			}
+			else{
+				strGZZ = array[18];
+			}
+			$("input[type=radio][name=DRWorkstation][value="+strGZZ+"]").attr("checked","checked");     //默认选中
+			if (strGZZ == 'Y') {
+				$("#workstationdiv1").show();
+                $("#workstationdiv2").show();
+			}
+			else{
+				$("#workstationdiv1").hide();
+                $("#workstationdiv2").hide();
+			}
+			DRTemp += array[18] + "|";
+			$('#SAppMessage24').val(array[19]);     //工作站品牌    
+			DRTemp += array[19] + "|";
+			$('#SAppMessage25').val(array[20]);     //工作站型号  
+			DRTemp += array[20] + "|";
+			if (array[21] == "")                      //客户级别*
+			{
+				$('#SAppMessage26').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#SAppMessage26').selectpicker('val', array[21]).trigger("change");       //默认勾选选
+			}
+			DRTemp += array[21] + "|";
+			$('#Model_Meno').html(array[22]);               //备注 
+			DRTemp += array[22] ;
+        }
+        //设备信息编辑弹窗，工作站切换，radio事件
+        $('input[type=radio][name=DRWorkstation]').change(function() {
+            if (this.value == 'Y') {
+                $("#workstationdiv1").show();
+                $("#workstationdiv2").show();
+            }
+            else{
+                $("#workstationdiv1").hide();
+                $("#workstationdiv2").hide();
+            }
+        });
+    //设备信息编辑弹窗保存按键
+        $('#DRModelEditbtn_submit').click(function () {
+            if(confirm("确认保存吗？")){
+//			if (SAppMessageH2.length != 0)
+//			{
+		//		var SApparatusID = $('#ID_Temp').val().toString();
+		//		var DRTemp = $('#DRTemp').val().toString();
+				var SAppMessage2 = $('#SAppMessage2').val();
+				var SAppMessage11 = $('#SAppMessage11').val();
+				if (SAppMessage11 == "请选择")
+				{
+					SAppMessage11 = "";
+				}
+				var SAppMessage3 = $('#SAppMessage3').val();
+				var SAppMessage6 = $('#SAppMessage6').html();
+				var SAppMessage4 = $('#SAppMessage4').html();
+				var SAppMessage7 = $('#SAppMessage7').val();
+				var SAppMessage9 = $('#SAppMessage9').html();
+				var SAppMessage14 = $('#SAppMessage14').val();
+				var SAppMessage15 = $('#SAppMessage15').val();
+				var SAppMessage16 = $('#SAppMessage16').html();
+                SAppMessage16 = getHtmlText(SAppMessage16);
+			//	SAppMessage16 = SAppMessage16.replace(/\s+/g,"");         //去除所有空格
+			//	SAppMessage16 = SAppMessage16.replace(/[\r\n]/g,"");         //去除回车换行符
+				var SAppMessage17 = $('#SAppMessage17').val();
+				var SAppMessage18 = $('#SAppMessage18').html();
+				var SAppMessage19 = $('#SAppMessage19').val();
+				var SAppMessage20 = $('#SAppMessage20').val();
+				var SAppMessage21 = $('#SAppMessage21').val();
+				var SAppMessage22 = $('#SAppMessage22').val();
+				var SAppMessage23 = $('input:radio[name="DRWorkstation"]:checked').val();
+				var SAppMessage24 = $('#SAppMessage24').val();
+				var SAppMessage25 = $('#SAppMessage25').val()
+				var SAppMessage26 = $('#SAppMessage26').val()
+				var Model_Meno = $('#Model_Meno').html().toString();
+                Model_Meno = getHtmlText(Model_Meno);
+			//	Model_Meno = Model_Meno.replace(/\s+/g,"");         //去除所有空格
+			//	Model_Meno = Model_Meno.replace(/[\r\n]/g,"");         //去除回车换行符
+				var strTemp = "";
+				var vars = DRTemp.split("|");
+				if (SAppMessage2 != vars[0])
+				{
+					strTemp = strTemp + "病人量：" + vars[0] + ">>>" + SAppMessage2 + ";";
+				}
+				if (SAppMessage11 != vars[1])
+				{
+					strTemp = strTemp + "客户级别：" + vars[1] + ">>>" + SAppMessage11 + ";";
+				}
+				if (SAppMessage3 != vars[2])
+				{
+					strTemp = strTemp + "曝光次数：" + vars[2] + ">>>" + SAppMessage3 + ";";
+				}
+				if (SAppMessage6 != vars[3])
+				{
+					strTemp = strTemp + "维修情况：" + vars[3] + ">>>" + SAppMessage6 + ";";
+				}
+				if (SAppMessage4 != vars[4])
+				{
+					strTemp = strTemp + "主要用途：" + vars[4] + ">>>" + SAppMessage4 + ";";
+				}
+				if (SAppMessage7 != vars[5])
+				{
+					strTemp = strTemp + "保修价格：" + vars[5] + ">>>" + SAppMessage7 + ";";
+				}
+				if (SAppMessage9 != vars[6])
+				{
+					strTemp = strTemp + "保修公司：" + vars[6] + ">>>" + SAppMessage9 + ";";
+				}
+				if (SAppMessage14 != vars[7])
+				{
+					strTemp = strTemp + "经销商：" + vars[7] + ">>>" + SAppMessage14 + ";";
+				}
+				if (SAppMessage15 != vars[8])
+				{
+					strTemp = strTemp + "售前销售：" + vars[8] + ">>>" + SAppMessage15 + ";";
+				}
+				if (SAppMessage16 != vars[9])
+				{
+					strTemp = strTemp + "设备配置：" + vars[9] + ">>>" + SAppMessage16 + ";";
+				}
+				if (SAppMessage17 != vars[10])
+				{
+					strTemp = strTemp + "球馆安装时间：" + vars[10] + ">>>" + SAppMessage17 + ";";
+				}
+				if (SAppMessage18 != vars[11])
+				{
+					strTemp = strTemp + "球馆说明：" + vars[11] + ">>>" + SAppMessage18 + ";";
+				}
+				if (SAppMessage19 != vars[12])
+				{
+					strTemp = strTemp + "保修类型：" + vars[12] + ">>>" + SAppMessage19 + ";";
+				}
+				if (SAppMessage20 != vars[13])
+				{
+					strTemp = strTemp + "设备安装时间：" + vars[13] + ">>>" + SAppMessage20 + ";";
+				}
+				if (SAppMessage21 != vars[14])
+				{
+					strTemp = strTemp + "保修结束时间：" + vars[14] + ">>>" + SAppMessage21 + ";";
+				}
+				if (SAppMessage22 != vars[15])
+				{
+					strTemp = strTemp + "质保结束时间：" + vars[15] + ">>>" + SAppMessage22 + ";";
+				}
+				if (SAppMessage23 != vars[16])
+				{
+					strTemp = strTemp + "工作站：" + vars[16] + ">>>" + SAppMessage23 + ";";
+				}
+				if (SAppMessage24 != vars[17])
+				{
+					strTemp = strTemp + "工作站品牌：" + vars[17] + ">>>" + SAppMessage24 + ";";
+				}
+				if (SAppMessage25 != vars[18])
+				{
+					strTemp = strTemp + "工作站型号：" + vars[18] + ">>>" + SAppMessage25 + ";";
+				}
+				if (SAppMessage26 != vars[19])
+				{
+					strTemp = strTemp + "球管状态：" + vars[19] + ">>>" + SAppMessage26 + ";";
+				}
+				if (Model_Meno != vars[20])
+				{
+					strTemp = strTemp + "备注：" + vars[20] + ">>>" + Model_Meno + ";";
+				}
+				if (strTemp != "")
+				{
+//					alert(strTemp);
+					var pd = { "t": "DRDeviceInfosave","SApparatusID": strID, "SAppMessage2": SAppMessage2, "SAppMessage11": SAppMessage11, "SAppMessage3": SAppMessage3, "strTemp": strTemp, "SAppMessage6": SAppMessage6, "SAppMessage4": SAppMessage4, "SAppMessage7": SAppMessage7, "SAppMessage9": SAppMessage9, "SAppMessage15": SAppMessage15, "SAppMessage16": SAppMessage16, "SAppMessage17": SAppMessage17, "SAppMessage14": SAppMessage14, "SAppMessage18": SAppMessage18, "SAppMessage19": SAppMessage19, "SAppMessage20": SAppMessage20, "SAppMessage21": SAppMessage21, "SAppMessage22": SAppMessage22, "SAppMessage23": SAppMessage23, "SAppMessage24": SAppMessage24, "SAppMessage25": SAppMessage25, "SAppMessage26": SAppMessage26, "Model_Meno": Model_Meno};
+					$.ajax({
+						type: "post",
+						url: "/tools/HandlerU.ashx",
+						data: pd,
+						dataType: "Json",
+						success: function (data) {
+							alert(data.status);
+                            GetDRHospitalModel();
+                            $('#DRDeviceInfoEditModal').modal('hide');
+						},
+						error: function (XMLHttpRequest, textStatus, errorThrown) {
+							alert("保存时出错！请刷新页面，重新操作。");
+						}
+					});
+				}
+				else{
+					alert("所有值未修改！！");
+				}
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+    //点击后弹窗，获取第三方详细信息
+        function ThirdInfoClick(data){
+            strID = data.type;
+            var strType = data.type;
+            var array = strType.split(',');
+            strID = array[0];
+            DRTemp = ""; 
+            $("#DRPersonInfoAddModalLabel").text("编辑第三方信息");
+            $('#ThirdInfoModal').modal();
+            $('#ThirdCompanyName').val(array[1]);
+            DRTemp += array[1] + "|"; 
+            $('#ThirdCompanyEngneer').val(array[2]);
+            DRTemp += array[2] + "|"; 
+            $('#ThirdCompanyDetail').val(array[3]);
+            DRTemp += array[3] + "|"; 
+            $('#ThirdCompanyPlan').val(array[4]);
+            DRTemp += array[4]; 
+            EditorNew = "Edit";
+        }
+    //点击后弹窗，新增第三方
+        function ThirdInfoAddSumbit(){
+            $("#DRPersonInfoAddModalLabel").text("新增第三方信息");
+            $('#ThirdInfoModal').modal();
+            $('#ThirdCompanyName').val("");
+            $('#ThirdCompanyEngneer').val("");
+            $('#ThirdCompanyDetail').val("");
+            $('#ThirdCompanyPlan').val("");
+            EditorNew = "New";
+            DRTemp = "|||";  
+        }
+    //第三方信息弹框保存按键
+        $('#thirdinfobtn_submit').click(function () {
+            if(confirm("确认保存吗？")){
+                var ThirdCompanyName = $('#ThirdCompanyName').val().toString();
+                var ThirdCompanyEngneer = $('#ThirdCompanyEngneer').val().toString();
+                if (ThirdCompanyName.length != 0 || ThirdCompanyEngneer.length != 0)
+                {
+                    var ThirdCompanyDetail = $('#ThirdCompanyDetail').val().toString();
+                    ThirdCompanyDetail = getHtmlText(ThirdCompanyDetail);
+                //    ThirdCompanyDetail = ThirdCompanyDetail.replace(/\s+/g,"");         //去除所有空格
+                //    ThirdCompanyDetail = ThirdCompanyDetail.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var ThirdCompanyPlan = $('#ThirdCompanyPlan').val().toString();
+                    ThirdCompanyPlan = getHtmlText(ThirdCompanyPlan);
+                //    ThirdCompanyPlan = ThirdCompanyPlan.replace(/\s+/g,"");         //去除所有空格
+                //    ThirdCompanyPlan = ThirdCompanyPlan.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var strTemp = "";
+                    var vars = DRTemp.split("|");
+                    if (ThirdCompanyName != vars[0])
+                    {
+                        strTemp = strTemp + "公司名称：" + vars[0] + ">>>" + ThirdCompanyName + ";";
+                    }
+                    if (ThirdCompanyEngneer != vars[1])
+                    {
+                        strTemp = strTemp + "销售\工程师：" + vars[1] + ">>>" + ThirdCompanyEngneer + ";";
+                    }
+                    if (ThirdCompanyDetail != vars[2])
+                    {
+                        strTemp = strTemp + "简介\背景：" + vars[2] + ">>>" + ThirdCompanyDetail + ";";
+                    }
+                    if (ThirdCompanyPlan != vars[3])
+                    {
+                        strTemp = strTemp + "维修方案：" + vars[3] + ">>>" + ThirdCompanyPlan + ";";
+                    }
+                    if (strTemp != "")
+                    {
+    //					alert(strTemp);
+                        var pd = { "t": "DRThirdCompanysave", "SApparatusID": SApparatusID, "EditorNew": EditorNew, "ID_Temp": strID, "ThirdCompanyName": ThirdCompanyName, "ThirdCompanyEngneer": ThirdCompanyEngneer, "ThirdCompanyDetail": ThirdCompanyDetail, "strTemp": strTemp, "ThirdCompanyPlan": ThirdCompanyPlan};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetDRHospitalThirdInfo();
+                                $('#ThirdInfoModal').modal('hide');					
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert("公司名称和销售不能都为空！！");
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+    //点击后弹窗，获取采购计划详细信息
+        function PurchaseInfoClick(data){
+            strID = data.type;
+            var strType = data.type;
+            var array = strType.split(',');
+            strID = array[0];
+            DRTemp = "";
+            $("#DRPersonInfoAddModalLabel").text("编辑采购计划");
+            $('#HospitalPurchaseInfoModal').modal();
+            $('#PurchaseProduct').val(array[1]);
+            DRTemp += array[1] + "|";
+            $('#PurchaseBudged').val(array[2]);
+            DRTemp += array[2] + "|";
+            $('#PurchaseMemo').val(array[3]);
+            DRTemp += array[3];
+            EditorNew = "Edit";
+        }
+    //点击后弹窗，新增采购计划
+        function PurchaseAddSumbit(){
+            $("#DRPersonInfoAddModalLabel").text("新增采购计划");
+            $('#HospitalPurchaseInfoModal').modal();
+            $('#PurchaseProduct').val("");
+            $('#PurchaseBudged').val("");
+            $('#PurchaseMemo').val("");
+            EditorNew = "New";
+            DRTemp = "||";
+        }
+    //购买计划信息弹框保存按键
+        $('#PurchaseInfobtn_submit').click(function () {
+            if(confirm("确认保存吗？")){
+                var PurchaseProduct = $('#PurchaseProduct').val().toString();
+                var PurchaseBudged = $('#PurchaseBudged').val().toString();
+                if (PurchaseProduct.length != 0 || PurchaseBudged.length != 0)
+                {
+                    var PurchaseMemo = $('#PurchaseMemo').val().toString();
+                    PurchaseMemo = getHtmlText(PurchaseMemo);
+                //    PurchaseMemo = PurchaseMemo.replace(/\s+/g,"");         //去除所有空格
+                //    PurchaseMemo = PurchaseMemo.replace(/[\r\n]/g,"");         //去除回车换行符
+                    var strTemp = "";
+                    var vars = DRTemp.split("|");
+                    if (PurchaseProduct != vars[0])
+                    {
+                        strTemp = strTemp + "产品：" + vars[0] + ">>>" + PurchaseProduct + ";";
+                    }
+                    if (PurchaseBudged != vars[1])
+                    {
+                        strTemp = strTemp + "预算：" + vars[1] + ">>>" + PurchaseBudged + ";";
+                    }
+                    if (PurchaseMemo != vars[2])
+                    {
+                        strTemp = strTemp + "备注：" + vars[2] + ">>>" + PurchaseMemo + ";";
+                    }
+                    if (strTemp != "")
+                    {
+    //					alert(strTemp);
+                        var pd = { "t": "SaveDRPurchaseInfo", "SApparatusID": SApparatusID, "EditorNew": EditorNew, "ID_Temp": strID, "PurchaseProduct": PurchaseProduct, "PurchaseBudged": PurchaseBudged, "PurchaseMemo": PurchaseMemo, "strTemp": strTemp};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetDRHospitalPurchaseInfo();
+                                $('#HospitalPurchaseInfoModal').modal('hide');					
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert("产品和预算不能都为空！！");
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+
+    //点击后弹窗，获取其它科室详细信息
+        function OtherDepartmentClick(data){
+            strID = data.type;
+            var strType = data.type;
+            var array = strType.split(',');
+            strID = array[0];
+            DRTemp = "";
+            $("#DRPersonInfoAddModalLabel").text("编辑其它科室信息");
+            $('#HospitalOtherDepartmentModal').modal();
+            if (array[1] == "")
+			{
+				$('#OtherDepartment').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			}
+			else{
+				$('#OtherDepartment').selectpicker('val', array[1]).trigger("change");       //默认勾选选
+			}
+            DRTemp += array[1] + "|";
+            $('#OtherDepartmentDetail').val(array[2]);
+            DRTemp += array[2];
+            EditorNew = "Edit";
+        }
+    //点击后弹窗，新增其它科室详细信息
+        function OtherDepartmentAddSumbit(){
+            $("#DRPersonInfoAddModalLabel").text("新增其它科室信息");
+            $('#HospitalOtherDepartmentModal').modal();
+            $('#OtherDepartment').selectpicker('val', "请选择").trigger("change");       //默认勾选选
+			$('#OtherDepartmentDetail').val("");
+            EditorNew = "New";
+            DRTemp = "|";
+        }
+    //其它科室信息弹框保存按键
+        $('#OtherDepartmentbtn_submit').click(function () {
+            if(confirm("确认保存吗？")){
+                var OtherDepartment = $('#OtherDepartment').val();
+                if (OtherDepartment == "请选择")
+                {
+                    OtherDepartment = "";
+                }
+                var OtherDepartmentDetail = $('#OtherDepartmentDetail').val().toString();
+                OtherDepartmentDetail = getHtmlText(OtherDepartmentDetail);
+            //    OtherDepartmentDetail = OtherDepartmentDetail.replace(/\s+/g,"");         //去除所有空格
+            //    OtherDepartmentDetail = OtherDepartmentDetail.replace(/[\r\n]/g,"");         //去除回车换行符
+                if (OtherDepartment.length != 0 || OtherDepartmentDetail.length != 0)
+                {
+                    var strTemp = "";
+                    var vars = DRTemp.split("|");
+                    if (OtherDepartment != vars[0])
+                    {
+                        strTemp = strTemp + "产品：" + vars[0] + ">>>" + OtherDepartment + ";";
+                    }
+                    if (OtherDepartmentDetail != vars[1])
+                    {
+                        strTemp = strTemp + "预算：" + vars[1] + ">>>" + OtherDepartmentDetail + ";";
+                    }
+                    if (strTemp != "")
+                    {
+        //				alert(strTemp);
+                        var pd = { "t": "SaveDROtherDepartment", "SApparatusID": SApparatusID, "EditorNew": EditorNew, "ID_Temp": strID, "OtherDepartmentDetail": OtherDepartmentDetail, "OtherDepartment": OtherDepartment, "strTemp": strTemp};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerT.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                GetDRHospitalOtherDepartment();
+                                $('#HospitalOtherDepartmentModal').modal('hide');					
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                    else{
+                        alert("所有值未修改！！");
+                    }
+                }
+                else{
+                    alert("科室名称和科室情况不能都为空！！");
+                }
+            }
+            else {
+                alert("已经取消了保存操作。");
+            }
+        })
+        
+//日期格式化
+/*function formatDate(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day);// + ' ' +
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }	
+    //日期格式化
+    function formatMonth(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month);// + ' ' +
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }
+//日期格式化
+function formatTime(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day) + ' ' +
+                    (preArr[hour]||hour) + ':' +
+                    (preArr[min]||min);
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }		
+    //保留小数点后两位
+    function formatTwo(data){
+        if (data != "")
+        {
+            var num = Number(data);
+            num = num.toFixed(2);
+            return num;	
+        }
+        else{
+            return '';
+        }		
+    }								
+	//去除内容中所有HTML标签
+	function getHtmlText(val){
+		if (val != null && val != "")
+		{
+			var rel = new RegExp("<.+?>|&.+?;", "g");  	//匹配HTML标签的正则表达式，"g"是搜索匹配多个符合的内容
+			var msg = val.replace(rel, "");    			//替换成空字符
+			msg = msg.replace(/\s/g, "");				//去掉所有空格（中文空格、英文空格都会被替换）
+		//	msg = msg.replace(/[\r\n]/g, "");			//去掉所有的换行符
+			return msg;
+		}
+		else{
+			return "";
+		}
+	}	*/				
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

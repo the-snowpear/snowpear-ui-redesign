@@ -1,0 +1,259 @@
+<page-meta
+  root-background-color="#EEF9F8"
+  background-color="#EEF9F8"
+  background-text-style="light"
+  page-style="{{sheetVisible ? 'overflow:hidden;' : ''}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page dispatch-page charges-detail-page charges-add-page">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content charges-detail-content charges-add-content">
+    <view class="enter-block {{isEntered ? 'entered' : ''}}">
+
+      <!-- 用户与设备区（对齐旧页 AddModal 上半部分） -->
+      <view class="detail-section-card sheet-panel charges-section-card">
+        <view class="detail-section-head charges-section-head">
+          <view class="detail-section-title-row">
+            <text class="detail-section-title">{{texts.userDeviceTitle}}</text>
+          </view>
+        </view>
+        <view class="charges-form-grid">
+          <view class="charges-form-field is-full">
+            <text class="detail-form-label">{{texts.keywordLabel}}</text>
+            <view class="charges-add-search-row">
+              <input class="detail-input charges-add-search-input" value="{{customerKeyword}}" placeholder="{{texts.keywordPlaceholder}}" placeholder-class="detail-placeholder" confirm-type="search" bindinput="onCustomerKeywordInput" bindconfirm="onCustomerSearch" />
+              <view class="charges-add-search-btn {{customerSearching ? 'is-disabled' : ''}}" bindtap="onCustomerSearch" hover-class="card-hover" hover-stay-time="80">
+                <text class="charges-add-search-btn-text">{{texts.search}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="charges-form-field is-full">
+            <text class="detail-form-label">{{texts.customerLabel}}</text>
+            <picker range="{{customerOptions}}" range-key="customerName" value="{{customerIndex < 0 ? 0 : customerIndex}}" bindchange="onCustomerPickerChange">
+              <view class="detail-picker with-arrow">
+                <text class="detail-picker-value {{customerIndex < 0 ? 'detail-placeholder' : ''}}">{{customerIndex < 0 ? texts.customerPlaceholder : customerOptions[customerIndex].customerName}}</text>
+                <view class="detail-picker-arrow"></view>
+              </view>
+            </picker>
+            <text wx:if="{{customerHasLoaded && customerOptions.length}}" class="charges-add-customer-count">已加载 {{customerOptions.length}} / {{customerTotalCount}} 个用户</text>
+            <text wx:if="{{customerHasLoaded && !customerOptions.length && customerLoadState === 'hidden'}}" class="charges-add-customer-count">{{texts.noCustomers}}</text>
+            <view wx:if="{{customerCanLoadMore}}" class="charges-add-more-customers" bindtap="loadMoreCustomers">{{texts.moreCustomers}}</view>
+            <list-load-state state="{{customerLoadState}}" bindretry="retryCustomers" />
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.modelLabel}}</text>
+            <picker range="{{modelOptions}}" range-key="apparatusModel" value="{{modelIndex < 0 ? 0 : modelIndex}}" bindchange="onModelPickerChange">
+              <view class="detail-picker with-arrow">
+                <text class="detail-picker-value {{modelIndex < 0 ? 'detail-placeholder' : ''}}">{{modelIndex < 0 ? texts.modelPlaceholder : modelOptions[modelIndex].apparatusModel}}</text>
+                <view class="detail-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.refNoLabel}}</text>
+            <picker range="{{refNoOptions}}" range-key="label" value="{{refNoIndex < 0 ? 0 : refNoIndex}}" bindchange="onRefNoPickerChange">
+              <view class="detail-picker with-arrow">
+                <text class="detail-picker-value {{refNoIndex < 0 ? 'detail-placeholder' : ''}}">{{refNoIndex < 0 ? texts.refNoPlaceholder : refNoOptions[refNoIndex].label}}</text>
+                <view class="detail-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.workerLabel}}</text>
+            <picker range="{{workerOptions}}" value="{{workerIndex < 0 ? 0 : workerIndex}}" bindchange="onWorkerPickerChange">
+              <view class="detail-picker with-arrow">
+                <text class="detail-picker-value {{workerIndex < 0 ? 'detail-placeholder' : ''}}">{{workerIndex < 0 ? texts.workerPlaceholder : workerOptions[workerIndex]}}</text>
+                <view class="detail-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.xiangmuLabel}}</text>
+            <view class="charges-money-readonly"><text>{{xiangmuText || texts.emptyValue}}</text></view>
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.sfdNoLabel}}</text>
+            <view class="charges-money-readonly is-total"><text>{{sfdNo || texts.emptyValue}}</text></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 收费部品明细区（对齐旧页 PartsDetailList + 部品价格） -->
+      <view class="detail-section-card sheet-panel charges-section-card">
+        <view class="detail-section-head charges-section-head">
+          <view class="detail-section-title-row">
+            <text class="detail-section-title">{{texts.partsTitle}}</text>
+            <view class="charges-mini-action" bindtap="openPartSheet" hover-class="card-hover" hover-stay-time="80">
+              <text class="charges-mini-action-text">{{texts.addPart}}</text>
+            </view>
+          </view>
+          <text class="charges-add-parts-fee">{{texts.partsFeeLabel}}：{{partsFeeText}}{{texts.yuan}}</text>
+        </view>
+        <view wx:if="{{partItems.length}}" class="charges-card-list">
+          <view wx:for="{{partItems}}" wx:key="id" class="charges-simple-card tone-part is-editable" data-index="{{index}}" bindtap="openPartSheet" hover-class="card-hover" hover-stay-time="80">
+            <view class="charges-card-head">
+              <view class="charges-card-title-wrap">
+                <text class="charges-card-title">{{item.name}}</text>
+                <text class="charges-card-meta">{{item.no || texts.emptyValue}} / {{item.sn || texts.emptyValue}}</text>
+              </view>
+              <text class="charges-card-amount">{{item.total}}{{texts.yuan}}</text>
+            </view>
+            <view class="charges-card-foot">
+              <text class="charges-card-foot-text">{{texts.partQty}} {{item.qty}}</text>
+              <text class="charges-card-foot-text">{{texts.partPrice}} {{item.price}}{{texts.yuan}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="detail-empty-inline">
+          <text class="detail-empty-inline-text">{{texts.emptyParts}}</text>
+        </view>
+      </view>
+
+      <!-- 费用区（对齐旧页 差旅费/工时费/其它费/收费总计/大写） -->
+      <view class="detail-section-card sheet-panel charges-section-card">
+        <view class="detail-section-head charges-section-head">
+          <view class="detail-section-title-row">
+            <text class="detail-section-title">{{texts.feeTitle}}</text>
+          </view>
+        </view>
+        <view class="charges-form-grid">
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.travelFee}}</text>
+            <input class="detail-input" type="digit" value="{{travelFee}}" data-field="travelFee" bindinput="onFeeInput" />
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.manHourFee}}</text>
+            <input class="detail-input" type="digit" value="{{manHourFee}}" data-field="manHourFee" bindinput="onFeeInput" />
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.otherFee}}</text>
+            <input class="detail-input" type="digit" value="{{otherFee}}" data-field="otherFee" bindinput="onFeeInput" />
+          </view>
+          <view class="charges-form-field">
+            <text class="detail-form-label">{{texts.feeSum}}</text>
+            <view class="charges-money-readonly is-total"><text>{{feeSum}}</text><text>{{texts.yuan}}</text></view>
+          </view>
+          <view class="charges-form-field is-full">
+            <text class="detail-form-label">{{texts.amountChinese}}</text>
+            <view class="charges-money-readonly"><text>{{feeSumChinese}}</text></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注区 -->
+      <view class="detail-section-card sheet-panel charges-section-card">
+        <view class="detail-section-head charges-section-head">
+          <view class="detail-section-title-row">
+            <text class="detail-section-title">{{texts.noteLabel}}</text>
+          </view>
+        </view>
+        <textarea class="detail-textarea" value="{{note}}" placeholder="{{texts.notePlaceholder}}" placeholder-class="detail-placeholder" bindinput="onNoteInput" />
+      </view>
+
+      <!-- 保存按钮（对齐旧页 AddSumbit 入口） -->
+      <view class="sheet-primary-btn charges-add-save-btn {{isSaving ? 'is-disabled' : ''}}" bindtap="onSaveTap" hover-class="card-hover" hover-stay-time="80">
+        <text class="sheet-primary-btn-text">{{isSaving ? texts.saving : texts.save}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 部品编辑底部弹层（仿 ChargesDetail 的 part sheet） -->
+  <view wx:if="{{sheetVisible}}" class="charges-sheet-mask {{sheetEntered ? 'is-visible' : ''}}" catchtap="closeActiveSheet" catchtouchmove="noop">
+    <view class="charges-sheet-panel {{sheetEntered ? 'is-visible' : ''}}" catchtap="noop">
+      <view class="charges-sheet-top-shell" catchtouchmove="noop">
+        <view class="charges-sheet-handle"><view class="charges-sheet-handle-bar"></view></view>
+        <view class="charges-sheet-head">
+          <view class="charges-sheet-head-copy">
+            <text class="charges-sheet-title">{{sheetTitle}}</text>
+            <text class="charges-sheet-subtitle">{{sheetSubtitle}}</text>
+          </view>
+          <view class="charges-sheet-close" catchtap="closeActiveSheet" hover-class="icon-hover" hover-stay-time="80">
+            <view class="charges-sheet-close-x">
+              <view class="charges-sheet-close-line charges-sheet-close-line-a"></view>
+              <view class="charges-sheet-close-line charges-sheet-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="charges-sheet-scroll" enhanced="true" show-scrollbar="false">
+        <view class="charges-sheet-form">
+          <view class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.partName}}</text>
+            <input class="visit-sheet-input" value="{{partDraft.name}}" data-field="partDraft.name" bindinput="onPartDraftInput" />
+          </view>
+          <view class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.partNo}}</text>
+            <input class="visit-sheet-input" value="{{partDraft.no}}" data-field="partDraft.no" bindinput="onPartDraftInput" />
+          </view>
+          <view class="charges-sheet-row">
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partSN}}</text>
+              <input class="visit-sheet-input" value="{{partDraft.sn}}" data-field="partDraft.sn" bindinput="onPartDraftInput" />
+            </view>
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partQty}}</text>
+              <input class="visit-sheet-input" type="digit" value="{{partDraft.qty}}" data-field="partDraft.qty" bindinput="onPartDraftInput" />
+            </view>
+          </view>
+          <view class="charges-sheet-row">
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partPrice}}</text>
+              <input class="visit-sheet-input" type="digit" value="{{partDraft.price}}" data-field="partDraft.price" bindinput="onPartDraftInput" />
+            </view>
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partTotal}}</text>
+              <view class="charges-money-readonly is-total"><text>{{partDraft.total}}</text><text>{{texts.yuan}}</text></view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="charges-sheet-actions">
+        <view wx:if="{{partEditingIndex >= 0}}" class="visit-secondary-btn is-danger" bindtap="deletePartDraft" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{texts.delete}}</text>
+        </view>
+        <view class="visit-secondary-btn" bindtap="closeActiveSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{texts.cancel}}</text>
+        </view>
+        <view class="sheet-primary-btn" bindtap="savePartDraft" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{texts.confirm}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：弹层打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+</block>

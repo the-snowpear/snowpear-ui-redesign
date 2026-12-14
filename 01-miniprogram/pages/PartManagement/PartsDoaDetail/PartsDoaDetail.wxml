@@ -1,0 +1,29 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{false}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="repair-page">
+  <view class="travel-section-card"><view class="travel-section-head"><view class="travel-section-copy"><text class="travel-section-title">DOA不良部品报告</text><text class="travel-section-count">{{loading ? '正在加载' : isNew ? '首次填写 · 请先保存基础信息' : '部品编号 ' + id}}</text></view></view></view>
+  <view wx:if="{{error}}" class="empty-state"><text class="empty-title">{{error}}</text><button class="primary-button compact" bindtap="load" disabled="{{loading}}">重新加载</button></view>
+  <view wx:for="{{sections}}" wx:key="key" wx:for-item="section" wx:for-index="sectionIndex" class="record-card doa-section">
+    <view class="section-caption"><text>{{section.title}}</text><text>0{{sectionIndex + 1}}</text></view>
+    <view wx:for="{{section.fields}}" wx:key="key" wx:for-item="field" class="doa-field">
+      <text class="field-label">{{field.label}}</text>
+      <text wx:if="{{field.readOnly}}" class="doa-value">{{form[field.key] || '—'}}</text>
+      <view wx:elif="{{field.type === 'select'}}" class="doa-date"><picker range="{{field.options}}" value="{{selectIndexes[field.key]}}" data-key="{{field.key}}" bindchange="onSelectChange" disabled="{{!!saving || uploading || exporting}}"><view>{{form[field.key] || '请选择原因类型'}}</view></picker><text wx:if="{{form[field.key]}}" data-key="{{field.key}}" bindtap="clearDate">清除</text></view>
+      <textarea wx:elif="{{field.type === 'textarea'}}" value="{{form[field.key]}}" data-key="{{field.key}}" bindinput="onInput" maxlength="{{field.maxLength}}" auto-height="{{true}}" disabled="{{!!saving || uploading || exporting}}" placeholder="请输入{{field.label}}"/>
+      <view wx:elif="{{field.type === 'date'}}" class="doa-date"><picker mode="date" value="{{form[field.key]}}" data-key="{{field.key}}" bindchange="onInput" disabled="{{!!saving || uploading || exporting}}"><view>{{form[field.key] || '选择日期'}}</view></picker><text wx:if="{{form[field.key]}}" data-key="{{field.key}}" bindtap="clearDate">清除</text></view>
+      <input wx:else type="{{field.type === 'number' ? 'number' : 'text'}}" value="{{form[field.key]}}" data-key="{{field.key}}" bindinput="onInput" maxlength="{{field.maxLength}}" disabled="{{!!saving || uploading || exporting}}" placeholder="请输入{{field.label}}"/>
+    </view>
+    <button class="primary-button" data-key="{{section.key}}" bindtap="save" loading="{{saving === section.key}}" disabled="{{!!saving || uploading || exporting}}">保存{{section.title}}</button>
+  </view>
+  <view wx:if="{{sections.length}}" class="record-card doa-section">
+    <view class="section-caption"><text>故障图片与附件</text><text>{{attachments.length}} 份</text></view>
+    <text wx:if="{{!attachments.length}}" class="empty-hint">暂无附件，可上传故障照片或相关资料。</text>
+    <view wx:for="{{attachments}}" wx:key="id" data-index="{{index}}" bindtap="openAttachment" class="doa-attachment"><text>{{item.fileName}}</text><text>查看 ↗</text></view>
+    <file-upload-picker text="{{uploading ? '正在上传' : '添加附件'}}" disabled="{{uploading || !!saving || exporting}}" bindselect="onFiles" />
+  </view>
+  <view wx:if="{{sections.length}}" class="record-card doa-section">
+    <button class="primary-button" bindtap="exportReport" loading="{{exporting}}" disabled="{{loading || !!saving || uploading || exporting}}">导出/打印报告</button>
+    <text class="empty-hint">导出当前填写内容、图片预览及附件清单，不会自动保存。打开后可从菜单保存、发送，并使用支持的应用打印；附件原件仍在本页查看。</text>
+  </view>
+</view>
+</block>

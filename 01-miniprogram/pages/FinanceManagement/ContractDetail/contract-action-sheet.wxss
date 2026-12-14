@@ -1,0 +1,84 @@
+/* 新操作沿用合同页蓝色体系：白色纸面、细分隔线和明确金额层次，不影响现有详情样式。 */
+.contract-sheet-mask { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: flex-end; }
+.contract-sheet-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, .30); backdrop-filter: blur(10rpx); }
+.contract-sheet-panel {
+  position: relative; display: flex; flex-direction: column; width: 100%; height: 88vh;
+  border-radius: 40rpx 40rpx 0 0; background: #FFFFFF; overflow: hidden;
+  box-shadow: 0 -20rpx 80rpx rgba(30, 64, 175, .13); box-sizing: border-box;
+}
+.contract-sheet-top { flex-shrink: 0; background: #FFFFFF; }
+.contract-sheet-panel.is-audit { height: 68vh; }
+.contract-sheet-handle { height: 40rpx; display: flex; align-items: center; justify-content: center; }
+.contract-sheet-handle-line { width: 66rpx; height: 7rpx; border-radius: 8rpx; background: #CBD5E1; }
+.contract-sheet-heading { display: flex; align-items: center; gap: 24rpx; padding: 8rpx 32rpx 28rpx; border-bottom: 1rpx solid #E8EDF4; }
+.contract-sheet-heading-copy { flex: 1; min-width: 0; }
+.contract-sheet-eyebrow { display: block; color: #64748B; font-size: 21rpx; letter-spacing: 1rpx; overflow-wrap: anywhere; }
+.contract-sheet-title { display: block; margin-top: 8rpx; font-size: 38rpx; font-weight: 700; color: #12233E; line-height: 1.3; }
+.contract-sheet-close { width: 64rpx; height: 64rpx; flex-shrink: 0; border-radius: 50%; background: #F1F5F9; color: #64748B; display: flex; align-items: center; justify-content: center; font-size: 44rpx; line-height: 1; }
+.contract-sheet-scroll { flex: 1; min-height: 0; height: 0; }
+.contract-sheet-content { padding: 30rpx 32rpx 44rpx; }
+.contract-sheet-section-title { display: block; margin: 26rpx 0 20rpx; font-size: 27rpx; color: #142C4E; font-weight: 700; letter-spacing: .4rpx; }
+.contract-sheet-field { margin-bottom: 24rpx; min-width: 0; }
+.contract-sheet-field-label { display: block; font-size: 23rpx; color: #64748B; line-height: 1.5; margin-bottom: 12rpx; }
+.contract-sheet-input, .contract-sheet-select, .contract-sheet-textarea {
+  display: block; width: 100%; box-sizing: border-box; border: 1rpx solid #DCE5F0;
+  background: #F8FAFD; border-radius: 16rpx; color: #142C4E; font-size: 27rpx; font-weight: 400;
+}
+.contract-sheet-input { height: 86rpx; padding: 0 22rpx; line-height: normal; }
+.contract-sheet-select { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; min-height: 86rpx; padding: 18rpx 20rpx; line-height: 1.5; }
+.contract-sheet-select > text:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.contract-select-arrow { color: #8292A9; font-size: 28rpx; flex-shrink: 0; }
+.contract-sheet-textarea { padding: 20rpx 22rpx; min-height: 220rpx; line-height: 1.65; }
+.contract-sheet-textarea.is-short { min-height: 160rpx; }
+.contract-sheet-two-columns { display: flex; gap: 20rpx; }
+.contract-sheet-two-columns > .contract-sheet-field { flex: 1; min-width: 0; }
+.contract-sheet-select .is-placeholder { color: #8B9AAF; }
+.contract-sheet-footer {
+  flex-shrink: 0; display: flex; gap: 20rpx; padding: 22rpx 32rpx calc(22rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #E8EDF4; background: rgba(255, 255, 255, .98);
+}
+.contract-sheet-primary, .contract-sheet-secondary { min-height: 88rpx; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 22rpx; font-size: 28rpx; font-weight: 600; }
+.contract-sheet-primary { flex: 1.8; color: #FFFFFF; background: #2463D5; box-shadow: 0 10rpx 24rpx rgba(37, 99, 235, .18); }
+.contract-sheet-secondary { flex: 1; color: #475569; border: 1rpx solid #DCE5F0; background: #FFFFFF; }
+.contract-sheet-footer .is-disabled, .contract-relation-remove.is-disabled { opacity: .55; pointer-events: none; }
+.contract-payment-amount { padding: 26rpx 28rpx; background: #EFF5FE; border-radius: 24rpx; border-left: 6rpx solid #3172DD; }
+.contract-payment-amount-row { display: flex; align-items: center; gap: 14rpx; margin: 4rpx 0 12rpx; }
+.contract-payment-currency { color: #265EB8; font-size: 40rpx; font-weight: 600; }
+.contract-payment-input { flex: 1; min-width: 0; height: 90rpx; border: 0; background: transparent; font-size: 54rpx; line-height: normal; font-weight: 600; color: #142C4E; }
+.contract-payment-caption { display: block; color: #7A889B; font-size: 23rpx; line-height: 1.65; overflow-wrap: anywhere; }
+.contract-audit-identity { display: flex; align-items: center; gap: 24rpx; padding: 24rpx; background: #F3F7FD; border-radius: 22rpx; }
+.contract-audit-step { display: flex; align-items: center; min-height: 62rpx; padding: 0 20rpx; background: #E0ECFC; border-radius: 14rpx; font-size: 24rpx; color: #275AB0; }
+.contract-audit-person { display: block; font-size: 28rpx; color: #142C4E; font-weight: 600; }
+.contract-audit-identity .contract-sheet-field-label { margin-bottom: 6rpx; }
+.contract-audit-choices { display: flex; gap: 20rpx; margin-bottom: 30rpx; }
+.contract-audit-choice { display: flex; align-items: center; justify-content: center; flex: 1; gap: 14rpx; min-height: 110rpx; box-sizing: border-box; background: #FAFCFF; border: 2rpx solid #E1E8F2; border-radius: 20rpx; font-size: 28rpx; color: #53667F; }
+.contract-choice-symbol { font-size: 34rpx; }
+.contract-audit-choice.is-selected { background: #EEF6FF; border-color: #3172DD; color: #2158B6; }
+.contract-audit-choice.is-reject.is-selected { background: #FFF5F2; border-color: #D58D77; color: #A14C35; }
+.contract-relation-intro .contract-sheet-section-title { margin-top: 0; margin-bottom: 10rpx; }
+.contract-relation-search { display: flex; gap: 14rpx; margin: 24rpx 0; }
+.contract-relation-search-input { flex: 1; min-width: 0; height: 82rpx; box-sizing: border-box; padding: 0 20rpx; border: 1rpx solid #DCE5F0; background: #F8FAFD; border-radius: 16rpx; font-size: 26rpx; }
+.contract-relation-search-button { display: flex; align-items: center; justify-content: center; width: 112rpx; border-radius: 16rpx; background: #EDF4FF; color: #2463D5; font-size: 25rpx; font-weight: 600; }
+.contract-relation-existing-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1rpx solid #E8EDF4; margin-top: 30rpx; }
+.contract-relation-count { padding: 5rpx 15rpx; border-radius: 16rpx; background: #EEF4FC; color: #39639C; font-size: 22rpx; }
+.contract-relation-row { display: flex; align-items: center; gap: 18rpx; padding: 24rpx 0; border-bottom: 1rpx solid #EDF1F7; }
+.contract-relation-row-copy { flex: 1; min-width: 0; }
+.contract-relation-kind { display: block; color: #8090A7; font-size: 21rpx; margin-bottom: 6rpx; }
+.contract-relation-number { display: block; color: #263F60; font-size: 27rpx; font-weight: 600; overflow-wrap: anywhere; }
+.contract-relation-remove { padding: 14rpx 22rpx; border-radius: 14rpx; color: #A15444; background: #FCF3F0; font-size: 24rpx; }
+.contract-relation-empty { display: block; padding: 36rpx 0; font-size: 25rpx; color: #94A3B8; text-align: center; }
+.contract-action-error, .contract-load-error { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; padding: 22rpx; margin: 18rpx 0; border-radius: 16rpx; background: #FFF7ED; border: 1rpx solid #FED7AA; color: #9A552B; font-size: 24rpx; line-height: 1.6; }
+.contract-error-line { display: block; }
+.contract-inline-retry { flex-shrink: 0; padding: 8rpx 10rpx; color: #2463D5; font-weight: 600; }
+.contract-date-clear { display: block; position: relative; z-index: 3; padding-top: 12rpx; text-align: right; font-size: 22rpx; color: #4676B6; }
+.contract-audit-summary { color: #657C9C; font-size: 22rpx; }
+.contract-simple-card.tone-audit.is-actionable { border-color: #99BBEE; background: #FAFCFF; }
+.contract-simple-card.tone-audit.is-actionable .contract-status-tag { color: #2463D5; }
+.action-relation { background: linear-gradient(135deg, #526680, #7186A0); }
+.contract-maintain-head { display: flex; align-items: center; gap: 14rpx; padding-bottom: 16rpx; border-bottom: 1rpx solid #E8EDF4; }
+.contract-maintain-marker { width: 7rpx; height: 30rpx; flex-shrink: 0; border-radius: 6rpx; background: #6191D4; }
+.contract-maintain-fields { padding-top: 4rpx; }
+.contract-maintain-row { display: flex; gap: 20rpx; margin-top: 17rpx; }
+.contract-maintain-field { flex: 1; min-width: 0; }
+.contract-maintain-label { display: block; font-size: 21rpx; color: #7B8DA5; margin-bottom: 6rpx; }
+.contract-maintain-value { display: block; font-size: 25rpx; color: #243D5D; line-height: 1.5; overflow-wrap: anywhere; }

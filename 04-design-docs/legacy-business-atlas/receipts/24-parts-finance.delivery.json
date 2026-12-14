@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\24-parts-finance.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\24-parts-finance.html",
+  "specification": {
+    "sha256": "00cf980eb082984573fb2afdeed9c688deec755df117540325cf03eca93a376b",
+    "bytes": 3318
+  },
+  "artifact": {
+    "sha256": "d9936b59fb93ded45dce2165550161797d1ed60b6f30eee38c09a80c65ad3281",
+    "bytes": 707042
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

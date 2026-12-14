@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F0F6FF",
+  "backgroundTextStyle": "light",
+  "onReachBottomDistance": 120,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

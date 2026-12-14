@@ -1,0 +1,373 @@
+<page-meta
+  page-style="{{actionVisible ? 'overflow:hidden;' : ''}}"
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page dispatch-page contract-detail-page">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content contract-detail-content">
+    <view wx:if="{{loadError && detail}}" class="contract-load-error"><text>{{loadError}}</text><text bindtap="loadPageData" class="contract-inline-retry">重新加载</text></view>
+    <view wx:if="{{isLoading && !hasLoaded}}" class="enter-block entered">
+      <view class="pending-skeleton-card detail-skeleton-card contract-detail-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-short loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="detail-hero-card sheet-panel detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}} contract-hero-card">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title">{{header.CustomerName || header.customerName || texts.emptyValue}}</text>
+            <text class="detail-hero-subtitle">{{header.ApparatusModel || header.apparatusModel || texts.emptyValue}}</text>
+          </view>
+          <view class="detail-ref-chip contract-ref-chip">
+            <text class="detail-ref-chip-text">{{header.ContractID1 || header.ContractId || header.contractID1 || header.contractId || texts.emptyValue}}</text>
+          </view>
+        </view>
+        <text wx:if="{{heroMetaText}}" class="detail-dispatch-banner contract-hero-banner">{{heroMetaText}}</text>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tabs contract-detail-tabs">
+          <view
+            wx:for="{{tabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(33.3333% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 300%; transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+          <block wx:if="{{activeTab === 'detail'}}">
+            <view wx:if="{{sectionErrors.length}}" class="contract-load-error"><view><text wx:for="{{sectionErrors}}" wx:key="key" class="contract-error-line">{{item.message}}</text></view><text bindtap="loadPageData" class="contract-inline-retry">重试</text></view>
+            <view class="visit-section-card sheet-panel contract-action-card">
+              <view class="visit-action-grid contract-action-grid">
+                <view wx:for="{{detailActions}}" wx:key="key" class="visit-action-item action-{{item.tone}} {{item.key === 'edit' && (contractEditMode !== 'view' || contractModeEntering) ? 'is-hidden' : ''}} {{item.key === 'edit' && isSavingContract ? 'is-disabled' : ''}}" data-key="{{item.key}}" data-name="{{item.label}}" bindtap="onDetailActionTap" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{item.label}}</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="visit-section-card sheet-panel visit-plan-summary-card contract-detail-info-card">
+              <view class="visit-section-head"><text class="visit-section-title">{{texts.contractInfoTitle}}</text></view>
+              <view class="visit-plan-mode-stage contract-detail-mode-stage" style="{{contractModeStageStyle}}">
+                <view class="visit-plan-mode-inner contract-detail-mode-inner">
+                  <view class="visit-info-stack visit-plan-morph-layer contract-detail-morph-layer {{contractEditMode === 'edit' ? 'is-edit' : ''}} {{contractModeAnimating ? 'is-animating' : ''}}">
+                    <block wx:for="{{contractDetailRows}}" wx:for-item="row" wx:key="id">
+                      <block wx:if="{{row.isFull}}">
+                        <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="visit-info-field contract-detail-field is-full {{field.isEditable ? 'visit-plan-field is-editable' : ''}} {{field.control === 'textarea' ? 'is-textarea' : ''}}">
+                          <text class="visit-info-label contract-info-label">{{field.label}}</text>
+                          <view class="visit-plan-field-shell contract-detail-field-shell">
+                            <text class="visit-info-value visit-plan-view-text contract-detail-view-text {{field.isMultiline ? 'is-multiline' : ''}}">{{field.value}}</text>
+                            <input wx:if="{{field.isEditable && field.control === 'input'}}" class="visit-plan-control contract-detail-input is-edit-control" value="{{field.editValue}}" type="{{field.inputType || 'text'}}" maxlength="-1" data-field="{{field.formKey}}" bindinput="onContractEditInput" disabled="{{contractModeAnimating || isSavingContract}}" placeholder="{{field.label}}" placeholder-class="visit-placeholder" placeholder-style="color: #94A3B8; font-weight: 400;" />
+                            <picker wx:elif="{{field.isEditable && field.control === 'picker'}}" class="visit-plan-control visit-plan-picker-control is-edit-control" mode="selector" range="{{field.options}}" value="{{field.optionIndex}}" data-field="{{field.formKey}}" bindchange="onContractPickerChange" disabled="{{contractModeAnimating || isSavingContract}}">
+                              <view class="visit-plan-picker contract-detail-picker">
+                                <text class="contract-detail-picker-text">{{field.editValue || texts.emptyValue}}</text>
+                              </view>
+                            </picker>
+                            <picker wx:elif="{{field.isEditable && field.control === 'date'}}" class="visit-plan-control visit-plan-picker-control is-edit-control" mode="date" value="{{field.editValue}}" data-field="{{field.formKey}}" bindchange="onContractDateChange" disabled="{{contractModeAnimating || isSavingContract}}">
+                              <view class="visit-plan-picker contract-detail-picker">
+                                <text class="contract-detail-picker-text">{{field.editValue || texts.emptyValue}}</text>
+                              </view>
+                            </picker>
+                            <textarea wx:elif="{{field.isEditable && field.control === 'textarea'}}" class="visit-plan-control visit-plan-textarea contract-detail-textarea is-edit-control" value="{{field.editValue}}" data-field="{{field.formKey}}" bindinput="onContractEditInput" disabled="{{contractModeAnimating || isSavingContract}}" auto-height maxlength="-1" placeholder="{{field.label}}" placeholder-class="visit-placeholder" placeholder-style="line-height: 38rpx; color: #94A3B8; font-weight: 400;" />
+                            <text wx:if="{{contractEditMode === 'edit' && field.control === 'date' && field.editValue}}" class="contract-date-clear" data-field="{{field.formKey}}" bindtap="clearContractDate">清空</text>
+                          </view>
+                        </view>
+                      </block>
+                      <view wx:else class="visit-info-row contract-detail-row">
+                        <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="visit-info-field contract-detail-field {{field.isEditable ? 'visit-plan-field is-editable' : ''}} {{field.control === 'textarea' ? 'is-textarea' : ''}}">
+                          <text class="visit-info-label contract-info-label">{{field.label}}</text>
+                          <view class="visit-plan-field-shell contract-detail-field-shell">
+                            <text class="visit-info-value visit-plan-view-text contract-detail-view-text {{field.isMultiline ? 'is-multiline' : ''}}">{{field.value}}</text>
+                            <input wx:if="{{field.isEditable && field.control === 'input'}}" class="visit-plan-control contract-detail-input is-edit-control" value="{{field.editValue}}" type="{{field.inputType || 'text'}}" maxlength="-1" data-field="{{field.formKey}}" bindinput="onContractEditInput" disabled="{{contractModeAnimating || isSavingContract}}" placeholder="{{field.label}}" placeholder-class="visit-placeholder" placeholder-style="color: #94A3B8; font-weight: 400;" />
+                            <picker wx:elif="{{field.isEditable && field.control === 'picker'}}" class="visit-plan-control visit-plan-picker-control is-edit-control" mode="selector" range="{{field.options}}" value="{{field.optionIndex}}" data-field="{{field.formKey}}" bindchange="onContractPickerChange" disabled="{{contractModeAnimating || isSavingContract}}">
+                              <view class="visit-plan-picker contract-detail-picker">
+                                <text class="contract-detail-picker-text">{{field.editValue || texts.emptyValue}}</text>
+                              </view>
+                            </picker>
+                            <picker wx:elif="{{field.isEditable && field.control === 'date'}}" class="visit-plan-control visit-plan-picker-control is-edit-control" mode="date" value="{{field.editValue}}" data-field="{{field.formKey}}" bindchange="onContractDateChange" disabled="{{contractModeAnimating || isSavingContract}}">
+                              <view class="visit-plan-picker contract-detail-picker">
+                                <text class="contract-detail-picker-text">{{field.editValue || texts.emptyValue}}</text>
+                              </view>
+                            </picker>
+                            <textarea wx:elif="{{field.isEditable && field.control === 'textarea'}}" class="visit-plan-control visit-plan-textarea contract-detail-textarea is-edit-control" value="{{field.editValue}}" data-field="{{field.formKey}}" bindinput="onContractEditInput" disabled="{{contractModeAnimating || isSavingContract}}" auto-height maxlength="-1" placeholder="{{field.label}}" placeholder-class="visit-placeholder" placeholder-style="line-height: 38rpx; color: #94A3B8; font-weight: 400;" />
+                            <text wx:if="{{contractEditMode === 'edit' && field.control === 'date' && field.editValue}}" class="contract-date-clear" data-field="{{field.formKey}}" bindtap="clearContractDate">清空</text>
+                          </view>
+                        </view>
+                      </view>
+                    </block>
+                  </view>
+                  <view class="visit-mode-actions contract-mode-actions {{contractEditMode !== 'view' ? 'is-visible' : 'is-hidden'}}">
+                    <view class="visit-secondary-btn {{contractModeAnimating ? 'is-disabled' : ''}}" bindtap="cancelContractEdit" hover-class="card-hover" hover-stay-time="80">
+                      <text class="visit-secondary-btn-text">取消</text>
+                    </view>
+                    <view class="sheet-primary-btn {{isSavingContract || contractModeAnimating ? 'is-disabled' : ''}}" bindtap="saveContractEdit" hover-class="card-hover" hover-stay-time="80">
+                      <text class="sheet-primary-btn-text">{{isSavingContract ? texts.loadingText : '编辑保存'}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.paymentTitle}}</text>
+                  <text class="detail-section-title-ref">{{paymentPlans.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{paymentPlans.length}}" class="contract-card-list">
+                <view wx:for="{{paymentPlans}}" wx:key="id" class="contract-simple-card tone-money">
+                  <view class="contract-card-head">
+                    <view class="contract-card-title-wrap">
+                      <text class="contract-card-title">{{item.title}}</text>
+                      <text class="contract-card-meta">{{item.amount}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.paymentPlans || texts.emptyPayment}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.auditTitle}}</text>
+                  <text class="contract-audit-summary">{{sectionErrorMap.auditItems ? '加载失败' : auditSummary}}</text>
+                </view>
+              </view>
+              <view wx:if="{{auditItems.length}}" class="contract-card-list">
+                <view wx:for="{{auditItems}}" wx:key="id" class="contract-simple-card tone-audit {{item.canAudit ? 'is-actionable' : ''}}" data-index="{{index}}" bindtap="openContractAudit">
+                  <view class="contract-card-head">
+                    <view class="contract-card-title-wrap">
+                      <text class="contract-card-title">{{item.title}}</text>
+                    </view>
+                    <text class="contract-status-tag">{{item.canAudit ? '待你审核 ›' : item.status}}</text>
+                  </view>
+                  <view class="contract-info-grid compact">
+                    <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="id" class="contract-info-row {{row.isFull ? 'is-single' : ''}}">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="contract-info-cell {{field.isFull ? 'is-full' : ''}}">
+                        <text class="manager-info-label contract-info-label">{{field.label}}</text>
+                        <text class="manager-info-value contract-info-value">{{field.value}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.auditItems || texts.emptyAudit}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.receiptTitle}}</text>
+                  <text class="detail-section-title-ref">{{receiptItems.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{receiptItems.length}}" class="contract-card-list">
+                <view wx:for="{{receiptItems}}" wx:key="id" class="contract-simple-card tone-receipt">
+                  <view class="contract-card-head">
+                    <view class="contract-card-title-wrap">
+                      <text class="contract-card-title">{{item.title}}</text>
+                    </view>
+                    <text class="contract-status-tag">{{item.status}}</text>
+                  </view>
+                  <view class="contract-info-grid compact">
+                    <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="id" class="contract-info-row {{row.isFull ? 'is-single' : ''}}">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="contract-info-cell {{field.isFull ? 'is-full' : ''}}">
+                        <text class="manager-info-label contract-info-label">{{field.label}}</text>
+                        <text class="manager-info-value contract-info-value">{{field.value}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.receiptItems || texts.emptyReceipt}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.attachTitle}}</text>
+                  <text class="detail-section-title-ref">{{attachFiles.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{attachFiles.length}}" class="contract-card-list">
+                <view wx:for="{{attachFiles}}" wx:key="id" class="contract-simple-card tone-attach" data-location="{{item.location}}" data-name="{{item.title}}" bindtap="openAttachment" hover-class="card-hover" hover-stay-time="80">
+                  <view class="contract-card-head">
+                    <view class="contract-card-title-wrap">
+                      <text class="contract-card-title">{{item.title}}</text>
+                      <text class="contract-card-meta">{{texts.copyAttachment}}</text>
+                    </view>
+                    <view class="contract-link-arrow"></view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.attachFiles || texts.emptyAttach}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head"><view class="detail-section-title-row"><text class="detail-section-title">{{texts.maintainTitle}}</text><text class="detail-section-title-ref">{{maintainItems.length}}</text></view></view>
+              <view wx:if="{{maintainItems.length}}" class="contract-card-list">
+                <view wx:for="{{maintainItems}}" wx:key="id" class="contract-simple-card contract-maintain-card">
+                  <view class="contract-maintain-head"><text class="contract-maintain-marker"></text><text class="contract-card-title">{{item.title}}</text></view>
+                  <view class="contract-maintain-fields">
+                    <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="id" class="contract-maintain-row">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="contract-maintain-field"><text class="contract-maintain-label">{{field.label}}</text><text class="contract-maintain-value">{{field.value}}</text></view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline"><text class="detail-empty-inline-text">{{sectionErrorMap.maintainItems || texts.emptyMaintain}}</text></view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'contractHistory'}}">
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.contractHistoryTab}}</text>
+                  <text class="detail-section-title-ref">{{contractHistory.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{contractHistory.length}}" class="contract-card-list">
+                <view wx:for="{{contractHistory}}" wx:key="id" class="detail-history-card detail-dispatch-card contract-history-card tone-{{item.tone}}">
+                  <view class="detail-history-row">
+                    <text class="detail-history-label">{{item.title}}</text>
+                    <text class="contract-history-status">{{item.status}}</text>
+                  </view>
+                  <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="id" class="detail-history-row-fields {{row.isFull ? 'is-single' : ''}}">
+                    <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="detail-history-field">
+                      <text class="detail-history-field-label">{{field.label}}</text>
+                      <text class="detail-history-field-value">{{field.value}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.contractHistory || texts.emptyContractHistory}}</text>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'receiptHistory'}}">
+            <view class="detail-section-card sheet-panel contract-section-card">
+              <view class="detail-section-head contract-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.receiptHistoryTab}}</text>
+                  <text class="detail-section-title-ref">{{receiptHistory.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{!sectionErrorMap.receiptHistory}}" class="charges-receipt-summary-grid">
+                <view class="charges-receipt-summary-item is-total">
+                  <text class="charges-receipt-summary-label">{{texts.amountTotal}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.summary}}</text>
+                </view>
+                <view class="charges-receipt-summary-item is-paid">
+                  <text class="charges-receipt-summary-label">{{texts.amountPaid}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.income}}</text>
+                </view>
+                <view class="charges-receipt-summary-item is-unpaid">
+                  <text class="charges-receipt-summary-label">{{texts.amountUnpaid}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.unpaid}}</text>
+                </view>
+              </view>
+
+              <view wx:if="{{receiptHistory.length}}" class="charges-history-list">
+                <view wx:for="{{receiptHistory}}" wx:key="id" class="charges-history-card charges-receipt-card tone-{{item.tone}}">
+                  <view class="charges-history-head">
+                    <view class="charges-history-head-main">
+                      <text class="charges-history-title">{{item.title}}</text>
+                    </view>
+                    <text class="charges-receipt-status">{{item.statusText}}</text>
+                  </view>
+                  <view class="charges-history-detail-list">
+                    <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="id" class="charges-history-detail-row {{row.isFull ? 'is-single' : ''}}">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="charges-history-detail-field">
+                        <text class="charges-history-detail-label">{{field.label}}</text>
+                        <text class="charges-history-detail-value">{{field.value}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{sectionErrorMap.receiptHistory || texts.emptyReceiptHistory}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="enter-block entered">
+      <view class="pending-empty-card detail-empty-card">
+        <text class="pending-empty-title">{{loadError ? '合同详情加载失败' : texts.emptyTitle}}</text>
+        <text class="pending-empty-subtitle">{{loadError || texts.emptySubtitle}}</text>
+        <view wx:if="{{loadError}}" class="detail-empty-action" bindtap="loadPageData"><text class="sheet-primary-btn-text">重新加载</text></view>
+        <view class="detail-empty-action" bindtap="goBack" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">返回列表</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<include src="./contract-action-sheet.wxml" />
+</block>

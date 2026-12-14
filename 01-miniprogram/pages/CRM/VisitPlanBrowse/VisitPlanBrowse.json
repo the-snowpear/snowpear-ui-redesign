@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "本人未结束计划",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "\u4e2a\u4eba\u4fe1\u606f",
+  "navigationBarBackgroundColor": "#2B6FD9",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#D6E9FF",
+  "backgroundColorTop": "#EBF5FF",
+  "backgroundColorBottom": "#C4DEFF",
+  "backgroundTextStyle": "light"
+}

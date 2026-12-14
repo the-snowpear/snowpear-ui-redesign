@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+    <link href="https://unpkg.com/@wangeditor/editor@latest/dist/css/style.css" rel="stylesheet">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-44 btn-link btn-sm"  onclick="window.history.go(-1); return false;"><i class="material-icons">arrow_back</i></button>
+                <button class="btn btn-44 btn-link btn-sm"  onclick="location.reload(true)"><i class="material-icons">refresh</i></button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active text-primary" id="Info-tab" data-toggle="tab" href="#Info" role="tab" aria-controls="Info-tab" aria-selected="true"><B>维修信息</B></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Process-tab" data-toggle="tab" href="#Process" role="tab" aria-controls="Process-tab" aria-selected="false"><B>维修过程</B><small><span class="badge badge-primary badge-pill" id="processCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false"><B>部品日志</B><small><span class="badge badge-primary badge-pill" id="historyCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Info" role="tabpanel" aria-labelledby="Info-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col">
+                                <h4 class="text-left"><span id="PartName"></span></h4>
+                            </div>
+                            <div class="col-auto">
+                                <span class="text-danger text-right" id="spanStatus"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <h6 class="text-left"><span id="PartNo"></span></h6>
+                            </div>
+                            <div class="col-auto">
+                                <span class="text-right" id="spanSNFW"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <span class="small" id="spanMemo"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id='DTcontainer' ></div>
+                        </div>
+                        <hr>
+                        <div class="row" >
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="subtitle text-info">外观<small class="text-danger">(维修前，拍照)</small></h5>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button class="btn btn-sm btn-outline-primary shadow-sm" id="btn_appearance" title="录入或者修改"><i class="material-icons">edit</i></button>                                    
+                                    </div>
+                                </div>
+                                <div class="card border-1 shadow-light mb-4">
+                                    <div class="card-body position-relative">
+                                        <div class="row">
+                                            <div id="editor-text-appearance"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="subtitle text-info">故障现象描述<small class="text-danger">(维修前)</small></h5>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button class="btn btn-sm btn-outline-primary shadow-sm" id="btn_fault" title="录入或者修改"><i class="material-icons">edit</i></button>                                    
+                                    </div>
+                                </div>
+                                <div class="card border-1 shadow-light mb-4">
+                                    <div class="card-body position-relative">
+                                        <div class="row">
+                                            <div id="editor-text-fault"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="subtitle text-info">现场测试过程及结果<small class="text-danger">(维修前)</small></h5>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button class="btn btn-sm btn-outline-primary shadow-sm" id="btn_test" title="录入或者修改"><i class="material-icons">edit</i></button>                                    
+                                    </div>
+                                </div>
+                                <div class="card border-1 shadow-light mb-4">
+                                    <div class="card-body position-relative">
+                                        <div class="row">
+                                            <div id="editor-text-test"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="subtitle text-info">故障前期分析<small class="text-danger">(维修前)</small></h5>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button class="btn btn-sm btn-outline-primary shadow-sm" id="btn_analysis" title="录入或者修改"><i class="material-icons">edit</i></button>                                    
+                                    </div>
+                                </div>
+                                <div class="card border-1 shadow-light mb-4">
+                                    <div class="card-body position-relative">
+                                        <div class="row">
+                                            <div id="editor-text-analysis"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="tab-pane fade " id="Process" role="tabpanel" aria-labelledby="Process-tab">
+                    <div class="form-group">
+                        <div class="row" >
+                            <div class="col-12 text-right">
+                                <button class="btn btn-sm btn-outline-primary shadow-sm" id="btn_repair" title="录入"><i class="icon_plus"></i></button>                                    
+                            </div>
+                        </div>
+                        <div class="row" id="processdiv">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="form-group">
+                        <div class="row" id="partsLOGDiv">
+                        </div>                            
+                    </div>
+                </div>  
+            </div>
+        </div>
+
+        <!-- Modal -->
+        
+        <div class="modal fade" id="editorModal" tabindex="-1" role="dialog" aria-labelledby="editorModalLabel">
+			<div class="modal-dialog modal-xl" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="editorModalLabel">文本编辑器</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+						    <div class="col-12">
+							    <!-- 编辑器 DOM -->
+                                <div style="border: 1px solid #ccc;">
+                                    <div id="editor-toolbar" style="border-bottom: 1px solid #ccc;"></div>
+                                    <div id="editor-text-area" style="height: 100%;min-height: 400px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="divResult">
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>维修时间</b></label>
+                                    <input type="text" class="form-control " required=""  id="Daterepair" >
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>维修结果</b></label>
+                                    <select class="selectpicker form-control" id="result" >
+                                        <option>维修中</option>
+                                        <option>修复</option>
+                                        <option>未修复</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="editorbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div> 
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/tools/UntitledTQ.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="https://unpkg.com/@wangeditor/editor@latest/dist/index.js"></script>
+    
+    <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script>   
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, suozaiarea,department,diliphone
+        var longitude = '', latitude = '', positionajax, LocationID = '',strPosition = ''
+        var name_id,strType,myaddress,PDDID,strID = "",PPID = "",repairor = ''
+        var editor_area,editor_appearance,editor_fault,editor_test,editor_analysis
+
+        $(document).ready(function() {
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");
+            diliphone = localStorage.getItem("phone");         
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            
+            PDDID = getQueryVariable("ID");
+            name_id = getQueryVariable("name_id");
+        //    $('#deliverNo').html(name_id);
+        //    GetAuthority();
+            Uselog();
+            GetPartsWorkFlow();
+            var map = new AMap.Map('DTcontainer', {
+  //              resizeEnable: true, //是否监控地图容器尺寸变化
+                zoom:11, //初始化地图层级
+  //              center: [116.397428, 39.90923] //初始化地图中心点
+            });
+            AMap.plugin('AMap.Geolocation', function() {
+                var geolocation = new AMap.Geolocation({
+                    enableHighAccuracy: true,//是否使用高精度定位，默认:true
+                    timeout: 15000,          //超过15秒后停止定位，默认：5s
+              //      buttonPosition:'RB',    //定位按钮的停靠位置
+              //      buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+              //      zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+
+                });
+                map.addControl(geolocation);
+                geolocation.getCurrentPosition(function(status,result){
+                    if(status=='complete'){
+                        onComplete(result)
+                    }else{
+                        onError(result)
+                    }
+                }); 
+                $('[data-toggle="popover"]').popover();
+            });
+
+            //解析定位结果
+            function onComplete(data) {
+                var geocoder = new AMap.Geocoder({
+                    city: "010", //城市设为北京，默认：“全国”
+                    radius: 1000 //范围，默认：500
+                });
+        //        document.getElementById('status').innerHTML='定位成功'
+        //        var str = [];
+        //        str.push('定位结果：' + data.position);
+        //        str.push('定位类别：' + data.location_type);
+        //        if(data.accuracy){
+        //          str.push('精度：' + data.accuracy + ' 米');
+        //        }//如为IP精确定位结果则没有精度信息
+        //        str.push('是否经过偏移：' + (data.isConverted ? '是' : '否'));
+
+        //      var marker = new AMap.Marker();
+                var strlan = data.position;
+                strlan = String(strlan);
+                var lnglat  = strlan.split(',');
+        //      map.add(marker);
+        //      marker.setPosition(lnglat);
+        // 保存定位信息
+        // 经度
+                longitude = lnglat[0];
+        // 纬度
+                latitude = lnglat[1];
+        //保存经纬度
+                var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": "no position", "str": "PartsRepairgaode","RefNo": "","login": dililogin }
+				positionajax = $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        console.log(strlan);
+                        LocationID = data.status;
+                        console.log(LocationID);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存当前位置经纬度失败！")
+                    }
+                });
+        //根据经纬度查询位置名称
+                $.when(positionajax).done(function(){
+                    geocoder.getAddress(lnglat, function(status, result) {
+                        if (status === 'complete' && result.regeocode) {
+                            myaddress = result.regeocode.formattedAddress;       
+                            myaddress = myaddress.replace("省","省,");
+                            myaddress = myaddress.replace(/市/g,"市,");
+                            myaddress = myaddress.replace(/区/g,"区,");
+                            var pd = { "t": "myworksPositionnameSave", "addLabel": myaddress, "id": LocationID }
+                            $.ajax({
+                                type: "post",
+                                url: "/tools/Handler.ashx",
+                                data: pd,
+                                dataType: "Json",
+                                success: function (data) {
+                                    var array = myaddress.split(',');
+                                //    strAdd = array[0] +","+ array[1];
+                                //    console.log(strAdd);
+                                },
+                                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                    alert("保存当前位置名称失败！")
+                                }
+                            });
+                        }
+                        else{
+                            alert('根据经纬度查询当前位置失败！');
+                        }
+                    });
+                });
+            }
+    //解析定位错误信息
+            function onError(data) {
+                alert('获取位置失败:'+data.message + '! 请检查手机设置，打开浏览器位置权限，否则会影响你后续工作！');
+            }
+
+    //初始化编辑器
+            const E = window.wangEditor
+            // 切换语言
+            const LANG = location.href.indexOf('lang=en') > 0 ? 'en' : 'zh-CN'
+            E.i18nChangeLanguage(LANG)
+            // 编辑器
+            editor_area = E.createEditor({
+                selector: '#editor-text-area',
+                config: {
+                    placeholder: 'type here',
+                    autoFocus: false,
+                    MENU_CONF: {
+                        uploadImage: {
+                            fieldName: 'your-file-name1',
+                            base64LimitSize: 10 * 1024 * 1024 // 10M 以下插入 base64
+                        }
+                    },
+                    onChange(editor) {
+                    }
+                },
+            })
+            const toolbar_area = E.createToolbar({
+                editor: editor_area,
+                selector: '#editor-toolbar',
+                config: {}
+            })
+            
+            // 外观编辑器
+            editor_appearance = E.createEditor({
+                selector: '#editor-text-appearance',
+                config: {
+                    autoFocus: false,
+                    readOnly: true,
+                    MENU_CONF: {
+                        uploadImage: {
+                            fieldName: 'your-file-name1',
+                            base64LimitSize: 10 * 1024 * 1024 // 10M 以下插入 base64
+                        }
+                    }
+                },
+                mode: 'simple'
+            })
+            // 故障编辑器
+            editor_fault = E.createEditor({
+                selector: '#editor-text-fault',
+                config: {
+                    autoFocus: false,
+                    readOnly: true,
+                    MENU_CONF: {
+                        uploadImage: {
+                            fieldName: 'your-file-name1',
+                            base64LimitSize: 10 * 1024 * 1024 // 10M 以下插入 base64
+                        }
+                    }
+                },
+                mode: 'simple'
+            })
+            // 测试编辑器
+            editor_test = E.createEditor({
+                selector: '#editor-text-test',
+                config: {
+                    autoFocus: false,
+                    readOnly: true,
+                    MENU_CONF: {
+                        uploadImage: {
+                            fieldName: 'your-file-name1',
+                            base64LimitSize: 10 * 1024 * 1024 // 10M 以下插入 base64
+                        }
+                    }
+                },
+                mode: 'simple'
+            })
+            // 分析编辑器
+            editor_analysis = E.createEditor({
+                selector: '#editor-text-analysis',
+                config: {
+                    autoFocus: false,
+                    readOnly: true,
+                    MENU_CONF: {
+                        uploadImage: {
+                            fieldName: 'your-file-name1',
+                            base64LimitSize: 10 * 1024 * 1024 // 10M 以下插入 base64
+                        }
+                    }
+                },
+                mode: 'simple'
+            })
+            
+        });
+         // 检查版本
+    function checkVersion() {
+        const currentVersion = localStorage.getItem('PartRepairMVersion');
+        const newVersion = '1.260326.006'; // 这里应该是你的最新版本号
+
+        if (currentVersion !== newVersion) {
+            alert('检测到新版本，请刷新页面以体验新功能！');
+            location.reload(true);             //刷新当前页面
+            localStorage.setItem('PartRepairMVersion', newVersion); // 更新本地存储的版本号
+        }
+    }
+ 
+//日期输入框初始化
+    $("[id^='Date']").datepicker({
+        language: "zh-CN"
+	});
+ //JS获取url传递来的参数    以下两种方式效果一样。
+    function getQueryVariable(variable)
+    {
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i=0;i<vars.length;i++) {
+            var pair = vars[i].split("=");
+            if(pair[0] == variable){return pair[1];}
+        }
+        return(false);
+    }
+//页签点击事件
+    $('.nav-tabs a').click(function(){
+        var _id = $(this).attr('id');
+        $('.nav-tabs a').removeClass("text-primary");
+        //   alert(_id);
+        switch(_id){
+            case "Info-tab":                             //维修信息
+                $('#Info-tab').addClass("text-primary");
+            //      GetPartsBorrowHistoryList();
+            break;
+            case "Process-tab":                             //维修过程
+                $('#Process-tab').addClass("text-primary");
+                getRepairProcess();
+            break;
+            case "History-tab":                          //部品履历
+                $('#History-tab').addClass("text-primary");
+                getPartsLOG();
+                //   GetDRHospitalModel();
+            break;
+        }
+    }); 
+//位置保存
+    function myPositionSave(){
+        var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": myaddress, "str": strPosition,"RefNo": deliverNo, "login": dililogin }
+		ajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                console.log(strPosition);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("保存当前位置失败！")
+            }
+        })
+    }      
+//由ID获取部品维修信息
+    function GetPartsWorkFlow(){
+        var strtab = "PartsRepairInfoView";
+        var strs ="id,Status,PartsName,PartsNo,SeriesNo,CAPTCHA,dbo.StringToBase64(memos) AS memos1,PDDID,dbo.StringToBase64(part_fault) AS fault,dbo.StringToBase64(part_appearance) AS appearance,dbo.StringToBase64(part_test) AS test,dbo.StringToBase64(part_analysis) AS analysis,part_result,startDate,endDate,recoder,recodedate";
+        var strSearchFactor = "name_id = '"+ name_id +"' and PDDID = '"+ PDDID +"'";
+        var strSQL = "select "+ strs +" from "+ strtab +" where "+ strSearchFactor;
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                    strID = item.id;
+                    console.log(strID);
+                    $('#PartName').html(item.PartsName);
+                    $('#PartNo').html(item.PartsNo);
+                    $('#spanSNFW').html(item.SeriesNo +","+ item.CAPTCHA);
+                    $('#spanStatus').html(item.Status);
+                    let memos = base64Decode(item.memos1);
+                    if (memos !== "")
+                    { 
+                        $('#spanMemo').html(memos);
+                    }
+                    editor_appearance.setHtml(base64Decode(item.appearance));
+                    editor_fault.setHtml(base64Decode(item.fault));
+                    editor_test.setHtml(base64Decode(item.test));
+                    editor_analysis.setHtml(base64Decode(item.analysis));
+                })  
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //外观编辑按键
+    $("#btn_appearance").click(function () {
+            $('#editorModal').modal();
+            $("#editorModalLabel").html("外观编辑器");
+            strType = "part_appearance";
+            let strEdit = editor_appearance.getHtml();
+            editor_area.setHtml(strEdit);
+            $("#divResult").hide();
+    }); 
+    //故障编辑按键
+    $("#btn_fault").click(function () {
+            $('#editorModal').modal();
+            $("#editorModalLabel").html("故障现象编辑器");
+            strType = "part_fault";
+            let strEdit = editor_fault.getHtml();
+            editor_area.setHtml(strEdit);
+            $("#divResult").hide();
+    }); 
+    //测试编辑按键
+    $("#btn_test").click(function () {
+            $('#editorModal').modal();
+            $("#editorModalLabel").html("测试过程及结果编辑器");
+            strType = "part_test";
+            let strEdit = editor_test.getHtml();
+            editor_area.setHtml(strEdit);
+            $("#divResult").hide();
+    }); 
+    //分析编辑按键
+    $("#btn_analysis").click(function () {
+            $('#editorModal').modal(); $("#editorModalLabel").html("故障前期分析编辑器");
+            strType = "part_analysis";
+            let strEdit = editor_analysis.getHtml();
+            editor_area.setHtml(strEdit);
+            $("#divResult").hide();
+    }); 
+    //维修过程+按键
+    $("#btn_repair").click(function () {
+            $('#editorModal').modal();
+            $("#editorModalLabel").html("维修过程编辑器");
+            strType = "part_process";
+            editor_area.setHtml("");           
+            $("#divResult").show();
+            PPID = "";
+    });  
+    //编辑器确认按键
+    $("#editorbtn_submit").click(function () {
+        let strEdit = editor_area.getHtml();                   //去除html标签
+        if (strEdit !== "")
+        {
+            strEdit = btoa(unescape(encodeURIComponent(strEdit)));  // base64编码;
+            if (strType === "part_process"){
+                if (repairor !== diliname && PPID !== ""){
+                    alert("不是本人不能修改！你可以新增一条维修过程！！");
+                }
+                else{
+                    let repairDate = $("#Daterepair").val();
+                    let result = $("#result").val();
+                    if (repairDate !== ""){
+                        var pd = { "t": "RepairProcessSave", "PPID": PPID, "result": result, "strID": strID, "strEdit": strEdit,"name": diliname, "repairDate": repairDate}
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/Temp.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                alert(data.status);
+                                getRepairProcess();
+                                $('#editorModal').modal('hide');
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存报告数据时出错，请刷新页面重试！");
+                            }
+                        })
+                    }
+                    else{
+                        alert("请输入维修日期！");
+                    }
+                }
+            }
+            else{
+                var pd = { "t": "RepairInfoSave", "strType": strType, "strID": strID, "strEdit": strEdit,"name": diliname}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Temp.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetPartsWorkFlow();
+                        $('#editorModal').modal('hide');
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存报告数据时出错，请刷新页面重试！");
+                    }
+                })
+            }
+        }
+        else{
+            alert("内容为空或者未变，无需保存！！");
+        }
+    });      
+//由ID获取派工流程详情
+    function getRepairProcess(){
+        $('#processdiv').empty();
+        var strtab = "PartsRepairProcess_Table";
+        var strs ="ID, result,worker,recodeDate,repairDate";
+        var strSearchFactor = "PRID = '"+ strID +"'";
+        var strSQL = "select "+ strs +" from "+ strtab +" where "+ strSearchFactor;
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#processCount").html(data.tatol);
+                let html = "";
+            //    let num = data.tatol;
+            //    console.log(parseInt(num) - 1);
+                if (data.tatol != '0') {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        let k = Number(i) + 1;
+                        //      if (item.Status === ""){
+                        html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 ">' ;
+                        /*     }
+                            else{                                    
+                                if (item.Status === "修复"){
+                                    html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 bg-success text-white">' ;
+                                }
+                                else{
+                                    html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 bg-info text-white">' ;
+                                } 
+                            }*/
+                        html += '<div class="card  border-0 shadow-light mb-4" onclick="detailClick(this)" id="'+ item.ID +'">' +
+                                    '<div class="card-body">' +
+                                        '<div class="row">' +
+                                            '<div class="col">' +
+                                                '<div>'+
+                                                    '<h5 class="mb-1 text-info">第' + k + '次维修</h5>'+
+                                                '</div>'+
+                                            '</div>' +
+                                            '<div class="col-auto  text-right">'+
+                                                '<div>'+
+                                                    '<h5 class="mb-1 text-danger">' + item.result+ '</h5>'+
+                                                '</div>'+
+                                            '</div>' +
+                                        '</div>' +
+                                        '<hr>' + 
+                                        '<div class="row">' +
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">维修人：</span><span>' + item.worker +'</span></h6></div>' +
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">维修日期：</span><span>' + formatDate(item.repairDate) + '</span></h6></div>' +
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">录入时间：</span><span>' + formatTime(item.recodeDate) + '</span></h6></div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                    })
+                }
+                else {
+                    html = '<h5 class="mb-1 text-danger">没有维修记录！</h5>';
+                }
+                console.log(html);
+                $('#processdiv').append(html);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击，获取ID，跳转详情页面
+    function detailClick(data){
+        $('#editorModal').modal();
+        $("#editorModalLabel").html("维修过程编辑器");
+        PPID = data.id;
+        strType = "part_process";
+        var strSQL = "select result,worker,recodeDate,dbo.StringToBase64(detail) AS detail1,repairDate from PartsRepairProcess_Table where ID = '"+ PPID +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                    console.log(item.result);
+                    editor_area.setHtml(base64Decode(item.detail1));
+                    $("#Daterepair").val(formatDate(item.repairDate));
+                    $('#result').selectpicker('val', item.result).trigger("change"); 
+                    $('#result').selectpicker('refresh'); 
+                    repairor = item.worker;  
+                })
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });       
+        $("#divResult").show();
+    }     
+    //获取部品日志
+    function getPartsLOG(){
+        $("#partsLOGDiv").empty();
+		var strSQL = "select DeliverID,RefNo,worker,rq,zl,hs,zy,memo,provider,action,zrr from PartsStock_DetailTable where name_id = '"+ name_id +"' order by rq desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL};
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#historyCount").html(data.tatol);
+                var dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                    let html = '<div class="col-12 col-md-12 col-lg-6 col-xl-6">' +
+                                    '<div class="card border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">RefNo：</span><span>' + item.RefNo +'</span></h6></div>' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">日期：</span><span>' + formatDate(item.rq) + '</span></h6></div>' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">单据：</span><span>' + item.zl +'</span></h6></div>' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">单号：</span><span>' + item.hs + '</span></h6></div>' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">操作：</span><span>' + item.action +'</span></h6></div>' +
+                                                '<div class="col-6"><h6 class="small"><span class="text-mute">责任人：</span><span>' + item.zrr + '</span></h6></div>';
+                    if (item.memo !== ''){
+                                            html +='<div class="col-12"><h6 class="small"><span class="text-mute">说明：</span><span>' + item.memo +'</span></h6></div>' ;
+                    }
+                    html +=                       '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    $('#partsLOGDiv').append(html);               //向DIV中添加html
+                }
+                );
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+
+    } 
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

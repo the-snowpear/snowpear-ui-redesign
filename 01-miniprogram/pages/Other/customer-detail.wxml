@@ -1,0 +1,70 @@
+<view class="directory-page customer-detail">
+  <view class="travel-section-card">
+    <view class="travel-section-head"><view class="travel-section-copy"><text class="travel-section-title">{{title}}</text><text class="travel-section-count">{{id || '新增资料'}} · {{sectionLabel}}</text></view></view>
+    <view wx:if="{{id}}" class="customer-status"><text>首营状态：{{firstSaleStatus || '未审核'}}</text><text>{{kind === 'company' ? '供应商 / 代理商' : '用户档案'}}</text></view>
+  </view>
+  <scroll-view scroll-x class="customer-tabs" enable-flex><view class="customer-tabs-inner"><view wx:for="{{sections}}" wx:key="key" class="customer-tab {{section === item.key ? 'selected' : ''}}" data-section="{{item.key}}" bindtap="onSectionTap">{{item.label}}</view></view></scroll-view>
+  <view wx:if="{{loading && !loaded}}" class="record-card skeleton-card"><view class="skeleton-line wide"/><view class="skeleton-line"/><view class="skeleton-line short"/></view>
+  <view wx:if="{{error}}" class="empty-state"><text class="empty-title">加载失败</text><text class="empty-hint">{{error}}</text><button class="secondary-button compact" bindtap="loadDetail">重试</button></view>
+  <block wx:elif="{{loaded}}">
+    <view wx:if="{{editingSection}}" class="record-card">
+      <view class="section-caption"><text>{{sectionLabel}}</text><text>{{fields.length}} 项资料</text></view>
+      <view wx:for="{{fields}}" wx:key="key" class="form-group">
+        <text class="form-label">{{item.label}}<text wx:if="{{item.required}}" class="required-mark"> *</text></text>
+        <text wx:if="{{item.readOnly}}" class="customer-readonly">{{values[item.key] || '—'}}</text>
+        <view wx:elif="{{item.key === 'Region' || item.key === 'City' || item.key === 'District'}}" class="picker-value" bindtap="openGeo">{{values[item.key] || '选择省份、城市、区县'}}<text>⌄</text></view>
+        <switch wx:elif="{{item.kind === 'bool' || item.key === 'FirstSale'}}" checked="{{values[item.key] === 'True' || values[item.key] === '1' || values[item.key] === 'Y'}}" disabled="{{saving}}" data-key="{{item.key}}" bindchange="onFieldSwitch" color="#234e3f"/>
+        <view wx:elif="{{item.kind === 'date'}}"><picker mode="date" value="{{values[item.key]}}" data-key="{{item.key}}" bindchange="onFieldInput" disabled="{{saving}}"><view class="picker-value">{{values[item.key] || '选择日期'}}<text>⌄</text></view></picker><text wx:if="{{values[item.key]}}" class="clear-link" data-key="{{item.key}}" bindtap="clearDate">清空</text></view>
+        <checkbox-group wx:elif="{{item.kind === 'multi'}}" class="customer-filter-row" data-key="{{item.key}}" bindchange="onMultiField"><label wx:for="{{item.choices}}" wx:for-item="choice" wx:key="value"><checkbox value="{{choice.value}}" checked="{{choice.checked}}" disabled="{{saving}}" color="#234e3f"/>{{choice.value}}</label></checkbox-group>
+        <picker wx:elif="{{item.options && item.options.length}}" range="{{item.options}}" value="{{item.optionIndex}}" disabled="{{saving}}" data-key="{{item.key}}" bindchange="onFieldPick"><view class="picker-value">{{values[item.key] || '请选择'}}<text>⌄</text></view></picker>
+        <textarea wx:elif="{{item.kind === 'textarea'}}" class="customer-textarea" value="{{values[item.key]}}" maxlength="{{item.maxLength}}" data-key="{{item.key}}" bindinput="onFieldInput" disabled="{{saving}}" auto-height placeholder="请输入{{item.label}}"/>
+        <input wx:else class="text-input" value="{{values[item.key]}}" type="{{item.kind === 'integer' ? 'number' : item.kind === 'number' ? 'digit' : 'text'}}" maxlength="{{item.maxLength}}" data-key="{{item.key}}" bindinput="onFieldInput" disabled="{{saving}}" placeholder="请输入{{item.label}}"/>
+        <text wx:if="{{item.key === 'TQCode' && !values.TQCode && capabilities.canGenerateCode}}" class="clear-link" bindtap="generateCode">生成天勤编码</text>
+      </view>
+      <button class="primary-button" loading="{{saving}}" disabled="{{saving || loading}}" bindtap="saveDetail">保存{{sectionLabel}}</button>
+      <view wx:if="{{section === 'basic' && id}}" class="customer-action-row"><button wx:if="{{capabilities.canConvert}}" class="secondary-button" disabled="{{saving}}" bindtap="convertCustomer">{{kind === 'company' ? '转为用户' : '转为供应商'}}</button><button wx:if="{{kind === 'user' || capabilities.canAudit}}" class="secondary-button" disabled="{{saving || (kind === 'user' && values.FirstSale === 'Y')}}" bindtap="auditFirstSale">首营审核</button></view>
+    </view>
+    <block wx:else>
+      <view class="customer-action-row"><button wx:if="{{section === 'devices'}}" class="primary-button" bindtap="addDevice">新增安装设备</button><button wx:if="{{section === 'attachments'}}" class="primary-button" bindtap="openFiles">上传资质文件</button><button wx:if="{{section === 'products'}}" class="primary-button" bindtap="openProduct">添加供应产品</button><button wx:if="{{section === 'evaluations'}}" class="primary-button" bindtap="openEvaluation">新增评价</button></view>
+      <checkbox-group wx:if="{{filterOptions.length}}" class="customer-filter-row" bindchange="onTypeFilter"><label wx:for="{{filterOptions}}" wx:key="value"><checkbox value="{{item.value}}" checked="{{item.checked}}" color="#234e3f"/>{{item.label}}</label></checkbox-group>
+      <view class="section-caption"><text>{{sectionLabel}}</text><text>共 {{totalCount}} 条</text></view>
+      <view wx:if="{{section === 'evaluations'}}" class="option-error">原评价价格字段尚未兼容，现有评价可查阅；新评价需先确认价格口径。</view>
+      <view wx:for="{{list}}" wx:key="_key" class="record-card" data-index="{{index}}" bindtap="openCard">
+        <view class="record-top"><text class="record-number">{{item.id}}</text><text wx:if="{{item.route}}" class="arrow">↗</text></view><text class="part-name">{{item.title || '记录'}}</text>
+        <view class="customer-list-fields"><view wx:for="{{item.fields}}" wx:for-item="field" wx:key="label"><text class="field-label">{{field.label}}</text><text>{{field.value || '—'}}</text></view></view>
+        <view wx:if="{{item.actions && item.actions.length}}" class="customer-action-row"><button wx:for="{{item.actions}}" wx:for-item="action" wx:for-index="actionIndex" wx:key="label" class="secondary-button" data-index="{{index}}" data-action="{{actionIndex}}" catchtap="openCardAction">{{action.label}}</button></view>
+        <view wx:if="{{item.fileId}}" class="customer-action-row"><button class="secondary-button" data-id="{{item.fileId}}" catchtap="openFile">打开附件</button><button wx:if="{{capabilities.canDeleteFile}}" class="secondary-button danger" data-id="{{item.fileId}}" catchtap="deleteFile" disabled="{{saving}}">删除</button></view>
+      </view>
+      <view wx:if="{{!list.length}}" class="empty-state"><text class="empty-title">{{listLoading ? '正在加载…' : listError ? '加载失败' : '暂无记录'}}</text><button wx:if="{{listError}}" class="secondary-button compact" bindtap="retryList">重试</button></view>
+      <view wx:if="{{list.length && listTotals.length}}" class="record-card"><text class="form-label">已加载 {{list.length}} 条合计</text><view class="customer-list-fields"><view wx:for="{{listTotals}}" wx:key="label"><text class="field-label">{{item.label}}</text><text>￥{{item.value}}</text></view></view></view>
+      <list-load-state state="{{listLoadState}}" bindretry="retryList"/>
+    </block>
+  </block>
+</view>
+<button wx:if="{{showBackTop}}" class="back-top" bindtap="backToTop">↑</button>
+
+<view class="sheet-mask {{sheetVisible ? 'visible' : ''}}" catchtouchmove="noop">
+  <view class="sheet-backdrop" style="{{sheetBackdropStyle}}" bindtap="closeSheet"/>
+  <view class="sheet-panel" style="{{sheetPanelStyle}}">
+    <view class="sheet-top" catchtouchmove="noop"><view class="sheet-handle" catchtouchstart="onSheetTouchStart" catchtouchmove="onSheetTouchMove" catchtouchend="onSheetTouchEnd" catchtouchcancel="onSheetTouchEnd"><view/></view><view class="sheet-heading"><view><text class="eyebrow">{{sectionLabel}}</text><view class="sheet-title">{{sheetTitle}}</view></view><view class="sheet-close" catchtouchstart="noop" catchtouchend="closeSheet" catchtap="closeSheet">×</view></view></view>
+    <scroll-view scroll-y class="sheet-scroll" bindscrolltolower="loadMoreCandidates">
+      <view class="form-body"><view wx:if="{{sheetError}}" class="option-error">{{sheetError}}</view>
+        <block wx:if="{{sheetMode === 'geo'}}"><text class="form-note">{{geoLevel === 0 ? '选择省份' : geoLevel === 1 ? '选择城市' : '选择区县'}}</text><text class="clear-link" bindtap="geoRestart">重新选择</text><view wx:for="{{geoOptions}}" wx:key="value" class="customer-choice" data-index="{{index}}" bindtap="chooseGeo">{{item.label}}<text>›</text></view><text wx:if="{{geoLoading}}">正在加载…</text></block>
+        <block wx:elif="{{sheetMode === 'product'}}">
+          <view class="customer-product-filters"><picker range="{{categories}}" data-key="category" bindchange="onProductFilter"><view class="picker-value">{{category || '全部类别'}}⌄</view></picker><picker range="{{classifies}}" data-key="classify" bindchange="onProductFilter"><view class="picker-value">{{classify || '全部分类'}}⌄</view></picker><picker range="{{sorts}}" data-key="sort" bindchange="onProductFilter"><view class="picker-value">{{sort || '全部小类'}}⌄</view></picker></view>
+          <view class="input-combo"><input value="{{candidateKeyword}}" bindinput="onCandidateKeyword" bindconfirm="searchCandidates" placeholder="输入产品名称或型号"/><button class="secondary-button" bindtap="searchCandidates">查询</button></view>
+          <text class="form-note">已选：{{selectedProductLabel || '请选择产品'}} · 共 {{candidateTotal}} 条</text>
+          <view wx:for="{{candidateList}}" wx:key="value" class="customer-choice {{selectedProduct === item.value ? 'selected' : ''}}" data-index="{{index}}" bindtap="chooseProduct">{{item.label}}<text>{{selectedProduct === item.value ? '✓' : ''}}</text></view>
+          <button wx:if="{{candidateError}}" class="secondary-button" bindtap="retryCandidates">重试查询</button><list-load-state state="{{candidateState}}" bindretry="retryCandidates"/>
+          <text class="form-label">备注</text><textarea class="customer-textarea" value="{{productRemark}}" maxlength="100" data-key="productRemark" bindinput="onLocalInput"/>
+        </block>
+        <block wx:elif="{{sheetMode === 'evaluation'}}"><text class="form-note">原评价价格字段尚未兼容，保存将给出明确提示。</text><view class="form-group"><text class="form-label">信誉</text><picker range="{{creditOptions}}" value="{{creditIndex}}" data-key="creditIndex" bindchange="onLocalPicker"><view class="picker-value">{{creditOptions[creditIndex]}}⌄</view></picker></view><view class="form-group"><text class="form-label">技术</text><picker range="{{technicalOptions}}" value="{{technicalIndex}}" data-key="technicalIndex" bindchange="onLocalPicker"><view class="picker-value">{{technicalOptions[technicalIndex]}}⌄</view></picker></view><view class="form-group"><text class="form-label">价格</text><picker range="{{priceOptions}}" value="{{priceIndex}}" data-key="priceIndex" bindchange="onLocalPicker"><view class="picker-value">{{priceOptions[priceIndex]}}⌄</view></picker></view><textarea class="customer-textarea" value="{{evaluationRemark}}" maxlength="255" data-key="evaluationRemark" bindinput="onLocalInput" placeholder="评价备注"/></block>
+        <block wx:elif="{{sheetMode === 'receipt'}}"><text wx:if="{{receiptLoading}}" class="form-note">正在加载发票资料…</text><button wx:if="{{sheetError}}" class="secondary-button" bindtap="retryReceiptInfo">重试</button><view class="customer-list-fields"><view wx:for="{{receiptFields}}" wx:key="key"><text class="field-label">{{item.label}}</text><text>{{item.value}}</text></view></view></block>
+        <block wx:elif="{{sheetMode === 'files'}}"><text class="form-label">文件类别</text><picker range="{{fileTypes}}" value="{{fileTypeIndex}}" data-key="fileTypeIndex" bindchange="onLocalPicker"><view class="picker-value">{{fileTypes[fileTypeIndex]}}⌄</view></picker><view class="customer-date-row"><view wx:if="{{kind === 'company'}}"><text class="form-label">创建日期</text><picker mode="date" value="{{fileCreated}}" data-key="fileCreated" bindchange="onLocalInput"><view class="picker-value">{{fileCreated || '选择日期'}}</view></picker></view><view><text class="form-label">有效开始</text><picker mode="date" value="{{fileFrom}}" data-key="fileFrom" bindchange="onLocalInput"><view class="picker-value">{{fileFrom || '选择日期'}}</view></picker></view><view><text class="form-label">有效结束</text><picker mode="date" value="{{fileTo}}" data-key="fileTo" bindchange="onLocalInput"><view class="picker-value">{{fileTo || '选择日期'}}</view></picker></view></view>
+          <file-upload-picker disabled="{{uploading || saving}}" bindselect="selectFiles"/><text class="form-note">上传完成后勾选需要保存的文件，每个文件不超过 30MB。</text><checkbox-group bindchange="onFileSelection"><label wx:for="{{files}}" wx:key="name" class="customer-file"><checkbox value="{{index}}" checked="{{item.selected}}" disabled="{{!item.token}}" color="#234e3f"/><view><text>{{item.name}}</text><text class="field-label">{{item.status}}</text></view></label></checkbox-group>
+        </block>
+      </view>
+    </scroll-view>
+    <view class="sheet-actions"><button class="secondary-button" disabled="{{saving || uploading}}" bindtap="closeSheet">取消</button><button wx:if="{{sheetMode === 'product'}}" class="primary-button" loading="{{saving}}" disabled="{{saving}}" bindtap="saveProduct">添加产品</button><button wx:elif="{{sheetMode === 'evaluation'}}" class="primary-button" loading="{{saving}}" disabled="{{saving}}" bindtap="saveEvaluation">保存评价</button><button wx:elif="{{sheetMode === 'files'}}" class="primary-button" loading="{{saving || uploading}}" disabled="{{saving || uploading}}" bindtap="saveFiles">保存附件</button></view>
+  </view>
+</view>

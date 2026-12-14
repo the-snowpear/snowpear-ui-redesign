@@ -1,0 +1,13 @@
+<!-- 天气分包验收页：逐个切换天气与时段，在真机上确认分包内图片都能加载。 -->
+<view class="weather-preview-page">
+  <view class="weather-preview-sky" style="height:{{skyHeight}}px;">
+    <weather-sky wx:if="{{weather}}" weather="{{weather}}" presentation="{{presentation}}" active="{{true}}" height="{{skyHeight}}" bind:availability="onAvailability" />
+  </view>
+  <view class="weather-preview-panel">
+    <text class="weather-preview-status">{{sceneLabel}} · {{periodLabel}} · {{statusText}}</text>
+    <view class="weather-preview-actions">
+      <view class="weather-preview-button" bindtap="nextScene">切换天气</view>
+      <view class="weather-preview-button" bindtap="nextPeriod">切换时段</view>
+    </view>
+  </view>
+</view>

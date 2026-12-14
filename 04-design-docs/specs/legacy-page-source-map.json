@@ -1,0 +1,14 @@
+{
+  "/pages/FinanceManagement/ReceiptDetail/ReceiptDetail": { "source": "../webdatabase/TQ/FinanceReceiptDetail.html", "note": "Q08：完整旧财务详情，复用现有表；资料关联入口直接进入" },
+  "/pages/Other/UserBrowse/UserBrowse": { "source": "../webdatabase/TQ/CustomerBrowse.html", "note": "原入口UserBrowse是错误别名；真实菜单为CustomerBrowse" },
+  "/pages/Other/UserDetail/UserDetail": { "source": "../webdatabase/TQ/CustomerDetail.html" },
+  "/pages/Other/DeviceBrowse/DeviceBrowse": { "source": "../webdatabase/TQ/SaledApparatusBrowse.html", "note": "设备查询指安装设备，ApparatusBrowse是机型" },
+  "/pages/Other/DeviceDetail/DeviceDetail": { "source": "../webdatabase/TQ/SaledApparatusDetail.html" },
+  "/pages/Other/CompanyBrowse/CompanyBrowse": { "source": "../webdatabase/TQ/CompanyBrowse.html" },
+  "/pages/Other/CompanyDetail/CompanyDetail": { "source": "../webdatabase/TQ/CompanyDetail.html" },
+  "/pages/Other/ProductBrowse/ProductBrowse": { "source": "../webdatabase/TQ/ProductBrowse.html" },
+  "/pages/PartManagement/PartsDoaBrowse/PartsDoaBrowse": { "source": "../webdatabase/TQ/PartsDOABrowse.html", "note": "首页新增按DOA状态的出库索引，原报告从出库明细进入" },
+  "/pages/PartManagement/PartsDoaDetail/PartsDoaDetail": { "source": "../webdatabase/TQ/PartsDOABrowse.html" },
+  "/pages/Other/WechatVerify/WechatVerify": { "source": "../webdatabase/TQ/index.html", "reservedByUserDecision": true, "note": "用户确认仅补暂未开放页面；旧链接为Building.html" },
+  "/pages/Other/MessageBoard/MessageBoard": { "source": "../webdatabase/TQM/index.html", "reservedByUserDecision": true, "note": "用户确认仅补暂未开放页面；旧入口没有业务操作" }
+}

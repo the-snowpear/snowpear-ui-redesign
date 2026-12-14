@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "部品申请与多级审批",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "业务页面"
+        },
+        "backend": {
+          "label": "业务处理"
+        },
+        "security": {
+          "label": "条件与审批"
+        },
+        "database": {
+          "label": "业务数据"
+        },
+        "messagebus": {
+          "label": "通知消息"
+        },
+        "external": {
+          "label": "关联结果"
+        },
+        "cloud": {
+          "label": "外部资料"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "start",
+      "label": "入口与内容"
+    },
+    {
+      "id": "work",
+      "label": "业务处理"
+    },
+    {
+      "id": "end",
+      "label": "结果与接续"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "lane": "start",
+      "col": 0,
+      "type": "frontend",
+      "label": "选择本人有效派工",
+      "sublabel": "PartsApply.html",
+      "width": 172
+    },
+    {
+      "id": "n1",
+      "lane": "start",
+      "col": 1,
+      "type": "frontend",
+      "label": "部品与收货信息",
+      "sublabel": "PartsApply.html",
+      "width": 172
+    },
+    {
+      "id": "n2",
+      "lane": "work",
+      "col": 1,
+      "type": "security",
+      "label": "首级审批",
+      "sublabel": "PartsApplytobeAudit.html",
+      "width": 172
+    },
+    {
+      "id": "n3",
+      "lane": "work",
+      "col": 2,
+      "type": "security",
+      "label": "后续审批节点",
+      "sublabel": "PartsApplytobeAudit.html",
+      "width": 172
+    },
+    {
+      "id": "n4",
+      "lane": "end",
+      "col": 2,
+      "type": "database",
+      "label": "申请审批结果",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "n5",
+      "lane": "end",
+      "col": 3,
+      "type": "messagebus",
+      "label": "库房出库接续",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "b0",
+      "lane": "work",
+      "col": 0,
+      "type": "security",
+      "label": "拒绝并通知",
+      "sublabel": "PartsApplytobeAudit.html",
+      "width": 172
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1",
+      "label": "添加部品",
+      "role": "main"
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "提交审核",
+      "role": "main"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "同意后推进",
+      "role": "main"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "label": "结束或拒绝",
+      "role": "main"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "label": "同意完成",
+      "role": "main"
+    },
+    {
+      "from": "n2",
+      "to": "b0",
+      "label": "不同意",
+      "role": "branch"
+    }
+  ],
+  "mainPath": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "业务关联键",
+      "items": [
+        "AppID：申请主明细",
+        "RefNo：派工"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "链路边界",
+      "items": [
+        "页面文件标在节点；后台动作无独立页面",
+        "多页面与保存后去向见图集的页面链路表"
+      ]
+    }
+  ]
+}

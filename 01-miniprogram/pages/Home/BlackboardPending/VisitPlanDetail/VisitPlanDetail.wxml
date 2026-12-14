@@ -1,0 +1,1143 @@
+<wxs module="formUtil" src="./form.wxs" />
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{(dispatchSheetVisible || fpSheetVisible || personSheetVisible || deviceSheetVisible || isHospitalPopupVisible) ? 'overflow:hidden;' : ''}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page visit-page">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <view wx:if="{{isLoading && !isModeRefreshing}}" class="enter-block entered">
+      <view class="pending-skeleton-card visit-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="visit-hero-card sheet-panel visit-enter-item visit-enter-item-1 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-hero-main">
+          <view class="visit-hero-copy">
+            <text class="visit-hero-title">{{detail.customerName}}</text>
+            <text class="visit-hero-subtitle">{{detail.titleLine}}</text>
+          </view>
+          <!-- 派工和单号共用右上角位置：未派工显示入口，已派工显示后端回填的单号或“电话拜访”。 -->
+          <view wx:if="{{!detail.refNoRaw}}" class="visit-ref-chip visit-ref-action" bindtap="openDispatchSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="visit-ref-chip-text">派工</text>
+          </view>
+          <view wx:else class="visit-ref-chip {{detail.refNoRaw === '电话拜访' ? 'is-phone' : 'is-refno'}}">
+            <text class="visit-ref-chip-text">{{detail.refNo}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="visit-tabs-card sheet-panel visit-enter-item visit-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-tabs">
+          <view wx:for="{{tabs}}" wx:key="key" class="visit-tab {{activeTab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTabTap" hover-class="card-hover" hover-stay-time="80">
+            <view class="visit-tab-inner">
+              <text class="visit-tab-text">{{item.label}}</text>
+            </view>
+          </view>
+          <view class="visit-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%);">
+            <view class="visit-tab-indicator-track" style="transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="visit-tab-indicator-item" style="width: 33.3333%;">
+                <view class="visit-tab-inner">
+                  <text class="visit-tab-text is-on-indicator">{{item.label}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="visit-tab-content-shell visit-enter-item visit-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="visit-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+        <view wx:if="{{activeTab !== 'plan' && panelsLoading}}" class="visit-section-card sheet-panel">
+          <text class="visit-sheet-hint">正在加载医院资料...</text>
+        </view>
+        <view wx:if="{{activeTab !== 'plan' && panelsError}}" class="visit-section-card sheet-panel">
+          <text class="visit-sheet-hint is-warning">{{panelsError}}</text>
+          <view class="visit-secondary-btn" bindtap="retryPanels"><text class="visit-secondary-btn-text">重新加载</text></view>
+        </view>
+        <block wx:if="{{activeTab === 'plan'}}">
+          <view class="visit-section-card sheet-panel">
+            <view class="visit-action-grid">
+              <view class="visit-action-layer visit-action-buttons {{pageMode === 'view' && !planModeEntering ? 'is-visible' : 'is-hidden'}}">
+                <view class="visit-action-item action-edit {{isSavingMode || morphBusy ? 'is-disabled' : ''}}" bindtap="beginEditMode"><text class="visit-action-text">编辑</text></view>
+                <view class="visit-action-item action-audit {{isSavingMode || morphBusy ? 'is-disabled' : ''}}" bindtap="beginAuditMode"><text class="visit-action-text">审核</text></view>
+                <view class="visit-action-item action-result {{isSavingMode ? 'is-disabled' : ''}}" bindtap="beginResultMode"><text class="visit-action-text">小结</text></view>
+                <view class="visit-action-item action-fp" bindtap="openFpSheet"><text class="visit-action-text">F/P</text></view>
+              </view>
+              <view class="visit-action-layer visit-action-tip {{pageMode === 'view' && !planModeEntering ? 'is-hidden' : 'is-visible'}}">
+                <text class="visit-action-tip-text">请在下方完成编辑。</text>
+              </view>
+            </view>
+            <view class="visit-highlight-card">
+              <text class="visit-highlight-label">总目标</text>
+              <rich-text class="visit-highlight-value" nodes="{{detail.generalTarget}}"></rich-text>
+            </view>
+          </view>
+
+          <view class="visit-section-card sheet-panel visit-plan-summary-card">
+            <view class="visit-section-head"><text class="visit-section-title">计划摘要</text></view>
+            <view class="visit-plan-mode-stage" style="{{modeMotion.kind === 'plan' ? modeMotion.stageStyle : ''}}">
+              <template is="plan-mode-content" data="{{detail: detail, editForm: editForm, auditForm: auditForm, resultForm: resultForm, planStatusOptions: planStatusOptions, texts: texts, isSavingMode: isSavingMode, morphBusy: morphBusy, pageMode: pageMode, motion: modeMotion.kind === 'plan' ? modeMotion : emptyModeMotion, measuring: false}}" />
+              <view wx:if="{{modeMotion.kind === 'plan' && modeMotion.probe}}" class="visit-morph-probe" aria-hidden="true">
+                <template is="plan-mode-content" data="{{detail: detail, editForm: editForm, auditForm: auditForm, resultForm: resultForm, planStatusOptions: planStatusOptions, texts: texts, isSavingMode: isSavingMode, morphBusy: morphBusy, ...modeMotion.targetData, pageMode: modeMotion.targetMode, motion: emptyModeMotion, measuring: true}}" />
+              </view>
+            </view>
+          </view>
+
+          <view class="visit-section-card sheet-panel visit-plan-info-card">
+            <view class="visit-section-head"><text class="visit-section-title">计划信息</text></view>
+            <view class="visit-info-stack">
+              <view class="visit-info-row">
+                <view class="visit-info-field"><text class="visit-info-label">申请人</text><text class="visit-info-value">{{detail.recorder}}</text></view>
+                <view class="visit-info-field"><text class="visit-info-label">申请日期</text><text class="visit-info-value">{{detail.recorderDate}}</text></view>
+              </view>
+              <view class="visit-info-row">
+                <view class="visit-info-field"><text class="visit-info-label">审核时间</text><text class="visit-info-value">{{detail.auditDate}}</text></view>
+                <view class="visit-info-field"><text class="visit-info-label">汇报时间</text><text class="visit-info-value">{{detail.reportDate}}</text></view>
+              </view>
+              <view class="visit-info-row">
+                <view class="visit-info-field"><text class="visit-info-label">类别</text><text class="visit-info-value">{{detail.refNo}}</text></view>
+                <view class="visit-info-field"><text class="visit-info-label">结束时间</text><text class="visit-info-value">{{detail.closeDate}}</text></view>
+              </view>
+              <view class="visit-info-row">
+                <view class="visit-info-field"><text class="visit-info-label">业务员</text><text class="visit-info-value">{{detail.sales}}</text></view>
+                <view class="visit-info-field"><text class="visit-info-label">序列号</text><text class="visit-info-value">{{detail.seriesNo}}</text></view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{activeTab === 'hospital'}}">
+          <block wx:if="{{panelsLoaded}}">
+          <view class="visit-section-card sheet-panel visit-hospital-card">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">基本信息</text>
+              </view>
+              <view class="visit-hospital-edit-slot">
+                <view wx:if="{{panelsLoaded}}" class="visit-section-action visit-hospital-edit-btn {{hospitalEditMode ? 'is-hidden' : ''}} {{isSavingHospitalInfo || morphBusy ? 'is-disabled' : ''}}" bindtap="beginHospitalEdit" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-section-action-text">添加修改</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="visit-hospital-mode-stage" style="{{modeMotion.kind === 'hospital' ? modeMotion.stageStyle : ''}}">
+              <template is="hospital-mode-content" data="{{hospitalMorphRows: hospitalMorphRows, isSavingHospitalInfo: isSavingHospitalInfo, texts: texts, morphBusy: morphBusy, hospitalEditMode: hospitalEditMode, motion: modeMotion.kind === 'hospital' ? modeMotion : emptyModeMotion, measuring: false}}" />
+              <view wx:if="{{modeMotion.kind === 'hospital' && modeMotion.probe}}" class="visit-morph-probe" aria-hidden="true">
+                <template is="hospital-mode-content" data="{{hospitalMorphRows: hospitalMorphRows, isSavingHospitalInfo: isSavingHospitalInfo, texts: texts, morphBusy: morphBusy, ...modeMotion.targetData, hospitalEditMode: modeMotion.targetMode, motion: emptyModeMotion, measuring: true}}" />
+              </view>
+            </view>
+          </view>
+
+          <view class="visit-section-card sheet-panel visit-hospital-list-card">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">第三方信息</text>
+                <text class="visit-section-count">{{thirdCompanies.length}}</text>
+              </view>
+              <view wx:if="{{panelsLoaded}}" class="visit-section-action visit-add-btn" bindtap="openThirdPopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-add-symbol">+</text>
+                <text class="visit-add-text">新增</text>
+              </view>
+            </view>
+            <block wx:for="{{thirdCompanies}}" wx:key="id">
+              <view class="visit-list-card is-link" data-item-id="{{item.id}}" bindtap="openThirdPopup" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-list-title">{{item.title}}</text>
+                <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this" class="visit-list-line">{{line}}</text>
+                <text wx:if="{{item.foot}}" class="visit-list-foot">{{item.foot}}</text>
+              </view>
+            </block>
+            <view wx:if="{{!thirdCompanies.length}}" class="visit-empty-inline"><text class="visit-empty-inline-text">{{texts.emptyList}}</text></view>
+          </view>
+
+          <view class="visit-section-card sheet-panel visit-hospital-list-card">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">最新采购计划</text>
+                <text class="visit-section-count">{{purchasePlans.length}}</text>
+              </view>
+              <view wx:if="{{panelsLoaded}}" class="visit-section-action visit-add-btn" bindtap="openPurchasePopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-add-symbol">+</text>
+                <text class="visit-add-text">新增</text>
+              </view>
+            </view>
+            <block wx:for="{{purchasePlans}}" wx:key="id">
+              <view class="visit-list-card is-link" data-item-id="{{item.id}}" bindtap="openPurchasePopup" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-list-title">{{item.title}}</text>
+                <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this" class="visit-list-line">{{line}}</text>
+                <text wx:if="{{item.foot}}" class="visit-list-foot">{{item.foot}}</text>
+              </view>
+            </block>
+            <view wx:if="{{!purchasePlans.length}}" class="visit-empty-inline"><text class="visit-empty-inline-text">{{texts.emptyList}}</text></view>
+          </view>
+
+          <view class="visit-section-card sheet-panel visit-hospital-list-card">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">其它科室情况</text>
+                <text class="visit-section-count">{{otherDepartments.length}}</text>
+              </view>
+              <view wx:if="{{panelsLoaded}}" class="visit-section-action visit-add-btn" bindtap="openDepartmentPopupForCreate" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-add-symbol">+</text>
+                <text class="visit-add-text">新增</text>
+              </view>
+            </view>
+            <block wx:for="{{otherDepartments}}" wx:key="id">
+              <view class="visit-list-card is-link" data-item-id="{{item.id}}" bindtap="openDepartmentPopup" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-list-title">{{item.title}}</text>
+                <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this" class="visit-list-line">{{line}}</text>
+                <text wx:if="{{item.foot}}" class="visit-list-foot">{{item.foot}}</text>
+              </view>
+            </block>
+            <view wx:if="{{!otherDepartments.length}}" class="visit-empty-inline"><text class="visit-empty-inline-text">{{texts.emptyList}}</text></view>
+          </view>
+          </block>
+        </block>
+
+        <block wx:else>
+          <block wx:if="{{panelsLoaded}}">
+          <view class="visit-section-card sheet-panel visit-hospital-list-card">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">人员信息</text>
+                <text class="visit-section-count">{{persons.length}}</text>
+              </view>
+              <view wx:if="{{panelsLoaded}}" class="visit-section-action visit-add-btn" bindtap="openPersonAddSheet" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-add-symbol">+</text>
+                <text class="visit-add-text">新增</text>
+              </view>
+            </view>
+            <block wx:for="{{persons}}" wx:key="id">
+              <view class="visit-list-card is-link" data-person-id="{{item.id}}" bindtap="openPersonSheet" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-list-title">{{item.title}}</text>
+                <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this" class="visit-list-line">{{line}}</text>
+                <text wx:if="{{item.foot}}" class="visit-list-foot">{{item.foot}}</text>
+              </view>
+            </block>
+            <view wx:if="{{!persons.length}}" class="visit-empty-inline"><text class="visit-empty-inline-text">{{texts.emptyList}}</text></view>
+          </view>
+
+          <view class="visit-section-card sheet-panel">
+            <view class="visit-section-head is-compact">
+              <view class="visit-section-head-main visit-section-head-main-compact">
+                <text class="visit-section-title">设备信息</text>
+                <text class="visit-section-count">{{devices.length}}</text>
+              </view>
+            </view>
+            <block wx:for="{{devices}}" wx:key="id">
+              <view class="visit-list-card is-link" data-sapparatus-id="{{item.id}}" bindtap="openDeviceSheet" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-list-title">{{item.title}}</text>
+                <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this" class="visit-list-line">{{line}}</text>
+                <text wx:if="{{item.foot}}" class="visit-list-foot">{{item.foot}}</text>
+              </view>
+            </block>
+            <view wx:if="{{!devices.length}}" class="visit-empty-inline"><text class="visit-empty-inline-text">{{texts.emptyList}}</text></view>
+          </view>
+          </block>
+        </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="visit-empty-card sheet-panel">
+      <text class="visit-empty-title">{{detailLoadError || texts.emptyTitle}}</text>
+      <view wx:if="{{detailLoadError}}" class="visit-secondary-btn" bindtap="retryDetail"><text class="visit-secondary-btn-text">重新加载</text></view>
+      <text class="visit-empty-subtitle">{{texts.emptySubtitle}}</text>
+    </view>
+  </view>
+
+  <!-- 模糊底层独立淡入淡出，面板只做位移，避免整屏模糊半径参与动画。 -->
+  <view wx:if="{{dispatchSheetVisible}}" class="visit-sheet-mask" catchtap="closeDispatchSheet" catchtouchmove="noop">
+    <view class="drawer-backdrop visit-drawer-backdrop" style="{{dispatchBackdropStyle}}"></view>
+    <view class="visit-sheet-panel" style="{{dispatchPanelStyle}}" catchtap="noop">
+      <view class="visit-sheet-top" data-drawer="dispatch" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd">
+        <view class="visit-sheet-handle" data-drawer="dispatch" catchtouchstart="handleVisitDrawerTouchStart" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd"></view>
+        <view class="visit-sheet-head">
+          <view class="visit-sheet-head-copy">
+            <text class="visit-sheet-title">{{texts.dispatchTitle}}</text>
+            <text class="visit-sheet-subtitle">计划 {{visitPlanId}}</text>
+          </view>
+          <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closeDispatchSheet" catchtap="closeDispatchSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="visit-sheet-close-text">×</text>
+          </view>
+        </view>
+      </view>
+      <view class="visit-sheet-toggle">
+        <view class="visit-sheet-toggle-item {{dispatchMode === 'phone' ? 'is-active' : ''}}" data-mode="phone" bindtap="onDispatchModeTap"><text class="visit-sheet-toggle-text">电话拜访</text></view>
+        <view class="visit-sheet-toggle-item {{dispatchMode === 'refno' ? 'is-active' : ''}}" data-mode="refno" bindtap="onDispatchModeTap"><text class="visit-sheet-toggle-text">派工</text></view>
+      </view>
+
+      <view wx:if="{{dispatchMode === 'refno'}}" class="visit-sheet-field">
+        <view wx:if="{{source === 'crm'}}" class="visit-info-field is-full">
+          <text class="visit-info-label">财务项目</text>
+          <picker mode="selector" range="{{financeProjectLabels}}" value="{{financeProjectIndex}}" bindchange="onFinanceProjectChange" disabled="{{isLoadingDispatchDraft}}">
+            <view class="visit-picker is-select"><text class="visit-picker-value">{{financeProjectLabels[financeProjectIndex]}}</text><text class="visit-picker-arrow"></text></view>
+          </picker>
+        </view>
+        <text class="visit-info-label">巡访派工号</text>
+        <input maxlength="-1" class="visit-sheet-input" disabled="{{source === 'crm' || isLoadingDispatchDraft}}" value="{{dispatchDraftRefNo}}" bindinput="onDispatchRefNoInput" placeholder="请输入或生成派工号" placeholder-class="visit-placeholder" />
+        <text wx:if="{{isLoadingDispatchDraft}}" class="visit-sheet-hint">{{texts.loadingText}}</text>
+        <text wx:if="{{dispatchWarningMessage}}" class="visit-sheet-hint is-warning">{{dispatchWarningMessage}}</text>
+        <view wx:if="{{!isLoadingDispatchDraft && (!dispatchDraftLoaded || dispatchWarningMessage)}}" class="visit-secondary-btn" bindtap="loadDispatchDraft"><text class="visit-secondary-btn-text">重新获取</text></view>
+      </view>
+
+      <view class="visit-edit-actions">
+        <view class="visit-secondary-btn" bindtap="closeDispatchSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">关闭</text>
+        </view>
+        <view class="sheet-primary-btn {{isSavingDispatch || (dispatchMode === 'refno' && (isLoadingDispatchDraft || !dispatchDraftLoaded || dispatchWarningMessage || !dispatchDraftRefNo)) ? 'is-disabled' : ''}}" bindtap="submitDispatch" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSavingDispatch ? texts.loadingText : '保存派工'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{fpSheetVisible}}" class="visit-sheet-mask" catchtap="closeFpSheet" catchtouchmove="noop">
+    <view class="drawer-backdrop visit-drawer-backdrop" style="{{fpBackdropStyle}}"></view>
+    <view class="visit-sheet-panel is-large is-fp fp-sheet-panel" style="{{fpPanelStyle}}" catchtap="noop">
+      <view class="visit-sheet-top" data-drawer="fp" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd">
+        <view class="visit-sheet-handle" data-drawer="fp" catchtouchstart="handleVisitDrawerTouchStart" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd"></view>
+        <view class="visit-sheet-head">
+          <view class="visit-sheet-head-copy">
+            <text class="visit-sheet-title">{{texts.fpTitle}}</text>
+            <text wx:if="{{fpMetaText}}" class="visit-sheet-subtitle">{{fpMetaText}}</text>
+          </view>
+          <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closeFpSheet" catchtap="closeFpSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="visit-sheet-close-text">×</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" class="visit-sheet-scroll fp-sheet-scroll">
+        <view wx:if="{{isLoadingFp}}" class="visit-sheet-loading"><text class="visit-sheet-hint">{{texts.loadingText}}</text></view>
+        <view wx:else class="visit-sheet-form fp-sheet-form">
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">成单类型</text>
+              <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpServiceTypeOptions}}" data-field="serviceType" data-options-key="fpServiceTypeOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpServiceTypeOptions, fpForm.serviceType)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.serviceType || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">FP分级</text>
+              <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpClassOptions}}" data-field="pipelineClass" data-options-key="fpClassOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpClassOptions, fpForm.pipelineClass)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.pipelineClass || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">成单概率</text>
+              <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpProgressOptions}}" data-field="progress" data-options-key="fpProgressOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpProgressOptions, fpForm.progress)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.progress || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">预计结单月份</text>
+              <picker disabled="{{!fpCanEdit}}" mode="date" fields="month" value="{{fpForm.targetMonth}}" bindchange="onFpMonthChange">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.targetMonth || '请选择月份'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">预计进单金额（元）</text>
+              <input maxlength="-1" disabled="{{!fpCanEdit}}" class="visit-sheet-input" value="{{fpForm.benefit}}" data-field="benefit" bindinput="onFpFieldInput" placeholder="请输入进单金额" placeholder-class="visit-placeholder" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">完成方式</text>
+              <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpBiddingProcedureOptions}}" data-field="biddingProcedure" data-options-key="fpBiddingProcedureOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpBiddingProcedureOptions, fpForm.biddingProcedure)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.biddingProcedure || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">合同金额（元）</text>
+              <input maxlength="-1" disabled="{{!fpCanEdit}}" class="visit-sheet-input" value="{{fpForm.totalMcWithVat}}" data-field="totalMcWithVat" bindinput="onFpFieldInput" placeholder="可选填写" placeholder-class="visit-placeholder" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">F/P状态</text>
+              <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpStatusOptions}}" data-field="status" data-options-key="fpStatusOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpStatusOptions, fpForm.status)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.status || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">合同开始时间</text><text wx:if="{{fpForm.startDate && fpCanEdit}}" class="visit-clear-link" data-form="fpForm" data-field="startDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker disabled="{{!fpCanEdit}}" mode="date" value="{{fpForm.startDate}}" data-field="startDate" bindchange="onFpDateChange">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.startDate || '请选择开始日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">合同结束时间</text><text wx:if="{{fpForm.endDate && fpCanEdit}}" class="visit-clear-link" data-form="fpForm" data-field="endDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker disabled="{{!fpCanEdit}}" mode="date" value="{{fpForm.endDate}}" data-field="endDate" bindchange="onFpDateChange">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{fpForm.endDate || '请选择结束日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view wx:if="{{fpForm.status === '延迟' || fpForm.status === '取消'}}" class="visit-info-field is-full">
+            <text class="visit-info-label">延迟、取消原因</text>
+            <picker disabled="{{!fpCanEdit}}" mode="selector" range="{{fpReasonOptions}}" data-field="reason" data-options-key="fpReasonOptions" bindchange="onFpPickerChange" value="{{formUtil.indexOf(fpReasonOptions, fpForm.reason)}}">
+              <view class="visit-picker is-select">
+                <text class="visit-picker-value">{{fpForm.reason || texts.selectPlaceholder}}</text>
+                <text class="visit-picker-arrow"></text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">医院需求</text>
+            <textarea disabled="{{!fpCanEdit}}" class="visit-textarea" value="{{fpForm.needs}}" data-field="needs" bindinput="onFpFieldInput" placeholder="请输入医院需求" placeholder-class="visit-placeholder" maxlength="-1"></textarea>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">解决方案</text>
+            <textarea disabled="{{!fpCanEdit}}" class="visit-textarea" value="{{fpForm.scheme}}" data-field="scheme" bindinput="onFpFieldInput" placeholder="请输入解决方案" placeholder-class="visit-placeholder" maxlength="-1"></textarea>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">备注</text>
+            <textarea disabled="{{!fpCanEdit}}" class="visit-textarea" value="{{fpForm.remarks}}" data-field="remarks" bindinput="onFpFieldInput" placeholder="可选填写备注" placeholder-class="visit-placeholder" maxlength="-1"></textarea>
+          </view>
+        </view>
+      </scroll-view>
+
+      <text wx:if="{{fpDetailLoaded && !fpCanEdit}}" class="visit-sheet-hint">只有 F/P 录入人本人或者经理及文员有权限保存</text>
+      <view class="visit-edit-actions fp-sheet-actions">
+        <view class="visit-secondary-btn" bindtap="closeFpSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">关闭</text>
+        </view>
+        <view wx:if="{{fpDetailLoaded && fpCanEdit}}" class="sheet-primary-btn {{isSavingFp ? 'is-disabled' : ''}}" bindtap="submitFp" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSavingFp ? texts.loadingText : '保存 F/P'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isHospitalPopupVisible}}" class="visit-contract-popup-mask" catchtap="closeHospitalPopup" catchtouchmove="noop">
+    <view class="drawer-backdrop visit-drawer-backdrop" style="{{hospitalPopupBackdropStyle}}"></view>
+    <view class="visit-contract-popup-panel" style="{{hospitalPopupPanelStyle}}" catchtap="noop">
+      <view class="visit-sheet-top visit-contract-popup-top" data-drawer="hospital" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd">
+        <view class="visit-sheet-handle visit-contract-popup-handle" data-drawer="hospital" catchtouchstart="handleVisitDrawerTouchStart" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd"></view>
+        <view class="visit-contract-popup-head">
+          <view class="visit-contract-popup-title-group">
+            <text class="visit-contract-popup-title">{{hospitalPopupTitle}}</text>
+            <text class="visit-contract-popup-subtitle">{{hospitalPopupMetaText || '点击查看详情'}}</text>
+          </view>
+          <view class="visit-contract-popup-close" catchtouchstart="noop" catchtouchend="closeHospitalPopup" catchtap="closeHospitalPopup" hover-class="card-hover" hover-stay-time="80">
+            <view class="visit-contract-popup-close-x">
+              <view class="visit-contract-popup-close-line visit-contract-popup-close-line-a"></view>
+              <view class="visit-contract-popup-close-line visit-contract-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" class="visit-contract-popup-scroll">
+        <view class="visit-contract-popup-scroll-inner">
+          <view wx:if="{{isHospitalPopupLoading}}" class="visit-sheet-loading">
+            <text class="visit-sheet-hint">{{texts.loadingText}}</text>
+          </view>
+
+          <view wx:elif="{{hospitalPopupType === 'third'}}" class="visit-sheet-form">
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">公司名称</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{hospitalPopupForm.companyName}}" data-field="companyName" bindinput="updateHospitalPopupField" placeholder="请输入公司名称" placeholder-class="visit-placeholder" disabled="{{hospitalPopupReadonly}}" />
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">销售/工程师</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{hospitalPopupForm.engineer}}" data-field="engineer" bindinput="updateHospitalPopupField" placeholder="请输入销售/工程师" placeholder-class="visit-placeholder" disabled="{{hospitalPopupReadonly}}" />
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">该公司简介/背景</text>
+              <textarea class="visit-textarea" value="{{hospitalPopupForm.detail}}" data-field="detail" bindinput="updateHospitalPopupField" placeholder="请输入公司简介/背景" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{hospitalPopupReadonly}}"></textarea>
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">该公司维修方案</text>
+              <textarea class="visit-textarea" value="{{hospitalPopupForm.plan}}" data-field="plan" bindinput="updateHospitalPopupField" placeholder="请输入维修方案" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{hospitalPopupReadonly}}"></textarea>
+            </view>
+          </view>
+
+          <view wx:elif="{{hospitalPopupType === 'purchase'}}" class="visit-sheet-form">
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">计划采购产品</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{hospitalPopupForm.product}}" data-field="product" bindinput="updateHospitalPopupField" placeholder="请输入采购产品" placeholder-class="visit-placeholder" disabled="{{hospitalPopupReadonly}}" />
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">采购预算</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{hospitalPopupForm.budget}}" data-field="budget" bindinput="updateHospitalPopupField" placeholder="请输入采购预算" placeholder-class="visit-placeholder" disabled="{{hospitalPopupReadonly}}" />
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">备注</text>
+              <textarea class="visit-textarea" value="{{hospitalPopupForm.memo}}" data-field="memo" bindinput="updateHospitalPopupField" placeholder="请输入备注" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{hospitalPopupReadonly}}"></textarea>
+            </view>
+          </view>
+
+          <view wx:else class="visit-sheet-form">
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">科室名称</text>
+              <picker mode="selector" range="{{otherDepartmentOptions}}" data-field="departmentName" bindchange="onHospitalPopupPickerChange" disabled="{{hospitalPopupReadonly}}" value="{{formUtil.indexOf(otherDepartmentOptions, hospitalPopupForm.departmentName)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{hospitalPopupForm.departmentName || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">科室详细情况</text>
+              <textarea class="visit-textarea" value="{{hospitalPopupForm.detail}}" data-field="detail" bindinput="updateHospitalPopupField" placeholder="请输入科室详细情况" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{hospitalPopupReadonly}}"></textarea>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="visit-contract-popup-actions {{isHospitalPopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="visit-secondary-btn" bindtap="closeHospitalPopup" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{hospitalPopupReadonly ? '关闭' : '取消'}}</text>
+        </view>
+        <view wx:if="{{hospitalPopupLoaded && !hospitalPopupReadonly}}" class="sheet-primary-btn {{isSavingHospitalPopup ? 'is-disabled' : ''}}" bindtap="submitHospitalPopup" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSavingHospitalPopup ? texts.loadingText : '保存'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{personSheetVisible}}" class="visit-sheet-mask" catchtap="closePersonSheet" catchtouchmove="noop">
+    <view class="drawer-backdrop visit-drawer-backdrop" style="{{personBackdropStyle}}"></view>
+    <view class="visit-sheet-panel is-large is-fp person-sheet-panel" style="{{personPanelStyle}}" catchtap="noop">
+      <view class="visit-sheet-top" data-drawer="person" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd">
+        <view class="visit-sheet-handle" data-drawer="person" catchtouchstart="handleVisitDrawerTouchStart" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd"></view>
+        <view class="visit-sheet-head">
+          <view class="visit-sheet-head-copy">
+            <text class="visit-sheet-title">{{texts.personTitle}}</text>
+            <text class="visit-sheet-subtitle">{{personSheetMode === 'add' ? '新增人员信息' : (personMetaText || '点击查看人员详情')}}</text>
+          </view>
+          <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closePersonSheet" catchtap="closePersonSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="visit-sheet-close-text">×</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" class="visit-sheet-scroll person-sheet-scroll">
+        <view class="person-sheet-body-shell">
+        <view wx:if="{{isLoadingPersonSheet}}" class="visit-sheet-loading person-sheet-loading-enter"><text class="visit-sheet-hint">{{texts.loadingText}}</text></view>
+        <view wx:else class="visit-sheet-form person-sheet-form-enter">
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">姓名</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{personForm.name}}" data-field="name" bindinput="onPersonFieldInput" placeholder="请输入姓名" placeholder-class="visit-placeholder" disabled="{{personSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">科室</text>
+              <picker mode="selector" range="{{personDepartmentOptions}}" data-field="department" data-options-key="personDepartmentOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personDepartmentOptions, personForm.department)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.department || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">职务</text>
+              <picker mode="selector" range="{{personPositionOptions}}" data-field="position" data-options-key="personPositionOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personPositionOptions, personForm.position)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.position || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">联系人生日</text><text wx:if="{{personForm.birthday && personSheetMode !== 'view'}}" class="visit-clear-link" data-form="personForm" data-field="birthday" catchtap="clearOptionalDate">清空</text></view>
+              <picker mode="date" value="{{personForm.birthday}}" bindchange="onPersonDateChange" disabled="{{personSheetMode === 'view'}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.birthday || '请选择日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">联系方式1</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{personForm.phonePrimary}}" data-field="phonePrimary" bindinput="onPersonFieldInput" placeholder="请输入联系方式1" placeholder-class="visit-placeholder" disabled="{{personSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">联系方式2</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{personForm.phoneSecondary}}" data-field="phoneSecondary" bindinput="onPersonFieldInput" placeholder="请输入联系方式2" placeholder-class="visit-placeholder" disabled="{{personSheetMode === 'view'}}" />
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">联系方式3</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{personForm.phoneTertiary}}" data-field="phoneTertiary" bindinput="onPersonFieldInput" placeholder="请输入联系方式3" placeholder-class="visit-placeholder" disabled="{{personSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">是否已加微信</text>
+              <picker mode="selector" range="{{personWechatOptions}}" range-key="label" data-field="wechatAdded" data-options-key="personWechatOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personWechatOptions, personForm.wechatAdded)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.wechatAdded === 'Y' ? '已添加' : (personForm.wechatAdded === 'N' ? '未添加' : texts.selectPlaceholder)}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">和公司关系</text>
+              <picker mode="selector" range="{{personScoreOptions}}" data-field="companyRelation" data-options-key="personScoreOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personScoreOptions, personForm.companyRelation)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.companyRelation || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">项目中作用</text>
+              <picker mode="selector" range="{{personScoreOptions}}" data-field="projectUsage" data-options-key="personScoreOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personScoreOptions, personForm.projectUsage)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{personForm.projectUsage || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">项目中角色</text>
+            <picker mode="selector" range="{{personRoleOptions}}" data-field="projectRole" data-options-key="personRoleOptions" bindchange="onPersonPickerChange" disabled="{{personSheetMode === 'view'}}" value="{{formUtil.indexOf(personRoleOptions, personForm.projectRole)}}">
+              <view class="visit-picker is-select">
+                <text class="visit-picker-value">{{personForm.projectRole || texts.selectPlaceholder}}</text>
+                <text class="visit-picker-arrow"></text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">联系人个人详细信息</text>
+            <textarea class="visit-textarea" value="{{personForm.detail}}" data-field="detail" bindinput="onPersonFieldInput" placeholder="请输入联系人个人详细信息" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{personSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">联系人和公司关系描述</text>
+            <textarea class="visit-textarea" value="{{personForm.companyRelationDetail}}" data-field="companyRelationDetail" bindinput="onPersonFieldInput" placeholder="请输入关系描述" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{personSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">相关公司/人员（与该联系人关系较好，和医院有业务往来的公司或人员）</text>
+            <textarea class="visit-textarea" value="{{personForm.relatedCompany}}" data-field="relatedCompany" bindinput="onPersonFieldInput" placeholder="请输入相关公司或人员" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{personSheetMode === 'view'}}"></textarea>
+          </view>
+        </view>
+        </view>
+      </scroll-view>
+
+      <view class="visit-edit-actions person-sheet-actions">
+        <view class="visit-secondary-btn" bindtap="closePersonSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{personSheetMode === 'view' ? '关闭' : '取消'}}</text>
+        </view>
+        <view wx:if="{{personDetailLoaded && personSheetMode !== 'view'}}" class="sheet-primary-btn {{isSavingPerson ? 'is-disabled' : ''}}" bindtap="submitPerson" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSavingPerson ? texts.loadingText : '保存人员信息'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{deviceSheetVisible}}" class="visit-sheet-mask" catchtap="closeDeviceSheet" catchtouchmove="noop">
+    <view class="drawer-backdrop visit-drawer-backdrop" style="{{deviceBackdropStyle}}"></view>
+    <view class="visit-sheet-panel is-large is-fp device-sheet-panel" style="{{devicePanelStyle}}" catchtap="noop">
+      <view class="visit-sheet-top" data-drawer="device" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd">
+        <view class="visit-sheet-handle" data-drawer="device" catchtouchstart="handleVisitDrawerTouchStart" catchtouchmove="handleVisitDrawerTouchMove" catchtouchend="handleVisitDrawerTouchEnd" catchtouchcancel="handleVisitDrawerTouchEnd"></view>
+        <view class="visit-sheet-head">
+          <view class="visit-sheet-head-copy">
+            <text class="visit-sheet-title">{{texts.deviceTitle}}</text>
+            <text class="visit-sheet-subtitle">{{deviceMetaText || deviceForm.sApparatusId || '点击查看设备详情'}}</text>
+          </view>
+          <view class="visit-sheet-close" catchtouchstart="noop" catchtouchend="closeDeviceSheet" catchtap="closeDeviceSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="visit-sheet-close-text">×</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y="true" enhanced="true" class="visit-sheet-scroll device-sheet-scroll">
+        <view wx:if="{{isLoadingDeviceSheet}}" class="visit-sheet-loading"><text class="visit-sheet-hint">{{texts.loadingText}}</text></view>
+        <view wx:else class="visit-sheet-form device-sheet-form">
+          <view class="visit-sheet-summary-card">
+            <text class="visit-sheet-summary-title">{{deviceForm.sApparatusId || '--'}}</text>
+            <text class="visit-sheet-summary-line">{{deviceForm.producer || '--'}} / {{deviceForm.bu || '--'}} / {{deviceForm.apparatusModel || '--'}}</text>
+            <text class="visit-sheet-summary-line">SN：{{deviceForm.sn || '--'}}</text>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">病人量/月</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.patientVolume}}" data-field="patientVolume" bindinput="onDeviceFieldInput" placeholder="请输入病人量/月" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">级别</text>
+              <picker mode="selector" range="{{deviceLevelOptions}}" data-field="customerLevel" data-options-key="deviceLevelOptions" bindchange="onDevicePickerChange" disabled="{{deviceSheetMode === 'view'}}" value="{{formUtil.indexOf(deviceLevelOptions, deviceForm.customerLevel)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.customerLevel || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">设备安装时间</text><text wx:if="{{deviceForm.installationCompleteDate && deviceSheetMode !== 'view'}}" class="visit-clear-link" data-form="deviceForm" data-field="installationCompleteDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker mode="date" value="{{deviceForm.installationCompleteDate}}" data-field="installationCompleteDate" bindchange="onDeviceDateChange" disabled="{{deviceSheetMode === 'view'}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.installationCompleteDate || '请选择日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">质保结束时间</text><text wx:if="{{deviceForm.warrantyEndDate && deviceSheetMode !== 'view'}}" class="visit-clear-link" data-form="deviceForm" data-field="warrantyEndDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker mode="date" value="{{deviceForm.warrantyEndDate}}" data-field="warrantyEndDate" bindchange="onDeviceDateChange" disabled="{{deviceSheetMode === 'view'}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.warrantyEndDate || '请选择日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <!-- 旧页：工作站状态仅 Y(有) 时显示品牌/型号，未知(W)/无(N) 隐藏 -->
+          <view class="visit-info-field is-full" wx:if="{{deviceForm.workstationStatus !== 'Y'}}">
+            <text class="visit-info-label">工作站状态</text>
+            <picker mode="selector" range="{{deviceWorkstationOptions}}" range-key="label" data-field="workstationStatus" data-options-key="deviceWorkstationOptions" bindchange="onDevicePickerChange" disabled="{{deviceSheetMode === 'view'}}" value="{{formUtil.indexOf(deviceWorkstationOptions, deviceForm.workstationStatus)}}">
+              <view class="visit-picker is-select">
+                <text class="visit-picker-value">{{deviceForm.workstationStatus === 'N' ? '无' : '未知'}}</text>
+                <text class="visit-picker-arrow"></text>
+              </view>
+            </picker>
+          </view>
+
+          <block wx:if="{{deviceForm.workstationStatus === 'Y'}}">
+            <view class="visit-info-row">
+              <view class="visit-info-field">
+                <text class="visit-info-label">工作站状态</text>
+                <picker mode="selector" range="{{deviceWorkstationOptions}}" range-key="label" data-field="workstationStatus" data-options-key="deviceWorkstationOptions" bindchange="onDevicePickerChange" disabled="{{deviceSheetMode === 'view'}}" value="{{formUtil.indexOf(deviceWorkstationOptions, deviceForm.workstationStatus)}}">
+                  <view class="visit-picker is-select">
+                    <text class="visit-picker-value">有</text>
+                    <text class="visit-picker-arrow"></text>
+                  </view>
+                </picker>
+              </view>
+              <view class="visit-info-field">
+                <text class="visit-info-label">工作站品牌</text>
+                <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.workstationBrand}}" data-field="workstationBrand" bindinput="onDeviceFieldInput" placeholder="请输入工作站品牌" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+              </view>
+            </view>
+
+            <view class="visit-info-field is-full">
+              <text class="visit-info-label">工作站型号</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.workstationModel}}" data-field="workstationModel" bindinput="onDeviceFieldInput" placeholder="请输入工作站型号" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+          </block>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">设备主要用途</text>
+            <textarea class="visit-textarea" value="{{deviceForm.deviceUsage}}" data-field="deviceUsage" bindinput="onDeviceFieldInput" placeholder="请输入设备主要用途" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{deviceSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">设备维修现状</text>
+            <textarea class="visit-textarea" value="{{deviceForm.maintenanceStatus}}" data-field="maintenanceStatus" bindinput="onDeviceFieldInput" placeholder="请输入设备维修现状" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{deviceSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">保修情况</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.contractType}}" data-field="contractType" bindinput="onDeviceFieldInput" placeholder="请输入保修情况" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">保修价格</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.maintenancePrice}}" data-field="maintenancePrice" bindinput="onDeviceFieldInput" placeholder="请输入保修价格" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">保修结束时间</text><text wx:if="{{deviceForm.contractEndDate && deviceSheetMode !== 'view'}}" class="visit-clear-link" data-form="deviceForm" data-field="contractEndDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker mode="date" value="{{deviceForm.contractEndDate}}" data-field="contractEndDate" bindchange="onDeviceDateChange" disabled="{{deviceSheetMode === 'view'}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.contractEndDate || '请选择日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">维修公司</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.maintenanceCompany}}" data-field="maintenanceCompany" bindinput="onDeviceFieldInput" placeholder="请输入维修公司" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">设备详细配置</text>
+            <textarea class="visit-textarea" value="{{deviceForm.deviceConfig}}" data-field="deviceConfig" bindinput="onDeviceFieldInput" placeholder="请输入设备详细配置" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{deviceSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <text class="visit-info-label">设备或球管经销商</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.dealer}}" data-field="dealer" bindinput="onDeviceFieldInput" placeholder="请输入经销商" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">设备或球管销售员</text>
+              <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.salesPerson}}" data-field="salesPerson" bindinput="onDeviceFieldInput" placeholder="请输入销售员" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+            </view>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">备注</text>
+            <textarea class="visit-textarea" value="{{deviceForm.memo}}" data-field="memo" bindinput="onDeviceFieldInput" placeholder="请输入备注" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{deviceSheetMode === 'view'}}"></textarea>
+          </view>
+
+          <view class="visit-sheet-form-section">
+            <text class="visit-sheet-form-section-title">球管信息</text>
+          </view>
+
+          <view class="visit-info-row">
+            <view class="visit-info-field">
+              <view class="visit-label-row"><text class="visit-info-label">球管安装时间</text><text wx:if="{{deviceForm.tubeInstallationDate && deviceSheetMode !== 'view'}}" class="visit-clear-link" data-form="deviceForm" data-field="tubeInstallationDate" catchtap="clearOptionalDate">清空</text></view>
+              <picker mode="date" value="{{deviceForm.tubeInstallationDate}}" data-field="tubeInstallationDate" bindchange="onDeviceDateChange" disabled="{{deviceSheetMode === 'view'}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.tubeInstallationDate || '请选择日期'}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+            <view class="visit-info-field">
+              <text class="visit-info-label">球管当前状态</text>
+              <picker mode="selector" range="{{deviceTubeStatusOptions}}" data-field="tubeStatus" data-options-key="deviceTubeStatusOptions" bindchange="onDevicePickerChange" disabled="{{deviceSheetMode === 'view'}}" value="{{formUtil.indexOf(deviceTubeStatusOptions, deviceForm.tubeStatus)}}">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{deviceForm.tubeStatus || texts.selectPlaceholder}}</text>
+                  <text class="visit-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">球管当前曝光次数</text>
+            <input maxlength="-1" class="visit-sheet-input" value="{{deviceForm.tubeSliceCount}}" data-field="tubeSliceCount" bindinput="onDeviceFieldInput" placeholder="请输入曝光次数" placeholder-class="visit-placeholder" disabled="{{deviceSheetMode === 'view'}}" />
+          </view>
+
+          <view class="visit-info-field is-full">
+            <text class="visit-info-label">球管情况详细说明</text>
+            <textarea class="visit-textarea" value="{{deviceForm.tubeDetail}}" data-field="tubeDetail" bindinput="onDeviceFieldInput" placeholder="请输入球管情况说明" placeholder-class="visit-placeholder" maxlength="-1" disabled="{{deviceSheetMode === 'view'}}"></textarea>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="visit-edit-actions device-sheet-actions">
+        <view class="visit-secondary-btn" bindtap="closeDeviceSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{deviceSheetMode === 'view' ? '关闭' : '取消'}}</text>
+        </view>
+        <view wx:if="{{deviceDetailLoaded && deviceSheetMode !== 'view'}}" class="sheet-primary-btn {{isSavingDevice ? 'is-disabled' : ''}}" bindtap="submitDevice" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSavingDevice ? texts.loadingText : '保存设备信息'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>
+
+
+<!-- 测量副本复用正式布局，但不挂载原生输入控件，也不参与交互。 -->
+<template name="plan-mode-content">
+              <view class="visit-plan-mode-inner visit-morph-inner {{motion.phase ? 'is-morphing' : ''}} {{motion.hasParts ? 'has-parts' : ''}} {{motion.phase === 'play' ? 'is-playing' : ''}}">
+                <view class="visit-info-stack visit-plan-morph-layer {{pageMode === 'edit' ? 'is-edit' : ''}} {{pageMode === 'audit' ? 'is-audit' : ''}} {{pageMode === 'result' ? 'is-result' : ''}} {{morphBusy ? 'is-animating' : ''}}">
+              <view data-motion-key="p0" style="{{motion.styles.p0 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-editable">
+                <text data-motion-key="p0-label" data-motion-parent="p0" style="{{motion.parts['p0-label'] || ''}}" class="visit-morph-part part-label visit-info-label">阶段性目标（痛点）</text>
+                <view data-motion-key="p0-shell" data-motion-parent="p0" style="{{motion.parts['p0-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p0-text" data-motion-parent="p0-shell" style="{{motion.parts['p0-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.periodicalTarget : (detail.periodicalTarget || '--')}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"                     class="visit-plan-control visit-plan-textarea is-edit-control"
+                    value="{{editForm.periodicalTarget}}"
+                    data-field="periodicalTarget"
+                    bindinput="onEditFieldInput"
+                    placeholder="请输入阶段目标"
+                    placeholder-class="visit-placeholder"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+
+              <view data-motion-key="p1" style="{{motion.styles.p1 || ''}}" class="visit-morph-unit visit-info-row">
+                <view data-motion-key="date" data-motion-parent="p1" style="{{motion.parts['date'] || ''}}" class="visit-morph-part part-box visit-info-field visit-plan-field is-editable">
+                  <text data-motion-key="date-label" data-motion-parent="date" style="{{motion.parts['date-label'] || ''}}" class="visit-morph-part part-label visit-info-label">计划时间</text>
+                  <view data-motion-key="date-shell" data-motion-parent="date" style="{{motion.parts['date-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                    <text data-motion-key="date-text" data-motion-parent="date-shell" style="{{motion.parts['date-text'] || ''}}" class="visit-morph-part part-text visit-info-value visit-plan-view-text">{{motion.phase ? motion.text.scheduleDate : detail.scheduleDate}}</text>
+                    <picker wx:if="{{!measuring}}" class="visit-plan-control visit-plan-picker-control is-edit-control" mode="date" value="{{editForm.scheduleDate}}" bindchange="onEditDateChange">
+                      <view class="visit-plan-picker">{{editForm.scheduleDate || '请选择计划时间'}}</view>
+                    </picker>
+                  </view>
+                </view>
+                <view data-motion-key="status" data-motion-parent="p1" style="{{motion.parts['status'] || ''}}" class="visit-morph-part part-box visit-info-field visit-plan-field is-resultable">
+                  <text data-motion-key="status-label" data-motion-parent="status" style="{{motion.parts['status-label'] || ''}}" class="visit-morph-part part-label visit-info-label">计划状态</text>
+                  <view data-motion-key="status-shell" data-motion-parent="status" style="{{motion.parts['status-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                    <text data-motion-key="status-text" data-motion-parent="status-shell" style="{{motion.parts['status-text'] || ''}}" class="visit-morph-part part-text visit-info-value visit-plan-view-text">{{motion.phase ? motion.text.planStatus : detail.planStatus}}</text>
+                    <picker wx:if="{{!measuring}}" class="visit-plan-control visit-plan-picker-control is-result-control" mode="selector" range="{{planStatusOptions}}" bindchange="onResultPlanStatusChange" value="{{formUtil.indexOf(planStatusOptions, resultForm.planStatus)}}">
+                      <view class="visit-plan-picker">{{resultForm.planStatus || texts.selectPlaceholder}}</view>
+                    </picker>
+                  </view>
+                </view>
+              </view>
+
+              <view data-motion-key="p2" style="{{motion.styles.p2 || ''}}" class="visit-morph-unit visit-info-field is-full">
+                <text class="visit-info-label">计划完成情况</text>
+                <text class="visit-info-value">{{detail.completeStatus}}</text>
+              </view>
+
+              <view data-motion-key="p3" style="{{motion.styles.p3 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-editable">
+                <text data-motion-key="p3-label" data-motion-parent="p3" style="{{motion.parts['p3-label'] || ''}}" class="visit-morph-part part-label visit-info-label">阻碍（医院当前情况、关键人、权利人）</text>
+                <view data-motion-key="p3-shell" data-motion-parent="p3" style="{{motion.parts['p3-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p3-text" data-motion-parent="p3-shell" style="{{motion.parts['p3-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.scheduleInfo : (detail.scheduleInfo || '--')}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"                     class="visit-plan-control visit-plan-textarea is-edit-control"
+                    value="{{editForm.scheduleInfo}}"
+                    data-field="scheduleInfo"
+                    bindinput="onEditFieldInput"
+                    placeholder="请输入阻碍"
+                    placeholder-class="visit-placeholder"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+
+              <view data-motion-key="p4" style="{{motion.styles.p4 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-editable">
+                <text data-motion-key="p4-label" data-motion-parent="p4" style="{{motion.parts['p4-label'] || ''}}" class="visit-morph-part part-label visit-info-label">执行措施（计划方案、价值和愿景）</text>
+                <view data-motion-key="p4-shell" data-motion-parent="p4" style="{{motion.parts['p4-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p4-text" data-motion-parent="p4-shell" style="{{motion.parts['p4-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.scheduleObjective : (detail.scheduleObjective || '--')}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"                     class="visit-plan-control visit-plan-textarea is-edit-control"
+                    value="{{editForm.scheduleObjective}}"
+                    data-field="scheduleObjective"
+                    bindinput="onEditFieldInput"
+                    placeholder="请输入执行措施"
+                    placeholder-class="visit-placeholder"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+
+              <view data-motion-key="p5" style="{{motion.styles.p5 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-auditable">
+                <text data-motion-key="p5-label" data-motion-parent="p5" style="{{motion.parts['p5-label'] || ''}}" class="visit-morph-part part-label visit-info-label">公司意见</text>
+                <view data-motion-key="p5-shell" data-motion-parent="p5" style="{{motion.parts['p5-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p5-text" data-motion-parent="p5-shell" style="{{motion.parts['p5-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.auditAdvice : detail.auditAdvice}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"
+                    class="visit-plan-control visit-plan-textarea is-audit-control"
+                    value="{{auditForm.companyOpinion}}"
+                    data-field="companyOpinion"
+                    bindinput="onAuditFieldInput"
+                    placeholder="请输入公司意见"
+                    placeholder-style="line-height: 38rpx; color: #94A3B8;"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+
+              <view data-motion-key="p6" style="{{motion.styles.p6 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-resultable">
+                <text data-motion-key="p6-label" data-motion-parent="p6" style="{{motion.parts['p6-label'] || ''}}" class="visit-morph-part part-label visit-info-label">结果</text>
+                <view data-motion-key="p6-shell" data-motion-parent="p6" style="{{motion.parts['p6-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p6-text" data-motion-parent="p6-shell" style="{{motion.parts['p6-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.scheduleResult : detail.scheduleResult}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"
+                    class="visit-plan-control visit-plan-textarea is-result-control"
+                    value="{{resultForm.scheduleResult}}"
+                    data-field="scheduleResult"
+                    bindinput="onResultFieldInput"
+                    placeholder="请输入结果"
+                    placeholder-style="line-height: 38rpx; color: #94A3B8;"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+
+              <view data-motion-key="p7" style="{{motion.styles.p7 || ''}}" class="visit-morph-unit visit-info-field visit-plan-field is-full is-resultable">
+                <text data-motion-key="p7-label" data-motion-parent="p7" style="{{motion.parts['p7-label'] || ''}}" class="visit-morph-part part-label visit-info-label">策略</text>
+                <view data-motion-key="p7-shell" data-motion-parent="p7" style="{{motion.parts['p7-shell'] || ''}}" class="visit-morph-part part-box visit-plan-field-shell">
+                  <rich-text data-motion-key="p7-text" data-motion-parent="p7-shell" style="{{motion.parts['p7-text'] || ''}}" class="visit-morph-part part-text visit-richtext visit-plan-view-text" nodes="{{motion.phase ? motion.text.schedulePlan : detail.schedulePlan}}"></rich-text>
+                  <textarea wx:if="{{!measuring}}"
+                    class="visit-plan-control visit-plan-textarea is-result-control"
+                    value="{{resultForm.schedulePlan}}"
+                    data-field="schedulePlan"
+                    bindinput="onResultFieldInput"
+                    placeholder="请输入策略"
+                    placeholder-style="line-height: 38rpx; color: #94A3B8;"
+                    maxlength="-1"
+                  ></textarea>
+                </view>
+              </view>
+                </view>
+
+                <view data-motion-key="actions" style="{{motion.styles.actions || ''}}" class="visit-morph-unit visit-mode-actions {{pageMode !== 'view' ? 'is-visible' : 'is-hidden'}}">
+              <view class="visit-secondary-btn {{morphBusy ? 'is-disabled' : ''}}" bindtap="cancelMode" hover-class="card-hover" hover-stay-time="80">
+                <text class="visit-secondary-btn-text">取消</text>
+              </view>
+              <view class="sheet-primary-btn {{isSavingMode || morphBusy ? 'is-disabled' : ''}}" bindtap="saveMode" hover-class="card-hover" hover-stay-time="80">
+                <text class="sheet-primary-btn-text">{{isSavingMode ? texts.loadingText : (pageMode === 'edit' ? '编辑保存' : (pageMode === 'audit' ? '审核保存' : '小结保存'))}}</text>
+              </view>
+            </view>
+              </view>
+</template>
+<template name="hospital-mode-content">
+              <view class="visit-morph-inner {{motion.phase ? 'is-morphing' : ''}} {{motion.hasParts ? 'has-parts' : ''}} {{motion.phase === 'play' ? 'is-playing' : ''}} visit-hospital-morph-layer {{hospitalEditMode ? 'is-edit' : 'is-view'}}">
+                <view class="visit-hospital-section">
+                  <view class="visit-hospital-morph-grid">
+                    <view wx:for="{{hospitalMorphRows.base}}" wx:for-item="row" wx:key="id" data-motion-key="{{row.id}}" style="{{motion.styles[row.id] || ''}}" class="visit-morph-unit visit-hospital-morph-row">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" data-motion-key="{{field.key}}" data-motion-parent="{{row.id}}" style="--visit-unit-space:{{field.suffix.length * 22 + 12}}rpx;{{motion.parts[field.key] || ''}}" class="visit-morph-part part-box {{field.suffix ? 'has-suffix' : ''}} visit-hospital-field {{field.isFull ? 'is-full' : ''}} {{field.isTextarea ? 'is-textarea' : ''}}">
+                        <text data-motion-key="{{field.key + '-label'}}" data-motion-parent="{{field.key}}" style="{{motion.parts[field.key + '-label'] || ''}}" class="visit-morph-part part-label visit-hospital-field-label">{{field.label}}</text>
+                        <view data-motion-key="{{field.key + '-shell'}}" data-motion-parent="{{field.key}}" style="{{motion.parts[field.key + '-shell'] || ''}}" class="visit-morph-part part-box visit-hospital-field-shell">
+                          <rich-text wx:if="{{field.isTextarea}}" data-motion-key="{{field.key + '-text'}}" data-motion-parent="{{field.key + '-shell'}}" style="{{motion.parts[field.key + '-text'] || ''}}" class="visit-morph-part part-text visit-hospital-value-text" nodes="{{motion.phase ? motion.text[field.key].html : field.viewHtml}}"></rich-text>
+                          <text wx:else data-motion-key="{{field.key + '-text'}}" data-motion-parent="{{field.key + '-shell'}}" style="{{motion.parts[field.key + '-text'] || ''}}" class="visit-morph-part part-text visit-hospital-value-text">{{motion.phase ? motion.text[field.key].value : field.valueText}}</text>
+                          <text wx:if="{{field.suffix}}" data-motion-key="{{field.key + '-suffix'}}" data-motion-parent="{{field.key + '-shell'}}" style="{{motion.parts[field.key + '-suffix'] || ''}}" class="visit-morph-part part-decoration visit-hospital-shared-suffix {{field.valueText === '--' ? 'is-empty' : ''}}">{{field.suffix}}</text>
+                          <view wx:if="{{field.type === 'picker'}}" data-motion-key="{{field.key + '-arrow'}}" data-motion-parent="{{field.key + '-shell'}}" style="{{motion.parts[field.key + '-arrow'] || ''}}" class="visit-morph-part part-decoration visit-hospital-shared-arrow"><text class="visit-hospital-picker-arrow"></text></view>
+                          <view wx:if="{{!measuring && field.type === 'input'}}" class="visit-hospital-control visit-hospital-input-control">
+                            <input maxlength="-1"
+                              class="visit-hospital-input"
+                              type="{{field.inputType}}"
+                              value="{{field.value}}"
+                              data-field="{{field.key}}"
+                              bindinput="onHospitalFieldInput"
+                            />
+                          </view>
+                          <picker
+                            wx:elif="{{!measuring && field.type === 'picker'}}"
+                            class="visit-hospital-picker-host"
+                            mode="selector"
+                            range="{{field.options}}"
+                            value="{{field.optionIndex}}"
+                            data-field="{{field.key}}"
+                            bindchange="onHospitalPickerChange"
+                          >
+                            <view class="visit-hospital-control visit-hospital-picker">
+                              <text class="visit-hospital-picker-text {{field.optionIndex > 0 ? '' : 'is-placeholder'}}">{{field.displayValue}}</text>
+                            </view>
+                          </picker>
+                          <textarea
+                            wx:elif="{{!measuring && field.type === 'textarea'}}"
+                            class="visit-hospital-control visit-hospital-textarea"
+                            value="{{field.value}}"
+                            maxlength="-1"
+                            confirm-type="return"
+                            data-field="{{field.key}}"
+                            bindinput="onHospitalFieldInput"
+                          ></textarea>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+
+                <view data-motion-key="divider" style="{{motion.styles.divider || ''}}" class="visit-morph-unit visit-hospital-divider"></view>
+
+                <view class="visit-hospital-section">
+                  <view data-motion-key="heading" style="{{motion.styles.heading || ''}}" class="visit-morph-unit"><text class="visit-hospital-section-title">账户与地址</text></view>
+                  <view class="visit-hospital-morph-grid">
+                    <view wx:for="{{hospitalMorphRows.billing}}" wx:for-item="row" wx:key="id" data-motion-key="{{row.id}}" style="{{motion.styles[row.id] || ''}}" class="visit-morph-unit visit-hospital-morph-row">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" data-motion-key="{{field.key}}" data-motion-parent="{{row.id}}" style="--visit-unit-space:{{field.suffix.length * 22 + 12}}rpx;{{motion.parts[field.key] || ''}}" class="visit-morph-part part-box {{field.suffix ? 'has-suffix' : ''}} visit-hospital-field {{field.isFull ? 'is-full' : ''}}">
+                        <text data-motion-key="{{field.key + '-label'}}" data-motion-parent="{{field.key}}" style="{{motion.parts[field.key + '-label'] || ''}}" class="visit-morph-part part-label visit-hospital-field-label">{{field.label}}</text>
+                        <view data-motion-key="{{field.key + '-shell'}}" data-motion-parent="{{field.key}}" style="{{motion.parts[field.key + '-shell'] || ''}}" class="visit-morph-part part-box visit-hospital-field-shell">
+                          <text data-motion-key="{{field.key + '-text'}}" data-motion-parent="{{field.key + '-shell'}}" style="{{motion.parts[field.key + '-text'] || ''}}" class="visit-morph-part part-text visit-hospital-value-text">{{motion.phase ? motion.text[field.key].value : field.valueText}}</text>
+                          <view wx:if="{{!measuring}}" class="visit-hospital-control visit-hospital-input-control">
+                            <input maxlength="-1"
+                              class="visit-hospital-input"
+                              value="{{field.value}}"
+                              data-field="{{field.key}}"
+                              bindinput="onHospitalFieldInput"
+                            />
+                          </view>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+
+                <view data-motion-key="actions" style="{{motion.styles.actions || ''}}" class="visit-morph-unit visit-hospital-actions {{hospitalEditMode ? 'is-visible' : 'is-hidden'}}">
+                  <view class="visit-secondary-btn {{isSavingHospitalInfo || morphBusy ? 'is-disabled' : ''}}" bindtap="cancelHospitalEdit" hover-class="card-hover" hover-stay-time="80">
+                    <text class="visit-secondary-btn-text">取消</text>
+                  </view>
+                  <view class="sheet-primary-btn {{isSavingHospitalInfo || morphBusy ? 'is-disabled' : ''}}" bindtap="saveHospitalInfo" hover-class="card-hover" hover-stay-time="80">
+                    <text class="sheet-primary-btn-text">{{isSavingHospitalInfo ? texts.loadingText : '保存'}}</text>
+                  </view>
+                </view>
+              </view>
+</template>

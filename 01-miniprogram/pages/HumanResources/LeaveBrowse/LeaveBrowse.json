@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "休假查询",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true
+}

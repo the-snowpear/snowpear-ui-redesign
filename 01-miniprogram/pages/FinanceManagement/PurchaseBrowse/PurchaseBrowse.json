@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  },
+  "navigationBarTitleText": "采购台账",
+  "navigationBarBackgroundColor": "#F7F9FC",
+  "navigationBarTextStyle": "black"
+}

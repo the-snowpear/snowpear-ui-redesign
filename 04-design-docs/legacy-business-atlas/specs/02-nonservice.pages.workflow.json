@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "非维修申请与审核",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "业务页面"
+        },
+        "backend": {
+          "label": "业务处理"
+        },
+        "security": {
+          "label": "条件与审批"
+        },
+        "database": {
+          "label": "业务数据"
+        },
+        "messagebus": {
+          "label": "通知消息"
+        },
+        "external": {
+          "label": "关联结果"
+        },
+        "cloud": {
+          "label": "外部资料"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "start",
+      "label": "入口与内容"
+    },
+    {
+      "id": "work",
+      "label": "业务处理"
+    },
+    {
+      "id": "end",
+      "label": "结果与接续"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "lane": "start",
+      "col": 0,
+      "type": "frontend",
+      "label": "选择服务类型",
+      "sublabel": "NoServiceApply.html",
+      "width": 172
+    },
+    {
+      "id": "n1",
+      "lane": "start",
+      "col": 1,
+      "type": "frontend",
+      "label": "补齐对象和内容",
+      "sublabel": "NoServiceApply.html",
+      "width": 172
+    },
+    {
+      "id": "n2",
+      "lane": "work",
+      "col": 1,
+      "type": "security",
+      "label": "经理审核",
+      "sublabel": "NoServicetobeAudit.html",
+      "width": 172
+    },
+    {
+      "id": "n3",
+      "lane": "work",
+      "col": 2,
+      "type": "database",
+      "label": "生成非维修派工",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "n4",
+      "lane": "end",
+      "col": 2,
+      "type": "backend",
+      "label": "执行非维修任务",
+      "sublabel": "DispatchDetail.html",
+      "width": 172
+    },
+    {
+      "id": "n5",
+      "lane": "end",
+      "col": 3,
+      "type": "messagebus",
+      "label": "申请人收到结果",
+      "sublabel": "NoServiceApply.html 等2页",
+      "width": 172
+    },
+    {
+      "id": "b0",
+      "lane": "work",
+      "col": 0,
+      "type": "security",
+      "label": "审核不通过",
+      "sublabel": "NoServicetobeAudit.html",
+      "width": 172
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1",
+      "label": "按类型填写",
+      "role": "main"
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "提交申请",
+      "role": "main"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "同意",
+      "role": "main"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "label": "RefNo",
+      "role": "main"
+    },
+    {
+      "from": "n2",
+      "to": "b0",
+      "label": "不同意",
+      "role": "branch"
+    },
+    {
+      "from": "n3",
+      "to": "n5",
+      "label": "保存后通知",
+      "role": "async"
+    }
+  ],
+  "mainPath": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "业务关联键",
+      "items": [
+        "NonServiceTable.RefNo",
+        "STD_Table.RefNo"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "链路边界",
+      "items": [
+        "页面文件标在节点；后台动作无独立页面",
+        "多页面与保存后去向见图集的页面链路表"
+      ]
+    }
+  ]
+}

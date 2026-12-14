@@ -1,0 +1,9 @@
+function indexOf(options, value) {
+  for (var i = 0; i < options.length; i++) {
+    var item = options[i];
+    var itemValue = typeof item === 'object' ? item.value : item;
+    if (itemValue === value) return i;
+  }
+  return 0;
+}
+module.exports = { indexOf: indexOf };

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+            
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">公司文献查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>文献名称</b></label>
+                                    <input type="text" class="form-control" id="Name" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>文献类别</b></label>
+                                    <select id="Type" class="form-control selectpicker">
+                                        <option value="All" >All</option>
+                                        <option value="Rule">规章制度</option>
+                                        <option value="ISO">质量认证</option>
+                                        <option value="Law">法律法规</option>
+                                        <option value="Sample">单据样本</option>
+                                        <option value="Other">其它</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>状态</b></label>
+                                    <select id="Status" class="form-control selectpicker">
+                                        <option value="All">All</option>
+                                        <option value="Normal" selected>正常</option>
+                                        <option value="Lose">失效</option>
+                                        <option value="Cancel">作废</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 input-group mb-3">
+                                <div class="form-group input-group-prepend" >
+                                    <select id="SelecterDate" class="form-control selectpicker">
+                                        <option value="颁布日期">颁布日期</option>
+                                        <option value="生效日期">生效日期</option>
+                                        <option value="失效日期">失效日期</option>
+                                        <option value="UploadTime">录入日期</option>
+                                    </select>
+                                    <input type="text" class="form-control" id="DateFm" placeholder="" >
+                                    <div class="input-group-append">
+                                        <span class="input-group-text text-mute">~</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="DateTo" placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>关键字</b></label>
+                                    <input type="text" class="form-control" id="Keywords" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords,areaajax,strSearch
+        var strID, workerajax,department,strTitle
+        var CustomerName,strSTA
+        var strAuthority,strSQL,strArea
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            strTitle = "最近更新";
+            strSearch = "";
+            strSTA = "";
+            strSQL = "select TOP 10 id,FileID,FileType,FileName,Location,Detail,UploadTime,Uploader,备注,颁布日期,生效日期,文件名称,失效日期,失效原因,Company,strStatus from DocumentView Order by UploadTime desc ";
+            Documentdisplay();
+            
+        });
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+    //获取查询结果
+    function GetDocumentList() {
+        var strOK = "";
+        var strSQLs =  "select count(ID) as IDnum from DocumentTable "
+        strSQLs += strSearch;
+            var pd = { "t": "GetQueryResult", "strSQL": strSQLs }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(DataObj.root, function (i, item) {         //循环数据
+                        if (parseFloat(item.IDnum) > 100)
+                        {
+                            alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                            strOK = "100";
+                        }
+                        else{
+                            strOK = "";
+                            Documentdisplay();
+                            $('#SearchModal').modal('hide');
+                        }
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+    }
+    function Documentdisplay(){
+        $('#searchtitle').html(strTitle);
+        var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pds,
+                dataType: "Json",
+                success: function (data) {
+                    $('#SearchCount').html(data.tatol);
+                    var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $("#listcontent").empty();       //清空DIV
+                    $.each(DataObj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-12 col-md-6">' +
+                                        '<div class="card border-0 shadow-light mb-2 ">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<a class="row" onclick="DocumentClick(this)" type="' + item.Location + '">' +
+                                                    '<div class="col">' +
+                                                        '<h5 class="mb-1">' + item.FileID + '--' + item.文件名称 + '</h5>' +
+                                                        '<h6 class="text-mute"><b>文献类别：</b><span>' + item.FileType +'</span><b>--文献状态：</b><span>' + item.strStatus +'</span></h6>' +
+                                                        '<h6 class="text-mute"><B>颁布日期：</B><span>' + item.颁布日期 + '</span></h6>' +
+                                                        '<h6 class="text-mute"><b>生效日期：</b><span>' + item.生效日期 +'</span></h6>' ;
+                        if (item.Company != "")
+                        {
+                            html += '<h6 class="text-mute"><b>所属公司：</b><span>' + item.Company +'</span></h6>' ;
+                        }                                
+                        if (item.Detail != "")
+                        {
+                            html += '<h6 class="text-mute"><b>描述：</b><span>' + item.Detail +'</span></h6>' ;
+                        }
+                        if (item.备注 != "")
+                        {
+                            html += '<h6 class="text-mute"><b>备注：</b><span>' + item.备注 +'</span></h6>' ;
+                        }
+                        html += '</div>' +
+                                    '</a>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                        $('#listcontent').append(html);               //向DIV中添加html
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+    }
+    //点击，获取ID，跳转详情页面
+        function DocumentClick(data){
+            window.location.href = data.type;
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+            $("#SearchModalTitle").text("查询条件");
+            $("[id^='searchcontent']").show();
+            $('#btn-Sumbit').text("查询");
+        }
+//搜索确认按键
+        function SearchSumbit(){
+		    var Name = $('#Name').val();
+		    var Type = $('#Type').val();
+		    var DateSelecter = $('#SelecterDate').val();
+		    var DateTo = $('#DateTo').val();
+		    var DateFm = $('#DateFm').val();
+		    var Status = $('#Status').val();
+		    var Keywords = $('#Keywords').val();
+            strTitle = "查询结果";
+            strSTA = "search";
+            strSearch = "";
+            strSQL = "select id,FileID,FileType,FileName,Location,Detail,UploadTime,Uploader,备注,颁布日期,生效日期,文件名称,失效日期,失效原因,Company,strStatus from DocumentView ";
+            if (Name != "")
+            {
+                strSearch += " and (FileName like '%"+ Name +"%' or 文件名称 like '%"+ Name +"%')";
+            }
+            if (Type != "All")
+            {
+                strSearch += " and FileType = '"+ Type +"'";
+            }
+            if (DateFm !== ""){
+                strSearch += " and "+ DateSelecter +" >= '" + DateFm + "' ";
+            }
+            if (DateTo !== ""){
+                strSearch += " and "+ DateSelecter +" <= '" + DateTo + "' ";
+            }
+            if (Status == "Normal")
+            {
+                strSearch += " and (strStatus = 'Normal' or  strStatus = '' or strStatus is null)";
+            }
+            if (Status == "Cancel")
+            {
+                strSearch += " and strStatus = 'Cancel'";
+            }
+            if (Status == "Lose")
+            {
+                strSearch += " and strStatus = 'Lose'";
+            }
+            if (Keywords != "")
+            {
+                strSearch += " and (FileName like '%"+ Keywords +"%' or FileID like '%"+ Keywords +"%' or FileType like '%"+ Keywords +"%' or Detail like '%"+ Keywords +"%' or 备注 like '%"+ Keywords +"%' or 文件名称 like '%"+ Keywords +"%' or 失效原因 like '%"+ Keywords +"%' or Company like '%"+ Keywords +"%' )";
+            }
+            if (strSearch !== ""){
+                strSearch = strSearch.substring('4');
+                strSQL += " where "+ strSearch;
+            }
+	        strSQL = strSQL + " order by id desc";
+
+            Documentdisplay();
+        }
+    </script>
+</body>
+</html>

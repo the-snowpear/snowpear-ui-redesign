@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "待移植系统端到端8大核心业务闭环互锁流转图",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1220,
+      560
+    ],
+    "views": [
+      {
+        "id": "all-chains",
+        "label": "全部8大闭环链路全景 (14核心节点)",
+        "focus": [
+          "crm_plan",
+          "crm_contract",
+          "intake_apply",
+          "dispatch_assign",
+          "field_trip",
+          "field_report",
+          "parts_apply",
+          "parts_deliver",
+          "fin_charge_audit",
+          "fin_claim_close",
+          "hr_calendar_leave",
+          "hr_reimburse",
+          "doc_knowledge",
+          "portal_home",
+          "portal_realtime"
+        ],
+        "note": "完整覆盖CRM商机、多轨受付、派工调度、现场服务、备件闭环、财务核算、考勤差旅与监控门户全部8大闭环。"
+      },
+      {
+        "id": "service-loop",
+        "label": "工单派工与现场履约闭环",
+        "focus": [
+          "intake_apply",
+          "dispatch_assign",
+          "field_trip",
+          "field_report",
+          "doc_knowledge",
+          "portal_realtime"
+        ],
+        "note": "展示报修受理、实时位置智能派工、现场行程打卡、知识库赋能到客户签字完工闭环。"
+      },
+      {
+        "id": "parts-loop",
+        "label": "备件供应链与逆向返修闭环",
+        "focus": [
+          "field_report",
+          "parts_apply",
+          "parts_deliver"
+        ],
+        "note": "现场排故领用备件、主管审批、库房物流出库、现场扫码签收装机、故障件返修入库。"
+      },
+      {
+        "id": "finance-loop",
+        "label": "财务双审与资金认领闭环",
+        "focus": [
+          "field_report",
+          "fin_charge_audit",
+          "fin_claim_close",
+          "hr_reimburse"
+        ],
+        "note": "完工生成收费单、主管/财务双级审核、无收费合规确认、发票开立到款冲销与差旅核销。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "crm_plan",
+      "type": "frontend",
+      "label": "商机档案与拜访计划",
+      "sublabel": "CRMBrowse · VisitPlan",
+      "tag": "链路一: 营销计划",
+      "pos": [
+        40,
+        50
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "crm_contract",
+      "type": "frontend",
+      "label": "价格比对与合同签署",
+      "sublabel": "Funnel · UI/Philips · Contract",
+      "tag": "链路一: 合同立项",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "portal_home",
+      "type": "messagebus",
+      "label": "首页看板与待办黑板报",
+      "sublabel": "index.html · BlackBoardBrowse",
+      "tag": "链路八: 门户待办",
+      "pos": [
+        40,
+        310
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "portal_realtime",
+      "type": "messagebus",
+      "label": "工程师与业务实时监控",
+      "sublabel": "RealtimeEngneer · RealtimeBusiness",
+      "tag": "链路八: 运营大屏",
+      "pos": [
+        40,
+        440
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "intake_apply",
+      "type": "frontend",
+      "label": "多轨报修诉求发起",
+      "sublabel": "DispatchApply · NoServiceApply",
+      "tag": "链路二: 多轨受付",
+      "pos": [
+        350,
+        50
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "dispatch_assign",
+      "type": "security",
+      "label": "BU主管智能调度派工",
+      "sublabel": "BUManagerDispatch · OnlineSupport",
+      "tag": "链路二: 调度中心",
+      "pos": [
+        350,
+        180
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "doc_knowledge",
+      "type": "cloud",
+      "label": "手册与错误代码赋能",
+      "sublabel": "Manual · FSM · ErrorCode",
+      "tag": "链路七: 知识赋能",
+      "pos": [
+        350,
+        310
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "field_trip",
+      "type": "backend",
+      "label": "现场接单与行程打卡",
+      "sublabel": "DispatchDetail · dz_location",
+      "tag": "链路三: 行程履约",
+      "pos": [
+        660,
+        50
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "field_report",
+      "type": "backend",
+      "label": "现场排故与服务报告",
+      "sublabel": "MaintainDetail · DispatchScore",
+      "tag": "链路三: 完工报告",
+      "pos": [
+        660,
+        180
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "hr_reimburse",
+      "type": "database",
+      "label": "现场差旅报销与打款",
+      "sublabel": "ReimburseDetail · PersonalInfo",
+      "tag": "链路六: 差旅核销",
+      "pos": [
+        660,
+        310
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "hr_calendar_leave",
+      "type": "database",
+      "label": "工作日历与假勤审批",
+      "sublabel": "calander · LeaveApply · SwapLeave",
+      "tag": "链路六: 勤怠排班",
+      "pos": [
+        660,
+        440
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "parts_apply",
+      "type": "backend",
+      "label": "备件申请与主管审核",
+      "sublabel": "PartsApply · PartsApplytobeAudit",
+      "tag": "链路四: 备件申领",
+      "pos": [
+        970,
+        50
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "parts_deliver",
+      "type": "backend",
+      "label": "出库物流与签收返修",
+      "sublabel": "PartsDeliver · PartsRepair · Stock",
+      "tag": "链路四: 物流返修",
+      "pos": [
+        970,
+        180
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "fin_charge_audit",
+      "type": "database",
+      "label": "收费单双审与无收费确认",
+      "sublabel": "ChargesDetail · ChargestobeAudit",
+      "tag": "链路五: 收费审核",
+      "pos": [
+        970,
+        310
+      ],
+      "size": [
+        180,
+        54
+      ]
+    },
+    {
+      "id": "fin_claim_close",
+      "type": "database",
+      "label": "发票开具与到款对账",
+      "sublabel": "ReceiptApply · Income · ClaimBrowse",
+      "tag": "链路五: 资金闭环",
+      "pos": [
+        970,
+        440
+      ],
+      "size": [
+        180,
+        54
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "前台营销与协同监控 (CRM & Portal)",
+      "wraps": [
+        "crm_plan",
+        "crm_contract",
+        "portal_home",
+        "portal_realtime"
+      ],
+      "pad": 10
+    },
+    {
+      "kind": "security-group",
+      "label": "受付调度与技术支持 (Intake, Dispatch & Tech)",
+      "wraps": [
+        "intake_apply",
+        "dispatch_assign",
+        "doc_knowledge"
+      ],
+      "pad": 10
+    },
+    {
+      "kind": "region",
+      "label": "现场服务与勤怠履约 (Field Ops, Expense & HR)",
+      "wraps": [
+        "field_trip",
+        "field_report",
+        "hr_reimburse",
+        "hr_calendar_leave"
+      ],
+      "pad": 10
+    },
+    {
+      "kind": "security-group",
+      "label": "供应链闭环与财务结算 (Supply Chain & Finance)",
+      "wraps": [
+        "parts_apply",
+        "parts_deliver",
+        "fin_charge_audit",
+        "fin_claim_close"
+      ],
+      "pad": 10
+    }
+  ],
+  "connections": [
+    {
+      "id": "crm-plan-to-contract",
+      "from": "crm_plan",
+      "to": "crm_contract",
+      "label": "推进销售漏斗赢单",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        130,
+        142
+      ]
+    },
+    {
+      "id": "contract-to-intake",
+      "from": "crm_contract",
+      "to": "intake_apply",
+      "label": "合同维保转报修需求",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "left",
+      "labelAt": [
+        285,
+        77
+      ]
+    },
+    {
+      "id": "intake-to-dispatch",
+      "from": "intake_apply",
+      "to": "dispatch_assign",
+      "label": "报修推入派工池",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        440,
+        142
+      ]
+    },
+    {
+      "id": "realtime-to-dispatch",
+      "from": "portal_realtime",
+      "to": "dispatch_assign",
+      "label": "在场位置辅助派工",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "left",
+      "labelAt": [
+        285,
+        207
+      ]
+    },
+    {
+      "id": "portal-home-to-realtime",
+      "from": "portal_home",
+      "to": "portal_realtime",
+      "label": "待办指标联动监控",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        130,
+        402
+      ]
+    },
+    {
+      "id": "dispatch-to-field-trip",
+      "from": "dispatch_assign",
+      "to": "field_trip",
+      "label": "主管指派主修接单",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left",
+      "labelAt": [
+        595,
+        77
+      ]
+    },
+    {
+      "id": "field-trip-to-report",
+      "from": "field_trip",
+      "to": "field_report",
+      "label": "到达现场排故报告",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        750,
+        142
+      ]
+    },
+    {
+      "id": "doc-to-field-report",
+      "from": "doc_knowledge",
+      "to": "field_report",
+      "label": "手册与错误码赋能",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left",
+      "labelAt": [
+        595,
+        207
+      ]
+    },
+    {
+      "id": "field-report-to-parts-apply",
+      "from": "field_report",
+      "to": "parts_apply",
+      "label": "排故发现坏件领用",
+      "fromSide": "top",
+      "toSide": "left",
+      "labelAt": [
+        905,
+        77
+      ]
+    },
+    {
+      "id": "parts-apply-to-deliver",
+      "from": "parts_apply",
+      "to": "parts_deliver",
+      "label": "审核出库与返修",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        1060,
+        142
+      ]
+    },
+    {
+      "id": "parts-deliver-to-field",
+      "from": "parts_deliver",
+      "to": "field_report",
+      "label": "现场签收装机更换",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "right",
+      "labelAt": [
+        905,
+        207
+      ]
+    },
+    {
+      "id": "field-report-to-charge",
+      "from": "field_report",
+      "to": "fin_charge_audit",
+      "label": "完工生成收费单",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "labelAt": [
+        905,
+        337
+      ]
+    },
+    {
+      "id": "charge-to-claim",
+      "from": "fin_charge_audit",
+      "to": "fin_claim_close",
+      "label": "双级审核开票核销",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        1060,
+        402
+      ]
+    },
+    {
+      "id": "field-report-to-reimburse",
+      "from": "field_report",
+      "to": "hr_reimburse",
+      "label": "行程关联差旅报销",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        750,
+        272
+      ]
+    },
+    {
+      "id": "calendar-to-reimburse",
+      "from": "hr_calendar_leave",
+      "to": "hr_reimburse",
+      "label": "假勤日程核算报销",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelAt": [
+        750,
+        402
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "营销与多轨受付闭环",
+      "items": [
+        "CRM客户装机档案、拜访计划申请、原厂设备价格库检索与销售漏斗赢单立项 (15页)",
+        "维修工单、非维修配合、备件申请多轨分流，结合待办黑板报与实时大屏精准派工 (17页)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "现场履约与备件双向闭环",
+      "items": [
+        "工程师接单全程GPS行程打卡，原厂维修手册/错误代码现场排故，客户电子签名归档 (23页)",
+        "备件正向流程：工单领用申请、主管审核、库房扫码出库发货、现场签收装机更换 (8页)",
+        "备件逆向流程：现场故障旧件返厂维修鉴定，修复良品重新入库，损毁不可修办理报废"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "财务核算与全域支撑闭环",
+      "items": [
+        "收费单双级审核(主管初审+财务终审)，无收费单合规确认，发票申请开立与到款认领核销 (12页)",
+        "工程师工作日历排班、假勤审批扣减，工单行程关联差旅报销审核并直款至银行卡 (12页)"
+      ]
+    }
+  ]
+}

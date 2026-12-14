@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+ <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <h4 class="mb-0 text-center">工作计划申请</h4>
+            <br>
+            <div class="row">
+                <div class="form-group input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">关键字</span>
+                    </div>
+                    <input type="text" class="form-control" required="" id="keywords">
+                    <div class="input-group-append">
+                        <button class="btn  btn-info" type="button" id="keywordSearch">查询</button>
+                    </div>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">用户</span>
+                    </div>
+                    <select class="form-control selectpicker" id="customerselect">
+                        <option>请选择</option>
+                    </select>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">设备</span>
+                    </div>
+                    <select class="form-control selectpicker" id="modelselect">
+                        <option value="select">请选择</option>
+                    </select>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">总目标</span>
+                    </div>
+                    <input type="text" class="form-control " required=""  id="GeneralTarget" disabled>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <span class="text-mute small">阶段性目标（痛点）</span>
+                        <input type="text" class="form-control " required=""  id="PeriodicalTarget" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">计划时间</span>
+                        <input type="text" class="form-control " required=""  id="ScheduleDate" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">计划类型</span>
+						<select class="form-control selectpicker" id="typeselect">
+							<option value="进行中">现状执行</option>
+							<option value="未来">未来执行</option>
+						</select>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <span class="text-mute small">阻碍（医院当前情况、关键人、权利人）</span>
+                        <textarea class="form-control" aria-label="With textarea" id="ScheduleInfo" rows="5" placeholder="请输入当前情况、关键人的情况：1、老大  2、副院长  3、科长 4、主任  5、其他人（包括和医院关系好的公司及老板）。"></textarea>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <span class="text-mute small">执行措施（计划方案、价值和愿景）</span>
+                        <textarea class="form-control" aria-label="With textarea" id="ScheduleObjective" rows="8" placeholder="请输入具体执行措施：根据医院的痛点和关键人具体怎么做。拜访前的准备工作-医院情况的了解（通过800，工程师等等）和资料的准备（对关键人重点说什么；医院的项目建议书的准备；公司优势介绍资料的准备；你有别于其他公司优势介绍；等等）"></textarea>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()"><span>确     认</span></a>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department
+        var PeriodicalTarget_old,PeriodicalTarget_id,strErrorOnlyOne,OnlyCheckajax
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            Uselog();
+            
+            $.when(authajax).done(function(){
+       //         GetOnlineSupportList();
+		    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","/TQM/assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //日期输入框初始化为可拾取日期
+        $('#ScheduleDate').datepicker({
+            language: "zh-CN"
+	    });
+     //   $('#ScheduleDate').val(new Date().format('yyyy-MM-dd HH:mm:ss'));
+     //   $('#ScheduleDate').val(new Date().format('yyyy-MM-dd HH:mm:ss'));
+        //关键字查询按键
+	    $('#keywordSearch').click(function () {
+            var keywords = $('#keywords').val();
+            if (keywords.length != 0){
+                $('select[id="customerselect"]').html("");
+                $('select[id="modelselect"]').html("");
+                $('#modelselect').append('<option value="select" >请选择</option>');
+                $('#modelselect').selectpicker('refresh');
+                var pd = { "t": "GetCustomerNameSelectList", "keyword": keywords }
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                        $('#customerselect').append('<option value="select" >请选择</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.Customer;
+                                var value = item.CustomerID;
+                                $('#customerselect').append('<option value="' + value + '">' + title + '</option>');
+                            }
+                            );
+                            $('#customerselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+            else{
+                $('select[id="customerselect"]').html("");
+                $('#customerselect').append('<option value="select" >请选择</option>');
+                $('#customerselect').selectpicker('refresh');
+            }
+        });
+//受付弹窗, 用户选择框改变时，获取AJAX值，列出用户设备
+        $('#customerselect').on('change', function () {
+            GetApparatusModel();
+        })
+//获取AJAX值，列出用户设备
+	    function GetApparatusModel(){  
+		    var userselected = $('#customerselect').val();
+		    $('select[id="modelselect"]').html("");
+			var pd = { "t": "GetModelSelectList", "CustomerID": userselected }
+			$.ajax({
+				type: "post",
+				url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#modelselect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#modelselect').append('<option value="' + item.SApparatusID + '">' + item.ApparatusModel + '</option>');
+                        }
+                        );
+						$('#modelselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }
+//受付弹窗, 设备选择框改变时，获取总目标和阶段性目标
+        $('#modelselect').on('change', function () {
+            SApparatusID = $('#modelselect').val();
+			var pd = { "t": "GetDRAddPlanGeneralTarget", "SApparatusID": SApparatusID};
+			$.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $('#GeneralTarget').val(item.GeneralTarget);
+                    });
+				}
+			});
+         
+            pd = { "t": "GetDRAddPlanPeriodicalTarget", "SApparatusID": SApparatusID }
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $('#PeriodicalTarget').val(item.PeriodicalTarget);
+					    PeriodicalTarget_old = item.PeriodicalTarget;
+					    PeriodicalTarget_id = item.id;
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+            VisitPlanOnlyCheck();
+            VisitPlanInprogressCheck();
+        });
+        //日期改变时检查
+        $('#ScheduleDate').on('change', function () {
+            VisitPlanOnlyCheck();
+        });
+    //设备、日期变更时检查：同一台设备、同一个人、同一天只能有一个计划,   否则清空计划日期
+    function VisitPlanOnlyCheck() {
+        var SApparatusID = $('#modelselect').val();
+		var ScheduleDate = $('#ScheduleDate').val();
+		if (ScheduleDate != "" && SApparatusID != "select")
+		{
+			var pd = { "t": "JudgeOnlyPlanOne", "SApparatusID": SApparatusID, "ScheduleDate":ScheduleDate, "name": diliname};
+			OnlyCheckajax = $.ajax({
+				type: "post",
+				url: "/tools/HandlerT.ashx",
+				data: pd,
+				dataType: "Json",
+				success: function (data) {
+					if (data.status != '0')
+					{
+						alert("同一台设备、同一个人、同一天只能有一个计划！");
+                        $('#ScheduleDate').val("");
+					}
+				},
+				error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+				}
+			});
+		}
+    }
+    //计划状态改变时检查
+	$('#typeselect').on('change', function () {
+		VisitPlanInprogressCheck();
+    });
+//设备、计划状态变更时检查：一台设备只有一个进行中的计划
+	function VisitPlanInprogressCheck() {
+        var SApparatusID = $('#modelselect').val();
+        var plantype = $('#typeselect').val();
+        if (plantype == "进行中")
+        {
+            var strErrorInprogres;
+            var pd = { "t": "JudgeInprogressOne", "SApparatusID": SApparatusID, "strName": diliname}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != '0')
+                    {
+                        strErrorInprogres = "该设备有申请人正在进行中的计划！新计划的状态为未来执行，请及时在计划详情处变更计划状态！";
+                        $('#typeselect').selectpicker('val', "未来").trigger("change");       //默认勾选选
+                        $('#typeselect').selectpicker('render');
+                    }
+                    else{
+                        strErrorInprogres = "";
+                    }
+                    if (strErrorInprogres != "")
+                    {
+                        alert(strErrorInprogres);
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    }
+    //受付保存
+    function Sumbit() {
+        if(confirm("确认保存吗？")){
+            var SApparatusID = $('#modelselect').val();
+            var ScheduleDate = $('#ScheduleDate').val();
+            var PeriodicalTarget = $('#PeriodicalTarget').val();
+            PeriodicalTarget = PeriodicalTarget.replace(/\s+/g,"");         //去除所有空格
+            var ScheduleInfo = $('#ScheduleInfo').val().toString();
+        //    ScheduleInfo = ScheduleInfo.replace(/\s+/g,"");         //去除所有空格
+            ScheduleInfo = getHtmlText(ScheduleInfo);
+        //    ScheduleInfo = ScheduleInfo.replace(/[\r\n]/g,"");         //去除回车换行符
+            var ScheduleObjective = $('#ScheduleObjective').val().toString();
+        //    ScheduleObjective = ScheduleObjective.replace(/\s+/g,"");         //去除所有空格
+            ScheduleObjective = getHtmlText(ScheduleObjective);
+        //    ScheduleObjective = ScheduleObjective.replace(/[\r\n]/g,"");         //去除回车换行符
+            var plantype = $('#typeselect').val();
+            var strOK = "OK";
+            var strMess = "";
+            if (SApparatusID == "select")
+            {
+                strOK = "noOK";
+                strMess += "请选择设备！";
+            }
+            if (ScheduleDate.length == 0)
+            {
+                strOK = "noOK";
+                strMess += "请输入计划日期！";
+            }
+            if (ScheduleInfo.length == 0)
+            {
+                strOK = "noOK";
+                strMess += "请输入阻碍！";
+            }
+            if (ScheduleObjective.length == 0)
+            {
+                strOK = "noOK";
+                strMess += "请输入执行措施！";
+            }
+            if (strOK == "OK")   //       ScheduleDate.length != 0 && ScheduleInfo.length != 0  &&  ScheduleObjective.length != 0 && SApparatusID != "select" )
+            {
+                var pd = { "t": "DRAddPlanSave", "name": diliname, "PeriodicalTargetID": PeriodicalTarget_id, "SApparatusID": SApparatusID, "ScheduleDate": ScheduleDate, "PeriodicalTarget": encodeURI(PeriodicalTarget), "ScheduleInfo": encodeURI(ScheduleInfo), "ScheduleObjective": encodeURI(ScheduleObjective), "PeriodicalTarget_old": encodeURI(PeriodicalTarget_old), "plantype": plantype};
+                $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerT.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert("计划申请成功！");
+                            window.history.go(-2);
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                });
+            }
+            else{
+                alert(strMess);
+            }
+        }
+        else {
+            alert("已经取消了保存操作。");
+        }
+    }								
+	//去除内容中所有HTML标签
+	function getHtmlText(val){
+		if (val != null && val != "")
+		{
+			var rel = new RegExp("<.+?>|&.+?;", "g");  	//匹配HTML标签的正则表达式，"g"是搜索匹配多个符合的内容
+			var msg = val.replace(rel, "");    			//替换成空字符
+			msg = msg.replace(/\s/g, "");				//去掉所有空格（中文空格、英文空格都会被替换）
+		//	msg = msg.replace(/[\r\n]/g, "");			//去掉所有的换行符
+			return msg;
+		}
+		else{
+			return "";
+		}
+	}
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

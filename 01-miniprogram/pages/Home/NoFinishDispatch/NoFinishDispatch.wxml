@@ -1,0 +1,126 @@
+<page-meta
+  root-background-color="#EEF1F5"
+  background-color="#EEF1F5"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="dispatch-page" style="{{pageStyleVars}}">
+  <view class="dispatch-ambient ambient-a"></view>
+  <view class="dispatch-ambient ambient-b"></view>
+  <view class="dispatch-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="dispatch-content">
+    <view class="dispatch-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="dispatch-section-card">
+        <text class="dispatch-section-title">{{texts.sectionTitle}}</text>
+        <text class="dispatch-section-count">{{texts.countPrefix}}{{totalCount}}{{texts.countSuffix}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="dispatch-enter-block entered" style="transition-delay: 90ms;">
+      <view class="nf-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <view class="nf-skeleton-card nf-depth-{{index % 3}} nf-card-entered" style="animation-delay: {{60 + index * 94 + (index % 3) * 26}}ms;">
+            <view class="nf-skeleton-row">
+              <view class="nf-skeleton-bar is-avatar"></view>
+              <view class="nf-skeleton-bar is-title"></view>
+              <view class="nf-skeleton-bar is-ref"></view>
+            </view>
+            <view class="nf-skeleton-bar is-customer"></view>
+            <view class="nf-skeleton-bar is-model"></view>
+            <view class="nf-skeleton-bar is-issue"></view>
+            <view class="nf-skeleton-meta">
+              <view class="nf-skeleton-bar"></view>
+              <view class="nf-skeleton-bar"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="dispatch-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="nf-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+          <view class="nf-card-shell nf-depth-{{item.depthIndex}} {{isEntered ? 'nf-card-entered' : ''}}" style="animation-delay: {{item.animationDelay}}ms;">
+            <view class="nf-card" data-index="{{index}}" bindtap="onCardTap" hover-class="card-hover" hover-stay-time="80">
+              <view class="nf-card-top">
+                <view class="nf-person">
+                  <image wx:if="{{item.avatarUrl}}" class="nf-avatar" src="{{item.avatarUrl}}" mode="aspectFill" data-index="{{index}}" data-src="{{item.avatarUrl}}" binderror="onAvatarError"></image>
+                  <view wx:else class="nf-avatar">{{item.requesterInitial}}</view>
+                  <text class="nf-person-name">{{item.requesterBy}}</text>
+                </view>
+                <view class="nf-card-top-right">
+                  <text class="nf-ref" style="{{item.pillStyle}}">{{item.refNo}}</text>
+                  <image class="nf-chevron" src="/pages/Home/NoFinishDispatch/images/no-finish-chevron.svg" mode="aspectFit" aria-hidden="true"></image>
+                </view>
+              </view>
+
+              <text class="nf-customer">{{item.customerName}}</text>
+
+              <view class="nf-model">
+                <image class="nf-model-icon" src="/pages/Home/NoFinishDispatch/images/no-finish-device.svg" mode="aspectFit" aria-hidden="true"></image>
+                <view class="nf-model-name">
+                  <text class="nf-model-text">{{item.modelName}}</text>
+                  <text wx:if="{{item.modelType !== texts.emptyValue}}" class="nf-model-type">{{item.modelType}}</text>
+                </view>
+              </view>
+
+              <view class="nf-issue">
+                <view class="nf-issue-label">
+                  <image class="nf-issue-label-icon" src="/pages/Home/NoFinishDispatch/images/no-finish-note.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text>{{texts.troubleLabel}}</text>
+                </view>
+                <text class="nf-issue-text">{{item.troubleDescription}}</text>
+              </view>
+
+              <view class="nf-meta">
+                <view class="nf-meta-item">
+                  <image class="nf-meta-icon" src="/pages/Home/NoFinishDispatch/images/no-finish-calendar.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text class="nf-meta-label">{{texts.failureDateLabel}}</text>
+                  <text class="nf-meta-value">{{item.failureDateText}}</text>
+                </view>
+                <view class="nf-meta-item">
+                  <image class="nf-meta-icon" src="/pages/Home/NoFinishDispatch/images/no-finish-clock.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text class="nf-meta-label">{{texts.secondaryDateLabel}}</text>
+                  <text class="nf-meta-value is-accent">{{item.secondaryDateText}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="dispatch-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="nf-empty-card">
+        <image class="nf-empty-art" src="/pages/Home/NoFinishDispatch/images/no-finish-empty-art.svg" mode="aspectFit" aria-hidden="true"></image>
+        <text class="nf-empty-title">{{hasListError ? texts.loadFailed : texts.emptyTitle}}</text>
+        <text class="nf-empty-subtitle">{{hasListError ? texts.retryHint : texts.emptySubtitle}}</text>
+        <view class="nf-empty-btn {{isLoading ? 'is-disabled' : ''}}" bindtap="retryList" hover-class="{{isLoading ? 'none' : 'card-hover'}}" hover-stay-time="80">
+          <text class="nf-empty-btn-text">{{isLoading ? texts.retrying : texts.retryRefresh}}</text>
+        </view>
+      </view>
+    </view>
+    <list-load-state state="{{listLoadState}}" loading-text="{{texts.loadingMore}}" finished-text="{{texts.noMore}}" bindretry="retryList" />
+  </view>
+</view>
+
+</block>

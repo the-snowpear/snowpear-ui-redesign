@@ -1,0 +1,53 @@
+@import '../ChargesDetail/ChargesDetail.wxss';
+
+/* 标题、分区卡片复用收费单；票据金额采用对齐的账册式阅读层次。 */
+.receipt-heading-meta,.receipt-heading-reference { display:flex; justify-content:space-between; gap:24rpx; font-size:23rpx; color:#647d7b; margin-top:16rpx; line-height:1.6; }
+.receipt-heading-reference { color:#277d75; }
+.receipt-ledger { display:flex; align-items:flex-end; justify-content:space-between; gap:16rpx; padding-top:24rpx; margin-top:24rpx; border-top:1rpx dashed #c7ded9; }
+.ledger-label { display:block; font-size:21rpx; color:#78918b; margin-bottom:10rpx; }
+.ledger-amount { font-size:40rpx; color:#186c61; font-weight:600; font-variant-numeric:tabular-nums; word-break:break-all; }
+.ledger-unit { font-size:20rpx; margin-left:6rpx; font-weight:400; }
+.ledger-secondary { font-size:27rpx; color:#436d65; font-variant-numeric:tabular-nums; word-break:break-all; }
+.receipt-actions { display:flex; flex-wrap:wrap; gap:12rpx; padding:0 6rpx; margin:22rpx 0; }
+.receipt-actions button,.receipt-record-actions button,.receipt-collection-heading button { margin:0; padding:12rpx 22rpx; color:#246c63; background:#fff; border:1rpx solid #cde4de; border-radius:14rpx; font-size:23rpx; line-height:1.5; }
+.receipt-actions button::after,.receipt-record-actions button::after,.receipt-collection-heading button::after,.receipt-primary::after { border:0; }
+.receipt-tabs { width:100%; white-space:nowrap; margin:18rpx 0 24rpx; }
+.receipt-tab-track { display:inline-flex; gap:12rpx; padding:4rpx 0 10rpx; }
+.receipt-tab { font-size:24rpx; color:#6b8982; padding:16rpx 23rpx; background:#e4f1ed; border-radius:14rpx; }
+.receipt-tab.active { background:#247b6f; color:#fff; }
+.receipt-form-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22rpx 20rpx; }
+.receipt-form-field { min-width:0; }
+.receipt-form-field.is-full { grid-column:1 / -1; }
+.receipt-form-field .detail-input { width:100%; box-sizing:border-box; }
+.receipt-page .detail-input,.receipt-page .detail-textarea { border:1rpx solid #dceae4; outline:none; box-shadow:none; }
+.receipt-page .detail-section-head { display:flex; align-items:center; justify-content:space-between; gap:16rpx; }
+.receipt-value-field { padding:12rpx 0; border-bottom:1rpx solid #edf3f0; min-width:0; }
+.receipt-value-label { display:block; color:#729087; font-size:21rpx; margin-bottom:9rpx; }
+.receipt-value { color:#35574e; font-size:25rpx; line-height:1.7; word-break:break-all; }
+.receipt-cancel { color:#2a8375; font-size:24rpx; margin-left:auto; padding:8rpx 0 8rpx 20rpx; }
+.receipt-notice { padding:22rpx; color:#83652d; background:#fbf5e4; border-radius:14rpx; margin:20rpx 0; font-size:23rpx; line-height:1.8; }
+.receipt-notice label { display:flex; align-items:center; margin-top:14rpx; }
+.receipt-line { border:1rpx solid #dfeae4; background:#f8fbf8; border-radius:16rpx; margin:18rpx 0; padding:22rpx; }
+.receipt-line-heading { display:flex; align-items:flex-start; gap:14rpx; color:#3b6056; font-size:25rpx; line-height:1.5; }
+.receipt-line-index { flex:none; color:#71978b; font-size:21rpx; }
+.receipt-line-money { margin-left:auto; flex:none; color:#247b6f; font-size:24rpx; }
+.receipt-line-info { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12rpx; margin-top:20rpx; color:#82958c; font-size:22rpx; }
+.receipt-line-form { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16rpx; margin-top:20rpx; }
+.receipt-line-form input:first-child { grid-column:1 / -1; }
+.receipt-total { display:flex; justify-content:space-between; gap:20rpx; padding:20rpx 0 0; color:#286f61; font-size:28rpx; font-weight:600; }
+.receipt-primary { display:block; width:100%; box-sizing:border-box; border:0; line-height:1.8; margin:26rpx 0 18rpx; border-radius:16rpx; background:#247b6f; color:#fff; font-size:28rpx; padding:14rpx 24rpx; }
+.receipt-primary[disabled] { background:#96b9af; color:#fff; }
+.receipt-empty { padding:65rpx 24rpx; color:#78958d; text-align:center; font-size:25rpx; line-height:1.8; }
+.receipt-collection-heading { display:flex; justify-content:space-between; align-items:center; font-size:24rpx; color:#6c8d83; margin:22rpx 0; }
+.receipt-record { padding:26rpx; margin-bottom:22rpx; background:#fff; border:1rpx solid #dfece7; border-radius:22rpx; box-shadow:0 8rpx 24rpx rgba(46,94,78,.04); }
+.receipt-record-title { display:flex; justify-content:space-between; gap:22rpx; color:#2a6455; font-size:28rpx; padding-bottom:16rpx; border-bottom:1rpx solid #e9f1ec; line-height:1.6; word-break:break-all; }
+.receipt-record-title text:last-child { color:#8ba299; font-size:21rpx; flex:none; }
+.receipt-record-field { display:flex; justify-content:space-between; gap:28rpx; padding:11rpx 0; font-size:23rpx; line-height:1.65; }
+.receipt-record-field text:first-child { color:#839c93; flex:none; max-width:35%; }
+.receipt-record-field text:last-child { color:#436a5d; text-align:right; word-break:break-all; }
+.receipt-record-actions { display:flex; justify-content:flex-end; gap:12rpx; padding-top:20rpx; }
+.receipt-danger,.receipt-record-actions .receipt-danger { color:#ac5e4b; font-size:23rpx; }
+.receipt-upload { background:#f7fbf8; padding:24rpx; border-radius:18rpx; font-size:23rpx; color:#729287; margin-bottom:24rpx; }
+.receipt-upload text { display:block; margin-bottom:20rpx; }
+.parts-history-motion-item.is-entering { animation:receipt-entry .32s ease both; }
+@keyframes receipt-entry { from { opacity:0; transform:translateY(16rpx); } to { opacity:1; transform:translateY(0); } }

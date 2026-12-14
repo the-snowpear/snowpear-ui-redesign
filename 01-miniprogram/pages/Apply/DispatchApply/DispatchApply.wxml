@@ -1,0 +1,268 @@
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="page" bindtap="onPageTap">
+  <view class="ambient ambient-a"></view>
+  <view class="ambient ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <!-- Page Title -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 0ms;">
+    <view class="page-header">
+      <view class="page-title">维修受付</view>
+      <view class="page-subtitle">MAINTENANCE DISPATCH APPLY</view>
+    </view>
+  </view>
+
+  <!-- Search Card -->
+  <view class="enter-block enter-depth-near {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 100ms;">
+    <view class="card">
+      <view class="card-title">客户查询</view>
+      <view class="search-row">
+        <view class="search-input-wrap {{activeFieldKey === 'keywords' ? 'is-focused' : ''}}">
+          <input
+            class="search-input"
+            placeholder="输入关键字搜索客户"
+            value="{{keywords}}"
+            data-field="keywords"
+            bindinput="onKeywordsInput"
+            bindconfirm="onKeywordSearch"
+            bindtap="onPickerFieldTap"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            adjust-position="{{false}}"
+          />
+        </view>
+        <view class="search-btn" bindtap="onKeywordSearch">查询</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Selectors Card -->
+  <view class="enter-block enter-depth-mid {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 200ms;">
+    <view class="card">
+      <view class="card-title">设备信息</view>
+
+      <!-- Customer Picker -->
+      <view class="form-group">
+        <text class="form-label">用户</text>
+        <picker
+          mode="selector"
+          range="{{customerNames}}"
+          value="{{customerIndex}}"
+          data-field="customer"
+          bindchange="onCustomerChange"
+          bindcancel="onPickerCancel"
+          disabled="{{customerList.length === 0}}"
+        >
+          <view class="picker-value {{customerIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'customer' ? 'is-focused' : ''}}" data-field="customer" bindtap="onPickerFieldTap">
+            {{customerIndex >= 0 ? customerNames[customerIndex] : '请选择用户'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- Device Picker -->
+      <view class="form-group">
+        <text class="form-label">设备</text>
+        <picker
+          mode="selector"
+          range="{{modelNames}}"
+          value="{{modelIndex}}"
+          data-field="model"
+          bindchange="onModelChange"
+          bindcancel="onPickerCancel"
+          disabled="{{modelList.length === 0}}"
+        >
+          <view class="picker-value {{modelIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'model' ? 'is-focused' : ''}}" data-field="model" bindtap="onPickerFieldTap">
+            {{modelIndex >= 0 ? modelNames[modelIndex] : '请选择设备'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- Alert for remaining parts -->
+      <view class="alert alert-danger" wx:if="{{showRefNoAlert}}">
+        <text class="alert-text">{{refNoAlertText}}</text>
+      </view>
+
+      <!-- Apply Source Picker -->
+      <view class="form-group">
+        <text class="form-label">受付来源</text>
+        <picker
+          mode="selector"
+          range="{{sourceOptions}}"
+          value="{{sourceIndex}}"
+          data-field="source"
+          bindchange="onSourceChange"
+          bindcancel="onPickerCancel"
+        >
+          <view class="picker-value {{sourceIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'source' ? 'is-focused' : ''}}" data-field="source" bindtap="onPickerFieldTap">
+            {{sourceIndex >= 0 ? sourceOptions[sourceIndex] : '请选择来源'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- OriRefNo Picker -->
+      <view class="form-group" wx:if="{{showOriRefNo}}">
+        <text class="form-label">OriRefNo</text>
+        <picker
+          mode="selector"
+          range="{{oriRefNoNames}}"
+          value="{{oriRefNoIndex}}"
+          data-field="oriRefNo"
+          bindchange="onOriRefNoChange"
+          bindcancel="onPickerCancel"
+          disabled="{{oriRefNoList.length === 0}}"
+        >
+          <view class="picker-value {{oriRefNoIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'oriRefNo' ? 'is-focused' : ''}}" data-field="oriRefNo" bindtap="onPickerFieldTap">
+            {{oriRefNoIndex >= 0 ? oriRefNoNames[oriRefNoIndex] : '请选择OriRefNo'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- Contact Info Card -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 300ms;">
+    <view class="card">
+      <view class="card-title">联系人信息</view>
+
+      <view class="form-row-3">
+        <view class="form-col">
+          <text class="form-label-sm">联系人姓名</text>
+          <input
+            class="form-input {{activeFieldKey === 'contactName' ? 'is-focused' : ''}}"
+            placeholder="姓名"
+            value="{{contactName}}"
+            data-field="contactName"
+            bindinput="onContactNameInput"
+            bindtap="onPickerFieldTap"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            adjust-position="{{false}}"
+          />
+        </view>
+        <view class="form-col">
+          <text class="form-label-sm">联系人职务</text>
+          <picker
+            mode="selector"
+            range="{{positionOptions}}"
+            value="{{positionIndex}}"
+            data-field="position"
+            bindchange="onPositionChange"
+            bindcancel="onPickerCancel"
+          >
+            <view class="form-input picker-inline {{positionIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'position' ? 'is-focused' : ''}}" data-field="position" bindtap="onPickerFieldTap">
+              {{positionIndex >= 0 ? positionOptions[positionIndex] : '请选择'}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-col">
+          <text class="form-label-sm">联系人电话</text>
+          <input
+            class="form-input {{activeFieldKey === 'contactPhone' ? 'is-focused' : ''}}"
+            type="text"
+            placeholder="电话"
+            value="{{contactPhone}}"
+            data-field="contactPhone"
+            bindinput="onContactPhoneInput"
+            bindtap="onPickerFieldTap"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            adjust-position="{{false}}"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- PHILIPS Card (conditional) -->
+  <view class="enter-block enter-depth-mid {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 400ms;" wx:if="{{showPhilips}}">
+    <view class="card">
+      <view class="card-title">
+        <view class="philips-badge">PHILIPS</view>
+        工单信息
+      </view>
+
+      <view class="alert alert-warning">
+        <text class="alert-text">请输入工单号及派单日期！</text>
+      </view>
+
+      <view class="form-row-2">
+        <view class="form-col">
+          <text class="form-label-sm">工单编号</text>
+          <input
+            class="form-input {{activeFieldKey === 'swo' ? 'is-focused' : ''}}"
+            placeholder="SWO编号"
+            value="{{swo}}"
+            data-field="swo"
+            bindinput="onSwoInput"
+            bindtap="onPickerFieldTap"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            adjust-position="{{false}}"
+          />
+        </view>
+        <view class="form-col">
+          <text class="form-label-sm">派单日期</text>
+          <picker mode="date" value="{{swoDate}}" data-field="swoDate" bindchange="onSwoDateChange" bindcancel="onPickerCancel">
+            <view class="form-input picker-inline {{swoDate ? '' : 'placeholder'}} {{activeFieldKey === 'swoDate' ? 'is-focused' : ''}}" data-field="swoDate" bindtap="onPickerFieldTap">
+              {{swoDate || '选择日期'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Note Card -->
+  <view class="enter-block enter-depth-near {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 500ms;">
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea
+        class="note-textarea {{activeFieldKey === 'note' ? 'is-focused' : ''}}"
+        placeholder="请输入备注信息（可选）"
+        value="{{note}}"
+        data-field="note"
+        bindinput="onNoteInput"
+        bindtap="onPickerFieldTap"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+        adjust-position="{{false}}"
+        maxlength="150"
+        auto-height
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- Submit -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 600ms;">
+    <view class="submit-area" wx:if="{{showSubmitBtn}}">
+      <view
+        class="submit-btn {{submitting ? 'disabled' : ''}}"
+        bindtap="onSubmit"
+        hover-class="card-hover"
+        hover-stay-time="80"
+      >
+        <text>{{submitting ? '提交中...' : '确认'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom spacing -->
+  <view class="bottom-spacer"></view>
+</view>
+
+</block>

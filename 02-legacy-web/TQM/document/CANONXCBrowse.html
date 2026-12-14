@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+<style>
+    .left-aligned {
+        float: left;
+    }
+</style>
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div class="col-2 left-aligned">
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;" >
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div  class="col-8">
+                <a class="navbar-brand text-center" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷</span></h4>
+                </a>
+            </div>
+            <div class="col-2">
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-4">
+            <h3 class="page-subtitle text-center">CANON XC ERROR</h3>
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">42KW</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">72KW</a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6">
+                                <h5 class="page-subtitle text-center">查询结果<br><small><p class="text-info" id="ErrorCount42"></p></small></h5>
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick42()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="listcontent42">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6">
+                                <h5 class="page-subtitle text-center"><span id="ErrorResult">查询结果</span><br><small><p class="text-info" id="ErrorCount72"></p></small></h5>
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick72()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="listcontent72">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal42" tabindex="-1" role="dialog" aria-labelledby="SearchModal42Title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModal42Title">SPELLMAN 42KW错误代码查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>第几位</b></label>
+                                    <select class="form-control selectpicker" id="Position">
+                                        <option value="select">请选择</option>
+                                        <option value="9">1</option>
+                                        <option value="10">2</option>
+                                        <option value="11">3</option>
+                                        <option value="12">4</option>
+                                        <option value="13">5</option>
+                                        <option value="14">6</option>
+                                        <option value="15">7</option>
+                                        <option value="16">8</option>
+                                        <option value="17">9</option>
+                                        <option value="18">10</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>ErrorCode</b></label>
+                                    <input type="text" class="form-control" id="ErrorCode42" value="3f">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit42()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="SearchModal72" tabindex="-1" role="dialog" aria-labelledby="SearchModal72Title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModal72Title">SPELLMAN 72KW ErrorCode查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small text-danger"><b>关键字不为空时，仅查询关键字！</b></label>
+                                </div>
+                            </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <label class="text-mute small"><b>ErrorCode</b></label>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">
+                                                <input type="radio" aria-label="Radio button for following text input" value="C" name="leibie" checked>
+                                            </div>
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="Text input with radio button" id="ErrorCode72" value="40404040,40404040,40404040,40404040">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">
+                                                <input type="radio" aria-label="Radio button for following text input" value="R" name="leibie">
+                                            </div>
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="Text input with radio button" id="ErrorCode73" value="FFFFFFFFFFFFF">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>关键字</b></label>
+                                    <input type="text" class="form-control " required="" id="Keywords" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit72()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords,areaajax,strSearch
+        var strID, workerajax,department,strTitle
+        var CustomerName,strSTA
+        var strAuthority,strInit,strArea
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            $('#SearchModal42').modal();
+        //    GetAuthority();
+            Uselog();
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html(data.TO_Name +','+ data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+    //点击搜索按键一次，显示搜索弹窗，
+    function SearchClick42(){
+        $('#SearchModal42').modal();
+    }
+//搜索确认按键
+    function SearchSumbit42(){
+        var ErrorCode = $('#ErrorCode42').val();
+        ErrorCode = ErrorCode.replace(/\s+/g,"");         //去除所有空格
+        var Position = $('#Position').val();
+        var strSQL = "select CodeLocation,HexCode,Detail,flowchart,Code,REPLACE(REPLACE(REPLACE(Description, '\\', '|'), '\r', '\\\r'),  '\n', '\\\n') as Description1 from xcerror_Table";
+        var strmess = "";
+        if (Position == "select")
+        {
+            strmess += "请选择第几位！";
+        }
+        if (ErrorCode.length != 2)
+        {
+            strmess += "ErrorCode输入错误！请输入“3X”。";
+        }
+        else{
+            if (ErrorCode == "3f" || ErrorCode == "3F" )
+            {
+                strmess += "结果正常！";
+            }
+        }
+        if (strmess == "")
+        {
+            var str = "3F3F3F3F3F3F3F3F3F3F";
+            var index = (Number(Position) -8)* 2 - 1;
+            console.log(index);
+            var newChar = ErrorCode.substring(1);
+            console.log(newChar);
+        //    $('#ErrorCount42').html(replaceChar(str, index, newChar));
+            var strA = ErrorCode.substring(1);
+            strSQL += " where CodeLocation = '" + Position + "' and HexCode = '" + strA + "'";
+            var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pds,
+                dataType: "Json",
+                success: function (data) {
+                    $("#listcontent42").empty();       //清空DIV
+                    if (data.tatol != 0)
+                    {
+                        $('#ErrorCount42').html("（共：" + data.tatol +"条记录）");
+                        var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(DataObj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html =  '<div class="col-12 col-md-6">' +
+                                            '<div class="card  border-0 shadow-light mb-2 ">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row">' +
+                                                        '<div class="col-12">' +
+                                                            '<h5 class="mb-1">' + replaceChar(str, index, newChar) + '</h5>' +
+                                                        '</div>'+
+                                                        '<div class="col-12">' +                                      
+                                                            '<div class="form-group" >'+
+                                                                '<span class="small ">Detail:</span>' +
+                                                                    '<p class="text-primary">' + item.Detail +'</p>'+
+                                                            '</div>'+
+                                                        '</div>';
+                            if (item.Description1 != "")
+                            {
+                                html += '<div class="col-12">'+                                                            
+                                            '<div class="form-group" >'+
+                                                '<span class="small ">Description:</span>' +
+                                                    '<p class="text-primary">' + item.Description1 +'</p>'+
+                                            '</div>'+
+                                        '</div>' ;
+                            }
+                            if (item.flowchart != "")
+                            {
+                                html += '<div class="col-12"><a href="' + item.flowchart +'" class="btn btn-lg btn-success text-white btn-block btn-rounded shadow" ><span>Troubleshooting flowchart</span></a></div>';
+                            }
+                            html += '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                            $('#listcontent42').append(html);               //向DIV中添加html
+                        });
+                    }
+                    else{
+                        $('#ErrorCount42').html("（未查询到相关记录）");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("查询出错，请改变条件查询试试！");
+                }
+            });
+            $('#SearchModal42').modal('hide');
+        }
+        else{
+            alert(strmess);
+        }
+    }
+    //点击搜索按键一次，显示搜索弹窗，
+    function SearchClick72(){
+        $('#SearchModal72').modal();
+    }
+//搜索确认按键
+    function SearchSumbit72(){
+		var Type = $('input:radio[name="leibie"]:checked').val();
+        var ErrorCode = "";
+        var Keywords = $('#Keywords').val();
+        Keywords = Keywords.replace(/\s+/g,"");         //去除所有空格
+        strSearch = "";
+        var strSQL = "select id,code,detail,note,type,REPLACE(REPLACE(REPLACE(description, '\\', '|'), '\r', '\\\r'),  '\n', '\\\n') as description1,flowchart,CodeLocation,HexCode from XcErroeLogSpellman72Table";
+        
+        if (Keywords != "")
+        {
+            if (Keywords == "4" || Keywords == "0" || Keywords == "40")
+            {
+                alert("关键字不能为‘4’、‘0’、‘40’！");
+            }
+            else{
+                strSearch += " where code like '%" + Keywords + "%' or detail like '%" + Keywords + "%' or description like '%" + Keywords + "%'";
+            }
+        }
+        else{
+            if (Type == "C")
+            {
+                $("#ErrorResult").html("查询结果");
+                ErrorCode = $('#ErrorCode72').val();
+                ErrorCode = ErrorCode.replace(/\s+/g,"");         //去除所有空格
+                if (ErrorCode != "")
+                {
+                    if (ErrorCode == "4" || ErrorCode == "0" || ErrorCode == "40")
+                    {
+                        alert("错误代码不能为‘4’、‘0’、‘40’！");
+                    }
+                    else{
+                        strSearch += " where code like '%" + ErrorCode + "%'";
+                    }
+                }
+            }
+            else if (Type == "R")
+            {
+                ErrorCode = $('#ErrorCode73').val();
+                ErrorCode = ErrorCode.replace(/\s+/g,"");         //去除所有空格
+                ErrorCode = ErrorCode.toUpperCase();
+                $("#ErrorResult").html(ErrorCode);
+                var k = 13;
+                if (ErrorCode.length > 13)
+                {
+                    alert("错误代码长度超过13个字符，只查询前13个有效字符！");
+                }
+                else{
+                    k = ErrorCode.length;
+                }
+                for (var i=0; i<k; i++ )
+                {
+                    var j = i + 1;
+                    var strS = ErrorCode.substring(i,j);
+                    if (strS != "F")
+                    {
+                        strSearch += " or (CodeLocation = '" + j +"' and HexCode = '" + strS + "')";
+                    }
+                }
+                if (strSearch != "")
+                {
+                    strSearch = strSearch.substring(3);
+                    strSearch = " where " + strSearch;
+                //    alert(strSearch);
+                }
+            }
+            else{
+                alert("请选择ErrorCode查询！");
+            }
+        }
+        if (strSearch != "")
+        {
+        //    strSearch = strSearch.substring(4);
+            strSQL += strSearch;
+            strSQL += " order by id asc";
+            var pds = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pds,
+                dataType: "Json",
+                success: function (data) {
+                    $("#listcontent72").empty();       //清空DIV
+                    if (data.tatol != 0)
+                    {
+                        $('#ErrorCount72').html("（共：" + data.tatol +"条记录）");
+                        var str = "FFFFFFFFFFFFF";
+                        var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(DataObj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var index = Number(item.CodeLocation) - 1;
+                            var newChar = item.HexCode;
+                            var html =  '<div class="col-12 col-md-6">' +
+                                            '<div class="card  border-0 shadow-light mb-2 ">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row">' +
+                                                        '<div class="col-12">' +
+                                                            '<h5 class="mb-1">' + replaceChar(str, index, newChar) + '</h5>' +
+                                                            '<h5 class="mb-1">' + item.code + '</h5>' +
+                                                        '</div>' +
+                                                        '<div class="col-12">'+                                      
+                                                            '<div class="form-group" >'+
+                                                                '<span class="small ">Detail:</span>' +
+                                                                    '<p class="text-primary">' + item.detail +'</p>'+
+                                                            '</div>'+
+                                                        '</div>' ;
+                            if (item.type != "")
+                            {
+                                html += '<div class="col-12">'+                                      
+                                            '<div class="form-group" >'+
+                                                '<span class="small ">Error Type:</span>' +
+                                                    '<p class="text-primary">' + item.type +'</p>'+
+                                            '</div>'+
+                                        '</div>' ;
+                            }
+                            if (item.description1 != "")
+                            {
+                                html += '<div class="col-12">'+                                                            
+                                            '<div class="form-group" >'+
+                                                '<span class="small ">Description:</span>' +
+                                                    '<p class="text-primary">' + item.description1 +'</p>'+
+                                            '</div>'+
+                                        '</div>';
+                            }
+                            if (item.flowchart != "")
+                            {
+                                html += '<div class="col-12"><a href="' + item.flowchart +'" class="btn btn-lg btn-success text-white btn-block btn-rounded shadow" ><span>Troubleshooting flowchart</span></a></div>';
+                            }
+                            html += '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                            $('#listcontent72').append(html);               //向DIV中添加html
+                        });
+                    }
+                    else{
+                        $('#ErrorCount72').html("（未查询到相关记录）");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("查询出错，请改变条件查询试试！");
+                }
+            });
+            $('#SearchModal72').modal('hide');
+        }
+        else{
+            alert("请选择条件查询！");
+        }
+    }
+function replaceChar(str, index, newChar) {
+    return str.slice(0, index) + newChar + str.slice(index + 1);
+}
+    </script>
+</body>
+</html>

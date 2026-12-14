@@ -1,0 +1,188 @@
+<page-meta
+  root-background-color="#EEF5FF"
+  background-color="#EEF5FF"
+  background-text-style="dark"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="announcement-page announcement-list-page">
+  <view class="announcement-ambient announcement-ambient-a"></view>
+  <view class="announcement-ambient announcement-ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="announcement-tap" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">公告通知</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}">
+        <view class="nav-text-btn" bindtap="toggleFilter" hover-class="announcement-tap">
+          <text>{{filterExpanded ? '收起' : '筛选'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="announcement-content">
+    <view class="announcement-masthead announcement-enter {{isEntered || !hasLoaded ? 'is-entered' : ''}}">
+      <view class="masthead-kicker-row">
+        <text class="masthead-kicker">TQ BULLETIN</text>
+        <text class="masthead-count">{{totalCount}}</text>
+      </view>
+      <text class="masthead-title">信息简报</text>
+      <text class="masthead-subtitle">{{resultSummary}}</text>
+      <view class="masthead-rule">
+        <view class="masthead-rule-strong"></view>
+        <view class="masthead-rule-soft"></view>
+      </view>
+      <view class="list-search-shell">
+        <text class="list-search-mark">⌕</text>
+        <input
+          class="list-search-input"
+          value="{{filters.keyword}}"
+          data-key="keyword"
+          bindinput="onFilterInput"
+          bindconfirm="onKeywordConfirm"
+          confirm-type="search"
+          placeholder="搜索标题、内容或发布人"
+          placeholder-class="list-search-placeholder"
+        />
+        <view class="list-search-action" bindtap="onKeywordConfirm"><text>搜索</text></view>
+      </view>
+    </view>
+
+    <view class="filter-fold {{filterExpanded ? 'is-open' : ''}}">
+      <view class="announcement-section-card filter-card">
+        <view class="filter-card-head">
+          <text class="filter-card-title">组合筛选</text>
+          <text class="filter-card-copy">字段与旧公告查询保持一致</text>
+        </view>
+        <view class="filter-grid">
+          <view class="filter-field">
+            <text class="filter-label">信息类别</text>
+            <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+              <view class="filter-control">
+                <text>{{typeOptions[typeIndex].label}}</text>
+                <text class="filter-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <view class="filter-field">
+            <text class="filter-label">阅读状态</text>
+            <picker mode="selector" range="{{readStatusOptions}}" range-key="label" value="{{readStatusIndex}}" bindchange="onReadStatusChange">
+              <view class="filter-control">
+                <text>{{readStatusOptions[readStatusIndex].label}}</text>
+                <text class="filter-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <view class="filter-field is-wide">
+            <text class="filter-label">收信人</text>
+            <picker mode="selector" range="{{recipientOptions}}" range-key="label" value="{{recipientIndex}}" bindchange="onRecipientChange">
+              <view class="filter-control">
+                <text>{{recipientOptions[recipientIndex].label}}</text>
+                <text class="filter-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <view class="filter-field is-wide">
+            <text class="filter-label">标题</text>
+            <input class="filter-input" value="{{filters.title}}" data-key="title" bindinput="onFilterInput" placeholder="包含关键字" />
+          </view>
+          <view class="filter-field is-wide">
+            <text class="filter-label">内容</text>
+            <input class="filter-input" value="{{filters.contents}}" data-key="contents" bindinput="onFilterInput" placeholder="包含关键字" />
+          </view>
+          <view class="filter-field">
+            <text class="filter-label">发布日期从</text>
+            <picker mode="date" value="{{filters.dateFrom}}" data-key="dateFrom" bindchange="onDateChange">
+              <view class="filter-control {{filters.dateFrom ? '' : 'is-placeholder'}}">
+                <text>{{filters.dateFrom || '请选择'}}</text>
+                <text class="filter-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <view class="filter-field">
+            <text class="filter-label">发布日期到</text>
+            <picker mode="date" value="{{filters.dateTo}}" data-key="dateTo" bindchange="onDateChange">
+              <view class="filter-control {{filters.dateTo ? '' : 'is-placeholder'}}">
+                <text>{{filters.dateTo || '请选择'}}</text>
+                <text class="filter-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="filter-actions">
+          <view class="announcement-secondary-btn" bindtap="resetFilters"><text>重置</text></view>
+          <view class="announcement-primary-btn" bindtap="applyFilters"><text>查询</text></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="announcement-list">
+      <view wx:for="{{skeletonRows}}" wx:key="*this" class="announcement-card announcement-skeleton">
+        <view class="announcement-skeleton-line skeleton-short"></view>
+        <view class="announcement-skeleton-line skeleton-title"></view>
+        <view class="announcement-skeleton-line"></view>
+        <view class="announcement-skeleton-line skeleton-mid"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{list.length}}" class="announcement-list announcement-enter {{isEntered ? 'is-entered' : ''}}">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="announcement-card tone-{{item.tone}} {{item.isRead ? 'is-read' : 'is-unread'}}"
+        data-id="{{item.id}}"
+        bindtap="openDetail"
+        hover-class="announcement-tap"
+        hover-stay-time="80"
+        style="animation-delay: {{index * 52}}ms;"
+      >
+        <view class="announcement-card-rail"></view>
+        <view class="announcement-card-main">
+          <view class="announcement-card-topline">
+            <view class="announcement-type-chip"><text>{{item.type}}</text></view>
+            <view class="announcement-read-chip">
+              <view class="announcement-read-dot"></view>
+              <text>{{item.readStateText}}</text>
+            </view>
+          </view>
+          <text class="announcement-card-title">{{item.title}}</text>
+          <text class="announcement-card-copy">{{item.contentsPreview || '暂无正文内容'}}</text>
+          <view class="announcement-card-footer">
+            <view class="announcement-card-author">
+              <text class="announcement-author-mark">{{item.senderInitial}}</text>
+              <view class="announcement-author-copy">
+                <text class="announcement-author-name">{{item.senderName}}</text>
+                <text class="announcement-author-time">{{item.createdAtText}}</text>
+              </view>
+            </view>
+            <view class="announcement-progress"><text>{{item.progressText}}</text></view>
+          </view>
+        </view>
+      </view>
+      <list-load-state state="{{listLoadState}}" finished-text="已显示全部信息" bindretry="retryList" />
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="announcement-section-card announcement-empty announcement-enter {{isEntered ? 'is-entered' : ''}}">
+      <view class="announcement-empty-mark"><text>阅</text></view>
+      <text class="announcement-empty-title">{{hasListError ? '加载失败' : '当前条件下没有信息'}}</text>
+      <text class="announcement-empty-copy">{{hasListError ? '请重试刷新' : '可以调整筛选条件，或下拉页面重新加载。'}}</text>
+      <view wx:if="{{hasListError}}" class="announcement-primary-btn" bindtap="retryList"><text>{{isLoading ? '正在加载' : '重试刷新'}}</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{canPublish}}" class="publish-fab" bindtap="openPublish" hover-class="announcement-tap">
+    <text class="publish-fab-plus">＋</text>
+    <text class="publish-fab-text">发布</text>
+  </view>
+</view>
+
+</block>

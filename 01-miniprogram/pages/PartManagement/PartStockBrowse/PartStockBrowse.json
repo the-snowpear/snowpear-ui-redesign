@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "list-load-state": "/components/list-load-state/list-load-state",
+    "auth-state": "/components/auth-state/auth-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker"
+  }
+}

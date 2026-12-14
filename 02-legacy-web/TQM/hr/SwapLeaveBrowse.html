@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="/js/lightbox2-dev/dist/css/lightbox.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-4">
+            <div class="row">
+                <div class="col-2 page-subtitle pl-0 align-self-center text-left">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="Add_Click()">Add</button>
+                </div>
+                <div class="col-8 text-center"><h4 class="modal-title">换休查询<small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-2 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="false">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">换休查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="areaSelecter" class="form-control selectpicker input-group-text ">
+                                        <option value="myarea">区域</option>
+                                        <option value="department">部门</option>
+                                    </select>
+                                </div>
+                                <select class="selectpicker form-control" id="Area" >
+                                    <option>All</option>
+                                </select>
+                            </div>
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="nameSelecter" class="form-control selectpicker input-group-text text-primary">
+                                        <option value="name">姓名</option>
+                                        <option value="login">登录名</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="Name">
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-6 col-xl-3 col-xxl-2">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>年度</b></label>
+                                    <select class="selectpicker form-control" id="annual" >
+                                        <option>All</option>
+                                        <option>2026</option>
+                                        <option>2027</option>
+                                        <option>2028</option>
+                                        <option>2029</option>
+                                        <option>2030</option>
+                                        <option>2031</option>
+                                        <option>2032</option>
+                                        <option>2033</option>
+                                        <option>2034</option>
+                                        <option>2035</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>换休日期</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="Datefrom" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="Dateto" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group" >
+                                    <label class="text-mute small">关键字</label>
+                                    <input type="text" class="form-control " required=""  id="Keywords" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group" >
+                                    <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Search_Click()"><span>查询</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalTitle" aria-hidden="false">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addModalTitle">新增换休</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" >
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-danger small" id="memos">请选择姓名，再逐一选择换休日期，并输入换休天数，然后点击确定，加入换休列表。<br>并核对列表，不要重复添加，最后点击保存。</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">姓名</label>
+                                    <select class="selectpicker form-control" id="Worker" >
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">时间</label>
+                                    <input type="text" class="form-control" aria-label="Small" id="Dateswap" >
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="form-group">
+                                    <label class="text-mute small">天数</label>
+                                    <input type="text" class="form-control" aria-label="Small" id="swapDays" value="1" disabled>
+                                </div>
+                            </div>
+                            <div class="col-9">
+                                <div class="form-group">
+                                    <label class="text-mute small" id="labelReason">换休理由</label>
+                                    <input type="text" class="form-control" aria-label="Small" id="reason" disabled>
+                                    <!--<select class="selectpicker form-control" id="reason" disabled>
+                                        <option>周末</option>
+                                        <option>法定节假日</option>
+                                        <option>调休</option>
+                                        <option>其它</option>
+                                    </select>-->
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small text-primary">RefNo</label>
+                                    <select class="selectpicker form-control" id="RefNo" >
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6" id="divStatus">
+                                <div class="form-group">
+                                    <label class="text-mute small">状态</label>
+                                    <select class="selectpicker form-control" id="status" >
+                                        <option value="normal">正常</option>
+                                        <option value="cancel">撤销</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 text-right" id="divButton">
+                                    <button type="button" class="btn btn-success" onclick="swapAddClick()">确定</button>
+                            </div>
+                        </div>
+                        <div class="row" id="swapListDIV">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="addSaveClick()"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/lightbox2-dev/dist/js/lightbox.js"></script>
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, suozaiarea, department, dilipost
+        var strID = '' 
+        var uploadcounter = 1, strName = ""
+        var holidays,adjusted,changed,currentYear,strReason,strRefNo,strDays,strRemarks,strStatus
+        var swapArray = new Array();
+        const currentTime = new Date();
+//储存图片路径的变量和数组
+        var imgPath = "";
+        var fileType = "";
+        var fileName = "";
+        var imgPathArray = new Array();  
+        var fileTypeArray = new Array();  
+        var fileNameArray = new Array();
+
+        $(document).ready(function() { 
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area"); 
+            dilipost = localStorage.getItem("post");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            console.log("post:"+ dilipost);
+            Uselog();     
+            Getworkerselect();
+            GetAreaList();
+            const currentDate = new Date();
+            currentYear = currentDate.getFullYear();  // 返回当前年份
+            $('#annual').selectpicker('val', currentYear).trigger("change");       //默认勾选选
+            $('#annual').selectpicker('refresh');
+            getHolidays();
+        });
+    // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('SLBMVersion');
+            const newVersion = '1.2.260605.01'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('SLBMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+//日期输入框初始化为可拾取日期
+        $("[id^='Date']").datepicker({
+            format: "yyyy-mm-dd",
+            todayBtn: "linked",
+            autoclose:true,
+            language: "zh-CN"
+        });
+        //点击搜索按键，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+            $("#SearchModalTitle").text("休假申请查询");
+        }
+//获取在职人员列表，
+        function Getworkerselect() {
+            var pd = { "t": "GetWorkerloginwithGroup" }
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("[id^='Worker']").html("");
+                    var str = data.status;
+                    str = str.toString();
+                    var html = '<option value="select" >请选择</option>';
+                    var areaArray = str.split("&"); 
+                    for ( var i = 0; i< areaArray.length; i++)
+                    {
+                        var areaName = areaArray[i];
+                        var nameArray = areaName.split(";"); 
+                        var Name = nameArray[1];
+                        html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                        var strArray = Name.split(",");
+                        for ( var j = 0; j < strArray.length / 2; j++)
+                        {
+                            let x = 2 * j;
+                            html += '<option value = "' + strArray[x + 1] + '">' + strArray[x] + '</option>';
+                        }
+                        html += '</optgroup>';
+                    }
+                    $("[id^='Worker']").append(html);
+                    $("[id^='Worker']").selectpicker('refresh');
+                    $("[id^='Worker']").selectpicker('render');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取区域列表，
+        function GetAreaList() {  
+            var pd = { "t": "GetAreaList"}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('select[id^="Area"]').html("");
+                            $("[id^='Area']").append('<option value="All" >All</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                if (item.Area != '')
+                                {
+                                    $("[id^='Area']").append('<option value="' + item.AreaName + '">' + item.AreaName + '</option>');
+                                }
+                            });
+                    }
+                    $("[id^='Area']").selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //获取部门列表，
+        function GetDepartmentList() { 
+            var strSQL = "select distinct department from HRPersonalInfoTable where 在职状态 = '试用' or 在职状态 = '正式'";
+            strSQL += " order by department asc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id^="Area"]').html("");
+                        $("[id^='Area']").append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            if (item.department != '')
+                            {
+                                $("[id^='Area']").append('<option value="' + item.department + '">' + item.department + '</option>');
+                            }
+                        });
+                    }
+                    $("[id^='Area']").selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("查询搜索条件时出错！");
+                }
+            });
+        }
+        //获取法定节假日、调休，
+        function getHolidays() { 
+            var strSQL = "select holidays,adjusted,changed from HolidaysTable where annual = '"+ currentYear +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            holidays = item.holidays;
+                            adjusted = item.adjusted;
+                            changed = item.changed;
+                        });
+                        console.log(holidays);
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("查询法定节假日、调休时出错！");
+                }
+            });
+        }
+//选择框改变时，获取
+        $('#areaSelecter').on('change', function () {
+            let str = $('#areaSelecter').val();
+            if (str === "myarea"){
+                GetAreaList();
+            }
+            else{
+                GetDepartmentList();
+            }
+        });
+//点击查询按键，获取AJAX值，并初始化表格
+        function Search_Click() {
+            $('#listcontent').empty();
+            var nameSelecter = $('#nameSelecter').val();
+            var Name = $('#Name').val();
+            Name = Name.replace(/\s+/g,"");         //去除所有空格
+            var areaSelecter = $('#areaSelecter').val();
+            var Area = $('#Area').val();
+            var annual = $('#annual').val();
+            var Datefrom = $('#Datefrom').val();
+            var Dateto = $('#Dateto').val();
+            var Keywords = $('#Keywords').val();
+            Keywords = Keywords.replace(/\s+/g,"");         //去除所有空格
+            var strSearchFactor = "";
+            if (Name != "")
+            {
+                strSearchFactor += " and "+ nameSelecter + " like '%"+ Name +"%'";
+            }
+            if (Area != "All")
+            {
+                strSearchFactor += " and "+ areaSelecter + " like '%"+ Area +"%'";
+            }
+            if (annual != "All")
+            {
+                strSearchFactor += " and YEAR(swapDate) = '" + annual + "'";
+            }
+            if (Datefrom != "")
+            {
+                strSearchFactor += " and CONVERT(varchar(100), swapDate, 23) >= '" + Datefrom + "'";
+            }
+            if (Dateto != "")
+            {
+                strSearchFactor += " and CONVERT(varchar(100), swapDate, 23) <= '" + Dateto + "'";
+            }
+            if (Keywords != "")
+            {
+                strSearchFactor += " and (department like '%" + Keywords + "%' or login like '%" + Keywords + "%' or name like '%" + Keywords + "%' or myarea like '%" + Keywords + "%' or swapDays like '%" + Keywords + "%' or swapDate like '%" + Keywords + "%' or RefNo like '%" + Keywords + "%' or reason like '%" + Keywords + "%' or remarks like '%" + Keywords + "%' or status like '%" + Keywords + "%' or recodeDate like '%" + Keywords + "%') ";
+            }
+            if (strSearchFactor != "")
+            {
+                strSearchFactor = " status <> 'cancel'"+ strSearchFactor;    //.substring('4');
+                console.log(strSearchFactor);
+                var strtab = "HRSwapLeaveView";
+                var str ="login,name,department,myarea,swapDays,swapDate,RefNo,reason,status,remarks,ID,recoder,recodeDate,性别,PhotoFile";
+                let strSQL = "select " + str +" from "+ strtab +" where "+ strSearchFactor +" order by swapDate desc";
+                
+                var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        $("#SearchCount").html(data.tatol);
+                        let html = "";
+                        if (data.tatol != '0') {
+                            var dataobj = eval("(" + data.status + ")");
+                            $.each(dataobj.root, function (i, item) {
+                                let str = item.reason;
+                                let Picture = item.PhotoFile;
+                                if (item.PhotoFile === ''){
+                                    if (item.性别 === '男'){
+                                        Picture = "/TQM/assets/img/user3.png";//https://www.tqaj.online:8000/tqm/undefined
+                                    }
+                                    else{
+                                        Picture = "/TQM/assets/img/user1.png";
+                                    }
+                                }
+                                html += '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                                                '<div class="card border-0 shadow-light mb-2" onclick="DetailClick(this)" id="' + item.ID + '^' + item.name +'^' + item.login +'^' + item.department +'^' + item.myarea +'^' + item.swapDays +'^' + item.swapDate +'^' + item.RefNo +'^' + item.reason +'^' + item.status + '^' + item.remarks +'^' + item.recoder +'^' + item.recodeDate +'">' +
+                                                    '<div class="card-body position-relative">' +
+                                                        '<div class="row" >' +                                     
+                                                            '<div class="col" style="display:flex">'+
+                                                                '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                            '<img style="cursor:pointer;width:50px;height:50px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                                '</a>&nbsp;&nbsp;' +
+                                                                '<div>'+
+                                                                    '<h5 class="mb-1 text-primary">' + item.name + '</h5>'+
+                                                                    '<p class="text-mute small">' + item.department +'</p>'+
+                                                                '</div>'+
+                                                            '</div>'+
+                                                            '<div class="col-auto">'+
+                                                                '<div>'+
+                                                                    '<h6 class="mb-1 text-info">' + item.swapDays + '天</h6>'+
+                                                                    '<p class="text-info small">' + item.reason +'</p>'+
+                                                                '</div>'+
+                                                            '</div>'+
+                                                        '</div>'; 
+                                if (str === "法定节假日"){
+                                    html += '<hr style="color: red; background-color: red; height: 2px; border: none;">';
+                                }                                   
+                                else if (str === "调休"){
+                                    html += '<hr style="color: blue; background-color: blue; height: 2px; border: none;">';
+                                }                                   
+                                else if (str === "周末"){
+                                    html += '<hr style="color: green; background-color: green; height: 2px; border: none;">';
+                                }                                   
+                                else if (str === "其它"){
+                                    html += '<hr style="color: orange; background-color: orange; height: 2px; border: none;">';
+                                }                                  
+                                else if (str === "已调休"){
+                                    html += '<hr style="color: brown; background-color: brown; height: 2px; border: none;">';
+                                }
+                                else{
+                                    html += '<hr>';
+                                }
+                                html += '<div class="row">'+
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">区域：</span><span>' + item.myarea +'</span></h6></div>' +
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">日期：</span><span>' + formatDate(item.swapDate) + '</span></h6></div>'+
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">录入：</span><span>' + item.recoder + '</span></h6></div>' +
+                                            '<div class="col-6"><h6 class="small"><span class="text-mute">RefNo：</span><span>' + item.RefNo + '</span></h6></div>'  ;
+                                        
+                                if (item.remarks != "")
+                                {
+                                    html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注：</span><span>' + item.remarks + '</span></h6></div>';
+                                }
+                                html += '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '</div>';
+                            })
+                        }
+                        else {
+                            html = '<h5 class="mb-1 text-danger">未查询到相关记录！</h5>';
+                        }
+                    //    console.log(html);
+                        $('#listcontent').append(html);
+                        $('#SearchModal').modal('hide');
+                    }
+                })
+            }
+            else{
+                alert("选择条件查询！！");
+            }
+        }
+
+    //点击，获取ID，跳转详情页面
+        function DetailClick(data){
+            let str = data.id;
+            let array = str.split("^");
+            strID = array[0];
+            console.log(strID);
+            $("#addModalTitle").text("编辑换休");
+            $('#addModal').modal();
+            $("#memos").html("姓名、换休日期不能修改；如需修改派工号，先改变一下换休日期再选择；如要撤销，请选择状态为撤；最后点击保存。");
+            
+            $("#divStatus").show();
+            $("#divButton").hide();
+            $('#Worker').selectpicker('val', array[2]).trigger("change");       //默认勾选选
+            $('#Worker').selectpicker('refresh');
+            $("#Dateswap").val(formatDate(array[6]));
+            $("#swapDays").val(array[5]);
+            $("#labelReason").html("换休理由");
+            $('#labelReason').removeClass("text-danger");
+            $('#reason').val(array[8]);
+            if( array[9] == "")
+            {
+                $('#status').selectpicker('val', 'normal').trigger("change");       //默认勾选选
+            }
+            else{
+                $('#status').selectpicker('val', array[9]).trigger("change");       //默认勾选选
+            }
+            $('#status').selectpicker('refresh');
+            $('select[id^="RefNo"]').html("");
+            if (array[7] !== ""){
+                $("[id^='RefNo']").append('<option value="' + array[7] + '">' + array[7] + '</option>');
+            }
+            $("[id^='RefNo']").selectpicker('refresh');
+            strDays = array[5];
+            strReason = array[8];
+            strStatus = array[9];
+            strRefNo = array[7];
+            strRemarks = array[10];
+        //    window.location.href = "PartsRepairDetail.html?ID="+ encodeURIComponent(array[0]) +"&name_id="+ encodeURIComponent(array[1]);
+        }
+//点击新增按键，
+    function Add_Click() {
+        if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+        {
+            $('#addModal').modal();
+            $("#addModalTitle").text("新增换休");
+            swapArray = [];
+            $("#Dateswap").val("");
+            swapArrayDisplay();
+            $("#divStatus").hide();
+            $("#divButton").show();
+            strID = "";
+            $("#memos").html("请选择姓名，再逐一选择换休日期，如有派工，则列出当月派工供选择，工作日必须输入理由，然后点击确定，加入换休列表。并核对列表，不要重复添加，最后点击保存。");
+        }
+        else{
+            alert("只有经理、财务、文员有权限新增换休！");
+        }
+    }
+//姓名选择框改变时，获取
+    $('#Worker').on('change', function () {
+        getRefNo();
+	});
+//换休日期变更时，查询是否节假日、调休等。
+    $('#Dateswap').on('change', function () {
+        var strDate = $('#Dateswap').val();
+        const myDate = new Date(strDate);
+        const year = myDate.getFullYear();  // 返回选定日期的年份
+        let strHolidays, strAdjusted,strChanged
+        if (year === currentYear){
+            strHolidays = holidays;
+            strAdjusted = adjusted;
+            strChanged = changed;
+        }
+        else{
+            var strSQL = "select holidays,adjusted,changed from HolidaysTable where annual = '"+ year +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                async: false,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        strHolidays = item.holidays;
+                        strAdjusted = item.adjusted;
+                        strChanged = item.changed;
+                    });
+                    console.log(holidays);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("查询法定节假日、调休时出错！");
+                }
+            });
+        }
+        const day = myDate.getDay();
+        $("#swapDays").val("1");
+        console.log(strDate);
+        console.log(strHolidays);
+  //  return day === 0 || day === 6; // 0是周日，6是周六
+        if (strHolidays.indexOf(strDate) != -1){
+            strReason = "法定节假日";
+            $("#swapDays").val("3");
+        }
+        else if (strAdjusted.indexOf(strDate) != -1){
+            strReason = "调休";
+            $("#swapDays").val("1");
+        }
+        else if (strChanged.indexOf(strDate) != -1){
+            strReason = "已调休";
+            $("#swapDays").val("1");
+        }
+        else if (day === 0 || day === 6){
+            strReason = "周末";
+            $("#swapDays").val("1");
+        }
+        else{
+            strReason = "工作日";
+            $("#swapDays").val("1");
+        }
+        console.log(strReason);
+        if (strReason === "工作日" || strReason === "已调休"){
+            $("#reason").val("");
+            $('#reason').prop('disabled', false)
+            $("#labelReason").html("该日期为"+ strReason +"，必须输入换休理由！");
+            $('#labelReason').addClass("text-danger"); 
+        }
+        else{
+            $("#reason").val(strReason);
+            $('#reason').prop('disabled', true)
+            $("#labelReason").html("换休理由");
+            $('#labelReason').removeClass("text-danger");
+        }
+        getRefNo();
+    })
+
+//加入换休列表
+    function swapAddClick(){
+        let login = $("#Worker").val();
+        let swapDate = $("#Dateswap").val();
+        let swapDays = $("#swapDays").val();
+        let RefNo = $("#RefNo").val();
+        let reason = $("#reason").val();
+        if (swapDate === "" || swapDays === "" || login === "select")
+        {
+            alert("姓名、换休日期、天数都不能为空！！！！");
+        }
+        else if (reason === "")
+        {
+            alert("换休理由不能为空！！！");
+        }
+        else{
+            let strDate = formatDate(swapDate);
+            swapArray.push([login,strDate,swapDays,reason,RefNo]);
+            swapArrayDisplay();
+        //    console.log(swapArray);
+        /*    if (containsString(swapArray, strDate)) {
+                console.log("数组包含字符串：" + strDate);
+                alert("该日期已经添加！如需修改，请先删除再添加！！");
+            } else {
+                console.log("数组不包含字符串：" + strDate);
+                swapArray.push([strDate,swapDays]);
+                swapArrayDisplay();
+            }*/
+        }
+    }
+    function containsString(arr, str) {
+        for (let i = 0; i < arr.length; i++) {
+            for (let j = 0; j < arr[i].length; j++) {
+                if (arr[i][j].includes(str)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    //遍历数组显示换休列表
+    function swapArrayDisplay(){
+        $("#swapListDIV").empty();       //清空DIV 
+        if(swapArray.length > 0)
+        {                          
+            var html =  '<h6 class="text-primary">换休列表</h6>' +
+                        '<table class="table table-bordered table-sm" width="100%">' +
+                            '<tr>'+
+                                '<td width="20%" align="center"><b>登录名</b></td>'+
+                                '<td width="20%" align="center"><b>日期</b></td>'+
+                                '<td width="10%" align="center"><b>天数</b></td>'+
+                                '<td width="20%" align="center"><b>RefNo</b></td>'+
+                                '<td width="20%" align="center"><b>换休理由</b></td>'+
+                                '<td width="10%" align="center"><b>操作</b></td>'+
+                            '</tr>';
+            for (let i = 0; i < swapArray.length; i++) {
+                html += '<tr>'+
+                            '<td >'+ swapArray[i][0] +'</td>'+
+                            '<td >'+ swapArray[i][1] +'</td>'+
+                            '<td >'+ swapArray[i][2] +'</td>'+
+                            '<td >'+ swapArray[i][4] +'</td>'+
+                            '<td >'+ swapArray[i][3] +'</td>'+
+                            '<td ><a class="mb-2 mr-2 btn-rounded-circle shadow btn btn-sm btn-40 text-danger" onclick="swapClick(this)" type="' + i +'" title="删除"><i class="material-icons">clear</i></a></td>'+
+                        '</tr>';
+            }
+            html += "</table>";
+            $('#swapListDIV').append(html);
+        }
+    } 
+//移除换休，
+    function swapClick(data){
+        if(confirm("确实要移出吗？")){
+            var i = data.type;
+            swapArray.splice(i,1);       //数组中删除
+            swapArrayDisplay();
+        }
+        else{
+            alert("你已取消移出！！");
+        }
+    }
+//
+//新增保存
+function addSaveClick(){
+        if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+        {
+            if (strID === ""){
+                if (swapArray.length > 0){
+                    if(confirm("确实要保存换休信息吗？")){
+                        var pd = { "t": "swapLeaveSave", "name": diliname, "num": swapArray.length, "swapArray": swapArray, "swapitem": "换休查询Mobile添加；"}
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/tqaj.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            traditional:"true",
+                            success: function (data) {
+                                alert(data.status);
+                                $('#addModal').modal('hide');
+                                Search_Click();
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                }
+                else{
+                    alert("换休列表为空！");
+                }
+            }
+            else{
+                let swapDays = $("#swapDays").val();
+                let reason = $("#reason").val();
+                let RefNo = $("#RefNo").val();
+                let status = $("#status").val();
+                let strMessage = "", str = "";
+                if (strDays !== swapDays){
+                    strMessage += "天数："+ strDays +">>>"+ swapDays +"；";
+                    str += ", swapDays = '"+ swapDays +"' ";
+                }
+                if (strReason !== reason){
+                    strMessage += "理由："+ strReason +">>>"+ reason +"；";
+                    str += ", reason = '"+ reason +"' ";
+                }
+                if (strRefNo !== RefNo){
+                    strMessage += "RefNo："+ strRefNo +">>>"+ RefNo +"；";
+                    str += ", RefNo = '"+ RefNo +"' ";
+                }
+                if (strStatus === "" && status === "normal"){
+
+                }
+                else{
+                    if (strStatus !== status){
+                        strMessage += "状态："+ strStatus +">>>"+ status +"；";
+                        str += ", status = '"+ status +"' ";
+                    }
+                }
+                if (strMessage !== ""){
+                    str = str.substring('1');
+                    const currentTime = new Date();
+                    str += ", remarks = '"+ strRemarks +"；"+ diliname +"于"+ formatTime(currentTime) +"修改（"+ strMessage +"）'";
+                    console.log(str);
+                    var strSQL = "update HRSwapLeaveTable set "+ str +" where ID ='" + strID + "'";
+                    var pd = { "t": "execstrSQL", "strSQL": strSQL}
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            if (data.status == "True")
+                            {
+                                alert("已成功保存！");
+                                Search_Click();
+                            }
+                            else{
+                                alert("保存时出错！请刷新页面，重新操作。！");
+                            }
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+                else{
+                    alert("值未变，无需保存！");
+                }
+            }
+        }
+        else{
+            alert("只有经理、财务、文员才有权限！");
+        }
+    } 
+    function getRefNo(){
+        let login = $("#Worker").val();
+        let swapDate = $("#Dateswap").val();
+        $('select[id^="RefNo"]').html("");
+        $("[id^='RefNo']").append('<option value="select" >请选择</option>');
+        if (login !== "select" && swapDate !== "")
+        {
+            var strSQL = "select RefNo from DispatchBrowAllView where LoginName = '"+ login +"' and YEAR(RequestDate) = YEAR('"+ swapDate +"') and MONTH(RequestDate) = MONTH('"+ swapDate +"')";
+            strSQL += " order by RequestDate asc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $.each(dataobj.root, function (i, item) {
+                                $("[id^='RefNo']").append('<option value="' + item.RefNo + '">' + item.RefNo + '</option>');
+                            });
+                    }
+                    $("[id^='RefNo']").selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    
+                }
+            });
+        }
+    }  
+    </script>
+</body>
+</html>

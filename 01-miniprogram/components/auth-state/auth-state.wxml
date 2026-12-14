@@ -1,0 +1,17 @@
+<view wx:if="{{pageMode && (!mounted || state !== 'authenticated')}}" class="auth-page-shell {{mounted ? 'auth-page-retained' : ''}}" catchtap="noop" catchtouchmove="noop">
+  <view wx:if="{{customNavigation}}" class="auth-page-nav" style="padding-top:{{statusBarHeight}}px;">
+    <view class="auth-page-nav-row" style="height:{{navHeight}}px;">
+      <button class="auth-page-back" bindtap="goBack" aria-label="返回"><view class="auth-page-arrow"></view></button>
+      <text wx:if="{{!mounted}}" class="auth-page-title">{{title}}</text>
+    </view>
+  </view>
+  <view wx:if="{{state === 'unavailable'}}" class="auth-page-error" role="status">
+    <text class="auth-state-text">{{message || '暂时无法进入，请检查网络后重试'}}</text>
+    <button class="auth-state-retry" hover-class="auth-state-hover" bindtap="retry">重试</button>
+  </view>
+</view>
+<view wx:elif="{{!pageMode && (state === 'checking' || state === 'unavailable')}}" class="auth-state" role="status">
+  <view wx:if="{{state === 'checking'}}" class="auth-state-spinner"></view>
+  <text class="auth-state-text">{{state === 'checking' ? '正在进入...' : (message || '暂时无法进入，请检查网络后重试')}}</text>
+  <button wx:if="{{state === 'unavailable'}}" class="auth-state-retry" hover-class="auth-state-hover" bindtap="retry">重试</button>
+</view>

@@ -1,0 +1,139 @@
+<page-meta
+  root-background-color="#EEF5FF"
+  background-color="#EEF5FF"
+  background-text-style="dark"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+
+<view class="announcement-page announcement-detail-page">
+  <view class="announcement-ambient announcement-ambient-a"></view>
+  <view class="announcement-ambient announcement-ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="announcement-tap">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">信息详情</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="announcement-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="detail-skeleton-stack">
+      <view class="detail-hero announcement-skeleton">
+        <view class="announcement-skeleton-line detail-skeleton-kicker"></view>
+        <view class="announcement-skeleton-line detail-skeleton-title"></view>
+        <view class="announcement-skeleton-line detail-skeleton-meta"></view>
+      </view>
+      <view class="announcement-section-card detail-skeleton-body announcement-skeleton">
+        <view wx:for="{{skeletonRows}}" wx:key="*this" class="announcement-skeleton-line"></view>
+      </view>
+    </view>
+
+    <block wx:elif="{{detail}}">
+      <view class="detail-hero tone-{{detail.tone}} announcement-enter {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-hero-top">
+          <view class="detail-type-chip"><text>{{detail.type}}</text></view>
+          <view class="detail-read-chip {{detail.isRead ? 'is-read' : 'is-unread'}}">
+            <view class="detail-read-dot"></view>
+            <text>{{detail.readStateText}}</text>
+          </view>
+        </view>
+        <text class="detail-title">{{detail.title}}</text>
+        <view class="detail-meta-line">
+          <text>{{detail.senderName}}</text>
+          <text class="detail-meta-separator">/</text>
+          <text>{{detail.createdAtText}}</text>
+        </view>
+      </view>
+
+      <view class="announcement-section-card detail-content-card announcement-enter {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-section-head">
+          <text class="detail-section-index">01</text>
+          <view class="detail-section-copy">
+            <text class="detail-section-title">正文</text>
+            <text class="detail-section-en">MESSAGE</text>
+          </view>
+        </view>
+        <text class="detail-content-text">{{detail.contents || '暂无正文内容'}}</text>
+      </view>
+
+      <view class="announcement-section-card detail-state-card announcement-enter {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-section-head">
+          <text class="detail-section-index">02</text>
+          <view class="detail-section-copy">
+            <text class="detail-section-title">阅读进度</text>
+            <text class="detail-section-en">READING STATUS</text>
+          </view>
+          <text class="detail-progress-number">{{detail.readCount}} / {{detail.recipientCount}}</text>
+        </view>
+        <view class="recipient-list">
+          <view wx:for="{{recipients}}" wx:key="id" class="recipient-row {{item.isCurrentUser ? 'is-current' : ''}}">
+            <text class="recipient-avatar">{{item.initial}}</text>
+            <view class="recipient-main">
+              <view class="recipient-name-line">
+                <text class="recipient-name">{{item.name}}</text>
+                <text wx:if="{{item.isCurrentUser}}" class="recipient-you">本人</text>
+              </view>
+              <text class="recipient-time">{{item.readTimeText || item.stateText}}</text>
+            </view>
+            <view class="recipient-state {{item.isRead ? 'is-read' : 'is-unread'}}">
+              <text>{{item.stateText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="announcement-section-card detail-attachment-card announcement-enter {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-section-head">
+          <text class="detail-section-index">03</text>
+          <view class="detail-section-copy">
+            <text class="detail-section-title">附件</text>
+            <text class="detail-section-en">ATTACHMENTS</text>
+          </view>
+          <text class="detail-progress-number">{{attachments.length}}</text>
+        </view>
+        <view wx:if="{{attachments.length}}" class="attachment-list">
+          <view
+            wx:for="{{attachments}}"
+            wx:key="id"
+            class="attachment-row"
+            data-index="{{index}}"
+            bindtap="onAttachmentTap"
+            hover-class="announcement-tap"
+          >
+            <text class="attachment-badge">{{item.fileBadge}}</text>
+            <view class="attachment-main">
+              <text class="attachment-name">{{item.fileName}}</text>
+              <text class="attachment-meta">{{item.uploader}} · {{item.uploadTimeText || '时间未知'}}</text>
+            </view>
+            <text class="attachment-open">打开</text>
+          </view>
+        </view>
+        <view wx:else class="detail-empty-inline"><text>本条信息没有附件</text></view>
+      </view>
+    </block>
+
+    <view wx:elif="{{hasLoaded}}" class="announcement-section-card announcement-empty">
+      <view class="announcement-empty-mark"><text>!</text></view>
+      <text class="announcement-empty-title">信息加载失败</text>
+      <text class="announcement-empty-copy">请下拉页面重新加载，或返回列表后重试。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{detail && canMarkRead}}" class="detail-bottom-action">
+    <view class="announcement-primary-btn {{isMarking ? 'is-disabled' : ''}}" bindtap="markRead">
+      <text>{{isMarking ? '确认中…' : '确认已读'}}</text>
+    </view>
+  </view>
+</view>
+
+</block>

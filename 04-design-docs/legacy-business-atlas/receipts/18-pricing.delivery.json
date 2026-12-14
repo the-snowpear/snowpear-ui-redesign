@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\18-pricing.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\18-pricing.html",
+  "specification": {
+    "sha256": "235099c898570f33049866b3ce5d30633dcce4d4d37235dbbe8cbed500be4eed",
+    "bytes": 3172
+  },
+  "artifact": {
+    "sha256": "990037a92c5c87accf622c31e97d846f667c4f8fe70da39216be1c0d46007e7d",
+    "bytes": 707298
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

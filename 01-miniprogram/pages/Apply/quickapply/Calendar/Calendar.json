@@ -1,0 +1,9 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "Calendar",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 120
+}

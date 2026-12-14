@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\08-charges.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\08-charges.html",
+  "specification": {
+    "sha256": "46bd59c2085e5ec396cb27e4d8eb06b9ce7fb02ef4493119bc43329c928fb278",
+    "bytes": 3417
+  },
+  "artifact": {
+    "sha256": "028fa1d569276f16dc440b77ec9998fc1b795929b6ae92c28f353ada69707aab",
+    "bytes": 709205
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

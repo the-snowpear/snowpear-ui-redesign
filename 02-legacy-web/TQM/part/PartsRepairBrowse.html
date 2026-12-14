@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="/js/lightbox2-dev/dist/css/lightbox.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-4">
+            <div class="row">
+                <div class="col text-center"><h4 class="modal-title">维修部品查询<small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-auto page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="false">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">维修部品查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="PartsSelecter" class="form-control selectpicker input-group-text ">
+                                        <option value="PartsNo">PartsNo包含</option>
+                                        <option value="PartsName">PartsName包含</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="Name">
+                            </div>
+                            <div class="form-group  input-group col-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6">
+                                <div class="input-group-prepend">
+                                    <select id="SNSelecter" class="form-control selectpicker input-group-text text-primary">
+                                        <option value="CAPTCHA">防伪号包含</option>
+                                        <option value="SeriesNo">序列号包含</option>
+                                    </select>
+                                </div>
+                                <input type="text" class="form-control" required="" id="SNo">
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-6 col-xl-3 col-xxl-2">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>维修人</b></label>
+                                    <select class="selectpicker form-control" id="Worker">
+                                        <option>All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-lg-6 col-xl-3 col-xxl-2">
+                                <div class="form-group">
+                                    <label class="text-primary small"><b>维修状态</b></label>
+                                    <select class="selectpicker form-control" id="Status" >
+                                        <option>All</option>
+                                        <option>修复</option>
+                                        <option>待修</option>
+                                        <option>维修中</option>
+                                        <option>未修复</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!--<div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>出库时间</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="DateOutfrom" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="DateOutto" >
+                                </div>
+                            </div>-->
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-primary small"><b>维修时间</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="Datefrom" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="Dateto" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">关键字</label>
+                                    <input type="text" class="form-control " required=""  id="Keywords" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Search_Click()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/tools/UntitledTQ.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/lightbox2-dev/dist/js/lightbox.js"></script>
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,strSearch
+        var name_id = '', NeworOld = '', SNold = '', CAPold = '', nowStock = 0, strBU = '',strhtml
+        var OrderArray = new Array();
+        var strID, workerajax,department,strTitle,Amount = "", FilePath = "",FileName,FileType,Status_old=""
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
+
+        $(document).ready(function() { 
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();       
+            Getworkerselect();
+        });
+    // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('PartStockMVersion');
+            const newVersion = '1.2.260106.01'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('PartStockMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("[id^='Worker']").html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $("[id^='Worker']").append(html);
+                $("[id^='Worker']").selectpicker('refresh');
+                $("[id^='Worker']").selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//点击查询按键，获取AJAX值，并初始化表格
+    function Search_Click() {
+    //    $("#searchtitle").html("查询结果");
+        var PartsSelecter = $('#PartsSelecter').val();
+        var Name = $('#Name').val();
+        Name = Name.replace(/\s+/g,"");         //去除所有空格
+        var SNSelecter = $('#SNSelecter').val();
+        var SNo = $('#SNo').val();
+        SNo = SNo.replace(/\s+/g,"");         //去除所有空格
+        var Worker = $('#Worker').val();
+        var Status = $('#Status').val();
+    //    var DateOutfrom = $('#DateOutfrom').val();
+    //    var DateOutto = $('#DateOutto').val();
+        var Datefrom = $('#Datefrom').val();
+        var Dateto = $('#Dateto').val();
+        var Keywords = $('#Keywords').val();
+        var strCondition = '', strSearchFactor = "";
+        var sArray = new Array(); 
+        if (Name != "")
+        {
+            strSearchFactor += " and "+ PartsSelecter + " like '%"+ Name +"%'";
+        }
+        if (SNo != "")
+        {
+            strSearchFactor += " and "+ SNSelecter + " like '%"+ SNo +"%'";
+        }
+        if (Worker != "All")
+        {
+            strSearchFactor += " and worker like '%" + Worker + "%'";
+        }
+        if (Status != "All")
+        {
+            strSearchFactor += " and Status like '%" + Status + "%'";
+        }
+    /*    if (DateOutfrom != "")
+        {
+            strSearchFactor += " and CONVERT(varchar(100), 出库时间, 23) >= '" + DateOutfrom + "'";
+        }
+        if (DateOutto != "")
+        {
+            strSearchFactor += " and CONVERT(varchar(100), 出库时间, 23) <= '" + DateOutto + "'";
+        }*/
+        if (Datefrom != "")
+        {
+            strSearchFactor += " and CONVERT(varchar(100), recodedate, 23) >= '" + Datefrom + "'";
+        }
+        if (Dateto != "")
+        {
+            strSearchFactor += " and CONVERT(varchar(100), recodedate, 23) <= '" + Dateto + "'";
+        }
+        if (Keywords != "")
+        {
+            strSearchFactor += " and (PartsName like '%" + Keywords + "%' or PartsNo like '%" + Keywords + "%' or SeriesNo like '%" + Keywords + "%' or CAPTCHA like '%" 
+                                + Keywords + "%' or memos like '%" + Keywords + "%' or part_fault like '%" + Keywords + "%' or part_appearance like '%" 
+                                + Keywords + "%' or part_test like '%" + Keywords + "%' or part_analysis like '%" + Keywords + "%')";
+        }
+        if (strSearchFactor != "")
+        {
+            strSearchFactor = strSearchFactor.substring('4');
+            var strtab = "PartsRepairInfoView";
+            var str ="name_id,PartsName,PartsNo,SeriesNo,CAPTCHA,PDDID,Status,dbo.StringToBase64(memos) AS memos1,"+
+                    "part_result,worker,startDate,endDate,recoder,recodedate";
+            let strSQL = "select " + str +" from "+ strtab +" where "+ strSearchFactor +" order by recodedate desc";
+            
+            OrderArray = [];
+            strhtml = '';
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#SearchCount").html(data.tatol);
+                    let html = "";
+                    let num = data.tatol;
+                    console.log(parseInt(num) - 1);
+                    if (data.tatol != '0') {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                          //      if (item.Status === ""){
+                                    html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 ">' ;
+                           /*     }
+                                else{                                    
+                                    if (item.Status === "修复"){
+                                        html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 bg-success text-white">' ;
+                                    }
+                                    else{
+                                        html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 bg-info text-white">' ;
+                                    } 
+                                }*/
+                                html += 
+                                            '<div class="card  border-0 shadow-light mb-4" onclick="detailClick(this)" id="'+ item.PDDID +','+ item.name_id +'">' +
+                                                '<div class="card-body">' +
+                                                    '<div class="row">' +
+                                                        '<div class="col">' +
+                                                            '<div>'+
+                                                                '<h5 class="mb-1 text-info">' + item.PartsName + '</h5>'+
+                                                                '<p class="text-mute">' + item.PartsNo +'</p>'+
+                                                            '</div>'+
+                                                        '</div>' +
+                                                        '<div class="col-auto  text-right">'+
+                                                            '<div>'+
+                                                                '<h5 class="mb-1 text-info">' + item.Status+ '</h5>'+
+                                                            '</div>'+
+                                                        '</div>' +
+                                                    '</div>' +
+                                                    '<hr>' + 
+                                                    '<div class="row">' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">SN：</span><span>' + item.SeriesNo +'</span></h6></div>' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">防伪：</span><span>' + item.CAPTCHA + '</span></h6></div>' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">结果：</span><span>' + item.part_result + '</span></h6></div>' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">人员：</span><span>' + item.worker + '</span></h6></div>' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">开始：</span><span>' + formatDate(item.startDate) + '</span></h6></div>' +
+                                                        '<div class="col-6"><h6 class="small"><span class="text-mute">结束：</span><span>' + formatDate(item.endDate) + '</span></h6></div>' ;
+                                       
+                                if (item.memos1 != "")
+                                {
+                                    html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注：</span><span>' + base64Decode(item.memos1) + '</span></h6></div>';
+                                }
+                                html += '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                        })
+                    }
+                    else {
+                        html = '<h5 class="mb-1 text-danger">未查询到相关记录！</h5>';
+                    }
+                    console.log(html);
+                    $('#listcontent').append(html);
+                    $('#SearchModal').modal('hide');
+                }
+            })
+        }
+        else{
+            alert("选择条件查询！！");
+        }
+    }
+
+    //点击，获取ID，跳转详情页面
+    function detailClick(data){
+        let str = data.id;
+        let array = str.split(",");
+        window.location.href = "PartsRepairDetail.html?ID="+ encodeURIComponent(array[0]) +"&name_id="+ encodeURIComponent(array[1]);
+    }
+    //点击搜索按键，显示搜索弹窗，
+    function SearchClick(){
+        $('#SearchModal').modal();
+        $("#SearchModalTitle").text("出库部品查询条件");
+    }
+    
+ 
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\21-shukun.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\21-shukun.html",
+  "specification": {
+    "sha256": "1ced90e468ae1c3f3cc2dd103c664dedcff73defe9c52ebea4529bf99f578262",
+    "bytes": 3094
+  },
+  "artifact": {
+    "sha256": "60e6feb8da66d69e783c27140e4efac10b9c690b188fe5f03974484a20159a32",
+    "bytes": 707660
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

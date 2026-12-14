@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "",
+  "navigationBarBackgroundColor": "#EEF1F5",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#EEF1F5",
+  "backgroundColorTop": "#EEF1F5",
+  "backgroundColorBottom": "#EEF1F5",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "artifact": {
+    "path": "index.html",
+    "sha256": "833970b039fc9f6464557257e167897f97c491eb806783408835f63c2599585a"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1962,
+      "heading": "旧 TQM 业务总览"
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "scrollWidth": 1600,
+      "scrollHeight": 2062,
+      "heading": "旧 TQM 业务总览"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 2142,
+      "heading": "旧 TQM 业务总览"
+    },
+    {
+      "width": 2048,
+      "height": 1320,
+      "scrollWidth": 2048,
+      "scrollHeight": 2382,
+      "heading": "旧 TQM 业务总览"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 2795,
+      "heading": "旧 TQM 业务总览"
+    }
+  ],
+  "flowsChecked": 25,
+  "pageNodesChecked": 157,
+  "legacyPages": 87,
+  "checks": [
+    "desktop/mobile horizontal containment",
+    "25 page-chain and rules views",
+    "catalog search",
+    "page to flow navigation",
+    "mobile selector",
+    "leave to calendar destination",
+    "all specification/artifact hashes"
+  ],
+  "failures": [],
+  "errors": []
+}

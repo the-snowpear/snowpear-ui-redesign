@@ -1,0 +1,45 @@
+<page-meta page-style="{{sheetVisible ? 'overflow:hidden;' : ''}}" />
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{false}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+  <view class="repair-page">
+    <view wx:if="{{loading && !detail}}" class="record-card skeleton-card"><view class="skeleton-line wide"></view><view class="skeleton-line short"></view><view class="skeleton-divider"></view><view class="skeleton-line"></view></view>
+    <view wx:elif="{{detailError}}" class="empty-state"><text class="empty-title">维修档案加载失败</text><text class="empty-hint">{{detailError}}</text><button class="primary-button compact" bindtap="loadDetail">重试刷新</button></view>
+    <block wx:elif="{{detail}}">
+      <view class="detail-summary">
+        <view class="record-top"><text class="eyebrow">REPAIR / DOSSIER</text><view class="status-pill {{detail.tone}}"><view></view><text>{{detail.status || '未标注状态'}}</text></view></view>
+        <text class="part-name">{{detail.partsName || '未填写部品名称'}}</text><text class="part-number">{{detail.partsNo || '—'}}</text>
+        <view class="identity-strip"><view><text class="field-label">序列号 · SN</text><text class="identity-value" user-select="{{true}}">{{detail.seriesNo || '—'}}</text></view><view><text class="field-label">防伪号</text><text class="identity-value" user-select="{{true}}">{{detail.captcha || '—'}}</text></view></view>
+        <view wx:if="{{detail.memos}}" class="memo"><text class="field-label">备注</text><text>{{detail.memos}}</text></view>
+      </view>
+      <view class="detail-tabs"><view class="{{activeTab === 'info' ? 'selected' : ''}}" data-tab="info" bindtap="switchTab">维修信息</view><view class="{{activeTab === 'process' ? 'selected' : ''}}" data-tab="process" bindtap="switchTab">维修过程<text wx:if="{{processLoaded}}">{{processCount}}</text></view><view class="{{activeTab === 'history' ? 'selected' : ''}}" data-tab="history" bindtap="switchTab">部品日志<text wx:if="{{historyLoaded}}">{{historyCount}}</text></view></view>
+      <view wx:if="{{activeTab === 'info'}}" class="record-list">
+        <view wx:for="{{sections}}" wx:key="field" class="info-section"><view class="info-heading"><view><text class="section-index">0{{index + 1}}</text><text class="info-title">{{item.title}}</text><text class="info-note">{{item.note}}</text></view><button class="edit-button" data-field="{{item.field}}" bindtap="openEdit">编辑 ↗</button></view><view class="rich-block"><rich-text wx:if="{{item.html}}" nodes="{{item.html}}" user-select="{{true}}"></rich-text><text wx:else class="missing-content">尚未录入，点击编辑补充记录</text></view></view>
+        <view class="detail-metadata"><text>录入人 {{detail.recoder || '—'}}</text><text>{{detail.recodeDate || '—'}}</text></view>
+      </view>
+      <view wx:elif="{{activeTab === 'process'}}" class="record-list">
+        <button class="add-process" bindtap="addProcess">＋ 记录一次维修 <text>新增过程</text></button>
+        <view wx:if="{{processLoading && !processError}}" class="record-card skeleton-card"><view class="skeleton-line wide"></view><view class="skeleton-line"></view></view>
+        <view wx:elif="{{!processList.length}}" class="empty-state"><text class="empty-title">{{processError ? '维修过程加载失败' : '没有维修记录'}}</text><text class="empty-hint">{{processError ? '请重试刷新' : '记录每次处理过程与维修结果'}}</text><button wx:if="{{processError}}" class="primary-button compact" loading="{{processLoading}}" disabled="{{processLoading}}" bindtap="retryRelated">重试刷新</button></view>
+        <view wx:else><view wx:for="{{processList}}" wx:key="id" class="record-card" data-index="{{index}}" bindtap="editProcess" hover-class="pressed"><view class="record-top"><text class="process-title">第 {{item.ordinal}} 次维修</text><view class="status-pill {{item.tone}}"><view></view><text>{{item.result || '—'}}</text></view></view><view class="field-grid"><view><text class="field-label">维修人</text><text>{{item.worker || '—'}}</text></view><view><text class="field-label">维修日期</text><text>{{item.repairDate || '—'}}</text></view></view><view class="record-footer"><text>录入 {{item.recodeDate || '—'}}</text><text>{{item.canEdit ? '查看 / 修改' : '查看过程'}} ↗</text></view></view><list-load-state state="{{processLoadState}}" bindretry="retryRelated" /></view>
+      </view>
+      <view wx:else class="record-list">
+        <view wx:if="{{historyLoading && !historyError}}" class="record-card skeleton-card"><view class="skeleton-line wide"></view><view class="skeleton-line"></view></view>
+        <view wx:elif="{{!historyList.length}}" class="empty-state"><text class="empty-title">{{historyError ? '部品日志加载失败' : '暂无部品日志'}}</text><text class="empty-hint">{{historyError ? '请重试刷新' : '部品流转记录会显示在这里'}}</text><button wx:if="{{historyError}}" class="primary-button compact" loading="{{historyLoading}}" disabled="{{historyLoading}}" bindtap="retryRelated">重试刷新</button></view>
+        <view wx:else><view wx:for="{{historyList}}" wx:key="id" class="record-card history-card"><view class="record-top"><text class="process-title">{{item.action || '部品记录'}}</text><text class="history-date">{{item.date || '—'}}</text></view><view class="field-grid"><view><text class="field-label">RefNo</text><text user-select="{{true}}">{{item.refNo || '—'}}</text></view><view><text class="field-label">责任人</text><text>{{item.responsible || '—'}}</text></view><view><text class="field-label">单据</text><text>{{item.documentType || '—'}}</text></view><view><text class="field-label">单号</text><text>{{item.documentNo || '—'}}</text></view></view><view wx:if="{{item.memo}}" class="memo"><text class="field-label">说明</text><text>{{item.memo}}</text></view></view><list-load-state state="{{historyLoadState}}" bindretry="retryRelated" /></view>
+      </view>
+    </block>
+  </view>
+  <button wx:if="{{showBackTop && !sheetVisible}}" class="back-top" bindtap="backToTop" aria-label="回到顶部">↑</button>
+  <view class="sheet-mask {{sheetVisible ? 'visible' : ''}}" catchtouchmove="noop" bindtap="closeSheet"><view class="sheet-backdrop" style="{{sheetBackdropStyle}}"></view><view class="sheet-panel" style="{{sheetPanelStyle}}" catchtap="noop">
+    <view class="sheet-top" catchtouchmove="onSheetTouchMove" catchtouchend="onSheetTouchEnd" catchtouchcancel="onSheetTouchEnd"><view class="sheet-handle" catchtouchstart="onSheetTouchStart"><view></view></view><view class="sheet-heading"><view><text class="eyebrow">REPAIR NOTE</text><view class="sheet-title">{{editTitle}}</view></view><view class="sheet-close" catchtouchstart="noop" catchtouchend="closeSheet" catchtap="closeSheet" role="button" aria-label="关闭编辑">×</view></view></view>
+    <scroll-view class="sheet-scroll" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}"><view class="form-body">
+      <view wx:if="{{!canEdit}}" class="readonly-note">此过程由其他维修人录入，可查看内容；你可以新增一条维修过程。</view>
+      <view wx:if="{{editField === 'process'}}" class="process-form"><view class="form-group"><text class="form-label">维修日期</text><picker mode="date" value="{{repairDate}}" disabled="{{!canEdit || saving}}" bindchange="onDate"><view class="picker-value">{{repairDate || '请选择日期'}}<text>⌄</text></view></picker></view><view class="form-group"><text class="form-label">维修结果</text><picker range="{{results}}" value="{{resultIndex}}" disabled="{{!canEdit || saving}}" bindchange="onResult"><view class="picker-value">{{results[resultIndex]}}<text>⌄</text></view></picker></view></view>
+      <view wx:if="{{canEdit}}" class="editor-tools"><button data-format="bold" bindtap="formatEditor" disabled="{{!editorReady || saving}}">加粗</button><button data-format="italic" bindtap="formatEditor" disabled="{{!editorReady || saving}}">斜体</button><file-upload-picker text="插入图片" count="{{1}}" extensions="{{imageExtensions}}" disabled="{{!editorReady || saving || uploading}}" bindselect="selectImages" /></view>
+      <view class="editor-box"><editor wx:if="{{editorMounted}}" id="repair-editor" class="repair-editor" placeholder="记录观察、测试和处理过程…" read-only="{{!canEdit || saving || uploading}}" show-img-size="{{true}}" show-img-toolbar="{{true}}" show-img-resize="{{true}}" bindready="onEditorReady" bindinput="onEditorInput"></editor><text wx:else class="missing-content">正在准备正文…</text></view>
+      <text wx:if="{{uploading}}" class="form-note">正在处理图片，请稍候…</text><view wx:if="{{editError}}" class="option-error">{{editError}}</view>
+    </view></scroll-view>
+    <view class="sheet-actions"><button class="secondary-button" disabled="{{saving || uploading}}" bindtap="closeSheet">关闭</button><button wx:if="{{canEdit}}" class="primary-button" disabled="{{!editorReady || saving || uploading}}" loading="{{saving}}" bindtap="saveEdit">保存记录 ↗</button></view>
+  </view></view>
+  <page-container show="{{backInterceptShow}}" overlay="{{false}}" duration="{{0}}" position="center" z-index="1" custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;" bind:beforeleave="onOverlayBackBeforeLeave" bind:afterleave="onOverlayBackAfterLeave" />
+</block>

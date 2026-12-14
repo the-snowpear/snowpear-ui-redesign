@@ -1,0 +1,215 @@
+@import '../cross-package-page-styles.wxss';
+@import '../ChargesBrowse/ChargesBrowse.wxss';
+
+.travel-page-finance-invoice .travel-section-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(245, 158, 11, 0.1) 100%);
+}
+
+.travel-page-finance-invoice .review-section-action.is-active {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.32);
+}
+
+.travel-page-finance-invoice .review-section-icon-lens {
+  border-color: #0369A1;
+}
+
+.travel-page-finance-invoice .review-section-icon-handle {
+  background: #0369A1;
+}
+
+.invoice-accent {
+  background: #EF4444;
+}
+
+.invoice-accent-BX {
+  background: #16A34A;
+}
+
+.invoice-accent-GQ {
+  background: #0EA5E9;
+}
+
+.invoice-accent-ZF {
+  background: #F59E0B;
+}
+
+.invoice-ref-pill {
+  flex-shrink: 0;
+  max-width: 160rpx;
+}
+
+.travel-page-finance-invoice .travel-field-label {
+  width: 116rpx;
+}
+
+.invoice-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 新增按钮（对齐 OnlineSupportBrowse 的 online-add-btn，主题色取本页蓝） */
+.travel-page-finance-invoice .invoice-add-btn {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 999rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1rpx solid rgba(14, 165, 233, 0.18);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(14, 165, 233, 0.08);
+  transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.travel-page-finance-invoice .invoice-add-icon-h,
+.travel-page-finance-invoice .invoice-add-icon-v {
+  position: absolute;
+  background: #0369A1;
+  border-radius: 999rpx;
+}
+
+.travel-page-finance-invoice .invoice-add-icon-h {
+  width: 24rpx;
+  height: 4rpx;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.travel-page-finance-invoice .invoice-add-icon-v {
+  width: 4rpx;
+  height: 24rpx;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 超 100 条提示气泡（对齐 OnlineSupportBrowse 的 online-support-many-tip） */
+.travel-page-finance-invoice .invoice-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-finance-invoice .invoice-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 列表加载失败时的重试按钮（空态卡片内，对齐 OnlineSupportBrowse） */
+.travel-page-finance-invoice .invoice-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.travel-page-finance-invoice .invoice-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-finance-invoice .invoice-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 编辑抽屉：扫码识别全宽按钮 */
+.travel-page-finance-invoice .invoice-scan-btn {
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border: 1rpx solid rgba(14, 165, 233, 0.3);
+}
+
+.travel-page-finance-invoice .invoice-scan-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #0369A1;
+}
+
+/* 编辑抽屉：税率输入 + 计税按钮并排 */
+.travel-page-finance-invoice .invoice-rate-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.travel-page-finance-invoice .invoice-rate-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.travel-page-finance-invoice .invoice-rate-btn {
+  flex-shrink: 0;
+  padding: 0 24rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #16A34A 0%, #4ADE80 100%);
+  box-shadow: 0 10rpx 20rpx rgba(22, 163, 74, 0.16);
+}
+
+.travel-page-finance-invoice .invoice-rate-btn-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 编辑抽屉：必填红星 */
+.travel-page-finance-invoice .invoice-required {
+  color: #DC2626;
+  margin-left: 4rpx;
+}
+
+/* 编辑抽屉：禁用输入框（Recoder/RecodDate 对齐旧页 disabled） */
+.travel-page-finance-invoice .filter-input.is-disabled {
+  opacity: 0.55;
+}
+
+/* 编辑抽屉：附件上传行 + 查看附件 */
+.travel-page-finance-invoice .invoice-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.travel-page-finance-invoice .invoice-attachment-view {
+  padding: 0 28rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1rpx solid rgba(14, 165, 233, 0.28);
+}
+
+.travel-page-finance-invoice .invoice-attachment-view-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #0369A1;
+}

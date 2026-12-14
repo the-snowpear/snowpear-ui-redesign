@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <link rel="stylesheet" href="/js/jquery-editable-select-master/dist/jquery-editable-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/iosselect-master/src/iosSelect.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="VisitPlanCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            
+            <div class="row" id="listcontent">
+            </div>
+            <div class="row" id="searchcontent">
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">区域</span>
+                        <select class="form-control selectpicker" id="Areaselect">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">省份</span>
+                        <select class="form-control selectpicker" id="Regionselect">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group">
+                        <span class="text-mute small">用户名称关键字</span>
+                        <input type="text" class="form-control " required=""  id="CustomerName" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">BU</span>
+                        <select class="form-control selectpicker" id="BUselect">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">厂家</span>
+                        <select class="form-control selectpicker" id="Producerselect">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-group" id="ApparatusModeldiv">
+                        <span class="text-mute small">设备(可选择型号也可输入型号关键字)</span>
+                        <select class="form-control" id="ApparatusModel"> 
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">责任人</span>
+                        <select class="form-control selectpicker" id="Worker">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">事件级别</span>
+                        <select class="form-control selectpicker" id="jibieselect">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">关注度</span>
+                        <select class="selectpicker form-control" id="guanzhuselect" >
+                            <option selected>All</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <span class="text-mute small">授权</span>
+                        <select class="selectpicker form-control" id="shouquanselect"></select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group" id="selectApplyDateF">
+                        <span class="text-mute small"><b>更新日期</b></span>
+                        <span class="text-mute small">from</span><div class="pc-box">                     
+                            <span data-year="" data-month="" data-date="" id="ApplyDateF">查询更新开始日期</span>  
+                        </div>    
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-item item-line" id="selectApplyDateT">
+                        <span class="text-mute small">to</span>
+                        <div class="pc-box">                     
+                            <span data-year="" data-month="" data-date="" id="ApplyDateT">查询更新结束日期</span>  
+                        </div>    
+                    </div>
+                </div>
+                <div class="col-12">
+                    <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                </div>
+            </div>
+        </div>
+    <!-- Modal -->
+        
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>--->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+    <script src="/js/jquery-editable-select-master/dist/jquery-editable-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <script src="/js/iosselect-master/demo/datepicker/zepto.js"></script>
+    <script src="/js/iosselect-master/src/iosSelect.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords = "50"
+        var strID, strSApparatusID, workerajax,department,strTitle
+        var CustomerName,ApparatusModel,Recoder,ScheduleDate
+        var ClickCount = 1, ajaxcount = 0;
+        var strAuthority,strInit,strVisitPlan,strArea,strBU,strProducer
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            
+                    if (diliauthority.indexOf("GM") != -1)
+                    {
+                        strAuthority = "";
+                        strArea = "All";
+                    }
+                    else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+                    {
+                            strAuthority = " and Area = '" + diliarea + "'";
+                        strArea = diliarea;
+                    }
+                    else{
+                        strAuthority = " and (PersonInCharge like '%" + diliname + "%' or PersonInCharge05 like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%' or PersonInChargeSales08 like '%" + diliname + "%' or PersonInChargeSales09 like '%" + diliname + "%')";
+                        strArea = diliarea;
+                    }
+                    strInit = "50";
+            GetAreaList();
+            Uselog();
+            strTitle = "最近更新";
+            $('#searchtitle').html(strTitle);
+        //    $('#searchcontent').hide();
+        //    $('#listcontent').show();
+       //     $.when(authajax).done(function(){
+                keywords = "50";
+                strVisitPlan = strAuthority;
+               
+                GetCRMList();
+                Getworkerselect();
+                $.when(workerajax).done(function(){
+                    if (diliauthority.indexOf("GM") != -1)
+                    {
+                 //       strAuthority = "";
+                  //      strArea = "All";
+                    }
+                    else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+                    {
+                 //       strAuthority = " and Area = '" + suozaiarea + "'";
+                        $('#Areaselect').selectpicker('val', diliarea).trigger("change");       //默认勾选选
+                        $('#Areaselect').selectpicker('refresh');
+                //        strArea = suozaiarea;
+                    }
+                    else{
+                 //       strAuthority = " and Recoder like '%" + diliname + "%'";
+                //        strArea = suozaiarea;
+                        $('#Worker').selectpicker('val', diliname).trigger("change");       //默认勾选选
+                        $("#Worker").prop('disabled',true);    //禁用申请人选择框
+                        $('#Worker').selectpicker('refresh');
+                    }
+                });
+		//    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                    if (department.indexOf("GM") != -1)
+                    {
+                        strAuthority = "";
+                        strArea = "All";
+                    }
+                    else if (department.indexOf("M") != -1 || department.indexOf("AS") != -1)
+                    {
+                        if (suozaiarea === "成都"){
+                            strAuthority = " and (Area = '成都' or Area = '西安') ";
+                        }
+                        else{
+                            strAuthority = " and Area = '" + suozaiarea + "'";
+                        }
+                        strArea = suozaiarea;
+                    }
+                    else{
+                        strAuthority = " and (PersonInCharge like '%" + diliname + "%' or PersonInCharge05 like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%' or PersonInChargeSales08 like '%" + diliname + "%' or PersonInChargeSales09 like '%" + diliname + "%')";
+                        strArea = suozaiarea;
+                    }
+                    strInit = "50";
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#Worker').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#Worker').append(html);
+                $('#Worker').selectpicker('refresh');
+                $('#Worker').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+        //获取区域列表，
+	    function GetAreaList() {
+            var pd = { "t": "GetAreaList"}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$('select[id="Areaselect"]').html("");
+							$('#Areaselect').append('<option value="All" >All</option>');
+							$.each(dataobj.root, function (i, item) {
+								$('#Areaselect').append('<option value="' + item.AreaName + '">' + item.AreaName + '</option>');
+							});
+					}
+					$('#Areaselect').selectpicker('refresh');
+                    ajaxcount = parseInt(ajaxcount) + 1;
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //可输入下拉列表初始化
+        $('#ApparatusModel').editableSelect({
+            effects: 'fade',   //下拉列表出来的方式
+            duration: '200',  //时间
+           // appendTo: 'body'  //添加到何处，此处省略就是添加到输入框下边
+        });
+        
+    //获CRM列表:总经理：全国；区域经理：区域；商务经理：负责区域；其他人员：本人的计划或者本人负责设备的计划
+        function GetCRMList() {
+            $('#searchcontent').hide();
+            $('#listcontent').show();
+            ClickCount = 1;
+          
+            var pd = { "t": "GetCRMList", "strVisitPlan": strVisitPlan, "keywords": keywords}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#VisitPlanCount').html(data.tatol);
+                    $("#listcontent").empty();       //清空DIV
+                    if (data.tatol < 100)            
+                    {
+                       
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html = '<div class="col-12 col-md-6">' ;
+                            if (item.Class == "一般")
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">';
+                            }
+                            else if (item.Class == "重要")
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">';
+                            }
+                            else if (item.Class == "紧急")
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">';
+                            }
+                            else {
+                                html += '<div class="card  border-0 shadow-light mb-4">';
+                            }
+                            html += '<div class="card-body position-relative">' +
+                                        '<a class="row" onclick="CRMClick(this)" type="' + item.SApparatusID + '&Model=' + item.ApparatusModel + '">' +
+                                            '<div class="col">' +
+                                                '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                                '<h6 class="text-mute">设备：<span>' + item.ModelSN +'--' + item.ApparatusModel + '</span></h6>' +
+                                                '<h6 class="text-mute">厂家：<span>' + item.Producer + '--' + item.TYPE + '</span></h6>' +
+                                                '<h6 class="text-mute">责任：<span>' + item.shouquan + "--" + item.guanzhudu + "--" + item.PersonInChargeSales + '</span></h6>' +
+                                                '<h6 class="text-mute">现状：<span>' + item.维修情况 + '</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                            $('#listcontent').append(html);               //向DIV中添加html
+                        });
+                    }
+                    else{
+                        alert("查询到记录数超100个，请选择合适条件查询！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取设备型号列表
+        function GetApparatusModelList() {
+            var strBU = $('#BUselect').val();
+            var strProducer = $('#Producerselect').val();
+            var pd = { "t": "GetCRMmodelselect", "strBU": strBU, "strProducer": strProducer}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#ApparatusModeldiv").empty();       //清空DIV
+                    var html =  '<span class="text-mute small">设备(可选择型号也可输入型号关键字)</span>' +
+                                '<select class="form-control" id="ApparatusModel">' + 
+                                '<option value="All">All</option>' ;
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                        html += '<option value="' + item.ApparatusModel + '">' + item.ApparatusModel + '</option>';
+                    });
+                    html += '</select>';
+                    $('#ApparatusModeldiv').append(html);               //向DIV中添加html
+                    $('#ApparatusModel').editableSelect({
+                        effects: 'fade',   //下拉列表出来的方式
+                        duration: '200',  //时间
+                        // appendTo: 'body'  //添加到何处，此处省略就是添加到输入框下边
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //点击计划，获取ID，跳转CRM详情页面
+        function CRMClick(data){
+         //   var type = data.type;
+         //   var vars = type.split("&");
+         //   window.open('VisitPlanDetail.html?ID=' + data.type);
+            window.location.href = "CRMDetail.html?ID=" + encodeURIComponent(data.type);
+        }
+    //由关键字查询待CRM列表
+        function btnsearchclick() {
+            keywords = $("#searchkeywords").val();
+            if (keywords == "")
+            {
+                keywords = "50";
+                strTitle = "最近更新";
+            }
+            strVisitPlan = strAuthority;
+            GetCRMList() ;
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+            strTitle = "CRM查询";
+            $('#searchtitle').html(strTitle);
+        }
+    //点击搜索按键一次，显示搜索视图，并将时间选择器置初始化。再按一次，隐藏搜索视图
+        function SearchClick(){
+            ClickCount = parseInt(ClickCount) + 1;
+            if(ClickCount % 2 == 0)
+            {
+                $('#searchcontent').show();
+                $('#listcontent').hide();
+                $('#searchtitle').html("搜索条件");
+                $('#VisitPlanCount').hide();
+                $('#ApplyDateF').html("查询更新开始日期");
+                $('#ApplyDateT').html("查询更新结束日期");
+                GetBUselect();
+                Getshouquanselect();
+                Getjibieselect(); 
+                Getregionselect();
+            //    GetApparatusModelList();
+                Getproducerselect();
+            }
+            else{
+                $('#searchcontent').hide();
+                $('#listcontent').show();
+                $('#searchtitle').html(strTitle);
+                $('#VisitPlanCount').show();
+            }
+        }
+        //获取BU LIST
+        function GetBUselect() {
+                $('select[id="BUselect"]').html("");
+                    var pd = { "t": "GetCRMbuselect" };
+                $.ajax({
+                        type: "post",
+                        url: "/tools/Handler.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            if (data.status != "-1") {
+                                var dataobj = eval("(" + data.status + ")");
+                                $('#BUselect').append('<option value="All" >All</option>');
+                                $('#BUselect').selectpicker('val', 'All').trigger("change");       //默认勾选选
+                                $.each(dataobj.root, function (i, item) {
+                                    var title = item.TYPE;
+                                    $('#BUselect').append('<option value="' + title + '">' + title + '</option>');
+                                }
+                                );
+                                $('#BUselect').selectpicker('refresh');
+                            }
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                        }
+                    });
+        }
+
+    //BU选择框改变时，获取AJAX值，列出producer
+        $('#BUselect').on('change', function () {
+            var buselected = $(this).val();
+    //		$('select[id="Producerselect"]').html("");
+    //        $('select[id="ApparatusModel"]').html("");
+    //		$('#ApparatusModel').selectpicker('refresh');
+            if (buselected  && buselected  != '') {
+    //			$('#Producerselect').selectpicker('refresh');
+        //		Getproducerselect();
+                GetApparatusModelList();
+            }
+        })    
+        //获取品牌列表
+        function Getproducerselect() {
+            $('select[id="Producerselect"]').html("");
+                $("#Producerselect").val("").trigger("change");    //清空
+                var strBU = $('#BUselect').val();
+    //		    var strBU = BU.toString();
+                var pd = { "t": "GetCRMproducer","strBU": strBU };
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+            //				alert(data.status);
+                    if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#Producerselect').append('<option value="All" >All</option>');
+                            $('#Producerselect').selectpicker('val', 'All').trigger("change");       //默认勾选选
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.Producer;
+                                $('#Producerselect').append('<option value="' + title + '">' + title + '</option>');
+                            }
+                            );
+                            $('#Producerselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+        }
+    //Producer选择框改变时，获取AJAX值，列出Model
+        $('#Producerselect').on('change', function () {
+            var producerselected = $(this).val();
+      //      $('select[id="ApparatusModel"]').html("");
+    //		$('#ApparatusModel').selectpicker('refresh');
+            if (producerselected  && producerselected  != '') {
+                GetApparatusModelList();
+            }
+        })
+    //获取设备型号列表，供选择
+        function Getmodelselect() {
+            $('select[id="ApparatusModel"]').html("");
+    //		$("#ApparatusModel").selectpicker("render");
+                $("#ApparatusModel").val("").trigger("change");    //清空
+                var BU = $('#BUselect').val();
+                var strBU = BU.toString();
+                var Producer = $('#Producerselect').val();
+                var strProducer = Producer.toString();
+                var pd = { "t": "GetCRMmodelselect", "strBU": strBU, "strProducer": strProducer}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+            //               $('#ApparatusModel-button').children('span').text('All');
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#ApparatusModel').append('<option value="All" >All</option>');
+                            $('#ApparatusModel').selectpicker('val', 'All').trigger("change");       //默认勾选选
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.ApparatusModel;
+                            //    var values = item.GoodsBox_id;
+                                $('#ApparatusModel').append('<option value="' + title + '">' + title + '</option>');
+                            }
+                            );
+                            $('#ApparatusModel').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+        }
+        //获取授权 LIST
+        function Getshouquanselect() {
+            $('select[id="shouquanselect"]').html("");
+        //	    var chaxun = $('#chaxunselect').val();
+                var pd = { "t": "GetCRMshouquanselect" };
+            $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#shouquanselect').append('<option value="All" >All</option>');
+                            $('#shouquanselect').selectpicker('val', 'All').trigger("change");       //默认勾选选
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.shouquan;
+                            //    var values = item.GoodsBox_id;
+                                $('#shouquanselect').append('<option value="' + title + '">' + title + '</option>');
+                            }
+                            );
+                            $('#shouquanselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+        }
+        //Area选择框改变时，获取AJAX值，列出Region
+        $('#Areaselect').on('change', function () {
+            var areaselected = $(this).val();
+        //    $('select[id="ApparatusModel"]').html("");
+            if (areaselected  && areaselected  != '') {
+                Getregionselect();
+            }
+        })    
+        //获取省份 LIST
+	    function Getregionselect() {
+		    $('select[id="Regionselect"]').html("");
+		    var Area = $('#Areaselect').val();
+            var pd = { "t": "GetCRMregionselect", "Area": Area};
+           $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#Regionselect').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Region;
+                        //    var values = item.GoodsBox_id;
+                            $('#Regionselect').append('<option value="' + title + '">' + title + '</option>');
+                        }
+                        );
+						$('#Regionselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+        //获取事件级别 LIST
+	function Getjibieselect() {
+		$('select[id="jibieselect"]').html("");
+	//	    var chaxun = $('#chaxunselect').val();
+            var pd = { "t": "GetCRMjibieselect" };
+           $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#jibieselect').append('<option value="All" >All</option>');
+						$('#jibieselect').selectpicker('val', 'All').trigger("change");       //默认勾选选
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Class;
+                        //    var values = item.GoodsBox_id;
+                            $('#jibieselect').append('<option value="' + title + '">' + title + '</option>');
+                        }
+                        );
+						$('#jibieselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+//搜索确认按键
+        function SearchSumbit(){
+            strVisitPlan = strAuthority;
+            var ApplyDateF = $('#ApplyDateF').html();
+            if (ApplyDateF.indexOf("年") != -1)
+            {
+                ApplyDateF = DateFormat(ApplyDateF);
+                strVisitPlan += " and Date > '" + ApplyDateF + "'";
+            }
+            var ApplyDateT = $('#ApplyDateT').html();
+            if (ApplyDateT.indexOf("年") != -1)
+            {
+                ApplyDateT = DateFormat(ApplyDateT);
+                strVisitPlan += " and Date < '" + ApplyDateT + "'";
+            }
+            var Area = $('#Areaselect').val();
+            var Region = $('#Regionselect').val();
+            var BU = $('#BUselect').val();
+            var Producer = $('#Producerselect').val();
+            var CustomerName = $('#CustomerName').val();
+            var ApparatusModel = $('#ApparatusModel').val();
+            var Worker = $('#Worker').val();
+            var jibie = $('#jibieselect').val();
+            var guanzhu = $('#guanzhuselect').val();
+            var shouquan = $('#shouquanselect').val();
+            if (Area != "All")
+            {
+                strVisitPlan += " and Area like '%" + Area + "%'";
+            }
+            if (Region != "All")
+            {
+                strVisitPlan += " and Region like '%" + Region + "%'";
+            }
+            if (BU != "All")
+            {
+                strVisitPlan += " and TYPE like '%" + BU + "%'";
+            }
+            if (Producer != "All")
+            {
+                strVisitPlan += " and Producer like '%" + Producer + "%'";
+            }
+            if (CustomerName != "")
+            {
+                strVisitPlan += " and CustomerName like '%" + CustomerName + "%'";
+            }
+            if (Worker != "All")
+            {
+                strVisitPlan += " and (PersonInChargeSales like '%" + Worker + "%' or PersonInChargeSales08 like '%" + Worker + "%' or PersonInChargeSales09 like '%" + Worker + "%')";
+            }
+            if (jibie != "All")
+            {
+                strVisitPlan += " and Class like '%" + jibie + "%'";
+            }
+            if (guanzhu != "All")
+            {
+                strVisitPlan += " and guanzhudu like '%" + guanzhu + "%'";
+            }
+            if (shouquan != "All")
+            {
+                strVisitPlan += " and shouquan like '%" + shouquan + "%'";
+            }
+            keywords = "";
+       //     alert(strVisitPlan);
+            GetCRMList();
+            strTitle = "CRM查询";
+            $('#searchcontent').hide();
+            $('#listcontent').show();
+            $('#searchtitle').html(strTitle);
+            $('#VisitPlanCount').show();  
+        //    ClickCount = parseInt(ClickCount) + 1;
+        }
+//时间格式化函数
+        function DateFormat(strDate) {
+            var strDate = strDate.replace(/\s*/g,"");
+            var arrays = strDate.split("年");
+            var strDateFormat = arrays[0];
+            strDate = arrays[1];
+            arrays = strDate.split("月");
+            if (arrays[0] < 10)
+            {
+                strDateFormat = strDateFormat + "-0" + arrays[0];
+            }
+            else{
+                strDateFormat = strDateFormat + "-" + arrays[0];
+            } 
+            strDate = arrays[1];
+            arrays = strDate.split("日");
+            if (arrays[0] < 10)
+            {
+                strDateFormat = strDateFormat + "-0" + arrays[0];
+            }
+            else{
+                strDateFormat = strDateFormat + "-" + arrays[0];
+            }
+            return strDateFormat; 
+        }
+//设置、初始化时间选择滚轮
+        var selectApplyDateFDom = $('#selectApplyDateF');
+        var selectApplyDateTDom = $('#selectApplyDateT');
+        var ApplyDateFDom = $('#ApplyDateF');
+        var ApplyDateTDom = $('#ApplyDateT');
+        // 初始化时间
+        var now = new Date();
+        var nowYear = now.getFullYear();
+        var nowMonth = now.getMonth() + 1;
+        var nowDate = now.getDate();
+        ApplyDateFDom.attr('data-year', nowYear);
+        ApplyDateFDom.attr('data-month', nowMonth);
+        ApplyDateFDom.attr('data-date', nowDate);
+        ApplyDateTDom.attr('data-year', nowYear);
+        ApplyDateTDom.attr('data-month', nowMonth);
+        ApplyDateTDom.attr('data-date', nowDate);
+    // 数据初始化
+    function formatYear (nowYear) {
+        var arr = [];
+        for (var i = nowYear - 5; i <= nowYear + 5; i++) {
+            arr.push({
+                id: i + '',
+                value: i + '年'
+            });
+        }
+        return arr;
+    }
+    function formatMonth () {
+        var arr = [];
+        for (var i = 1; i <= 12; i++) {
+            arr.push({
+                id: i + '',
+                value: i + '月'
+            });
+        }
+        return arr;
+    }
+    function formatDate (count) {
+        var arr = [];
+        for (var i = 1; i <= count; i++) {
+            arr.push({
+                id: i + '',
+                value: i + '日'
+            });
+        }
+        return arr;
+    }
+    var yearData = function(callback) {
+        // settimeout只是模拟异步请求，真实情况可以去掉
+        // setTimeout(function() {
+            callback(formatYear(nowYear))
+        // }, 2000)
+    }
+    var monthData = function (year, callback) {
+        // settimeout只是模拟异步请求，真实情况可以去掉
+        // setTimeout(function() {
+            callback(formatMonth());
+        // }, 2000);
+    };
+    var dateData = function (year, month, callback) {
+        // settimeout只是模拟异步请求，真实情况可以去掉
+        // setTimeout(function() {
+            if (/^(1|3|5|7|8|10|12)$/.test(month)) {
+                callback(formatDate(31));
+            }
+            else if (/^(4|6|9|11)$/.test(month)) {
+                callback(formatDate(30));
+            }
+            else if (/^2$/.test(month)) {
+                if (year % 4 === 0 && year % 100 !==0 || year % 400 === 0) {
+                    callback(formatDate(29));
+                }
+                else {
+                    callback(formatDate(28));
+                }
+            }
+            else {
+                throw new Error('month is illegal');
+            }
+        // }, 2000);
+        // ajax请求可以这样写
+        /*
+        $.ajax({
+            type: 'get',
+            url: '/example',
+            success: function(data) {
+                callback(data);
+            }
+        });
+        */
+    };
+    selectApplyDateFDom.bind('click', function () {
+        var oneLevelId = ApplyDateFDom.attr('data-year');
+        var twoLevelId = ApplyDateFDom.attr('data-month');
+        var threeLevelId = ApplyDateFDom.attr('data-date');
+        var iosSelect = new IosSelect(3, 
+            [yearData, monthData, dateData],
+            {
+                title: '更新日期【from】',
+                itemHeight: 35,
+                oneLevelId: oneLevelId,
+                twoLevelId: twoLevelId,
+                threeLevelId: threeLevelId,
+                showLoading: true,
+                callback: function (selectOneObj, selectTwoObj, selectThreeObj) {
+                    ApplyDateFDom.attr('data-year', selectOneObj.id);
+                    ApplyDateFDom.attr('data-month', selectTwoObj.id);
+                    ApplyDateFDom.attr('data-date', selectThreeObj.id);
+                    ApplyDateFDom.html(selectOneObj.value + ' ' + selectTwoObj.value + ' ' + selectThreeObj.value);
+                }
+        });
+    });
+    selectApplyDateTDom.bind('click', function () {
+        var oneLevelId = ApplyDateTDom.attr('data-year');
+        var twoLevelId = ApplyDateTDom.attr('data-month');
+        var threeLevelId = ApplyDateTDom.attr('data-date');
+        var iosSelect = new IosSelect(3, 
+            [yearData, monthData, dateData],
+            {
+                title: '更新日期【to】',
+                itemHeight: 35,
+                oneLevelId: oneLevelId,
+                twoLevelId: twoLevelId,
+                threeLevelId: threeLevelId,
+                showLoading: true,
+                callback: function (selectOneObj, selectTwoObj, selectThreeObj) {
+                    ApplyDateTDom.attr('data-year', selectOneObj.id);
+                    ApplyDateTDom.attr('data-month', selectTwoObj.id);
+                    ApplyDateTDom.attr('data-date', selectThreeObj.id);
+                    ApplyDateTDom.html(selectOneObj.value + ' ' + selectTwoObj.value + ' ' + selectThreeObj.value);
+                }
+        });
+    });
+    </script>
+</body>
+</html>

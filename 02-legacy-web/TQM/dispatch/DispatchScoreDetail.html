@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-12">
+                        <h3 class="text-center"><span >派工总结评价</span></h3>
+                    </div>
+                    <div class="col-12">
+                        <h5 class="text-center text-warning"><span id="RefNoLabel">TQC-88888</span></h5>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-mute small" id="CustomerName"></span>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-mute small" id="ApparatusModel"></span>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-mute small" id="DispatchDate"></span>
+                    </div>
+                </div>
+                <div class="toolbar text-center row" id="ScorebtnDIV">
+                    <div class="col-4">
+                        <button id="reportscore" class="btn btn-primary btn-sm">报告评价<span id="zjbgscore"></span></button>
+                    </div>
+                    <div class="col-4">
+                        <button id="qualityscore" class="btn btn-info btn-sm">维修评价<span id="wxjlscore"></span></button>
+                    </div>
+                    <div class="col-4">
+                        <button id="mangerscore" class="btn btn-warning btn-sm">经理评价<span id="jlzpscore"></span></button>
+                    </div>
+                </div>
+                <div class="toolbar text-center row" id="ScoreIFDIV">
+                    <span class="text-danger" id="ScoreIFspan"></span>
+                </div>
+            </div>
+            <ul class="nav nav-tabs nav-fill justift-content-center" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active text-primary" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="true">总结报告</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="false">派工信息</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">报修信息</a>
+                </li>
+            </ul>
+            <div class="tab-content"> 
+                <div class="tab-pane fade  show active " id="History" role="tabpanel" aria-labelledby="History-tab">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <div class="input-group mb-1">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text text-info small">故障大类</span>
+                                            </div>
+                                            <select class="form-control selectpicker" id="GZDLselect">
+                                                <option value="select">请选择</option>
+                                            </select>
+                                        </div>
+                                        <input type="text" class="form-control " id="gzdl" placeholder="如无所选项目，请输入！">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <div class="input-group mb-1">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text text-info small">故障小类</span>
+                                            </div>
+                                            <select class="form-control selectpicker" id="GZXLselect">
+                                                <option value="select">请选择</option>
+                                            </select>
+                                        </div>
+                                        <input type="text" class="form-control " id="gzxl" placeholder="如无所选项目，请输入！">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="subtitle text-info small">维修结束时设备状态: </span>
+                                        <select id="ModelStatus" class="form-control selectpicker">
+                                            <option value="select">请选择</option>
+                                            <option value="D">正常</option>
+                                            <option value="A">主要功能正常</option>
+                                            <option value="B">部分功能正常</option>
+                                            <option value="C">停机</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="subtitle text-info small">故障描述: </span>
+                                        <p id="GZdetail" class="textcontainer" contenteditable="true" ></p>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="subtitle text-info small">工作内容、解决方法(维修类不少于50字): </span>
+                                        <p id="Workdetail" class="textcontainer" contenteditable="true" ></p>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span class="subtitle text-info small">维修备注: </span>
+                                        <p id="Worknote" class="textcontainer" contenteditable="true" ></p>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-right">
+                                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-danger text-white" id="bgtxbtn_submit">总结报告保存</a>
+                                </div>
+                                <div class="col-12">
+                                    <h6 class="subtitle text-info small">附件&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="bgscAddSumbit()" id="btn-bgscAdd">上传</a></h6>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group" id="bgtxlistlabel">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+                <div class="tab-pane fade" id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row" id="ltqclabeldiv">
+                            <div class="col-12"  id="ltqclabel">
+                                <h5 class="text-center">旅途去程</h5>
+                            </div>
+                            <div class="col-12" id="ltqcdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="ddqrlabeldiv">
+                            <div class="col-12" id="ddqrlabel">
+                                <h5 class="text-center">达到确认</h5>
+                            </div>
+                            <div class="col-12" id="ddqrdiv">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="gzsjlabel">
+                                <h5 class="text-center">工作时间</h5>
+                            </div>
+                            <div class="col-12" id="gzsjdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bgcslabeldiv">
+                            <div class="col-12" id="bgcslabel">
+                                <h5 class="text-center">曝光次数</h5>
+                            </div>
+                            <div class="col-12" id="bgcsdiv"></div>
+                        </div>
+                        <div class="row" id="bpqslabeldiv">
+                            <div class="col-12"  id="bpqslabel">
+                                <h5 class="text-center">部品签收</h5>
+                            </div>
+                            <div class="col-12" id="bpqsdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bpqrlabeldiv">
+                            <div class="col-12" id="bpqrlabel">
+                                <h5 class="text-center">部品使用确认</h5>
+                            </div>
+                            <div class="col-12" id="bpqrdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bpfhlabeldiv">
+                            <div class="col-12" id="bpfhlabel">
+                                <h5 class="text-center">部品返回</h5>
+                            </div>
+                            <div class="col-12" id="bpfhdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="bgsclabeldiv">
+                            <div class="col-12" id="bgsclabel">
+                                <h5 class="text-center">报告上传</h5>
+                            </div>
+                            <div class="col-12" id="bgscdiv"></div>
+                        </div>
+                        <div class="row " id="jsgblabeldiv">
+                            <div class="col-12" id="jsgblabel">
+                                <h5 class="text-center">技术关闭</h5>
+                            </div>
+                            <div class="col-12" id="jsgbdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="fytjlabeldiv">
+                            <div class="col-12" id="fytjlabel">
+                                <h5 class="text-center">费用提交</h5>
+                            </div>
+                            <div class="col-12" id="fytjdiv">
+                            </div>
+                        </div>
+                        <div class="row" id="lthclabeldiv">
+                            <div class="col-12" id="lthclabel">
+                                <h5 class="text-center">旅途回程</h5>
+                            </div>
+                            <div class="col-12" id="lthcdiv">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="bgtxlabel">
+                                <h5 class="text-center">报告填写</h5>
+                            </div>
+                            <div class="col-12" id="bgtxdiv">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">受付号码</label>
+                                    <p type="text" class="" id="CCNo" ></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">受付人</label>
+                                    <p type="text" class="" id="online_person" ></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">受付时间</label>
+                                    <p type="text" class=" " id="online_date" ></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">受付来源</label>
+                                    <p type="text" class="" id="dispitchtype" ></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">残件号</label>
+                                    <p type="text" class=" " required=""></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">受付状态</label>
+                                    <p type="text" class="" required=""></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">联系人姓名</label>
+                                    <p type="text" class="" id="online_contact"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">联系人职务</label>
+                                    <p type="text" class="" id="online_ziwu"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">联系人电话</label>
+                                    <p type="text" class="" id="online_phone"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障时间</label>
+                                    <p type="text" class="" id="faultdate"></p>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障级别</label>
+                                    <p type="text" class="" id="Classfy"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障大类</label>
+                                    <p type="text" class="" id="faultbig"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障小类</label>
+                                    <p type="text" class="" id="faultsmall"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障描述</label>
+                                    <p type="text" class="" id="faultdescribe"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group ">
+                                    <label class="text-mute small">专家建议</label>
+                                    <p type="text" class="" id="expertadvice"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">处理结果</label>
+                                    <p type="text" class="" id="result"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">在线专家</label>
+                                    <p type="text" class="" id="expertor"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">在线时间</label>
+                                    <p type="text" class="" id="expertdate"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">标准工时</label>
+                                    <p type="text" class="" id="standatime"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">建议工时</label>
+                                    <p type="text" class="" id="advicetime"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">案件性质</label>
+                                    <p type="text" class="p" id="caseproperties"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">故障性质</label>
+                                    <p type="text" class="" id="faultproperties"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">SWO</label>
+                                    <p type="text" class="" id="SWO"></p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group ">
+                                    <label class="text-mute small">派单时间</label>
+                                    <p type="text" class="" id="派单日期"></p>
+                                </div>
+                            </div>
+                        </div>                   
+                    </div>
+                </div>  
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="bgscModal" tabindex="-1" role="dialog" aria-labelledby="bgscModalLabel">
+			<div class="modal-dialog " role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="bgscModalLabel">总结报告附件上传</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+						    <div class="col-12">
+							    <div class="form-group">
+								    <form id="formuploadbgtx" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="bgtxuploadImage" name="bgtxuploadImage" onchange="bgtxfileUp()" />
+                                    </form>
+                                </div>
+                                <div class="progress">
+                                    <div id="uploadFile_progressBar" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                        <span id="uploadFile_rate">0%</span>
+                                    </div>
+                                </div>
+						        <div class="form-group">
+								    <span class="input-group-text">所选文件: </span>
+						        </div>
+						        <div class="form-group">
+								    <div id="bgtxcontainer" style="float:left;"></div>
+						        </div>
+						        <div class="form-group">
+								    <label id="bgtxuploadfilename"></label>
+						        </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="bgscbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<div class="modal fade" id="ReportScoreModal" tabindex="-1" role="dialog" aria-labelledby="ReportScoreModalLabel">
+			<div class="modal-dialog modal-md" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="ReportScoreModalLabel">总结报告评价<span class="text-mute small text-danger" id="ReportScoreReal"></span></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <span class="text-info">提交时效</span>
+							        <label class="text-mute small radio-inline form-control"><input type="checkbox" name="tijiaoCheckbox" id="tijiaoCheckbox" value="y"> &nbsp;&nbsp;返回后48小时内提交（10分）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-info">汇报填写质量</span>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="40" name="reportradio">&nbsp;&nbsp;优秀/推荐（40分）</label>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="30" name="reportradio">&nbsp;&nbsp;优秀（30分）</label>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="20" name="reportradio">&nbsp;&nbsp;较好（20分）</label>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="10" name="reportradio">&nbsp;&nbsp;合格（10分）</label>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="0" name="reportradio" checked>&nbsp;&nbsp;不合格（0分）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-info">上传附件质量</span>
+                                    <label class=" small radio-inline form-control"><input type="radio" value="50" name="attachradio">&nbsp;&nbsp;优秀（总结）（50分）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="30" name="attachradio">&nbsp;&nbsp;较好（总结）（30分）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="20" name="attachradio">&nbsp;&nbsp;一般（总结）（20分）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="10" name="attachradio">&nbsp;&nbsp;其它（相关资料）（10分）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="0" name="attachradio" checked>&nbsp;&nbsp;未上传（0分）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <label class="text-mute small " id="ReportScoreLabel"></label>
+						    </div>
+                        </div>
+                    </div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="ReportScorebtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<div class="modal fade" id="QualityScoreModal" tabindex="-1" role="dialog" aria-labelledby="QualityScoreModalLabel">
+			<div class="modal-dialog modal-md" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="QualityScoreModalLabel">维修质量评价<span class="text-mute small text-danger" id="QualityScoreReal"></span></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+					</div>
+					<div class="modal-body">
+                        <div class="row">
+                            <h6 class="text-mute small text-center">维修质量评价总分 = 机型系数 * 难易程度 * 完成情况 + 维修时效</h6>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <span class="text-info">机型系数</span>
+							        <label class="text-mute small radio-inline form-control" id="modelxishu">16排，模拟定位机 （2）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-info">故障难易程度</span>
+                                    <label class="small radio-inline form-control"><input type="radio" value="3.0" name="difficultradio">&nbsp;&nbsp;难（疑难）（3）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="2.0" name="difficultradio">&nbsp;&nbsp;中等（2）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="1.5" name="difficultradio">&nbsp;&nbsp;一般（1.5）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="1.0" name="difficultradio" checked>&nbsp;&nbsp;简单（1）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-info">维修完成情况</span>
+                                    <label class="small radio-inline form-control"><input type="radio" value="10" name="finishradio" checked>&nbsp;&nbsp;设备修复，维修完成；（10）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="8" name="finishradio">&nbsp;&nbsp;判断准确，未完成--配件无库存；（8）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="4" name="finishradio">&nbsp;&nbsp;判断准确，未完成--配件有库存，未带（申请）；（4）</label>
+                                    <label class="small radio-inline form-control"><input type="radio" value="1" name="finishradio">&nbsp;&nbsp;没有结果，未完成。（1）</label>
+                                </div>
+						    </div>
+                            <div class="col-12" >
+                                <div class="form-group">
+                                    <span class="text-info">维修时效</span>
+							        <label class="text-mute small radio-inline form-control"><input type="checkbox" name="realCheckbox" id="realCheckbox" value="y">&nbsp;&nbsp;建议工时内完成（10）</label>
+                                </div>
+						    </div>
+                            <div class="col-12">
+                                <label class="text-mute small " id="QualityScoreLabel"></label>
+						    </div>
+                        </div>
+                    </div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="QualityScorebtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+        <div class="modal fade" id="MangerScoreModal" tabindex="-1" role="dialog" aria-labelledby="MangerScoreModalLabel">
+            <div class="modal-dialog  modal-md" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="MangerScoreModalLabel">经理综合评分</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+							<div class="col-12 form-group">
+								<span class="text-danger small">综合评分:</span>
+								<input class="form-control" id="MangerScore" >
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label class="text-mute small " id="MangerScoreLabel"></label>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="MangerScorebtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>确认</button>
+					</div>
+				</div>
+			</div>
+		</div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    
+    <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script>   
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department,diliphone,strLocation
+        var ApparatusModel="",strID,detailajax,RefNo,strSWO = "",strgzdl = "",LoginName,recorder,strBU,lthcDate,recorddate,tqtype='',modelcont = '',BUat = '',worktime = 0
+        var ltqc = 'n',ddqr = 'n',gzsj = 'n',bgcs = 'n',bgsc = 'n',jsgb = 'n',fytj = 'n',lthc = 'n',bgtx = 'n',bpjy = 'n',bpqs ='n',bpqr = 'n',bpfh ='n',qypg,strSF = "",bgpj = "n",jlpj = "n",wxpj = "n",fjsc = "n"
+        
+        var startDate,endDate,RequesterBy,html
+//储存图片路径的变量和数组
+        var imgPath = "";
+        var fileType = "";
+        var fileName = "";
+        var imgPathArraytx = new Array();  
+        var fileTypeArraytx = new Array();  
+        var fileNameArraytx = new Array();
+        var path = "";
+        
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            RefNo = getQueryVariable("RefNo");
+            $('#RefNoLabel').html(RefNo);
+         //   GetAuthority();
+            Uselog();
+            GetOnlineSupportDetail();
+        //    $.when(authajax).done(function(){
+                GetWorkFlowforRefNo(); 
+                $.when(detailajax).done(function(){
+                    LabelDivDisplay();                //派工流程显示
+                    getQualityScore();
+                    getReportScore();
+                    getMangerScore();
+                }); 
+            });
+      //  });
+//获取人员权限，
+    function GetAuthority() {
+        var pd = { "t": "GetAuthority"}
+        authajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                dililogin = data.login;      
+                diliname = data.name;      
+                diliphone = data.phone;        
+                diliauthority = data.qx_yewu; 
+                diliarea = data.qx_area; 
+                suozaiarea = data.suozai_area;
+                department = data.department;
+                $("#loginname").html(diliname);
+                $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                if (data.PhotoFile != "")
+                {
+                    $("#loginph").attr("src",data.PhotoFile);
+                }
+                else{
+                    $("#loginph").attr("src","assets/img/user3.png");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#personselect').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="select" >请选择</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#personselect').append(html);
+                $('#personselect').selectpicker('refresh');
+                $('#personselect').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//日期输入框初始化为可拾取日期
+    $('#acceptancetime').datepicker({
+        language: "zh-CN"
+    });
+    $('#deliverdate').datepicker({
+        language: "zh-CN"
+    });
+    $('#ReturnDate').datepicker({
+        language: "zh-CN"
+    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+    function getQueryVariable(variable)
+    {
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i=0;i<vars.length;i++) {
+            var pair = vars[i].split("=");
+            if(pair[0] == variable){return pair[1];}
+        }
+        return(false);
+    }
+//页签点击事件
+    $('.nav-tabs a').click(function(){
+        var _id = $(this).attr('id');
+        $('.nav-tabs a').removeClass("text-primary");
+        switch(_id){
+            case "History-tab":                                 //总结报告
+                $('#History-tab').addClass("text-primary");
+            break;
+            case "Audit-tab":                                   //派工信息
+                $('#Audit-tab').addClass("text-primary");
+            break;
+            case "Cost-tab":                                    //报修信息
+                $('#Cost-tab').addClass("text-primary");
+            break;
+        }
+    });       
+//由ID获取派工流程详情
+    function GetWorkFlowforRefNo(){
+        var pd = { "t": "GetWorkFlowforRefNo", "RefNo": RefNo }
+        detailajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                    var startDate, endDate, hours;
+                    var dataobj = eval("(" + data.info + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $('#CustomerName').html("用户：" + item.CusName);
+                        $('#ApparatusModel').html("设备：" + item.Model);
+                    //    $('#DispatchDate').html("派工：" + item.DispatchDate);
+                        var str = "";
+                        str = "派工：" + item.DispatchDate;
+                        if (item.CloseDate != "")
+                        {
+                            str += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;关闭 :" + item.CloseDate;
+                        }
+                        $('#DispatchDate').html(str);
+                        strBU = item.BU;
+                    //    strArea = item.Area;
+                    //    strSWO = item.SWO;
+                        $('#RefNoLabel').html(item.RequesterBy + "___" + RefNo);
+                        RequesterBy = item.RequesterBy;
+                        SApparatusID = item.AppID;
+                        SApparatusID = SApparatusID.trim();
+                        ApparatusModel = item.Model;
+                        tqtype = item.tqtype;
+                        BUat = item.BU经理建议标准工时;
+                        if(item.ForcedClosed == "True" )
+                        {
+                            $("#ScoreIFspan").html("强制关闭的派工，没有评分！！")
+                            $('#ScorebtnDIV').hide();
+                            $('#ScoreIFDIV').show();
+                        }
+                        else{
+                            if(item.CloseDate != '')
+                            {
+                                $('#ScorebtnDIV').show();
+                                $('ScoreIFDIV').hide();
+                                $("#ScoreIFspan").html("");
+                            }
+                            else{
+                                $("#ScoreIFspan").html("派工未关闭，不能评分！！")
+                                $('#ScorebtnDIV').hide();
+                                $('#ScoreIFDIV').show();
+                            }
+                        }
+                    });
+                    $("#ltqcdiv").empty();                  //清空DIV
+                    $("#ltqcadddiv").empty();               //清空DIV
+                    hours = 0;
+                    dataobj = eval("(" + data.ltqc + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        startDate = item.出发时间;
+                        startDate = startDate.substring(0,startDate.length - 3);
+                        endDate = item.到达时间;
+                        endDate = endDate.substring(0,endDate.length - 3);
+                        var num = item.小时;
+                        num = Math.round(num * 100) / 100;
+                        hours += parseFloat(num);
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">出发：<span>' + item.startadd + '---' + startDate + '</span></h6>' +
+                                                    '<h6 class="text-mute">到达：<span>' + item.endadd + '---' + endDate +'</span></h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#ltqcdiv').append(html);                     //向DIV中添加html
+                        $('#ltqcadddiv').append(html);                  //向DIV中添加html
+                    });
+                    hours = Math.round(hours * 100) / 100;
+                    if (hours > 0.1)
+                    {
+                        ltqc = 'y';
+                        $('#ltqclabel').addClass("text-success");
+                    }
+                    else{
+                        ltqc = 'n';
+                        $('#ltqclabel').removeClass("text-success");
+                    } 
+                    $("#ddqrdiv").empty();                      //清空DIV 
+                    $("#ddqradddiv").empty();                   //清空DIV
+                    dataobj = eval("(" + data.ddqr + ")");      //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        startDate = item.到达医院时间;
+                        startDate = startDate.substring(0,startDate.length - 3);
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="">到达时间：<span>' + startDate + '</span></h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#ddqrdiv').append(html);             //向DIV中添加html
+                        if (item.到达医院时间 != "")
+                        {
+                            ddqr = 'y';
+                            html += '<div class="col-auto">' +
+                                        '<h6 class="text-danger">到达已经确认，如需重新确认，请按保存。</h6>' +
+                                    '</div>';
+                            $('#ddqrlabel').addClass("text-success");
+                        }
+                        else{
+                            ddqr = 'n';
+                            $('#ddqrlabel').removeClass("text-success");
+                        }
+                        $('#ddqradddiv').append(html);             //向DIV中添加html
+                    });
+                    hours = 0;
+                    $("#gzsjadddiv").empty();       //清空DIV
+                    $("#gzsjdiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.gzsj + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        startDate = item.到达时间;
+                        startDate = startDate.substring(0,startDate.length - 3);
+                        endDate = item.结束时间;
+                        endDate = endDate.substring(0,endDate.length - 3);
+                        var num = item.小时;
+                        num = Math.round(num * 100) / 100;
+                        hours += parseFloat(num);
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + startDate + '--' + endDate + '，' + num + '小时</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#gzsjadddiv').append(html);               //向DIV中添加html
+                        $('#gzsjdiv').append(html);               //向DIV中添加html
+                    });
+                    worktime = hours;
+                    if (hours > 0.1)
+                    {
+                        gzsj = 'y';
+                        $('#gzsjlabel').addClass("text-success");
+                    }
+                    else{
+                        gzsj = 'n';
+                        $('#gzsjlabel').removeClass("text-success");
+                    }
+                    console.log(hours);
+                    $("#bgcsdiv").empty();       //清空DIV
+                    $("#bgcsadddiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.bgcs + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + item.slicecount + '--' + item.recoderdate + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#bgcsdiv').append(html);            //向DIV中添加html
+                        $('#bgcsadddiv').append(html);            //向DIV中添加html
+                        if (item.recoderdate != "")
+                        {
+                            bgcs = 'y';
+                            $('#bgcslabel').addClass("text-success");
+                        }
+                        else{
+                            bgcs = 'n';
+                            $('#bgcslabel').removeClass("text-success");
+                        }
+                    });
+                    $("#bgscadddiv").empty();       //清空DIV
+                    $("#bgscdiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.bgsc + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + item.UploadTime + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#bgscdiv').append(html);               //向DIV中添加html
+                        $('#bgscadddiv').append(html);               //向DIV中添加html
+                        if (item.UploadTime != "")
+                        {
+                            bgsc = 'y';
+                            $('#bgsclabel').addClass("text-success");
+                        }
+                        else{
+                            bgsc = 'n';
+                            $('#bgsclabel').removeClass("text-success");
+                        }
+                    });
+                    $("#jsgbadddiv").empty();       //清空DIV
+                    $("#jsgbdiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.jsgb + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + item.SolvedStatus + '--' + item.技术关闭时间 + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#jsgbdiv').append(html);
+                        if (item.技术关闭时间 != "")
+                        {
+                            jsgb = 'y';
+                            html += '<div class="col-auto">' +
+                                        '<h6 class="text-danger">已技术关闭，如需重新关闭，请填写相应栏目并保存。</h6>' +
+                                    '</div>';
+                            $('#jsgblabel').addClass("text-success");
+                        }
+                        else{
+                            jsgb = 'n';
+                            $('#jsgblabel').removeClass("text-success");
+                        }
+                        $('#jsgbadddiv').append(html);               //向DIV中添加html
+                    });
+                //    var strSF = "";
+                    $("#fytjdiv").empty();       //清空DIV
+                    $("#fytjadddiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.fytj + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        if (item.ShouFeiDan == "True")
+                        {
+                            strSF = "收费";
+                        }
+                        else{
+                            strSF = "无收费";
+                        }
+                        if (item.JDEImportDate == "")
+                        {
+                            $('#fytjdiv').hide();
+                            fytj = 'n';
+                            strSF = "";
+                            $('#fytjlabel').removeClass("text-success");
+                        }
+                        else{
+                            $('#fytjdiv').show();
+                            fytj = 'y';
+                            $('#fytjlabel').addClass("text-success");
+                        }
+                        console.log(item.ShouFeiDan + item.JDEImportDate);
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + strSF +'---'+ item.JDEImportDate + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#fytjdiv').append(html);  
+                        $('#fytjadddiv').append(html);      //向DIV中添加html
+                        
+                    });
+                    hours = 0;
+                    $("#lthcadddiv").empty();       //清空DIV
+                    $("#lthcdiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.lthc + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var num = item.小时;
+                        num = Math.round(num * 100) / 100;
+                        hours += parseFloat(num);
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">出发：<span>' + item.startadd + '---' + item.出发时间 + '</span></h6>' +
+                                                    '<h6 class="text-mute">到达：<span>' + item.endadd + '---' + item.到达时间 +'</span></h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        $('#lthcdiv').append(html);               //向DIV中添加html
+                        $('#lthcadddiv').append(html);               //向DIV中添加html
+                        if (item.到达时间 != "")
+                        {
+                            lthcDate = item.到达时间;
+                        }
+                    });
+                    if (hours > 0.1)
+                    {
+                        lthc = 'y';
+                        $('#lthclabel').addClass("text-success");
+                    }
+                    else{
+                        lthc = 'n';
+                        $('#lthclabel').removeClass("text-success");
+                    } 
+                    console.log('lthc--' + hours);
+                    $("#bgtxdiv").empty();       //清空DIV
+                    dataobj = eval("(" + data.bgtx + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html =  '<div class="col-auto">' +
+                                        '<div class="card  border-0 shadow-light mb-4">' +
+                                            '<div class="card-body position-relative">' +
+                                                    '<h6 class="text-mute">' + item.recorddate + '</h6>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>';
+                        if (item.recorddate != "")
+                        {
+                            bgtx = 'y';
+                            $('#bgtxlabel').addClass("text-success");
+                            $('#bgtxdiv').append(html);               //向DIV中添加html
+                            GetReportDetail();
+                            GetReportAttachFile();
+                        }
+                        else{
+                            bgtx = 'n';
+                            $('#bgtxlabel').removeClass("text-success");
+                        }
+                    });
+                    $("#bpqsdiv").empty();       //清空DIV
+                    if (data.bpqs != "-1")
+                    {
+                        dataobj = eval("(" + data.bpqs + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html =  '<div class="col-auto">' +
+                                            '<div class="card  border-0 shadow-light mb-4">' +
+                                                '<div class="card-body position-relative">' +
+                                                        '<h6 class="text-mute">'+ item.零件领用申请单号 +"：" + item.客户签收时间 + '</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                            $('#bpqsdiv').append(html);               //向DIV中添加html
+                        });
+                        bpqs = 'y';
+                        $('#bpqslabel').addClass("text-success");
+                    }
+                    else{
+                        bpqs = 'n';
+                        $('#bpqslabel').removeClass("text-success");
+                    }
+                    $("#bpqrdiv").empty();       //清空DIV
+                    if (data.bpqr != "-1")
+                    {
+                        dataobj = eval("(" + data.bpqr + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html =  '<div class="col-auto">' +
+                                            '<div class="card  border-0 shadow-light mb-4">' +
+                                                '<div class="card-body position-relative">' +
+                                                        '<h6 class="text-mute">'+ item.发货号码 + "：" + item.使用状态确认日期 + '</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                            $('#bpqrdiv').append(html);               //向DIV中添加html
+                        });
+                        bpqr = 'y';
+                        $('#bpqrlabel').addClass("text-success");
+                    }
+                    else{
+                        bpqr = 'n';
+                        $('#bpqrlabel').removeClass("text-success");
+                    }
+                    $("#bpfhdiv").empty();       //清空DIV
+                    if (data.bpfh != "-1")
+                    {
+                        dataobj = eval("(" + data.bpfh + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html =  '<div class="col-auto">' +
+                                            '<div class="card  border-0 shadow-light mb-4">' +
+                                                '<div class="card-body position-relative">' +
+                                                        '<h6 class="text-mute">'+ item.发货号码 + "：" + item.分站返回_接收日期 + '</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                            $('#bpfhdiv').append(html);               //向DIV中添加html
+                        });
+                        bpfh = 'y';
+                        $('#bpfhlabel').addClass("text-success");
+                    }
+                    else{
+                        bpfh = 'n';
+                        $('#bpfhlabel').removeClass("text-success");
+                    }
+                    bpjy = data.bpjy;
+                    if (bpjy == "y")
+                    {
+                        $('#bpqslabeldiv').show();
+                        $('#bpqrlabeldiv').show();
+                        $('#bpfhlabeldiv').show();
+                    }
+                    else{
+                        $('#bpqslabeldiv').hide();
+                        $('#bpqrlabeldiv').hide();
+                        $('#bpfhlabeldiv').hide();
+                    }
+                    console.log('ltqc--' + ltqc);
+                    console.log('ddqr--' + ddqr);
+                    console.log('gzsj--' + gzsj);
+                    console.log('bgcs--' + bgcs);
+                    console.log('bgsc--' + bgsc);
+                    console.log('jsgb--' + jsgb);
+                    console.log('fytj--' + fytj);
+                    console.log('lthc--' + lthc);
+                    console.log('bgtx--' + bgtx);
+                    console.log('bpjy--' + bpjy);
+                    console.log('bpqs--' + bpqs);
+                    console.log('bpqr--' + bpqr);
+                    console.log('bpfh--' + bpfh);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //流程显示与隐藏
+    function LabelDivDisplay(){
+        $('#bgsclabeldiv').show();
+        $('#ltqclabeldiv').show();
+        $('#ddqrlabeldiv').show();
+        $('#bgcslabeldiv').show();
+        $('#jsgblabeldiv').show();
+        $('#lthclabeldiv').show();
+        $('#fytjlabeldiv').show();
+        if (strBU == "CT")
+        {
+            $('#bgcslabeldiv').show();
+        }
+        else{
+            $('#bgcslabeldiv').hide();
+        }
+        if (strSWO == "")
+        {
+            $('#addbtnfytj').removeClass("btn-success");
+            $('#addbtnfytj').addClass("btn-info");
+        }
+        else{
+            $('#addbtnfytj').removeClass("btn-info");
+            $('#addbtnfytj').addClass("btn-success");
+        }
+        if (RefNo.indexOf("TQV") != -1)
+        {
+            $('#bgsclabeldiv').hide();
+            $('#fytjlabeldiv').hide();
+            $('#jsgblabeldiv').hide();
+            $('#addbtnbgcs').removeClass("btn-info");
+            $('#addbtnbgcs').addClass("btn-success");
+        }
+        if (RefNo.indexOf("TQW") != -1)
+        {
+            $('#bgsclabeldiv').hide();
+            $('#ltqclabeldiv').hide();
+            $('#ddqrlabeldiv').hide();
+            $('#bgcslabeldiv').hide();
+            $('#jsgblabeldiv').hide();
+            $('#lthclabeldiv').hide();
+            $('#addbtnbgtx').removeClass("btn-info");
+            $('#addbtnbgtx').addClass("btn-success");
+            $('#addbtnfytj').removeClass("btn-info");
+            $('#addbtnfytj').addClass("btn-success");
+        }
+        if (RefNo.indexOf("TQR") != -1)
+        {
+            $('#bgsclabeldiv').hide();
+            $('#bgcslabeldiv').hide();
+            $('#jsgblabeldiv').hide();
+            $('#fytjlabeldiv').hide();
+            $('#addbtnbgtx').removeClass("btn-info");
+            $('#addbtnbgtx').addClass("btn-success");
+        }
+        if (RefNo.indexOf("/") != -1)
+        {
+            $('#bgsclabeldiv').hide();
+            $('#fytjlabeldiv').hide();
+            $('#addbtnbgcs').removeClass("btn-info");
+            $('#addbtnbgcs').addClass("btn-success");
+            $('#addbtnbgtx').removeClass("btn-info");
+            $('#addbtnbgtx').addClass("btn-success");
+        }
+    }
+    //获取在线支持案件信息，
+    function GetOnlineSupportDetail() {
+        var strRefNo = RefNo.split('/');
+        var pd = { "t": "GetOnlineSupportDetailforRefNo", "RefNo": strRefNo[0]}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.total != "0")
+                {
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) { 
+                        $("#CCNo").html(item.CCNo);
+                        $("#CCNoWorker").html(item.受付人);
+                        qypg = item.区域派工;
+                        if (item.故障级别 == "A")
+                        {
+                            $('#Classfy').html('A,停机');
+                        }
+                        if (item.故障级别 == "B")
+                        {
+                            $('#Classfy').html('B,影响某些功能的故障');
+                        }
+                        if (item.故障级别 == "C")
+                        {
+                            $('#Classfy').html('C,不影响使用的小故障');
+                        }
+                        $('#faultbig').html(item.故障大类);
+                        $('#faultsmall').html(item.故障小类);
+                        $("#faultdescribe").html(item.faultdescribe);
+                        $("#expertadvice").html(item.expertadvice);
+                        $('#caseproperties').html(item.案件性质);
+                        $('#faultproperties').html(item.faultproperties); 
+                        $('#result').html(item.处理结果);
+                        $("#online_person").html(item.受付人);
+                        $("#online_date").html(formatDate(item.受付时间));
+			            $("#online_contact").html(item.联系人姓名);
+                        $("#online_ziwu").html(item.联系人职务);
+                        $("#online_phone").html(item.联系人电话);
+                        $("#SWO").html(item.SWO);
+                        $("#派单日期").html(formatDate(item.派单日期));
+                        $("#dispitchtype").html(item.报修工程师);
+                        $('#faultdate').html(formatDate(item.故障日期));
+                        $('#advicetime').html(item.在线专家建议标准工时);
+                        $('#standatime').html(item.标准工时);
+                        $('#expertor').html(item.受付专家);
+                        $('#expertdate').html(formatDate(item.受付开始时间));
+                    })
+                    $('#paypal-tab').show();
+                } 
+                else{
+                    $('#paypal-tab').hide();
+                }                   
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+     
+    //获取报告内容
+    function GetReportDetail(){
+        var strSQL = "select usabstract,detail,ModelStatus,REPLACE(REPLACE(description,'\r','\\r'),'\n','\\n') as description1,REPLACE(REPLACE(solution,'\r','\\r'),'\n','\\n') as solution1,memo,recorder,recorddate from service_report where refno = '"+ RefNo +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        strID = item.ID;
+                        recorder = item.recorder;
+                        recorddate = item.recorddate;
+                        $('#gzdl').val(item.usabstract);
+                        $('#gzxl').val(item.detail);
+                        if (item.ModelStatus == "")
+                        {
+                            $('#ModelStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                        }
+                        else{
+                            $('#ModelStatus').selectpicker('val', item.ModelStatus).trigger("change");       //默认勾选选
+                        }
+                        $('#ModelStatus').selectpicker('refresh');
+                        $('#GZdetail').html(item.description1);
+                        $('#Workdetail').html(item.solution1);
+                        $('#Worknote').html(item.memo);
+                    });
+                }
+                else{
+                    strID = "";
+                    $('#gzdl').val("");
+                    $('#gzxl').val("");
+                    $('#ModelStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                    $('#ModelStatus').selectpicker('refresh');
+                    $('#GZdetail').html("");
+                    $('#Workdetail').html("");
+                    $('#Worknote').html("");
+                }
+            //    ajaxcount = parseInt(ajaxcount) + 1;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取报告附件
+    function GetReportAttachFile(){
+        $('#bgtxlistlabel').empty("");
+        var strSQL = "select a.ID,a.FileName,a.Location,a.UploadTime,a.Uploader,b.ReadTimes from ServiceReport_AttachFileTable a LEFT OUTER JOIN ServiceReportReadTimesView b ON a.ID = b.ArticleID where RefNo = '"+ RefNo +"' order by UploadTime asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        var strfile = item.FileName;
+                        var html = '<div class="col-12 col-md-6">' ;
+                    //    var extStart = strfile.lastIndexOf('.');
+                    //    var ext = strfile.substring(strfile.length-3).toUpperCase();
+                        html += '<div class="card border-0 shadow-light mb-1 ">';
+                        html += '<a class="card-body position-relative" onclick="ScoreClick(this)" type="' + item.ID + '&' + item.Location + '">' +
+                                    '<div class="media">'+
+                                        '<div class="media-body">'+
+                                            '<h6 class="mb-1">'+ item.FileName +'</h6>'+
+                                        '</div>'+
+                                        '<div class="text-right"><p class="small text-mute">'+ item.ReadTimes +'</p></div>'+
+                                    '</div>'+
+                                '</a>'+
+                            '</div>';
+                    /*    if (ext == "PDF")
+                        {
+                            html += '<a href="../../pdfjs-3.3.122-dist/web/viewer.html?file='+ item.Location +'" class="list-group-item list-group-item-action" target="_blank">'+ item.FileName +'</a>';
+                        }
+                        else{
+                            html += '<a href="'+ item.Location +'" class="list-group-item list-group-item-action">'+ item.FileName +'</a>';
+                        }*/
+                        html += '</div>';
+                        $('#bgtxlistlabel').append(html);
+                    });
+                    fjsc = 'y';   
+                }
+                else{
+                    fjsc = 'n';
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击，获取ID，跳转详情页面
+    function ScoreClick(data){
+        var strT = data.type;
+        var array = strT.split('&');
+        var strD = array[0];
+        var strLocation = array[1];
+        var clock = new Date();
+        clock = formatDate(clock);
+        var strSQL = "insert into ServiceReport_ReadTable (ArticleID,Reader,ReadTime,Abstract) values('"+ strD +"','"+ diliname +"','"+ clock +"','mobile/DispatchScoreDetail')";
+        var pd = { "t": "execstrSQL", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status == "True")
+                {
+                    GetReportAttachFile();
+                    var ext = strLocation.substring(strLocation.length-3).toUpperCase();
+                    if (ext == "PDF")
+                    {
+                        window.open("../../pdfjs-3.3.122-dist/web/viewer.html?file="+ encodeURIComponent(strLocation),"_blank");
+                    }
+                    else{
+                        window.open(strLocation,"_blank");
+                    }
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("打开文件时出错！请刷新页面，重新操作。");
+            }
+        });
+    //    window.location.href = "DispatchScoreDetail.html?RefNo=" + data.type;
+    }
+    //故障大类选择改变，获取故障小类
+    $('#GZDLselect').on('change', function () {
+        var guzhangdalei = $('#GZDLselect').val();
+        $('#gzdl').val(guzhangdalei);
+            var strSQL="select 故障小类,标准维修时间 from 故障分类及标准工时表 where 故障大类 = '" + guzhangdalei + "' and ApparatusModel = '"+ ApparatusModel +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('select[id="GZXLselect"]').html("");
+                            $('#GZXLselect').append('<option value="select" >请选择</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                $('#GZXLselect').append('<option value="' + item.标准维修时间 + '">' + item.故障小类 + '</option>');
+                            });
+                    }
+                    $('#GZXLselect').selectpicker('refresh');
+                //    ajaxcount = parseInt(ajaxcount) + 1;
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+    });
+    //故障小类选择改变，获取故障小类
+    $('#GZXLselect').on('change', function () {
+        var options=$("#GZXLselect option:selected");      //获取当前选中项
+        var guzhangxiaolei = options.text();
+        $('#gzxl').val(guzhangxiaolei);
+    });
+    //报告填写保存按键
+    $("#bgtxbtn_submit").click(function () {
+        if (diliauthority.indexOf('M') > '0' || diliauthority.indexOf('S') > '0' || diliauthority.indexOf('TP') > '0' || RequesterBy == diliname){       //经理、文员、专家、本人能修改
+            var strOK = "OK";
+            var strMessage = "";
+            var WorkTime = $('#GZXLselect').val();
+            var GZDLselect = $('#gzdl').val();
+            var GZXLselect = $('#gzxl').val();
+            var ModelStatus = $('#ModelStatus').val();
+            var GZdetail = $('#GZdetail').val().toString();
+            if (GZdetail == "")
+            {
+                strOK = "NO";
+                strMessage += "故障描述不能为空！"
+            }
+            else{
+                GZdetail = encodeURI(GZdetail);
+            }
+            var Workdetail = $('#Workdetail').val().toString();
+            if (Workdetail == "")
+            {
+                strOK = "NO";
+                strMessage += "工作内容、解决方法不能为空！"
+            }
+            else{
+                if (RefNo.indexOf('TQC') > 0 || RefNo.indexOf('TQX') > 0)
+                {
+                    if (getByteLen(Workdetail) < 100)
+                    {
+                        strOK = "NO";
+                        strMessage += "维修派工的工作内容、解决方法字数不得少于50！"
+                    }
+                }
+            }
+            Workdetail = encodeURI(Workdetail);
+            var Worknote = $('#Worknote').val().toString();
+            Worknote = encodeURI(Worknote);
+            if ( GZDLselect == "select" || GZDLselect == "")
+            {
+                strOK = "NO";
+                strMessage += "请选择或者输入故障大类！";
+            }
+            if ( GZXLselect == "select" || GZXLselect == "")
+            {
+                strOK = "NO";
+                strMessage += "请选择或者输入故障小类！";
+            }
+            if ( ModelStatus == "select" || ModelStatus == "")
+            {
+                strOK = "NO";
+                strMessage += "请选择设备维修后状态！";
+            }
+            if (strOK == "OK")
+            {
+                var pd = { "t": "ServiceReportSave", "RefNo": RefNo, "BU": strBU, "GZDLselect": GZDLselect, "GZXLselect": GZXLselect, "ModelStatus": ModelStatus, "GZdetail": GZdetail, "Workdetail": Workdetail, "Worknote": Worknote, "name": diliname, "WorkTime": WorkTime}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetReportDetail();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存报告数据时出错，请刷新页面重试！");
+                    }
+                })
+            }
+            else{
+                alert(strMessage);
+            }
+        }
+        else{
+            alert("只有经理、文员、专家和本人有权修改！");
+        }
+    });
+    //获取汉字字数或者字符数 
+    function getByteLen(val){
+        var len = 0;
+        for (var i = 0; i < val.length; i++)
+        {
+            var a = val.charAt(i);
+            if (a.match(/[^\x00-\xff]/ig) != null)
+            {
+                len += 2;
+            }
+            else{
+                len += 1;
+            }
+        }
+        return len;
+    }
+
+//报告填写文件上传   
+function bgtxfileUp() {
+		var path = $("#bgtxuploadImage").val();
+        if (path.length == 0) {
+            alert("请选择文件!");
+        }
+		else {
+            var extStart = path.lastIndexOf('.');
+            var ext = path.substring(extStart, path.length).toUpperCase();
+            if (ext !== '.PNG' && ext !== '.JPG' && ext !== '.JPEG' && ext !== '.GIF' && ext !== '.PDF') {
+                alert("请尽量选择图片或者PDF上传!");
+ //               $("#uploadImage").val("");
+            }
+//			else{
+			//提交id为form1的表单，提交到UploadImage.ashx，提交方式为post
+				var pd = { "path": "~/Upload/ServiceReport/" };     //设置文件保存路径
+
+				$("#formuploadbgtx").ajaxSubmit({
+					url: '/tools/FilesUpload.ashx',
+					type: "post",
+					data: pd,
+                    processData: false, //需设置为false,因为data值是FormData对象，不需要对数据做处理
+                    contentType: false, //需设置为false,因为是FormData对象，且已经声明了属性enctype="multipart/form-data"
+                    resetForm: true, //成功提交后，是否重置所有表单元素的值
+                    uploadProgress: function (event, position, total, percentComplete) {
+                        if(percentComplete > 100){
+                            percentComplete = 100;
+                        }
+                        var percentVal = percentComplete + '%'; 
+                        $("#uploadFile_rate").html(percentVal); // 文件上传进度显示值
+                        $("#uploadFile_progressBar").width(percentVal); // 进度条状态
+ 
+                    },
+					success: function (data) {
+                        alert("上传文件成功！");
+                        $("#uploadFile_progressBar").width("0px"); // 进度条状态
+                        $("#uploadFile_rate").html("0%");
+                    //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                    //进行动画显示
+						if (data != "上传失败") {
+							var strfile = data;
+							var Sarray = strfile.split(",")
+							imgPath = Sarray[0];   //data;//.fileSave;
+							imgPath = "../../Upload/ServiceReport/" + imgPath ;
+							fileType = Sarray[2];  //data.fileType;
+							fileName = Sarray[1];    //data.fileName;
+							addImgDivtx();
+           //             $("#previewImage").attr("src", "../../Upload/Payment/" + data).hide().fadeIn(2000);
+						}
+						else {
+							alert("上传失败");
+						}
+					},
+                    error:function(){ 
+                        alert("上传文件失败，请重试！");
+                    }
+				});
+//			}
+        }
+    }
+    //增加图片缩略图
+    function addImgDivtx(){  
+        var container =document.getElementById('bgtxcontainer');
+        var newchild = document.createElement("div");
+        newchild.setAttribute("style", "float:left");
+        var newdivid = imgPath +";"+ fileName;                       //将上传路径和文件名称同时作为div的ID，以便选择框选择时显示或者不显示
+        newchild.setAttribute("id", newdivid);   //imgPath);
+        imgPathArraytx.push(imgPath);              ////增加缩略图时默认把路径加入图片数组
+        fileTypeArraytx.push(fileType);
+        fileNameArraytx.push(fileName);
+        newchild.innerHTML = "<img width='105' height='85' src='"+imgPath+"' onclick='openImage(this)' /></img><input type='checkbox' checked='checked' onchange='txcheckboxClicked(this)' />";
+        container.appendChild(newchild);
+        var labelfile=document.getElementById("bgtxuploadfilename");        //显示所选文件名称
+        labelfile.innerText=fileNameArraytx;
+        $("#bgtxuploadfilename").html(fileNameArraytx);
+    }
+	//处理缩略图CheckBox点击事件
+    function txcheckboxClicked(checkboxItem)
+    {
+        var newdivid = checkboxItem.parentNode.id;
+        var fileArray = newdivid.split(";");
+        if(imgPathArraytx.indexOf(fileArray[0]) < 0)
+        {
+            imgPathArraytx.push(fileArray[0]);
+            fileNameArraytx.push(fileArray[1]);
+        } else{
+            var index = imgPathArraytx.indexOf(fileArray[0]);
+            imgPathArraytx.splice(index, 1);
+            var indexfile = fileNameArraytx.indexOf(fileArray[1]);
+            fileNameArraytx.splice(indexfile, 1);
+        }
+        var labelfile=document.getElementById("bgtxuploadfilename");
+        labelfile.innerText=fileNameArraytx;
+        $("#bgtxuploadfilename").html(fileNameArraytx);
+    }       
+//报告上传ADD按键
+    function bgscAddSumbit(){
+        $('#bgscModal').modal();
+    }
+    //报告上传保存按键
+    $("#bgscbtn_submit").click(function () {
+        if (diliauthority.indexOf('M') > '0' || diliauthority.indexOf('S') > '0' || diliauthority.indexOf('TP') > '0' || RequesterBy == diliname){       //经理、文员、专家、本人能修改
+            var strImagePath = imgPathArraytx.toString();
+            var strfileType = fileTypeArraytx.toString();
+            var strfileName = fileNameArraytx.toString();
+            if (strfileName != "")
+            {
+                var pd = { "t": "ServiveReportFileSave", "RefNo": RefNo, "strImagePath": strImagePath, "strfileType": strfileType, "strfileName": strfileName, "name": diliname}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        alert(data.status);
+                        GetReportAttachFile();
+                        $('#bgscModal').modal('hide');
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("报告上传保存时出错！请刷新页面，重新操作。");
+                    }
+                });
+            }
+            else{
+                alert("文件未加载完成或者未选择文件，请稍后或确认后再点击上传！！");
+            }
+        }
+        else{
+            alert("只有经理、文员、专家和本人有权修改！");
+        }
+    });
+//预览图片
+    function openImage(imageItem)
+        {
+            var url = imageItem.parentNode.id;
+            window.open(url);
+        } 
+    
+    //总结报告评价按键
+    $("#reportscore").click(function () {
+    /*    if (diliauthority.indexOf('M') > '0' || diliauthority.indexOf('TP') > '0' ){
+            $('#ReportScoreModal').modal();
+            if (bgpj == "n"){
+                var dateBegin = new Date(lthcDate);
+                var dateEnd = new Date(recorddate);
+                var ms = dateEnd.getTime() - dateBegin.getTime();
+                var times = 0;
+                if (ms > 0 )
+                {
+                    times = (ms/1000/60/60).toFixed(0);
+                }
+            //    alert(times);
+                if (times < 48)
+                {
+                    $("[name=tijiaoCheckbox]:checkbox").prop("checked", true);
+                }
+                else{
+                    $("[name=tijiaoCheckbox]:checkbox").prop("checked", false);
+                }
+                if (fjsc == 'y')
+                {
+                    $("input[type=radio][name=attachradio][value='10']").prop("checked",true);
+                }
+            }
+        }
+        else{
+            alert("你没有评分的权限！");
+        }*/
+    }); 
+    //总结报告评价保存
+    $("#ReportScorebtn_submit").click(function () {
+        var clock = new Date();
+        clock = formatDate(clock);
+        var bgf = $('input:radio[name="reportradio"]:checked').val();
+        var fjf = $('input:radio[name="attachradio"]:checked').val();
+		var tjf = $('input:checkbox[name="tijiaoCheckbox"]:checked').val(); 
+        var strSQL;
+        if (tjf =="y"){
+            strSQL = "update service_report set attach = '" + fjf + "',main = '" + bgf +"',ExpertSupport = 1,Reviewer = '"+ diliname +"',ReviewDate = '"+ clock +"' where refno = '" + RefNo + "' ";
+        }
+        else{
+            strSQL = "update service_report set attach = '" + fjf + "',main = '" + bgf +"',ExpertSupport = 0,Reviewer = '"+ diliname +"',ReviewDate = '"+ clock +"' where refno = '" + RefNo + "' ";
+        }
+        var pd = { "t": "execstrSQL", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status == 'True')
+                {
+                    alert("总结报告评价完成！");
+                    getReportScore();
+                    $('#ReportScoreModal').modal('hide');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }); 
+    //维修质量评价按键
+    $("#qualityscore").click(function () {
+    /*    if (diliauthority.indexOf('M') > '0' || diliauthority.indexOf('TP') > '0' ){
+            $('#QualityScoreModal').modal();
+            if (wxpj == "n"){
+                if (Number(BUat) - Number(worktime) > 0)
+                {
+                    $("[name=realCheckbox]:checkbox").prop("checked", true);
+                }
+                else{
+                    $("[name=realCheckbox]:checkbox").prop("checked", false);
+                }
+            }
+        }
+        else{
+            alert("你没有评分的权限！");
+        }*/
+    }); 
+    //维修质量评价保存
+    $("#QualityScorebtn_submit").click(function () {
+        var clock = new Date();
+        clock = formatDate(clock);
+        var diff = $('input:radio[name="difficultradio"]:checked').val();
+        var fini = $('input:radio[name="finishradio"]:checked').val();
+		var real = $('input:checkbox[name="realCheckbox"]:checked').val(); 
+        var strSQL;
+        if (wxpj == 'y')
+        {
+            if (real =="y"){
+                strSQL = "update 派工评分表 set modelcont = '"+ modelcont +"',basefen = '" + fini + "',nandu = '" + diff +"',Online_Real = 1,审批人 = '"+ diliname +"',审批时间 = '"+ clock +"' where refno = '" + RefNo + "' ";
+            }
+            else{
+                strSQL = "update 派工评分表 set modelcont = '"+ modelcont +"',basefen = '" + fini + "',nandu = '" + diff +"',Online_Real = 0,审批人 = '"+ diliname +"',审批时间 = '"+ clock +"' where refno = '" + RefNo + "' ";
+            }
+        }
+        else{
+            if (real =="y"){
+                strSQL = "insert into 派工评分表 (RefNo,modelcont,basefen,nandu,Online_Real,审批人,审批时间)  values('" + RefNo + "', '"+ modelcont +"','" + fini + "','" + diff +"',1,'"+ diliname +"','"+ clock +"')";
+            }
+            else{
+                strSQL = "insert into 派工评分表 (RefNo,modelcont,basefen,nandu,Online_Real,审批人,审批时间)  values('" + RefNo + "', '"+ modelcont +"','" + fini + "','" + diff +"',0,'"+ diliname +"','"+ clock +"')";
+            }
+        }
+        var pd = { "t": "execstrSQL", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status == 'True')
+                {
+                    alert("维修质量评价完成！");
+                    getQualityScore();
+                    $('#QualityScoreModal').modal('hide');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    });  
+    //经理综合评价按键
+    $("#mangerscore").click(function () {
+    /*    if (diliauthority.indexOf('M') > '0'){
+            $('#MangerScoreModal').modal();
+        }
+        else{
+            alert("你没有评分的权限！");
+        }*/
+    }); 
+    //经理综合评价保存
+    $("#MangerScorebtn_submit").click(function () {
+        var clock = new Date();
+        clock = formatDate(clock);
+        var MangerScore = $('#MangerScore').val();
+        var strSQL;
+        if (jlpj == 'y')
+        {
+            strSQL = "update 派工经理评分Table set 区域经理综合评分 = '" + MangerScore + "',区域经理 = '"+ diliname +"',区域经理评价日期 = '"+ clock +"' where RefNo = '" + RefNo + "' ";
+            
+        }
+        else{
+            strSQL = "insert into 派工经理评分Table (RefNo,区域经理综合评分,区域经理,区域经理评价日期)  values('" + RefNo + "','" + MangerScore + "','"+ diliname +"','"+ clock +"')";
+            
+        }
+        var pd = { "t": "execstrSQL", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status == 'True')
+                {
+                    alert("经理综合评价完成！");
+                    getMangerScore();
+                    $('#MangerScoreModal').modal('hide');
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    });    
+    //获取总结报告评价
+    function getReportScore() {
+        var strSQL = "select attach,main,ExpertSupport,Reviewer,ReviewDate from service_report where refno = '" + RefNo + "' ";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+            //    if (data.tatol != '0'){
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        if (item.ReviewDate != "")
+                        {
+                            $("input[type=radio][name=reportradio][value='"+ item.main +"']").prop("checked",true);
+                            $("input[type=radio][name=attachradio][value='"+ item.attach +"']").prop("checked",true);
+                            $('#ReportScoreLabel').html(item.Reviewer+"已于"+item.ReviewDate +"评价！");
+                            if(item.ExpertSupport == "True")
+                            {
+                                $("[name=tijiaoCheckbox]:checkbox").prop("checked", true);
+                            }
+                            else{
+                                $("[name=tijiaoCheckbox]:checkbox").prop("checked", false);
+                            }
+                            Checkedbgfzf();
+                            bgpj = 'y';
+                        }
+                        else{
+                            bgpj = 'n';
+                        }
+                    })
+                console.log('报告评价bgpj:'+bgpj);
+
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取维修质量评价
+    function getQualityScore() {
+        var strSQL = "select modelcont,basefen,nandu,Online_Real,审批人,审批时间 from 派工评分表 where RefNo = '" + RefNo + "' ";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != '0'){
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $("input[type=radio][name=finishradio][value='"+ item.basefen +"']").prop("checked",true);
+                        $("input[type=radio][name=difficultradio][value='"+ item.nandu +"']").prop("checked",true);    //"+ item.Online_Difficulty +"
+                        $('#QualityScoreLabel').html(item.审批人+"已于"+item.审批时间 +"评价！");
+                        if(item.Online_Real == "True")
+                        {
+                            $("[name=realCheckbox]:checkbox").prop("checked", true);
+                        }
+                        else{
+                            $("[name=realCheckbox]:checkbox").prop("checked", false);
+                        }
+                    })
+                    Checkedwxfzf();
+                    wxpj = 'y';
+                }
+                else{
+                    wxpj = 'n';
+        //    Checkedwxfzf();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+        var modelxs;
+        switch(tqtype){
+            case "4":
+                modelxs = '单双排';
+                modelcont = '1';
+            break;
+            case "5":
+                modelxs = '4排CT';
+                modelcont = '1.5';
+            break;
+            case "6":
+                modelxs = '16排CT';
+                modelcont = '2';
+            break;
+            case "7":
+                modelxs = '64排及以上CT';
+                modelcont = '3';
+            break;
+            case "8":
+                modelxs = '普通X线';
+                modelcont = '1.5';
+            break;
+            case "9":
+                modelxs = '模拟定位机';
+                modelcont = '2';
+            break;
+            case "10":
+                modelxs = '血管机';
+                modelcont = '3';
+            break;
+            case "11":
+                modelxs = '8排CT';
+                modelcont = '2';
+            break;
+            default:
+                modelxs = '其它';
+                modelcont = '1';
+            break;
+        }
+        $("#modelxishu").html(modelxs+'（'+modelcont +'）');
+    }
+    //获取经理综合评价
+    function getMangerScore() {
+        var strSQL = "select 区域经理综合评分,区域经理,区域经理评价日期 from 派工经理评分Table where RefNo = '" + RefNo + "' ";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != '0'){
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        $('#MangerScore').val(item.区域经理综合评分);
+                        $('#ReportScoreLabel').html(item.区域经理+"已于"+item.区域经理评价日期 +"评价！");
+                        $('#jlzpscore').html("（"+item.区域经理综合评分 +"分）");
+                    })
+                    jlpj = 'y';
+                }
+                else{
+                    jlpj = 'n';
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //报告质量评分选择响应
+	$('input[type=radio][name=reportradio]').change(function() {
+        Checkedbgfzf();
+	})
+    //报告质量评分选择响应
+	$('input[type=radio][name=attachradio]').change(function() {
+        Checkedbgfzf();
+	})
+    //获取报告评价总分
+    function Checkedbgfzf(){
+        var bgf = $('input:radio[name="reportradio"]:checked').val();
+        var fjf = $('input:radio[name="attachradio"]:checked').val();
+		var tjf = $('input:checkbox[name="tijiaoCheckbox"]:checked').val(); 
+        if (tjf =="y"){
+            tjf = '10';
+        }
+        else{
+            tjf = '0';
+        }
+        var zf = Number(bgf) + Number(fjf) + Number(tjf);
+        $('#ReportScoreReal').html('（'+zf+'分）');
+        $('#zjbgscore').html('（'+zf+'分）');
+    }
+    //维修质量评分选择响应
+	$('input[type=radio][name=difficultradio]').change(function() {
+        Checkedwxfzf();
+	})
+    //维修质量评分选择响应
+	$('input[type=radio][name=finishradio]').change(function() {
+        Checkedwxfzf();
+	})
+    //获取维修质量评价总分
+    function Checkedwxfzf(){
+        var modelxishu = $('#modelxishu').html();
+        var xsarray = modelxishu.split('（');
+        modelxishu = xsarray[1];
+        modelxishu = modelxishu.substring(0,modelxishu.length - 1);  
+        var diff = $('input:radio[name="difficultradio"]:checked').val(); 
+        var finish = $('input:radio[name="finishradio"]:checked').val();
+		var realf = $('input:checkbox[name="realCheckbox"]:checked').val(); 
+        if (realf =="y"){
+            realf = '10';
+        }
+        else{
+            realf = '0';
+        }
+        var zf = Number(modelxishu) * Number(diff) * Number(finish) + Number(realf);
+        $('#QualityScoreReal').html('（'+zf+'分）');
+        $('#wxjlscore').html('（'+zf+'分）');
+    } 
+    //日期格式化
+    function formatTime(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day) + ' ' +
+                    (preArr[hour]||hour) + ':' +
+                    (preArr[min]||min);
+            //		(preArr[min]||min) + ':' +
+            //		(preArr[sec]||sec);
+
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }
+    //日期格式化
+    function formatDate(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day); // + ' ' +
+            //        (preArr[hour]||hour) + ':' +
+            //        (preArr[min]||min);
+            //		(preArr[min]||min) + ':' +
+            //		(preArr[sec]||sec);
+
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    } 	
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

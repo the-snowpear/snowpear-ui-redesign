@@ -1,0 +1,6 @@
+@import '../ChargesDetail/ChargesDetail.wxss';
+
+/* 与收费单新增页保持相同分区和保存按钮，只补本页需要的说明样式。 */
+.receipt-apply-save { display: flex; margin: 24rpx 18rpx 40rpx; }
+.receipt-apply-note { font-size: 24rpx; line-height: 1.7; }
+.receipt-apply-check { display: flex; align-items: center; gap: 12rpx; margin-top: 18rpx; }

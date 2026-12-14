@@ -1,0 +1,222 @@
+@import '../cross-package-page-styles.wxss';
+
+.travel-page-contract .travel-section-card {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.14) 0%, rgba(59, 130, 246, 0.1) 100%);
+}
+
+.travel-page-contract .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(13, 148, 136, 0.16);
+}
+
+.travel-page-contract .online-add-btn,
+.travel-page-contract .review-section-action {
+  border: 1rpx solid rgba(13, 148, 136, 0.2);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(13, 148, 136, 0.1);
+}
+
+.travel-page-contract .review-section-action.is-active {
+  background: rgba(13, 148, 136, 0.12);
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.travel-page-contract .online-add-icon-h,
+.travel-page-contract .online-add-icon-v,
+.travel-page-contract .review-section-icon-handle {
+  background: #0F766E;
+}
+
+.travel-page-contract .review-section-icon-lens {
+  border-color: #0F766E;
+}
+
+.travel-page-contract .travel-card-main {
+  background: #FFFFFF;
+}
+
+.travel-page-contract .travel-card-title-row {
+  display: inline-flex;
+  width: 100%;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 12rpx;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.travel-page-contract .travel-card-title {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.travel-page-contract .travel-card-pill {
+  justify-content: center;
+}
+
+.contract-card-pill {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.contract-accent-bar {
+  background: #0F766E;
+}
+
+.contract-accent-bar.tone-normal {
+  background: #16A34A;
+}
+
+.contract-accent-bar.tone-pending {
+  background: #F59E0B;
+}
+
+.contract-accent-bar.tone-muted {
+  background: #64748B;
+}
+
+.travel-page-contract .travel-field-label {
+  width: 92rpx;
+}
+
+.contract-desc {
+  display: block;
+  white-space: normal;
+  word-break: break-all;
+}
+
+/* 参考 FunnelBrowse 的独立关键字入口，保持公共按钮和输入框实现。 */
+.contract-keyword-row { display: flex; align-items: center; gap: 16rpx; width: 100%; min-width: 0; }
+.contract-keyword-shell { flex: 1; min-width: 0; }
+.contract-keyword-hint { display: block; margin-top: 10rpx; font-size: 20rpx; line-height: 1.6; color: #64748B; }
+
+/* 复制 ReceiptBrowse 日期标签与清空入口，清空一端不影响其它筛选。 */
+.contract-label-row { display: flex; align-items: center; justify-content: space-between; }
+.contract-clear-link { padding: 8rpx 12rpx; color: #2563EB; font-size: 22rpx; }
+
+/* 旧页超 100 条时 alert 提醒收窄条件；分页后改为标题卡片下的常驻提示气泡（对齐 OnlineSupportBrowse） */
+.travel-page-contract .contract-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-contract .contract-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 列表加载失败时的重试按钮（空态卡片内，对齐 OnlineSupportBrowse） */
+.travel-page-contract .contract-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.travel-page-contract .contract-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-contract .contract-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.contract-drawer-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.contract-drawer-panel {
+  position: relative;
+  width: 100%;
+  max-height: 88vh;
+  min-height: 54vh;
+  border-radius: 32rpx 32rpx 0 0;
+  background: rgba(248, 251, 255, 0.98);
+  box-shadow: 0 -24rpx 60rpx rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+}
+
+.filter-top-shell {
+  position: relative;
+  z-index: 2;
+  background: rgba(248, 251, 255, 0.98);
+}
+
+.travel-page-contract .filter-scroll {
+  max-height: 62vh;
+}
+
+.filter-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.travel-page-contract .filter-input {
+  padding-right: 58rpx;
+}
+
+.filter-input-clear {
+  position: absolute;
+  top: 50%;
+  right: 14rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 232, 240, 0.9);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.filter-input-clear-icon {
+  position: relative;
+  width: 18rpx;
+  height: 18rpx;
+}
+
+.filter-input-clear-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18rpx;
+  height: 2rpx;
+  border-radius: 999rpx;
+  background: #94A3B8;
+}
+
+.filter-input-clear-line-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.filter-input-clear-line-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.filter-btn.single {
+  width: 100%;
+}

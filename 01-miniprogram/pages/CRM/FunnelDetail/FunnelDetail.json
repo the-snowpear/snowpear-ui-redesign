@@ -1,0 +1,8 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "F/P\u8be6\u60c5",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F0F6FF",
+  "backgroundTextStyle": "light"
+}

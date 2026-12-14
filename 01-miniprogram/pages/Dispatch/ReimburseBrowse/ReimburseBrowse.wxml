@@ -1,0 +1,313 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-dispatch travel-page-reimburse">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <view class="travel-section-head">
+          <view class="travel-section-copy">
+            <text class="travel-section-title">{{resultTitle}}</text>
+            <text class="travel-section-count">{{summaryText}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="online-add-btn reimburse-stats-btn" bindtap="goStats" hover-class="icon-hover" hover-stay-time="80">
+              <view class="reimburse-chart-icon">
+                <view class="reimburse-chart-bar reimburse-chart-bar-a"></view>
+                <view class="reimburse-chart-bar reimburse-chart-bar-b"></view>
+                <view class="reimburse-chart-bar reimburse-chart-bar-c"></view>
+              </view>
+            </view>
+            <view class="review-section-action {{filterVisible && filterMode === 'search' ? 'is-active' : ''}}" bindtap="toggleSearchPanel" hover-class="icon-hover" hover-stay-time="80">
+              <view class="review-section-icon">
+                <view class="review-section-icon-lens"></view>
+                <view class="review-section-icon-handle"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 旧页超 100 条时 alert 提醒收窄条件；分页后改为标题卡片下的常驻提示气泡 -->
+      <view wx:if="{{showManyResultTip}}" class="reimburse-many-tip">
+        <text class="reimburse-many-tip-text">{{texts.manyResultTip}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered" style="transition-delay: 90ms;">
+      <view class="travel-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="idx">
+          <view class="travel-skeleton-card travel-depth-{{idx % 3}} travel-card-entered" style="animation-delay: {{60 + idx * 94}}ms;">
+            <view class="travel-skeleton-accent"></view>
+            <view class="travel-skeleton-main">
+              <view class="travel-skeleton-line travel-skeleton-line-title"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line travel-skeleton-line-address"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="idx">
+          <view class="travel-card-shell travel-depth-{{idx % 3}} {{isEntered ? 'travel-card-entered' : ''}}" style="animation-delay: {{120 + idx * 84}}ms;">
+            <!-- Stats card -->
+            <view wx:if="{{item._isStats}}" class="travel-card reimburse-stats-card">
+              <view class="travel-card-accent-bar dispatch-accent-bar" style="{{item._accentStyle}}"></view>
+              <view class="travel-card-main" style="background: #FFFFFF;">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title">{{item.name}}</text>
+                  </view>
+                </view>
+                <view class="travel-card-body">
+                  <view class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.statsDays}}</text>
+                    <text class="travel-field-value">{{item.days}}</text>
+                  </view>
+                  <view class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.statsAllowance}}</text>
+                    <text class="travel-field-value">{{item.allowance}}</text>
+                  </view>
+                  <view class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.statsTotal}}</text>
+                    <text class="travel-field-value">{{item.total}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <!-- Normal card -->
+            <view wx:else class="travel-card" bindtap="onCardTap" data-refno="{{item.refNo}}" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-accent-bar dispatch-accent-bar" style="{{item._accentStyle}}"></view>
+              <view class="travel-card-main" style="background: #FFFFFF;">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title">{{item.name}}</text>
+                    <text wx:if="{{item.refNo}}" class="travel-card-pill" style="{{item._refPillStyle}}">{{item.refNo}}</text>
+                  </view>
+                </view>
+                <view class="travel-card-body">
+                  <view class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardReason}}</text>
+                    <text class="travel-field-value">{{item.reason}}</text>
+                  </view>
+                  <view wx:if="{{item._tripText}}" class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardTrip}}</text>
+                    <text class="travel-field-value">{{item._tripText}}</text>
+                  </view>
+                  <view wx:if="{{item.submitDate}}" class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardSubmit}}</text>
+                    <text class="travel-field-value">{{item.submitDate}}</text>
+                  </view>
+                  <view wx:if="{{item._hasVerify}}" class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardVerify}}</text>
+                    <text class="travel-field-value">{{item.verifyName}},{{item.verifyDate}}</text>
+                  </view>
+                  <view wx:if="{{item._hasAudit}}" class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardAudit}}</text>
+                    <text class="travel-field-value">{{item.auditName}},{{item.auditDate}}</text>
+                  </view>
+                  <view wx:if="{{item._hasReimburse}}" class="travel-field-row">
+                    <text class="travel-field-label" style="{{item._labelStyle}}">{{texts.cardReimburse}}</text>
+                    <text class="travel-field-value">{{item.reimburseName}},{{item.reimburseDate}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <list-load-state
+        wx:if="{{!isStatsMode}}"
+        state="{{listLoadState}}"
+        loading-text="{{texts.loadingMore}}"
+        error-text="{{texts.loadMoreFailed}}"
+        finished-text="{{texts.noMoreData}}"
+        bindretry="retryBrowseList"
+      />
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-empty-card">
+        <text class="travel-empty-title">{{hasListError ? texts.loadListFailed : texts.emptyText}}</text>
+        <text class="travel-empty-subtitle">{{hasListError ? texts.retryHint : texts.emptyHint}}</text>
+        <view
+          wx:if="{{hasListError}}"
+          class="reimburse-empty-retry {{isLoading ? 'is-disabled' : ''}}"
+          bindtap="retryBrowseList"
+          hover-class="{{isLoading ? 'none' : 'card-hover'}}"
+          hover-stay-time="80"
+        >
+          <text class="reimburse-empty-retry-text">{{isLoading ? texts.loadingMore : texts.retryAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filterVisible}}" class="filter-mask {{filterEntered ? 'is-visible' : ''}}" bindtap="closeFilter" catchtouchmove="noopTap">
+    <view class="filter-panel reimburse-filter-panel {{filterEntered ? 'is-visible' : ''}}" style="{{filterPanelStyle}}" catchtap="noopTap">
+      <view class="filter-top-shell" catchtouchstart="noopTap" catchtouchmove="handleFilterTouchMove" catchtouchend="handleFilterTouchEnd" catchtouchcancel="handleFilterTouchCancel">
+        <view class="filter-drag-bar" catchtouchstart="handleFilterTouchStart" catchtouchmove="handleFilterTouchMove" catchtouchend="handleFilterTouchEnd" catchtouchcancel="handleFilterTouchCancel">
+          <view class="filter-drag-indicator"></view>
+        </view>
+        <view class="filter-head">
+          <view class="filter-head-copy">
+            <text class="filter-title">{{filterMode === 'stats' ? texts.statsFilterTitle : texts.filterTitle}}</text>
+          </view>
+          <view class="filter-close" catchtouchstart="noopTap" catchtouchend="closeFilter" catchtap="closeFilter" hover-class="icon-hover" hover-stay-time="80">
+            <view class="filter-close-x">
+              <view class="filter-close-line filter-close-line-a"></view>
+              <view class="filter-close-line filter-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="filter-scroll reimburse-filter-scroll" enhanced="true" show-scrollbar="false">
+        <view class="filter-grid">
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterArea}}</text>
+                <!-- 旧页对 AS/M 人员禁用区域选择框并固定本区域 -->
+                <picker class="filter-picker-control" range="{{areaOptions}}" value="{{filterArea}}" disabled="{{areaLocked}}" bindchange="onFilterAreaChange">
+                  <view class="filter-picker {{areaLocked ? 'is-locked' : ''}}">
+                    <text class="filter-picker-text {{areaOptions[filterArea] === 'All' ? 'is-all' : ''}}">{{areaOptions[filterArea]}}</text>
+                    <view wx:if="{{!areaLocked}}" class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterWorker}}</text>
+                <picker class="filter-picker-control" range="{{workerOptions}}" value="{{filterWorker}}" bindchange="onFilterWorkerChange">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{workerOptions[filterWorker] === 'All' ? 'is-all' : ''}}">{{workerOptions[filterWorker]}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{filterMode !== 'stats'}}" class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterRefNo}}</text>
+                <view class="filter-input-wrap">
+                  <input class="filter-input" placeholder="{{texts.refNoPlaceholder}}" placeholder-class="filter-input-ph" value="{{filterRefNo}}" bindinput="onFilterRefNoInput" />
+                  <view wx:if="{{filterRefNo}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterRefNo" hover-class="icon-hover" hover-stay-time="80">
+                    <view class="filter-input-clear-icon">
+                      <view class="filter-input-clear-line filter-input-clear-line-a"></view>
+                      <view class="filter-input-clear-line filter-input-clear-line-b"></view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterStatus}}</text>
+                <picker class="filter-picker-control" range="{{statusOptions}}" range-key="label" value="{{filterStatus}}" bindchange="onFilterStatusChange">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{statusOptions[filterStatus].value === 'All' ? 'is-all' : ''}}">{{statusOptions[filterStatus].label}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{filterMode !== 'stats'}}" class="filter-item full">
+            <text class="filter-label">{{texts.filterReason}}</text>
+            <view class="filter-input-wrap">
+              <input class="filter-input" placeholder="{{texts.reasonPlaceholder}}" placeholder-class="filter-input-ph" value="{{filterReason}}" bindinput="onFilterReasonInput" />
+              <view wx:if="{{filterReason}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterReason" hover-class="icon-hover" hover-stay-time="80">
+                <view class="filter-input-clear-icon">
+                  <view class="filter-input-clear-line filter-input-clear-line-a"></view>
+                  <view class="filter-input-clear-line filter-input-clear-line-b"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterDateFrom}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{filterDateFrom}}" bindchange="onDateFromChange">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{filterDateFrom ? '' : 'is-placeholder'}}">{{filterDateFrom || texts.selectDate}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.filterDateTo}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{filterDateTo}}" bindchange="onDateToChange">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{filterDateTo ? '' : 'is-placeholder'}}">{{filterDateTo || texts.selectDate}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="filter-actions">
+        <view class="filter-btn filter-btn-reset" bindtap="resetFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{texts.reset}}</text>
+        </view>
+        <view class="filter-btn filter-btn-submit" bindtap="submitFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{filterMode === 'stats' ? texts.submitStats : texts.submit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

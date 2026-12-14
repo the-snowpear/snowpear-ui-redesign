@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/elements/calander.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:37 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX HTML website template by Maxartkiller">
+    <meta name="author" content="xiuwan tian">
+    <title>天勤e维</title>
+
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- material font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Full calendar -->
+    <link href="/TQM/assets/vendor/full-calendar/core/main.min.css" rel="stylesheet">
+    <link href="/TQM/assets/vendor/full-calendar/daygrid/main.min.css" rel="stylesheet">
+    <link href="/TQM/assets/vendor/full-calendar/list/main.min.css" rel="stylesheet">
+    <link href="/TQM/assets/vendor/full-calendar/timegrid/main.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+     <!--高德地图样式-->
+     <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css"/>
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container my-5 text-center">
+            <h2 class="font-weight-bold">工作日历</h2>
+            <div class="row">
+                <div class="col-6">
+                    <div class="input-group mb-3">
+                        <select class="form-control selectpicker" id="workerselect">
+                        </select>
+                        <div class="input-group-append">
+                            <button class="btn  btn-info" type="button" id="CalendarSearch">查询</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="form-group">
+                        <button type="button" class="mb-2 btn btn-success" id="CalendarCount">统计</button>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="form-group">
+                        <button type="button" class="mb-2 btn btn-success" id="CalendarAdd">新增</button>
+                    </div>
+                </div>
+            </div>
+            <div id='calendar' class="mb-4"></div>
+        </div>
+        <div class="row">
+            <div id='DTcontainer' ></div>
+        </div>
+         <!-- Modal -->
+         <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalTitle" aria-hidden="true">
+            <div class="modal-dialog  modal-md" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="myModalTitle">新增工作日历</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <div class="row">
+                                <div class="col-8 col-md-4">
+                                    <div class="form-group">
+                                        <label class="text-mute small">工作状态</label>
+                                        <select class="form-control selectpicker" id="workstatus">
+                                            <option value="select">请选择</option>
+                                            <option value="坐班">坐班</option>
+                                            <option value="市技">出差(市内技术)</option>
+                                            <option value="外技">出差(外埠技术)</option>
+                                            <option value="市商">出差(市内商务)</option>
+                                            <option value="外商">出差(外埠商务)</option>
+                                            <option value="库房">库房</option>
+                                            <option value="外出">外出办事</option>
+                                            <option value="居家">居家办公</option>
+                                            <option value="培训">培训</option>
+                                            <option value="待命">待命</option>
+                                            <option value="休假">休假</option>
+                                            <option value="病假">病假</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-4 col-md-2" id="isLocalDIV">
+                                    <div class="form-group">
+                                        <label class="text-mute small">节假日</label>
+                                        <label class="text-mute small radio-inline form-control"><input type="checkbox" name="localCheckbox" id="localCheckbox" value="Y">是</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6" id="RefNoSelectDIV">
+                                    <div class="form-group">
+                                        <label class="text-mute small">受付号</label>
+                                        <select class="form-control selectpicker" id="RefNoSelect">
+                                            <option value="select">请选择</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-8 col-md-4">
+                                    <div class="form-group">
+                                        <label class="text-mute small">时间</label>
+                                        <input type="text" class="form-control" aria-label="Small" id="CalendarTime" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <div class="form-group">
+                                        <label class="text-mute small">天数</label>
+                                        <input type="text" class="form-control" aria-label="Small" id="CalendarDates" value="1">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group" id="work">
+                                        <label class="text-mute small" id="AddressLabel">地点</label>
+                                        <input type="text" class="form-control" aria-label="Small" id="WorkAddress">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label class="text-mute  small">当日工作</label>
+                                        <textarea class="form-control" aria-label="With textarea" id="Report" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="ResultDIV">
+                                    <div class="form-group">
+                                        <label class="text-mute  small">当日总结</label>
+                                        <textarea class="form-control" aria-label="With textarea" id="Result" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label class="text-mute  small">来日计划</label>
+                                        <textarea class="form-control" aria-label="With textarea" id="Plan" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label class="text-mute  small">备注</label>
+                                        <textarea class="form-control" aria-label="With textarea" id="Note" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="CalendarSumbit()"><span>确     认</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="modal fade" id="countModal" tabindex="-1" role="dialog" aria-labelledby="countModalTitle" aria-hidden="true">
+            <div class="modal-dialog  modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="countModalTitle">工作日历统计</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-info">开始日期</span>
+                                        </div>
+                                        <input type="text" class="form-control " required=""  id="DateStart">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-info">结束日期</span>
+                                        </div>
+                                        <input type="text" class="form-control " required=""  id="DateEnd">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-info">部&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;门</span>
+                                        </div>
+                                        <select class="form-control selectpicker" id="countArea">
+                                            <option value="select">请选择</option>
+                                            <option>办公室</option>
+                                            <option>北京</option>
+                                            <option>成都</option>
+                                            <option>广州</option>
+                                            <option>上海</option>
+                                            <option>沈阳</option>
+                                            <option>西安</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6 ">
+                                    <a href="#" class="btn btn-md btn-info text-white btn-block btn-rounded shadow" onclick="CountSumbit()"><span>统&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;计</span></a>
+                                </div>
+                            </div>
+                            <div class="row" id="CountList">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+        <div class="container section-100">
+            <h4 class="text-info">填写说明</h4>
+            <p class="mt-2">1，点击新增弹窗输入当日日历。</p>
+            <p class="mt-2">2，点击日历中的事件，本人可修改选定日日历。</p>
+            <p class="mt-2">3，上下午分界线：出差为14:00，其余为13:00；上午输入时，天数可以1天、0.5天，下午输入只能0.5天；
+                上午按1天输入后，下午再输入时，如果工作状态不一样，则上午的日历自动变为半天；
+                如果休假、培训可以输入30天以内的任意天数。</p>
+            <p class="mt-2">4，工作状态为外出办事、培训、库房，必须输入工作内容。</p>
+            <p class="mt-2">5，工作状态为坐班、库房、居家办公、休假，可以不输入地点。</p>
+            <p class="mt-2">6，工作状态为出差、外出、培训、待命，必须输入地点。</p>
+        </div>
+       
+    </footer>
+    <!-- Footer ends -->
+
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- full calendar -->
+    <script src="/TQM/assets/vendor/full-calendar/core/main.min.js"></script>
+    <script src="/TQM/assets/vendor/full-calendar/interaction/main.min.js"></script>
+    <script src="/TQM/assets/vendor/full-calendar/daygrid/main.min.js"></script>
+    <script src="/TQM/assets/vendor/full-calendar/list/main.min.js"></script>
+    <script src="/TQM/assets/vendor/full-calendar/timegrid/main.min.js"></script>
+    <!-- bootstrap select file  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script> 
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <!-- 高德地图接口API  -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+        }
+    </script>
+    <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script>   
+    <script>
+        'use strict'
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,workerajax
+        var eventarry = new Array(),listajax,strlogin,EditorNew = "",address,strAdd,LoginName,strID="",strDate,strTime,AMorPM,LocationID = ""
+        const strStatus = "市技,外技,市商,外商,出差";
+        $(document).ready(function() {
+            
+            checkVersion();
+            
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            Uselog();
+            
+        //    document.getElementById('DateLabel').innerHTML = '时间';
+        //    $('#CalendarDate').prop('disabled', true);     //禁用时间输入框
+
+            var map = new AMap.Map('DTcontainer', {
+  //              resizeEnable: true, //是否监控地图容器尺寸变化
+                zoom:11, //初始化地图层级
+  //              center: [116.397428, 39.90923] //初始化地图中心点
+            });
+            AMap.plugin('AMap.Geolocation', function() {
+                var geolocation = new AMap.Geolocation({
+                    enableHighAccuracy: true,//是否使用高精度定位，默认:true
+                    timeout: 10000,          //超过10秒后停止定位，默认：5s
+              //      buttonPosition:'RB',    //定位按钮的停靠位置
+              //      buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+              //      zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+
+                });
+                map.addControl(geolocation);
+                geolocation.getCurrentPosition(function(status,result){
+                    if(status=='complete'){
+                        onComplete(result)
+                    }else{
+                        onError(result)
+                    }
+                });
+            });
+
+            //解析定位结果
+            function onComplete(data) {
+                var geocoder = new AMap.Geocoder({
+                    city: "010", //城市设为北京，默认：“全国”
+                    radius: 1000 //范围，默认：500
+                });
+       //        document.getElementById('status').innerHTML='定位成功'
+       //         var str = [];
+        //        str.push('定位结果：' + data.position);
+        //        str.push('定位类别：' + data.location_type);
+        //        if(data.accuracy){
+        //            str.push('精度：' + data.accuracy + ' 米');
+        //        }//如为IP精确定位结果则没有精度信息
+        //        str.push('是否经过偏移：' + (data.isConverted ? '是' : '否'));
+
+          //      var marker = new AMap.Marker();
+                var strlan = data.position;
+                strlan = String(strlan);
+                var lnglat  = strlan.split(',');
+          //      map.add(marker);
+         //       marker.setPosition(lnglat);
+         //保存定位信息
+        // 经度
+                var longitude = lnglat[0];
+        // 纬度
+                var latitude = lnglat[1];
+        //保存经纬度
+                var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": "no position", "str": "myCalendargaode", "RefNo": "", "login": dililogin }
+					$.ajax({
+                        type: "post",
+                        url: "/tools/Handler.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            LocationID = data.status;
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存当前位置经纬度失败！")
+                        }
+					});
+        //根据经纬度查询位置名称
+                geocoder.getAddress(lnglat, function(status, result) {
+                    if (status === 'complete'&&result.regeocode) {
+                        address = result.regeocode.formattedAddress;
+   //                     alert(address);
+           //             str.push('地理位置：' + address);                    
+                        strAdd = address.replace("省","省,");
+                        strAdd = strAdd.replace(/市/g,"市,");
+                        strAdd = strAdd.replace(/区/g,"区,");
+                        if (LocationID != ''){
+                            let strSQL = "update LocationTable set Location_Discription = '"+ strAdd +"' where id = '"+ LocationID +"'";
+                            var pda = { "t": "execstrSQL", "strSQL": strSQL }
+                            $.ajax({
+                                type: "post",
+                                url: "/tools/HandlerU.ashx",
+                                data: pda,
+                                dataType: "Json",
+                                success: function (data) {
+                                    var array = strAdd.split(',');
+                                    strAdd = array[0] +","+ array[1];
+                                    alert(strAdd);
+                                    $("#WorkAddress").val(strAdd);
+                                },
+                                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                    console.log("保存时出错！请刷新页面，重新操作。");
+                                }
+                            });
+                        }
+                    /*    var pd = { "t": "myworksPositionSave", "longitude": longitude, "latitude": latitude, "addLabel": strAdd, "str": "myCalendargaode", "RefNo": "", "login": dililogin }
+					    $.ajax({
+                            type: "post",
+                            url: "/tools/Handler.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                var array = strAdd.split(',');
+                                strAdd = array[0] +","+ array[1];
+                                alert(strAdd);
+                                $("#WorkAddress").val(strAdd);
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存当前位置信息失败！")
+                            }
+					    });*/
+                    }
+                    else{
+                        alert('根据经纬度查询当前位置失败！');
+                    }
+                    
+                    
+                });
+          //      alert(str);
+          //      document.getElementById('result').innerHTML = str.join('<br>');
+            }
+    //解析定位错误信息
+            function onError(data) {
+                alert('获取位置失败:'+data.message);
+          //      document.getElementById('status').innerHTML='定位失败'
+          //      document.getElementById('result').innerHTML = '失败原因排查信息:'+data.message;
+            }
+
+        //    $.when(authajax).done(function(){
+                strlogin = dililogin;
+                CalendarInit();
+                workerselect();
+                $.when(workerajax).done(function(){
+                    if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)     //经理以上及文员可以查看本区域所有人员日历
+                    {
+                        $('#workerselect').prop('disabled', false);     //启用区域在职人员选择框 
+                        $('#CalendarSearch').prop('disabled', false);     //启用查询按键        
+                        $('#CalendarCount').prop('disabled', false);     //启用统计按键            
+                    }
+                    else{
+                        $('#workerselect').prop('disabled', true);     //禁用区域在职人员选择框
+                        $('#workerselect').selectpicker('val', dililogin).trigger("change");       //默认选中
+                        $('#workerselect').selectpicker('refresh'); 
+                        $('#CalendarSearch').prop('disabled', true);     //禁用查询按键   
+                        $('#CalendarCount').prop('disabled', true);      //禁用统计按键                         
+                    }
+                });
+		//    });
+            
+            
+           // $.when(listajax).done(function(){   
+           //     alert(eventarry);
+       /*     var calendarEl = document.getElementById('calendar');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                plugins: ['interaction', 'dayGrid', 'timeGrid', 'list'],
+                defaultView: 'dayGridMonth',
+          //      defaultDate: '2020-01-07',
+              //  Integer: 'auto',
+                contentHeight: 420,
+                header: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: {
+                    url: "/tools/CalendarFormat.ashx?login="+strlogin
+                  //  method: 'POST',
+                  //  extraParams: {
+                   //     name: 'tttt',
+                  //      month: '6'
+                  //  }
+                   // color: 'yellow',   // a non-ajax option
+                //    textColor: 'black' // a non-ajax option
+                },
+                
+                dayClick: function (date, allDay, jsEvent, view) {
+                    alert(date);
+                },
+                eventClick: function(ID,event, jsEvent, view) {
+                    $('#myModal').modal();
+                    $('#myModalTitle').text("修改工作日历");
+                    alert(ID);
+                }
+            });
+
+            calendar.render();*/
+          //  })
+            $("[name=localCheckbox]:checkbox").prop("disabled", true);
+            $('#RefNoSelect').prop('disabled', true);
+            $("#isLocalDIV").hide();
+            $("#RefNoSelectDIV").hide();
+        });
+        
+         // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('CalandarMVersion');
+            const newVersion = '1.260121.003'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('CalandarMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+        
+        //日期输入框初始化为可拾取日期
+        $("[id^='Date']").datepicker({
+            format: "yyyy-mm-dd",
+            todayBtn: "linked",
+            autoclose:true,
+            language: "zh-CN"
+        });
+        //获取在职人员列表，如果是普通员工，下拉列表不供选择
+	    function workerselect() {
+            var strArea = "All";
+            if (department.indexOf("GM") == -1)
+            {
+                strArea = diliarea;
+            }
+       //     alert(strArea);
+            var pd = { "t": "GetworkerforArea", "Area": strArea }
+            workerajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$('#workerselect').append('<option value="select" >请选择</option>');
+							$.each(dataobj.root, function (i, item) {
+								var title = item.name;
+								var values = item.login1;
+								$('#workerselect').append('<option value="' + values + '">' + title + '</option>');
+							});
+							$('#workerselect').selectpicker('refresh');
+					}
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        //日历控件初始化
+        function CalendarInit() {
+            $("#calendar").empty();
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                plugins: ['interaction', 'dayGrid', 'timeGrid', 'list'],
+                defaultView: 'dayGridMonth',
+                contentHeight: 420,
+                weekends: true,
+             //   allDaySlot: false,
+               // locale: 'zh-cn',
+                header: {
+                    left: 'prev,next,today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: {url: "/tools/CalendarFormatnew.ashx?login="+strlogin,
+                    color: 'DodgerBlue',
+                    textColor: 'blue',
+                },
+
+                dayClick: function (date, allDay, jsEvent, view) {
+                    alert(date);
+                },
+            //点击日历事件，弹窗编辑日历
+                eventClick: function(info) {
+                    var eventObj = info.event;
+                    if (eventObj.start) {
+                 //       alert('Clicked' + eventObj.id);
+                        $('#myModal').modal();
+                        $('#myModalTitle').text("修改工作日历");
+                        $("#ResultDIV").show();
+                        EditorNew = "Edit";
+                        strID = eventObj.id;
+                        var strSQL="select 地点, LoginName, 工作状态, inputDate,Dates,AMorPM, RefNo,备注,Report,ScPlan,Result,isLocal from SC_CalendarTable where  ID = '"+ strID +"'";
+                        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+                    //    var pd = { "t": "GetCalendarDetail", "id": strID};
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerU.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            success: function (data) {
+                                var dataobj = eval("(" + data.status + ")");
+                                $.each(dataobj.root, function (i, item) {
+                                    $('#workstatus').selectpicker('val', item.工作状态).trigger("change");       //默认勾选
+                                    $('#workstatus').selectpicker('refresh');
+                                    $('select[id="RefNoSelect"]').html("");
+                                    if (item.RefNo !="NA")
+                                    {
+                                        $('#RefNoSelect').append('<option value="'+item.RefNo+'" >'+item.RefNo+'</option>'); 
+                                    }
+                                    $('#RefNoSelect').selectpicker('val', item.RefNo).trigger("change"); 
+                                    $('#RefNoSelect').selectpicker('refresh');
+                                    $('#CalendarDates').val(item.Dates);
+                                    $('#CalendarTime').val(item.AMorPM);
+                                    $("#CalendarDates").prop('disabled',true);    //禁用输入
+                                    $('#WorkAddress').val(item.地点);
+                                    $('#Report').val(item.Report);
+                                    $('#Result').val(item.Result);
+                                    $('#Plan').val(item.ScPlan);
+                                    $('#Note').val(item.备注);
+                                    if (item.isLocal === "Y")
+                                    {
+                                        $("[name=localCheckbox]:checkbox").prop("checked", true);
+                                    }
+                                    else{
+                                        $("[name=localCheckbox]:checkbox").prop("checked", false);
+                                    }
+                                    LoginName = item.LoginName;
+                                });
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                            }
+                        });
+                    }
+                }
+            });
+
+            calendar.render();   
+        }
+        //获取日历数据，并推入数组，调用日历初始化函数
+   /*     function GetCalendarList() {
+            alert(strlogin);
+            var pd = { "t": "GetCalandList","login": strlogin}
+            listajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    eventarry.length = 0;
+                    $('#calendar').html("");
+					var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        eventarry.push({ title:item.工作状态,start:item.时间});
+                    });
+          //      CalendarInit();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+           
+	    }*/
+       
+        //新增工作日历弹窗
+        $('#CalendarAdd').click(function () {
+            var date = new Date();
+            strTime = date.toLocaleTimeString();
+            strDate = date.toLocaleDateString();
+            if (strTime > '13:00')
+            {
+                $('#CalendarDates').val("0.5");
+                AMorPM = "PM";
+            }
+            else{
+                AMorPM = "AM";
+                $('#CalendarDates').val("1");
+            }
+            $('#CalendarTime').val(AMorPM);
+            $("#CalendarDates").prop('disabled',false);    //启用输入
+        //    EditorNew = "Add";
+            strID = "";
+            var strSQL="select ID, 工作状态, Dates, AMorPM from SC_CalendarTable where LoginName = '"+ dililogin +"' and inputDate = '"+ strDate +"'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol > 0)
+                    {
+                        if (AMorPM == "AM")
+                        {
+                            alert("当天日历已经输入，如需修改，请点击当天的日历事件！");
+                            EditorNew = "";
+                        }
+                        if (AMorPM == "PM")
+                        {
+                            if (data.tatol == 1)
+                            {
+                                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                                $.each(dataobj.root, function (i, item) { 
+                                        //循环数据
+                                    if (item.AMorPM == "PM")
+                                    {
+                                        alert("当天下午日历已经输入，如需修改，请点击当天的日历事件！");
+                                        EditorNew = "";
+                                    }
+                                    else{
+                                        EditorNew = "Add";
+                                        strID = item.ID;
+                                    }
+                                });
+                            }
+                            else if (data.tatol == 2)
+                            {
+                                alert("当天下午日历已经输入，如需修改，请点击当天的日历事件！");
+                                EditorNew = "";
+                            }
+                            else{
+                                EditorNew = "Add";
+                            }
+                        }
+                    }
+                    else{
+                        EditorNew = "Add";
+                    }
+                    if (EditorNew == "Add")
+                    {
+                        $('#myModal').modal();
+                        $('#myModalTitle').text("新增工作日历");
+                        $("#ResultDIV").hide();
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        });
+        //工作状态选择框选中休假时，显示结束时间
+        $('#workstatus').on('change', function () {
+		    var workstatus = $('#workstatus').val();
+            var strDates = $('#CalendarDates').val();
+		    if (workstatus == "休假" || workstatus == "病假" || workstatus == "培训" || workstatus == "select")
+		    {
+            //    $('#CalendarDates').prop('disabled', false);     //启用时间输入框
+		    }
+            else{
+                if (strDates != "1" && strDates != "0.5")
+                {
+                    alert("非休假或者培训，只能输入1天或者0.5天！");
+                    if (strTime > '13:00')
+                    {
+                        $('#CalendarDates').val("0.5");
+                    }
+                    else{
+                        $('#CalendarDates').val("1");
+                    }
+                }
+                if (strDates == "1" && strTime > '12:00')
+                {
+                    alert("现在是下午时间，只能输入0.5天！");
+                    $('#CalendarDates').val("0.5");
+                }
+            }
+            if (strStatus.indexOf(workstatus) !== -1 )
+            {
+                $('#RefNoSelect').prop('disabled', false);     //启用RefNo选择框
+                $("[name=localCheckbox]:checkbox").prop("disabled", false);
+                $("#isLocalDIV").show();
+                $("#RefNoSelectDIV").show();
+                var pd = { "t": "GetRefNoforLogin", "login": dililogin}
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        $('select[id="RefNoSelect"]').html("");
+                        $('#RefNoSelect').append('<option value="select" >请选择</option>');
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) { 
+                            $('#RefNoSelect').append('<option value="' + item.RefNo + '">' + item.RefNo + '</option>');
+                        })
+                        $('#RefNoSelect').selectpicker('refresh');                   
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+                if (strTime > '14:00')
+                {
+                    $('#CalendarDates').val("0.5");
+                    AMorPM = "PM";
+                }
+                else{
+                    $('#CalendarDates').val("1");
+                    AMorPM = "AM";
+                }
+             //   $("#WorkAddress").val(''); 
+            }
+            else{
+                $('#RefNoSelect').prop('disabled', true);     //禁用RefNo选择框
+                $("[name=localCheckbox]:checkbox").prop("disabled", true);
+                $("#isLocalDIV").hide();
+                $("#RefNoSelectDIV").hide();
+                $('select[id="RefNoSelect"]').html("");   //清空
+                $('#RefNoSelect').append('<option value="select" >请选择</option>');   //添加请选择
+                $('#RefNoSelect').selectpicker('refresh');     //刷新
+                if (strTime > '13:00')
+                {
+                    $('#CalendarDates').val("0.5");
+                    AMorPM = "PM";
+                }
+                else{
+                    $('#CalendarDates').val("1");
+                    AMorPM = "AM";
+                }
+            }
+            $('#CalendarTime').val(AMorPM);
+	    })
+        //天数变更时，
+        $('#CalendarDates').on('change', function () {
+		    var workstatus = $('#workstatus').val();
+            var strDates = $('#CalendarDates').val();
+            if(/[^\d.]/.test(strDates)){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			    alert("错误：天数输入框只能输入数字！");
+    	    }
+    	    strDates = strDates.replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+    	    strDates = strDates.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+ //   	temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+    	//    temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+		    if (strDates.indexOf(".") < 0 && strDates != "")      //如果没有小数点，首位不能为0
+		    {
+			    strDates = parseFloat(strDates);
+		    }
+            var arry = strDates.split('.');
+            if (arry[1] != "")
+            {
+                if (arry[1] != "0" && arry[1] != "5")
+                {
+                    alert("小数点后只能输入0或5！");
+                    $('#CalendarDates').val("1");
+                }
+            }
+		    if (workstatus == "休假" || workstatus == "培训" || workstatus == "select")
+		    {
+            //    $('#CalendarDates').prop('disabled', false);     //启用时间输入框
+		    }
+            else{
+                if (strDates != "1" && strDates != "0.5")
+                {
+                    alert("非休假或者培训，只能输入1天或者0.5天！");
+                    if (strTime > '14:00')
+                    {
+                        $('#CalendarDates').val("0.5");
+                    }
+                    else{
+                        $('#CalendarDates').val("1");
+                    }
+                }
+                if (strDates == "1" && strTime > '12:00')
+                {
+                    alert("现在是下午时间，只能输入0.5天！");
+                    $('#CalendarDates').val("0.5");
+                }
+            }
+        })
+        //工作日历  查询按键
+        $('#CalendarSearch').click(function () {
+            strlogin = $('#workerselect').val();
+            if (strlogin != "select")
+            {
+                $('#calendar').html("");
+                CalendarInit();
+            }
+            else{
+                alert("请选择人员查询！")
+            }
+        });
+        //日历保存
+        function CalendarSumbit(){
+            dililogin = dililogin ?? "";               //空值合并算法，值为null default时，赋值""
+            if (dililogin)
+            {
+                var workstatus = $('#workstatus').val();
+                var RefNo = $('#RefNoSelect').val();
+                var WorkAddress = $('#WorkAddress').val();
+                var Report = $('#Report').val();
+                var Plan = $('#Plan').val();
+                var Note = $('#Note').val();
+                var CalendarDates = $('#CalendarDates').val();
+                var Result = $('#Result').val();
+                var isLocal = $('input:checkbox[name="localCheckbox"]:checked').val(); 
+                var strOK = "OK";
+                var strMess = "";
+            //    alert("workstatus:"+workstatus+"，RefNo:"+RefNo);
+                if (workstatus == "select")
+                {
+                    strOK = "noOK!";
+                    strMess += "必须选择工作状态！";
+                }
+                if (CalendarDates == "")
+                {
+                    strOK = "noOK!";
+                    strMess += "天数不能为空！";
+                }
+                if (strStatus.indexOf(workstatus) !== -1 && RefNo == "select")
+                {
+                    strOK = "noOK!";
+                    strMess += "工作状态为出差，必须选择RefNo！";
+                }
+                var strstatuss = strStatus +",外出、培训、待命";
+                if (strstatuss.indexOf(workstatus) != -1 && WorkAddress == "")
+                {
+                    strOK = "noOK!";
+                    strMess += "外出、培训、待命、出差，地点不能为空！";
+                }
+                var strReport = "外出、培训、库房";
+                if (strReport.indexOf(workstatus) != -1 && Report == "")
+                {
+                    strOK = "noOK!";
+                    strMess += "外出、培训、库房，工作内容不能为空！";
+                }
+                if (EditorNew == "Edit")
+                {
+                    if (LoginName != dililogin)
+                    {
+                        strOK = "noOK!";
+                        strMess += "日历只能本人修改！";
+                    }
+                }
+                if (strOK == "OK")
+                {
+                    if(confirm("确实要保存日历吗？")){
+                    var pd = { "t": "CalendarSave", 
+                                "strID":strID, 
+                                "strDate":strDate, 
+                                "name":diliname,
+                                "login":dililogin,
+                                "address":address,
+                                "area":department,
+                                "workstatus": workstatus,
+                                "RefNo":RefNo,
+                                "WorkAddress":WorkAddress,
+                                "Report":Report,
+                                "Plan":Plan,
+                                "Note":Note,
+                                "CalendarDates":CalendarDates,
+                                "EditorNew":EditorNew,
+                                "Result":Result,
+                                "isLocal":isLocal}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            $('#myModal').modal('hide');
+                        //    window.history.go(-2);
+                            CalendarInit();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+                    
+                    }
+                    else{
+                        alert("你已取消保存！！");
+                    }
+                }
+                else{
+                    alert(strMess);
+                }
+            }
+            else{
+                alert("未获取到正确的值，请刷新页面再试！！");
+            }
+        }
+        //计算两个日期间的天数
+        function  getDaysBetween(date1,date2){
+            var  startDate = Date.parse(date1);
+            var  endDate = Date.parse(date2);
+            if (startDate>endDate){
+                return 0;
+            }
+          //  if (startDate==endDate){
+          //      return 1;
+          //  }
+            var diffms = Math.abs(endDate - startDate);
+           // var days=(endDate - startDate)/(1*24*60*60*1000);
+            var days = Math.floor(diffms / (1000 * 3600 * 24));
+            return  days;
+        }
+        //统计弹窗
+        $('#CalendarCount').click(function () {
+            $('#countModal').modal();
+        })
+        //日历统计
+        function CountSumbit(){
+            var startDate = $('#DateStart').val();
+            var EndDate = $('#DateEnd').val();
+            var Area = $('#countArea').val();
+            var strOK = "OK";
+            var strMess = "";
+        //    alert("workstatus:"+workstatus+"，RefNo:"+RefNo);
+            if (Area == "select")
+            {
+                strOK = "noOK!";
+                strMess += "必须选择部门！";
+            }
+            if (startDate == "")
+            {
+                strOK = "noOK!";
+                strMess += "开始日期不能为空！";
+            }
+            if (EndDate == "")
+            {
+                strOK = "noOK!";
+                strMess += "结束日期不能为空！";
+            }
+            if (strOK == "OK")
+            {
+                var pd = { "t": "CalendarCount", "startDate":startDate, "EndDate":EndDate, "Area":Area}  
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        $("#CountList").empty();       //清空DIV
+                        //设置html文本
+                        var html =  '<table class="table table-bordered table-sm">' +
+                                    '<thead>' +
+                                        '<tr>' +
+                                            '<th>姓名</th>' +
+                                            '<th>坐班</th>' +
+                                            '<th>出差</th>' +
+                                            '<th>库房</th>' +
+                                            '<th>外出</th>' +
+                                            '<th>居家</th>' +
+                                            '<th>待命</th>' +
+                                            '<th>培训</th>' +
+                                            '<th>休假</th>' +
+                                            '<th>合计</th>' +
+                                        '</tr>' +
+                                    '</thead>' +
+                                    '<tbody>';
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                            var heji = Number(item.zuoban) + Number(item.chuchai) + Number(item.kufang) + Number(item.waichu) + Number(item.jujia) + Number(item.daimin) + Number(item.peixun) + Number(item.xiujia);
+                            html += '<tr>' +
+                                        '<td>'+ item.姓名 +'</td>' +
+                                        '<td>'+ item.zuoban +'</td>' +
+                                        '<td>'+ item.chuchai +'</td>' +
+                                        '<td>'+ item.kufang +'</td>' +
+                                        '<td>'+ item.waichu +'</td>' +
+                                        '<td>'+ item.jujia +'</td>' +
+                                        '<td>'+ item.daimin +'</td>' +
+                                        '<td>'+ item.peixun +'</td>' +
+                                        '<td>'+ item.xiujia +'</td>' +
+                                        '<td>'+ heji +'</td>' +
+                                    '</tr>' ;
+                        })
+                        html += '</tbody>' +
+                                '</table>';
+                        $('#CountList').append(html);               //向DIV中添加html
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("统计时出错，请刷新页面重试！");
+                    }
+                });
+                
+            }
+            else{
+                alert(strMess);
+            }
+        }
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/elements/calander.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:47 GMT -->
+</html>

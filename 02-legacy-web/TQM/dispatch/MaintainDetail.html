@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+
+    <!-- Swiper datepicker -->
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <div class="form-group">
+                <h5 class="mb-0 text-center" id="Titlelarge"></h5>
+                <p class="text-mute text-center mb-1" id="Titlesmall"></p>
+            </div>
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="creditcard-tab" data-toggle="tab" href="#creditcard" role="tab" aria-controls="creditcard" aria-selected="true">派工</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Track-tab" data-toggle="tab" href="#Track" role="tab" aria-controls="Track" aria-selected="false">跟踪</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="OnlineHistory-tab" data-toggle="tab" href="#OnlineHistory" role="tab" aria-controls="OnlineHistory" aria-selected="false">计划<small><span class="badge badge-primary badge-pill" id="MaintainCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="DispatchHistory-tab" data-toggle="tab" href="#DispatchHistory" role="tab" aria-controls="DispatchHistory" aria-selected="false">派工履历<small><span class="badge badge-primary badge-pill" id="HistoryCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active " id="creditcard" role="tabpanel" aria-labelledby="creditcard-tab">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group "><h5 class="mb-0 text-center" id="TitleRefNo"></h5>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center" id="Dispatchlabeldiv">
+                            <div class="form-group">
+                                <label class="text-default" id="Dispatchlabel"></label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group ">
+                                <label class="text-mute small">点检工程师</label>
+                                <select class="form-control selectpicker" id="Worker">
+                                    <option value="All">All</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group ">
+                                <label class="text-mute small">点检日期</label>
+                                <input type="text" class="form-control" required="" id="faultdate">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group" >
+                                <label class="text-mute small">建议工时</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" required="" id="expertworkhours">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" id="basic-addon2">小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group ">
+                                <label class="text-mute small">标准工时</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" required="" id="standardworkhours" disabled>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" id="basic-addon2">小时</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group ">
+                                <label class="text-mute small">备注</label>
+                                <textarea class="form-control" aria-label="With textarea" id="remarks" ></textarea>
+                            </div>
+                        </div>
+                        <div class="col-12" id="btnDispatchdiv">
+                            <div class="form-group">
+                                <a href="#" id="btnMaintainSumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="sumbit()"><span>保存</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 text-primary">合同信息</div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">合同号码</label>
+                                <p id="ContractNO"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">合同状态</label>
+                                <p id="Status"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">合同类型</label>
+                                <p id="Type"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">点检次数</label>
+                                <p id="PMS"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">合同开始日期</label>
+                                <p id="BeginDate"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">合同结束日期</label>
+                                <p id="EndDate"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">签定人</label>
+                                <p id="signer"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">签定日期</label>
+                                <p id="SignDate"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 text-primary">设备信息</div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">区域</label>
+                                <p id="Area"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">省份</label>
+                                <p id="Region"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">厂家</label>
+                                <p id="Producer"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">BU</label>
+                                <p id="BU"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">设备ID</label>
+                                <p id="SAppID"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">厂家编号</label>
+                                <p id="SeriesNo"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">负责人</label>
+                                <p id="PersonInCharge"></p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label class="text-mute small">业务员</label>
+                                <p id="PersonInChargeSales"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="tab-pane fade " id="Track" role="tabpanel" aria-labelledby="Track-tab">
+                        <div class="tab-content">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-group "><h5 class="mb-0 text-center" id="TrackTitleRefNo"></h5>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group ">
+                                        <label class="text-mute small">问题分类</label>
+                                        <select class="form-control selectpicker" id="TrackType">
+                                            <option value="select">请选择</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="Timeinputdiv">
+                                    <div class="form-group ">
+                                        <label class="text-mute small">点检日期</label>
+                                        <input type="text" class="form-control" required="" id="timeinput">
+                                    </div>
+                                </div>
+                                <div class="col-12" id="RefNoinputdiv">
+                                    <div class="form-group ">
+                                        <label class="text-mute small">RefNo</label>
+                                        <select class="form-control selectpicker" id="RefNoinput">
+                                            <option value="select">请选择</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="RefNostatusdiv">
+                                    <div class="form-group ">
+                                        <label class="text-mute small">解决状态</label>
+                                        <select class="form-control selectpicker" id="RefNostatus">
+                                            <option value="select">请选择</option>
+                                            <option value="已">已完成</option>
+                                            <option value="中">观察中</option>
+                                            <option value="未">未解决</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group ">
+                                        <label class="text-mute small">备注</label>
+                                        <textarea class="form-control" aria-label="With textarea" id="trackremark" ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="btnDispatchdiv">
+                                    <div class="form-group">
+                                        <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="TrackSumbit()"><span>保存</span></a>
+                                    </div>
+                                </div>
+                                <div class="col-12" id="TrackList">
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="OnlineHistory" role="tabpanel" aria-labelledby="OnlineHistory-tab">
+                        <div class="tab-content">
+                            <div class="row" id="MaintainHistoryList">
+                            </div>
+                        </div>
+                </div>
+                <div class="tab-pane fade " id="DispatchHistory" role="tabpanel" aria-labelledby="DispatchHistory-tab">
+                        <div class="tab-content">
+                            <div class="row">
+                                <div class="form-inline m-auto text-warning">
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox1" id="DispatchTypeCheckbox1" value="repair" checked>维修&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox2" id="DispatchTypeCheckbox2" value="Maintenance" checked>点检&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox3" id="DispatchTypeCheckbox3" value="install" checked>安装&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox4" id="DispatchTypeCheckbox4" value="visit" checked>巡访&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                    <span class="checkbox-inline">
+                                        <input type="checkbox" name="DispatchTypeCheckbox5" id="DispatchTypeCheckbox5" value="other" checked>其它&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row" id="dispatchdiv">
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Start-->
+        <div class="modal fade" id="bgtxModal" tabindex="-1" role="dialog" aria-labelledby="bgtxModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="bgtxModalLabel">报告填写</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+							    <div class="form-group">
+                                    <span class="text-mute small" >故障大类:</span>
+								    <input type="text" class="form-control text-info" style="width:80%" id="gzdl" > 
+							    </div>
+						    </div>
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">故障小类: </span>
+								    <input type="text" class="form-control text-info" style="width:80%" id="gzxl" >
+                                </div>
+						    </div>
+						    <div class="col-12">
+							    <div class="form-group">
+								    <span class="text-mute small">设备状态: </span>
+                                    <select id="ModelStatus" class="form-control selectpicker  text-info">
+                                        <option value="select">请选择</option>
+                                        <option value="D">正常</option>
+                                        <option value="A">主要功能正常</option>
+                                        <option value="B">部分功能正常</option>
+                                        <option value="C">停机</option>
+                                    </select>
+                                </div>
+						    </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">故障描述: </span>
+                                    <p id="GZdetail" class="textcontainer  text-info" contenteditable="true" ></p>
+						        </div>
+                            </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">工作内容、解决方法(维修类不少于50字): </span>
+                                    <p id="Workdetail" class="textcontainer  text-info" contenteditable="true" ></p>
+						        </div>
+                            </div>
+                            <div class="col-12">
+						        <div class="form-group">
+								    <span class="text-mute small">维修备注: </span>
+                                    <p id="Worknote" class="textcontainer  text-info" contenteditable="true" ></p>
+						        </div>
+                            </div>
+                            <div class="col-12">
+							    <div class="form-group" id="bgtxlabel">
+							    </div>
+						    </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+        
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+   
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+   
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department
+        var strCCNo, strSApparatusID, strBU, CCNoajax, strCustomerName, strArea, strApparatusModel,strservicetype
+        var strfaulttypebig, strSearch = '',strRefNo,strID,workerajax,ContractID,ContractNO
+        var SearchDataObj,startDate,endDate,jishuDate,strStatus,RequesterBy,DispatchDate,SolvedDate,Description,Result,html,OBJRefNo
+        $(document).ready(function() {
+            strRefNo = getQueryVariable("ID");
+        //    GetAuthority();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            var obj = document.getElementById("btnMaintainSumbit");
+                    if (diliauthority.indexOf("M") != -1 ||  diliauthority.indexOf("AS") != -1)                      //文员、经理以上可派工
+                    {
+                        obj.setAttribute('href','#');
+                        obj.setAttribute('onclick','sumbit()');
+                        obj.style = '';
+                    }
+                    else{
+                        obj.removeAttribute('href');
+                        obj.removeAttribute('onclick');
+                        obj.style = 'opacity: 0.2';
+                    }
+            Uselog();
+            Getworkerselect();
+            $('#Timeinputdiv').hide();
+            $('#RefNOinputdiv').hide();
+            $('#RefNostatusdiv').hide();
+            $.when(workerajax).done(function(){
+                GetMaintainDetail();
+                
+                $.when(CCNoajax).done(function(){
+                    GetDispatchHistory();
+                    GetMaintainHistoryList();
+		        });
+		    });
+        });
+//日期输入框初始化为可拾取日期
+    $('#faultdate').datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+	});
+    $('#timeinput').datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+	});
+//JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+
+        //获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                    var obj = document.getElementById("btnMaintainSumbit");
+                    if (department.indexOf("M") != -1 ||  department.indexOf("AS") != -1)                      //文员、经理以上可派工
+                    {
+                        obj.setAttribute('href','#');
+                        obj.setAttribute('onclick','sumbit()');
+                        obj.style = '';
+                    }
+                    else{
+                        obj.removeAttribute('href');
+                        obj.removeAttribute('onclick');
+                        obj.style = 'opacity: 0.2';
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//获取在职人员列表(分组)，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#Worker').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="select" >请选择</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#Worker').append(html);
+                $('#Worker').selectpicker('refresh');
+                $('#Worker').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取点检案件信息，
+    function GetMaintainDetail() {
+        $('#TitleRefNo').html(strRefNo);
+        $('#TrackTitleRefNo').html(strRefNo);
+        var strSQL = "select ContractNO,ApparatusModel,CustomerName,Type,ContractStatus,SApparatusID,signer,CONVERT(varchar(100), SignDate, 23) as SignDate1,CONVERT(varchar(100), BeginDate, 23) as BeginDate1,CONVERT(varchar(100), EndDate, 23) as EndDate1,PMS,CONVERT(varchar(100), DispatchDate, 23) as DispatchDate1,Engineer1,SolvedStatus,CONVERT(varchar(100), 到达医院时间, 23) as 到达医院时间1,CONVERT(varchar(100), 技术关闭时间, 23) as 技术关闭时间1,Area,BU,Region,Producer,PersonInCharge,CONVERT(varchar(100), CloseDate, 23) as CloseDate1,标准时间,PersonInChargeSales,BU经理建议标准工时,SeriesNo,TimeSpan,派工工程师,CONVERT(varchar(100), 派工时间, 23) as 派工时间1,BranchRefNo,ContractID from 保修合同点检StatusView where RefNo = '"+ strRefNo +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        CCNoajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) { 
+                    $("#Titlesmall").html(item.ApparatusModel);
+                    strApparatusModel = item.ApparatusModel;
+                    $("#Titlelarge").html(item.CustomerName);
+                    strCustomerName = item.CustomerName;
+                    if (item.Engineer1 == "")
+                    {
+                        $('#Worker').selectpicker('val', 'select').trigger("change");       //默认勾选
+                    }
+                    else{
+                        $('#Worker').selectpicker('val', item.Engineer1).trigger("change");       //默认勾选
+                    }
+                    $('#Worker').selectpicker('refresh');
+                    $("#faultdate").val(item.DispatchDate1);
+                    $("#expertworkhours").val(item.BU经理建议标准工时);
+                    $("#standardworkhours").val(item.标准时间);
+                    var str = "";
+                    if (item.SolvedStatus.indexOf("已") != -1)
+                    {
+                        str = "已完成";
+                    }
+                    if (item.SolvedStatus.indexOf("中") != -1)
+                    {
+                        str = "观察中";
+                    }
+                        if (item.SolvedStatus.indexOf("未") != -1)
+                        {
+                            str = "未完成";
+                        }
+                        if (item.CloseDate1 != "")
+                        {
+                            str += "，已关闭派工！"
+                        }
+                        $('#TrackType').html("");
+                        var html = '<option value="select" >请选择</option>';
+                        if (item.DispatchDate1 == "")
+                        {
+                            $('#btnDispatchdiv').show();                //显示派工保存按键
+                            $('#Dispatchlabeldiv').hide();         //隐藏派工标签
+                            $('#Tracklabeldiv').show();         //显示派工标签
+                        //    $('#Tracklabel').html("未派工！")
+                            html += '<option >不派工</option>'+
+                                   '<option >变更点检时间</option>'+
+                                   '<option >已随维修进行</option>';
+                            if (item.ContractStatus != "正常")
+                            {
+                                $('#Dispatchlabeldiv').show();         //派工标签
+                                $('#Dispatchlabel').html("该保修合同状态非正常，必须区域经理派工。派工时请备注合同状态为何不正常及派工理由！");
+                                var obj = document.getElementById("btnMaintainSumbit");
+                                if (diliauthority.indexOf("GM") != -1 ||  diliauthority.indexOf("AM") != -1 || dililogin ==="lishen" || dililogin === "wangchiying")                      //区域经理以上可派工
+                                {
+                                    obj.setAttribute('href','#');
+                                    obj.setAttribute('onclick','sumbit()');
+                                    obj.style = '';
+                                }
+                                else{
+                                    obj.removeAttribute('href');
+                                    obj.removeAttribute('onclick');
+                                    obj.style = 'opacity: 0.2';
+                                }
+                            }
+                        }
+                        else{
+                            $('#btnDispatchdiv').hide();                //隐藏派工保存按键
+                            $('#Dispatchlabeldiv').show();         //显示派工标签
+                            $('#Dispatchlabel').html("已派工："+ str);
+                        //    $('#Tracklabeldiv').hide();         //隐藏派工标签
+                            html += '<option >进行中</option>'+
+                                   '<option >路途中</option>'+
+                                   '<option >到达确认</option>'+
+                                   '<option >技术关闭</option>';
+                        }
+                        if (item.TimeSpan == "已随维修进行")
+                        {
+                            $('#btnDispatchdiv').hide();                //隐藏派工保存按键
+                            $('#Dispatchlabeldiv').show();         //显示派工标签
+                            $('#Dispatchlabel').html("已随维修进行："+ item.BranchRefNo);
+                        //    $('#Tracklabeldiv').hide();         //隐藏派工标签
+                            html =  '<option value="select">请选择</option>'+
+                                    '<option >进行中</option>'+
+                                    '<option >路途中</option>'+
+                                    '<option >到达确认</option>'+
+                                    '<option >技术关闭</option>';
+                            $('#Worker').selectpicker('val', item.派工工程师).trigger("change");       //默认勾选
+                            $('#Worker').selectpicker('refresh');
+                            $("#faultdate").val(item.派工时间1);
+                        }
+                        html += '<option >其它</option>';
+                        $('#TrackType').append(html);
+                        $('#TrackType').selectpicker('refresh');
+                        $('#TrackType').selectpicker('render');
+                        $("#Area").html(item.Area);
+                        strArea = item.Area;
+                        $("#BU").html(item.BU);
+                        strBU = item.BU;
+                        $("#Region").html(item.Region);
+                        $("#PersonInCharge").html(item.PersonInCharge);
+                        $("#PersonInChargeSales").html(item.PersonInChargeSales);
+                        $("#Producer").html(item.Producer);
+                        $("#SAppID").html(item.SApparatusID);
+                        $("#SeriesNo").html(item.SeriesNo);
+                        strSApparatusID = item.SApparatusID;
+                        $("#ContractNO").html(item.ContractNO);
+                        $("#Type").html(item.Type);
+                        $("#Status").html(item.ContractStatus);
+                        $("#signer").html(item.signer);
+                        $("#SignDate").html(item.SignDate1);
+                        $("#BeginDate").html(item.BeginDate1);
+                        $("#EndDate").html(item.EndDate1);
+                        $("#PMS").html(item.PMS); 
+                        ContractNO = item.ContractNO;
+                        ContractID = item.ContractID;
+                    })                    
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            GetTrackHistory();
+	    }
+    //派工确认按键
+        function sumbit(){
+            var Worker = $('#Worker').val();
+		    var RefNoDate = $('#faultdate').val();
+		    var RefNoManhour = $('#expertworkhours').val();
+		    var Memo = $('#remarks').val();
+            var Producer = $("#Producer").html();
+		    var strOK = "OK";
+		    var strMessage = "";
+            if (Worker == "select")
+			{
+				strOK = "notOK";
+				strMessage = strMessage + "请选择出差人！";
+			}
+			if (RefNoDate == "")
+			{
+				strOK = "notOK";
+				strMessage = strMessage + "请输入计划出差日期！";
+			}
+			if (RefNoManhour == "")
+			{
+				strOK = "notOK";
+				strMessage = strMessage + "请输入建议工时！";
+			}
+            if (strOK == "OK")
+            {
+                if(confirm("确实要保存吗？")){
+					var pd = { "t": "SaveDJRefNo", "Contract_ID": ContractID, "ContractID": ContractNO, "SApparatusID": strSApparatusID, "RefNo": strRefNo, "DJRefNoWorker": Worker, "DJRefNoDate": RefNoDate, "DJRefNoManhour": RefNoManhour, "Attention": Memo, "DJRefNoWorker_login": '', "diliname": diliname, "Producer": Producer}  
+					$.ajax({
+						type: "post",   
+						url: "/tools/HandlerH.ashx",
+						data: pd,
+						dataType: "Json",
+						success: function (data) {
+								alert(data.status);
+								GetMaintainDetail();
+						},
+						error: function (XMLHttpRequest, textStatus, errorThrown) {
+								alert("点检派工保存时出错！请刷新页面，重新操作。");
+						}
+					});
+				}
+			    else {
+				    alert("已经取消了保存操作");
+			    }
+		    }
+		    else {
+			    alert(strMessage);
+            }
+        }
+    
+    //问题分类选择框改变时，显示项目    
+    $('#TrackType').on('change', function () {
+        var TrackType = $('#TrackType').val();
+        if ( TrackType == "变更点检时间")
+        {
+            $('#Timeinputdiv').show();
+            $('#RefNoinputdiv').hide();
+            $('#RefNostatusdiv').hide();
+        }
+        else if ( TrackType == "已随维修进行")
+        {
+            $('#Timeinputdiv').hide();
+            $('#RefNoinputdiv').show();
+            $('#RefNostatusdiv').hide();
+            var strSQL = "select REPLACE(RefNo,' ','') as RefNo1 from servicetable where SApparatusID ='" + strSApparatusID + "' and Left(RefNo,3)<>'TQD' order by RefNo desc";
+            var pd = {"t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0")
+                    {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="RefNoinput"]').html("");
+                        $('#RefNoinput').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#RefNoinput').append('<option value="' + item.RefNo1 + '">' + item.RefNo1 + '</option>');
+                        });
+                        $('#RefNoinput').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        else if ( TrackType == "到达确认")
+        {
+            $('#Timeinputdiv').show();
+            $('#RefNoinputdiv').hide();
+            $('#RefNostatusdiv').hide();
+        }
+        else if ( TrackType == "技术关闭")
+        {
+            $('#Timeinputdiv').show();
+            $('#RefNoinputdiv').hide();
+            $('#RefNostatusdiv').show();
+        }
+        else{
+            $('#Timeinputdiv').hide();
+            $('#RefNoinputdiv').hide();
+            $('#RefNostatusdiv').hide();
+        }
+    });
+    //获取跟踪履历列表
+    function GetTrackHistory() {
+        var strSQL = "select 跟踪时间,输入者,问题分类,跟踪内容 from PM_区域派工状况跟踪 where RefNo like '%" + strRefNo + "%'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#TrackList").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '<h6 class="mb-0 text-center">跟踪履历<small><span class="badge badge-primary badge-pill">'+ data.tatol +'</span></small></h6>';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    html += '<div class="card  border-0 shadow-light mb-4">'+
+                                '<div class="card-body position-relative">' +
+                                    '<div class="row" >' +
+                                        '<div class="col">' +
+                                            '<h6 class="text-mute"><B>问题：</B><span>' + item.问题分类 + '</span></h6>' +
+                                            '<h6 class="text-mute"><b>内容：</b><span>' + item.跟踪内容 + '</span></h6>' +
+                                            '<h6 class="text-mute"><B>输入：</B><span>' + item.输入者 + "，" + item.跟踪时间 + '</span></h6>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    });
+                    $('#TrackList').append(html);               //向DIV中添加html
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //跟踪确认按键
+    function TrackSumbit(){
+        var TrackType = $('#TrackType').val();
+        var timeinput = $('#timeinput').val();
+        var RefNoinput = $('#RefNoinput').val();
+        var RefNostatus = $('#RefNostatus').val();
+        var trackremark = $('#trackremark').val();
+        var strOK = "OK";
+        var strMessage = "";
+        if (TrackType == "select")
+        {
+            strOK = "notOK";
+            strMessage += "请选择问题分类！";
+        }
+        if (TrackType == "变更点检时间" || TrackType == "到达确认" || TrackType == "技术关闭")
+        {
+            if (timeinput == "") 
+            {
+                strOK = "notOK";
+                strMessage += "请输入时间！";
+            }
+        }
+        if (TrackType == "已随维修进行")
+        {
+            if (RefNoinput == "select")
+            {
+                strOK = "notOK";
+                strMessage += "请选择跟随派工单号！";
+            }
+        }
+        if (TrackType == "技术关闭")
+        {
+            if (RefNostatus == "select")
+            {
+                strOK = "notOK";
+                strMessage += "请选择解决状态！";
+            }
+        }
+        if (TrackType != "已随维修进行")
+        {
+            if (trackremark == "")
+            {
+                strOK = "notOK";
+                strMessage += "请备注跟随缘由！";
+            }
+        }
+        if (strOK == "OK")
+        {
+            if(confirm("确实要保存吗？")){
+                var pd = { "t": "TrackSave", "name": diliname, "RefNo": strRefNo, "TrackType": TrackType, "timeinput": timeinput, "RefNoinput": RefNoinput, "RefNostatus": RefNostatus, "trackremark": trackremark}  
+                $.ajax({
+                    type: "post",   
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                            alert(data.status);
+                            GetTrackHistory();
+                         //   window.history.go(-2);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存跟踪信息时出错！请刷新页面，重新操作。");
+                    }
+                });
+            }
+            else {
+                alert("已经取消了保存操作");
+            }
+        }
+        else {
+            alert(strMessage);
+        }
+    }    
+    //获取派工履历页签的checkbox
+    function GetDispatchTypecheckboxs() {
+            var type1 = $('input:checkbox[name="DispatchTypeCheckbox1"]:checked').val(); 
+            var type2 = $('input:checkbox[name="DispatchTypeCheckbox2"]:checked').val(); 
+            var type3 = $('input:checkbox[name="DispatchTypeCheckbox3"]:checked').val();
+            var type4 = $('input:checkbox[name="DispatchTypeCheckbox4"]:checked').val(); 
+            var type5 = $('input:checkbox[name="DispatchTypeCheckbox5"]:checked').val();  
+            strSearch = '';
+            if (type1 == 'repair')
+            {
+                strSearch += " or RefNo like 'TQA%' or RefNo like 'TQC%' or RefNo like 'TQP%' or RefNo like 'TQU%' or RefNo like 'TQX%'";
+            }
+            if (type2 == 'Maintenance')
+            {
+                strSearch += " or RefNo like 'TQD%'";
+            }
+            if (type3 == 'install')
+            {
+                strSearch += " or RefNo like 'TQI%'";
+            }
+            if (type4 == 'visit')
+            {
+                strSearch += " or RefNo like 'TQV%'";
+            }
+            if (type5 == 'other')
+            {
+                strSearch += " or RefNo like 'TQR%'";
+            }
+            if (strSearch != "") 
+            {
+                strSearch = strSearch.substring(3);
+            }
+	    }
+    //GetDispatchHistory---显示选择
+    $("input[name='DispatchTypeCheckbox1']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox2']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox3']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox4']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DispatchTypeCheckbox5']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+     //获取派工履历列表
+    function GetDispatchHistory() {
+        if (strSApparatusID != "")
+        {
+            var strDispatch = " and AppID like '%" + strSApparatusID + "%'";
+            var keywords = "";
+            var pd = { "t": "GetDispatchList", "strDispatch": strDispatch, "keywords": keywords}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#HistoryCount').html(data.tatol);
+                    SearchDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    DisplayDataObj();
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+        else{
+            $('#HistoryCount').html('0');
+            $("#dispatchdiv").empty();       //清空DIV
+        }
+    }
+    
+    function DisplayDataObj(){
+        var wxCount = 0;
+        OBJRefNo = '';
+        var type1 = $('input:checkbox[name="DispatchTypeCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="DispatchTypeCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="DispatchTypeCheckbox3"]:checked').val();
+        var type4 = $('input:checkbox[name="DispatchTypeCheckbox4"]:checked').val(); 
+        var type5 = $('input:checkbox[name="DispatchTypeCheckbox5"]:checked').val();  
+        $("#dispatchdiv").empty();       //清空DIV
+        $.each(SearchDataObj.root, function (i, item) {         //循环数据
+            startDate = item.出发;
+            startDate = startDate.substring(0,startDate.length - 3);
+            endDate = item.到达;
+            endDate = endDate.substring(0,endDate.length - 3);
+            jishuDate = item.技术关闭时间;
+            jishuDate = jishuDate.substring(0,jishuDate.length - 3);
+            strStatus = item.SolvedStatus;
+            OBJRefNo = item.RefNo1;
+            RequesterBy = item.RequesterBy;
+            DispatchDate = item.DispatchDate1;
+            SolvedDate = item.SolvedDate1;
+            Result = item.结果;
+            Description = item.Description1;
+        //设置html文本
+            html = '<div class="col-12 col-md-6">' ;
+            if (type1 == "repair")                              //维修派工
+            {
+                var strRef = "TQA,TQC,TQP,TQX,TQU";
+                var strDis = OBJRefNo.substring(0,3);
+                if (strRef.indexOf(strDis) != -1)                 
+                {
+                    Sethtml();
+                    wxCount++;
+                }
+            }
+            if (type2 == "Maintenance")
+            {
+                if (OBJRefNo.indexOf("TQD") != -1)                 //点检派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type3 == "install")
+            {
+                if (OBJRefNo.indexOf("TQI") != -1)                 //安装派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type4 == "visit")
+            {
+                if (OBJRefNo.indexOf("TQV") != -1)                 //巡访派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            if (type5 == "other")
+            {
+                if (OBJRefNo.indexOf("TQR") != -1)                 //其它派工
+                {
+                    Sethtml();
+                    wxCount++;      
+                }
+            }
+            html += '</div>';
+            $('#dispatchdiv').append(html);               //向DIV中添加html
+        });
+        $('#HistoryCount').html(wxCount);
+    }
+    //设置HTML
+    function Sethtml(){
+        if (strStatus.indexOf("已") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+            Result = "已解决";
+        }
+        else if (strStatus.indexOf("中") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+            Result = "观察中";
+        }
+        else if (strStatus.indexOf("未") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+            Result = "未解决";
+        }
+        else {
+            html += '<div class="card  border-0 shadow-light mb-2">';
+            Result = "未知";
+        }
+        html += '<div class="card-body position-relative">' +
+                    '<a class="row" onclick="RefNoReportClick(this)" type="' + OBJRefNo + '">' +
+                        '<div class="col">' +
+                            '<h5 class="mb-1">' + RequesterBy + "----" + OBJRefNo + '</h5>' +
+                            '<h6 class="text-mute"><B>时间：</B><span>' + DispatchDate + "，" + SolvedDate + '</span></h6>' +
+                            '<h6 class="text-mute"><b>行程：</b><span>' + startDate + "~" + endDate + '</span></h6>' +
+                            '<h6 class="text-mute"><B>结果：</B><span>' + Result + "，" + jishuDate + '</span></h6>' +
+                            '<h6 class="text-mute"><B>描述：</B><span>' + Description + '</span></h6>' +
+                        '</div>' +
+                    '</a>' +
+                '</div>' +
+            '</div>' ;
+    }
+    //获取派工履历列表
+/*    function GetDispatchHistory() {
+        var strDispatch = " and AppID like '%" + strSApparatusID + "%'";
+        if (strSearch != "")
+        {
+            strDispatch += " and (" + strSearch + ")";
+        }
+        var keywords = "";
+        var pd = { "t": "GetDispatchList", "strDispatch": strDispatch, "keywords": keywords}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#HistoryCount').html(data.tatol);
+                $("#dispatchdiv").empty();       //清空DIV
+                var startDate,endDate,jishuDate
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    startDate = item.出发;
+                    startDate = startDate.substring(0,startDate.length - 3);
+                    endDate = item.到达;
+                    endDate = endDate.substring(0,endDate.length - 3);
+                    jishuDate = item.技术关闭时间;
+                    jishuDate = jishuDate.substring(0,jishuDate.length - 3);
+                //设置html文本
+                    var strStatus = item.SolvedStatus;
+                    var html = '<div class="col-12 col-md-6">' ;
+                    if (strStatus.indexOf("已") != "-1")
+                    {
+                        html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">';
+                    }
+                    else if (strStatus.indexOf("中") != "-1")
+                    {
+                        html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">';
+                    }
+                    else if (strStatus.indexOf("未") != "-1")
+                    {
+                        html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">';
+                    }
+                    else {
+                        html += '<div class="card  border-0 shadow-light mb-4">';
+                    }
+                    html += '<div class="card-body position-relative">' +
+                                '<a class="row" onclick="RefNoReportClick(this)" type="' + item.RefNo1 + '">' +
+                                    '<div class="col">' +
+                                        '<h5 class="mb-1">' + item.RequesterBy + "----" + item.RefNo1 + '</h5>' +
+                                        '<h6 class="text-mute"><B>时间：</B><span>' + item.DispatchDate1 + "，" + item.SolvedDate1 + '</span></h6>' +
+                                        '<h6 class="text-mute"><b>行程：</b><span>' + startDate + "~" + endDate + '</span></h6>' +
+                                        '<h6 class="text-mute"><B>结果：</B><span>' + item.结果 + "，" + jishuDate + '</span></h6>' +
+                                        '<h6 class="text-mute"><B>描述：</B><span>' + item.Description1 + '</span></h6>' +
+                                    '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $('#dispatchdiv').append(html);               //向DIV中添加html
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }  */
+//点击巡访派工，获取ID，跳转计划详情页面,点击其它派工，弹出报告填写弹窗
+    function RefNoReportClick(data){
+        strID = data.type;
+        if (strID.substring(0,3) == "TQV")     //巡访派工，打开巡访计划详情
+        {
+            var strSQL = "select ID from CustomerVisitTable where RefNo = '" + strID + "'";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.tatol != "0")
+                    {
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                            window.location.href = "VisitPlanDetail.html?ID=" + item.ID;
+                        });
+                    }
+                    else{
+                        alert("无此派工的计划！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            })
+        }
+        else{                           //其它派工，打开报告填写弹窗
+            $('#bgtxModal').modal();
+            $("#bgtxModalLabel").text("报告查看__" + strID);
+            strRefNo = strID;
+            GetReportDetail();
+            GetReportAttachFile();
+        }
+    }
+    //获取报告内容
+    function GetReportDetail(){
+        var strSQL = "select usabstract,detail,ModelStatus,description,REPLACE(REPLACE(solution,'\r','\\r'),'\n','\\n') as solution1,memo from service_report where refno = '"+ strRefNo +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        strID = item.ID;
+                        $('#gzdl').val(item.usabstract);
+                        $('#gzxl').val(item.detail);
+                        if (item.ModelStatus == "")
+                        {
+                            $('#ModelStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                        }
+                        else{
+                            $('#ModelStatus').selectpicker('val', item.ModelStatus).trigger("change");       //默认勾选选
+                        }
+                        $('#ModelStatus').selectpicker('refresh');
+                        $('#GZdetail').html(item.description);
+                        $('#Workdetail').html(item.solution1);
+                        $('#Worknote').html(item.memo);
+                    });
+                }
+                else{
+                    strID = "";
+                    $('#gzdl').val("");
+                    $('#gzxl').val("");
+                    $('#ModelStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                    $('#ModelStatus').selectpicker('refresh');
+                    $('#GZdetail').html("");
+                    $('#Workdetail').html("");
+                    $('#Worknote').html("");
+                }
+            //    ajaxcount = parseInt(ajaxcount) + 1;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取报告附件
+    function GetReportAttachFile(){
+        $('#bgtxlabel').empty("");
+        var strSQL = "select FileName,文件种类,Location from ServiceReport_AttachFileTable where RefNo = '"+ strRefNo +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    var html =  '<h6 class="small">附件：</h6>' +
+                                '<div class="list-group">';
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        var strfile = item.FileName;
+                        var ext = strfile.substring(strfile.length-3).toUpperCase();
+                        if (ext == "PDF")
+                        {
+                            html += '<a href="../../pdfjs-3.3.122-dist/web/viewer.html?file='+ item.Location +'" class="list-group-item list-group-item-action" target="_blank">'+ item.FileName +'</a>';
+                        }
+                        else{
+                            html += '<a href="'+ item.Location +'" class="list-group-item list-group-item-action">'+ item.FileName +'</a>';
+                        }
+                    });
+                    $('#bgtxlabel').append(html);
+                }
+            //    ajaxcount = parseInt(ajaxcount) + 1;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    function GetMaintainHistoryList() {
+        var strSQL = "select ContractNo,RefNo,TimeSpan,派工工程师,CONVERT(varchar(100), ReceiveDate, 23) as ReceiveDate1,Status,CONVERT(varchar(100), BXDJSubmitToAreaDate, 23) as BXDJSubmitToAreaDate1,CONVERT(varchar(100), 派工时间, 23) as 派工时间1,问题分类 from 保修合同点检StatusView where SApparatusID ='"+ strSApparatusID +"'";
+        strSQL += " order by ReceiveDate desc"
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#MaintainCount').html(data.tatol);
+                $("#MaintainHistoryList").empty();       //清空DIV
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' ;
+                        var str = item.TimeSpan;
+                        if ( str.indexOf("应该提交") != "-1")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">';
+                        }
+                        else if (str.indexOf("已派工") != "-1")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">';
+                        }
+                        else if (str.indexOf("必须提交") != "-1")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">';
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-4">';
+                        }
+                        html += '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="MaintainClick(this)" type="' + item.RefNo + '">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.RefNo + '----' + item.ContractNo + '</h5>' +
+                                            '<h6 class="text-mute"><B>计划：</B><span>' + item.ReceiveDate1 + "，" + item.TimeSpan + '</span></h6>' +
+                                            '<h6 class="text-mute"><B>派工：</B><span>' + item.派工工程师 + '，' + item.派工时间1 +'</span></h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                        $('#MaintainHistoryList').append(html);               //向DIV中添加html
+                    });
+              //  }
+               // else{
+                //    alert("查询到记录数超100个，请选择合适条件查询！");
+               // }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击F/P，获取ID，跳转受付标签页面
+    function MaintainClick(data){
+        strRefNo = data.type;
+        GetMaintainDetail();
+        $('#myTab li:eq(0) a').tab('show');
+    }
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

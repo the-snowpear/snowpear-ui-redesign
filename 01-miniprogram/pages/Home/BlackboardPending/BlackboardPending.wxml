@@ -1,0 +1,1034 @@
+<!-- 背景锁定：任一抽屉可见期间页面 overflow:hidden，只禁止滚动，滚动位置和布局都不变。
+     不把页面或根节点改成 fixed：那样会按一屏高裁掉下方内容（抽屉下方变空白），还会收回滚动位置、关闭时再滚回原处（闪跳）。 -->
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{(searchVisible || detailVisible || addVisible) ? 'overflow:hidden;' : ''}}"
+></page-meta>
+
+<!-- 吸顶玻璃样式在渲染层触发：手指按下起逐帧判断排序行是否到达吸顶线，到线的同一帧切换，不等逻辑层往返（见 sort-dock.wxs） -->
+<wxs module="dock" src="./sort-dock.wxs"></wxs>
+
+<!-- 两处排序入口共用模板和事件：卡内一份负责入场动画并在之后占位；吸顶一份（sticky）就位后接管显示与交互，
+     滚动时由渲染层原生跟随、吸住，不再在两份之间换位。 -->
+<!-- 控件外观全在子层上：lg-groove 卡内凹槽；液态玻璃三层（lg-glass 全局轻磨砂 / lg-ring 边缘一圈抹开 / lg-shine 方向性高光与厚度阴影）。
+     到达吸顶阈值时（吸顶行外层由 WXS 加上吸顶 class）触发变形动画：凹槽淡出、玻璃淡入，搜索位展开后各部分用位移/缩放从原位置过渡到新位置，
+     只动 transform 与 opacity，触发后自己播放完，不随手指拖动逐帧推进。isSortSticky 只用于无障碍属性 -->
+<template name="pending-sort-row">
+  <view class="pending-sort-main-row">
+    <view class="pending-sort-track sort-active-{{activeSortKey}}">
+      <view class="lg-groove"></view>
+      <view class="lg-glass"></view>
+      <view class="lg-ring"></view>
+      <view class="lg-shine"></view>
+      <view class="pending-sort-thumb"><view class="pending-sort-thumb-face"></view></view>
+      <block wx:for="{{sortOptions}}" wx:key="key">
+        <!-- sort-chip-{{index}}：吸顶变形时按序号给出各选项的位移起点 -->
+        <view class="pending-sort-chip sort-chip-{{index}} {{item.key === activeSortKey ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onSortTap" hover-class="chip-hover" hover-stop-propagation="{{true}}" hover-stay-time="80" aria-role="button" aria-label="按{{item.label}}排序">
+          <text class="pending-sort-chip-text">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="pending-sort-direction" bindtap="onSortDirectionTap" hover-class="sort-direction-hover" hover-stop-propagation="{{true}}" hover-stay-time="80" aria-role="button" aria-label="{{activeSortDirection === 'desc' ? texts.sortDesc : texts.sortAsc}}">
+      <view class="lg-groove"></view>
+      <view class="lg-glass"></view>
+      <view class="lg-ring"></view>
+      <view class="lg-shine"></view>
+      <view class="pending-sort-direction-icon {{activeSortDirection === 'desc' ? 'is-desc' : ''}}">
+        <view class="pending-sort-direction-icon-shaft"></view>
+        <view class="pending-sort-direction-icon-head"></view>
+      </view>
+      <text class="pending-sort-direction-text">{{activeSortDirection === 'desc' ? texts.sortDesc : texts.sortAsc}}</text>
+    </view>
+    <!-- 外层宽度在阈值处一次展开让出位置；降序按钮左移与圆钮放大都是位移/缩放动画，圆钮全程保持正圆 -->
+    <view class="pending-stuck-search" aria-hidden="{{!isSortSticky}}">
+      <view class="pending-stuck-search-btn" bindtap="openSearchDialog" hover-class="stuck-search-hover" hover-stay-time="80" aria-role="button" aria-label="{{texts.searchAction}}">
+        <view class="lg-glass"></view>
+        <view class="lg-ring"></view>
+        <view class="lg-shine"></view>
+        <view class="review-section-icon">
+          <view class="review-section-icon-lens"></view>
+          <view class="review-section-icon-handle"></view>
+        </view>
+        <!-- 角标：已应用的筛选条件数 -->
+        <view wx:if="{{activeFilterCount > 0}}" class="search-filter-badge">
+          <text class="search-filter-badge-text">{{activeFilterCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<!-- 触摸只用来启动 WXS 的逐帧判定（不拦截、不阻止冒泡），手指离开后跟到惯性滚动停止；
+     --sort-text-shift：排序行文字的字面居中下移量（按本机实测基线得出，见 JS measureSortTextShift） -->
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page" style="--sort-text-shift: {{sortTextShift}}px;" bindtouchstart="{{dock.onTouchStart}}" bindtouchend="{{dock.onTouchEnd}}" bindtouchcancel="{{dock.onTouchEnd}}">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <!-- 排序行文字的基线探针（不显示、不占位）：与选项文字同字号、行高 1，供 JS 测出本机基线在行框中的位置 -->
+  <view class="pending-sort-text-probe" aria-hidden="true"><text>{{texts.sortAsc}}</text><view class="pending-sort-text-probe-mark"></view></view>
+
+  <view class="top-nav-shell {{isNavSolid ? 'is-solid' : ''}}" style="{{topNavShellStyle}}">
+    <!-- 滚动后淡入的实底层：内容滑入导航下方时不再透出 -->
+    <view class="top-nav-surface"></view>
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <!-- 标题默认居中；数量胶囊出现时整组左移半个“间距 + 胶囊”，只用位移动画，标题匀速滑动不顿挫 -->
+        <view class="top-nav-title-group {{isNavCountVisible && totalCount > 0 ? 'show-badge' : ''}}" style="transform: translate3d({{isNavCountVisible && totalCount > 0 ? -navTitleShift : 0}}rpx, 0, 0);">
+          <text class="top-nav-title">{{texts.pageTitle}}</text>
+          <view class="top-nav-badge" style="width: {{navBadgeWidth}}rpx;" aria-hidden="{{!isNavCountVisible || totalCount <= 0}}">
+            <text class="top-nav-badge-text">{{totalCount}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+
+    <!-- 吸顶线：导航下沿再往下 12rpx（高度即间距），只供测量，排序行吸住时顶边停在这里 -->
+    <view class="pending-dock-line"></view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <!-- 吸顶排序行：高 0 的 sticky 锚点在内容区顶部，排序行按卡内凹槽的偏移摆放，未吸住时与卡内那份逐像素重合；
+         滚到吸顶线时由渲染层原生吸住（零延迟、无换位），不铺底色，三个控件直接悬浮在内容上。
+         放在 Hero 入场容器之外：那里的 transform / filter 会限制吸顶范围，也会挡住玻璃层采样下方列表。
+         dockline 把吸顶线位置（视口 px，就位前为 -1）交给 WXS，WXS 按卡内占位行顶边与它比较来切换玻璃样式 -->
+    <view class="pending-dock-anchor {{isSortDockReady ? 'is-ready' : ''}}" style="top: {{sortDockTop}}px;" aria-hidden="{{!isSortDockReady}}" change:dockline="{{dock.onDockLineChange}}" dockline="{{isSortDockReady ? sortDockTop + sortDockOffset : -1}}">
+      <!-- 与 Hero 卡同构的横向间距（卡片描边 + 卡片内边距），各段 rpx 取整一致，与卡内排序行逐像素对齐。
+           吸顶 class 由 WXS 加在这一层；logicsticky 是逻辑层按 scrollTop 的判定（滞后），程序滚动时提醒 WXS 重新判定 -->
+      <view class="pending-dock-row" style="top: {{sortDockOffset}}px;" change:logicsticky="{{dock.onLogicStickyChange}}" logicsticky="{{isSortSticky}}">
+        <template is="pending-sort-row" data="{{sortOptions, activeSortKey, activeSortDirection, texts, isSortSticky, activeFilterCount}}" />
+      </view>
+    </view>
+
+    <!-- 入场过渡结束后 Hero 布局稳定，此时缓存滚动联动所需的坐标，并把吸顶排序行摆到卡内凹槽的位置 -->
+    <view class="enter-block pending-hero-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;" bindtransitionend="onHeroTransitionEnd">
+      <!-- 顶部 Hero 玻璃卡：与 TravelList 首卡同族的蓝染玻璃，标题、排序、摘要合并为一张卡 -->
+      <view class="pending-hero-card">
+        <view class="pending-hero-sheen"></view>
+        <view class="pending-hero-glow"></view>
+
+        <view class="pending-hero-head">
+          <view class="pending-hero-copy">
+            <text class="pending-hero-title">{{texts.sectionTitle}}</text>
+            <text class="pending-hero-count">{{texts.countPrefix}}<text class="pending-hero-count-strong">{{totalCount}}</text>{{texts.countSuffix}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="online-add-btn" bindtap="openAddDialog" hover-class="icon-hover" hover-stay-time="80">
+              <view class="online-add-icon-h"></view>
+              <view class="online-add-icon-v"></view>
+            </view>
+            <view class="review-section-action {{searchVisible ? 'is-active' : ''}}" bindtap="openSearchDialog" hover-class="icon-hover" hover-stay-time="80">
+              <view class="review-section-icon">
+                <view class="review-section-icon-lens"></view>
+                <view class="review-section-icon-handle"></view>
+              </view>
+              <!-- 角标：已应用的筛选条件数，与吸顶搜索按钮一致 -->
+              <view wx:if="{{activeFilterCount > 0}}" class="search-filter-badge">
+                <text class="search-filter-badge-text">{{activeFilterCount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="pending-sort-block">
+          <!-- 卡内排序行：入场动画期间显示；吸顶行就位后只占位（始终是卡内凹槽样式，不参与吸顶变形） -->
+          <view class="pending-sort-origin {{isSortDockReady ? 'is-handed-off' : ''}}" aria-hidden="{{isSortDockReady}}">
+            <template is="pending-sort-row" data="{{sortOptions: sortOptions, activeSortKey: activeSortKey, activeSortDirection: activeSortDirection, texts: texts, isSortSticky: false, activeFilterCount: activeFilterCount}}" />
+          </view>
+        </view>
+
+        <!-- 卡底分色图例：取代原摘要行，说明卡片底色的业务含义；无卡片且未加载时连同分隔线一起收起 -->
+        <view class="pending-hero-foot" wx:if="{{(isLoading && !hasLoaded) || listData.length > 0}}">
+          <view class="pending-hero-foot-divider"></view>
+          <view class="pending-legend-row">
+            <view class="pending-legend-item">
+              <view class="pending-legend-dot pending-legend-dot--success"></view>
+              <text class="pending-legend-text">{{texts.legendSuccess}}</text>
+            </view>
+            <view class="pending-legend-item">
+              <view class="pending-legend-dot pending-legend-dot--warning"></view>
+              <text class="pending-legend-text">{{texts.legendWarning}}</text>
+            </view>
+            <view class="pending-legend-item">
+              <view class="pending-legend-dot pending-legend-dot--plain"></view>
+              <text class="pending-legend-text">{{texts.legendPlain}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="enter-block entered" style="transition-delay: 70ms;">
+      <view class="pending-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <!-- 骨架与票根同构，外层继续使用原有景深动画和错峰延迟。 -->
+          <view class="pending-card-shell pending-depth-{{index % 3}} pending-card-entered" style="animation-delay: {{60 + index * 94 + (index % 3) * 26}}ms;" aria-hidden="true">
+            <view class="pending-ticket-wrap">
+            <view class="pending-ticket pending-ticket--skeleton">
+              <view class="pending-ticket-stub">
+                <view class="pending-sk-bar sk-month"></view>
+                <view class="pending-sk-bar sk-day"></view>
+                <view class="pending-sk-bar sk-week"></view>
+                <view class="pending-sk-bar sk-relative"></view>
+              </view>
+              <view class="pending-ticket-body">
+                <view class="pending-sk-bar sk-ref"></view>
+                <view class="pending-sk-bar sk-title"></view>
+                <view class="pending-sk-bar sk-device"></view>
+                <view class="pending-ticket-chips">
+                  <view class="pending-sk-bar sk-project"></view>
+                  <view class="pending-sk-bar sk-engineer"></view>
+                </view>
+                <view class="pending-sk-bar sk-location"></view>
+                <view class="pending-ticket-foot">
+                  <view class="pending-sk-bar sk-status"></view>
+                  <view class="pending-sk-bar sk-go"></view>
+                </view>
+              </view>
+            </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="enter-block pending-list-enter {{isListEntered ? 'entered' : 'is-preparing'}} {{isListLeaving ? 'is-leaving' : ''}}">
+      <view class="pending-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-index="index">
+          <!-- 只迁移卡片内部布局；原点击处理、外壳动画及延迟保持不变。 -->
+          <view class="pending-card-shell pending-depth-{{item.depthIndex}} {{isListEntered && item.canAnimate ? 'pending-card-entered' : ''}}" style="animation-delay: {{item.animationDelay}}ms;">
+            <view class="pending-ticket-wrap">
+            <view class="pending-ticket pending-ticket--{{item.cardTone}}" data-index="{{index}}" bindtap="onCardTap" hover-class="card-hover" hover-stay-time="80" aria-role="button" aria-label="{{item.customerName}}，{{item.apparatusModel}}，{{item.toneLabel}}，{{item.scheduleText}}">
+              <view class="pending-ticket-stub">
+                <block wx:if="{{item.ticketDate}}">
+                  <text class="pending-stub-month">{{item.ticketDate.month}}</text>
+                  <text class="pending-stub-day">{{item.ticketDate.day}}</text>
+                  <text class="pending-stub-week">{{item.ticketDate.week}}</text>
+                  <text wx:if="{{item.ticketDate.year}}" class="pending-stub-year">{{item.ticketDate.year}}</text>
+                  <text wx:if="{{item.ticketDate.end}}" class="pending-stub-end">{{item.ticketDate.end}}</text>
+                  <text wx:if="{{item.ticketDate.relative}}" class="pending-stub-relative {{item.ticketDate.hot ? 'is-hot' : ''}}">{{item.ticketDate.relative}}</text>
+                </block>
+                <text wx:else class="pending-stub-day">—</text>
+              </view>
+              <view class="pending-ticket-body">
+                <view class="pending-ticket-ref">
+                  <text>{{texts.refNoLabel}}</text>
+                  <text class="pending-ticket-code">{{item.refNo}}</text>
+                </view>
+                <text class="pending-ticket-title">{{item.customerName}}</text>
+                <view class="pending-ticket-device">
+                  <image class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-scanner.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text>{{item.apparatusModel}}<text class="pending-ticket-producer"> · {{item.producerText}}</text></text>
+                </view>
+                <view class="pending-ticket-chips">
+                  <view class="pending-ticket-project">
+                    <image class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-clipboard.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text>{{item.projection}}</text>
+                  </view>
+                  <view class="pending-ticket-engineer {{item.engineerInitial ? '' : 'is-empty'}}">
+                    <view class="pending-ticket-avatar">
+                      <text wx:if="{{item.engineerInitial}}">{{item.engineerInitial}}</text>
+                      <image wx:else class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-user.svg" mode="aspectFit" aria-hidden="true"></image>
+                    </view>
+                    <text>{{item.engineer}}</text>
+                  </view>
+                </view>
+                <view class="pending-ticket-location">
+                  <image class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-pin.svg" mode="aspectFit" aria-hidden="true"></image>
+                  <text>{{item.locationText}}</text>
+                </view>
+                <!-- 开始日期缺失时保留原日期范围，避免只有结束日期的记录丢失信息。 -->
+                <text wx:if="{{!item.ticketDate}}" class="pending-ticket-date-fallback">{{texts.scheduleLabel}}：{{item.scheduleText}}</text>
+                <view class="pending-ticket-foot">
+                  <view class="pending-ticket-status">
+                    <image class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-status-{{item.cardTone}}.svg" mode="aspectFit" aria-hidden="true"></image>
+                    <text>{{item.toneLabel}}<text wx:if="{{item.toneDetail}}" class="pending-ticket-status-detail"> · {{item.toneDetail}}</text></text>
+                  </view>
+                  <view class="pending-ticket-go {{item.isTqdRefNo ? 'is-page' : ''}}">
+                    <text wx:if="{{item.isTqdRefNo}}">点检详情</text>
+                    <image class="pending-ticket-icon" src="/pages/Home/BlackboardPending/images/ticket-{{item.isTqdRefNo ? 'open' : 'chevron'}}.svg" mode="aspectFit" aria-hidden="true"></image>
+                  </view>
+                </view>
+              </view>
+            </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="enter-block pending-list-enter {{isListEntered ? 'entered' : 'is-preparing'}}">
+      <view class="pending-empty-card">
+        <image class="pending-empty-art" src="/pages/Home/BlackboardPending/images/ticket-empty-{{hasListError ? 'error' : (hasActiveFilters ? 'filtered' : 'none')}}.svg" mode="aspectFit" aria-hidden="true"></image>
+        <text class="pending-empty-title">{{hasListError ? texts.loadFailed : (hasActiveFilters ? texts.emptyFilteredTitle : texts.emptyTitle)}}</text>
+        <text class="pending-empty-subtitle">{{hasListError ? texts.retryHint : (hasActiveFilters ? texts.emptyFilteredSubtitle : texts.emptySubtitle)}}</text>
+        <view class="pending-empty-actions">
+          <view wx:if="{{hasListError}}" class="pending-empty-btn pending-empty-btn--primary {{isLoading ? 'is-disabled' : ''}}" bindtap="retryArrangementList" hover-class="{{isLoading ? 'none' : 'card-hover'}}" hover-stay-time="80" aria-role="button" aria-disabled="{{isLoading}}">
+            <view wx:if="{{isLoading}}" class="pending-empty-spinner"></view>
+            <image wx:else class="pending-empty-btn-icon" src="/pages/Home/BlackboardPending/images/ticket-refresh.svg" mode="aspectFit" aria-hidden="true"></image>
+            <text class="pending-empty-btn-text">{{isLoading ? texts.retrying : texts.retryRefresh}}</text>
+          </view>
+          <block wx:elif="{{hasActiveFilters}}">
+            <view class="pending-empty-btn pending-empty-btn--primary" bindtap="onEmptyClearFilters" hover-class="card-hover" hover-stay-time="80">
+              <text class="pending-empty-btn-text">{{texts.emptyClearAction}}</text>
+            </view>
+            <view class="pending-empty-btn" bindtap="openSearchDialog" hover-class="card-hover" hover-stay-time="80">
+              <text class="pending-empty-btn-text">{{texts.emptyAdjustAction}}</text>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="pending-empty-btn pending-empty-btn--primary" bindtap="openAddDialog" hover-class="card-hover" hover-stay-time="80">
+              <image class="pending-empty-btn-icon" src="/pages/Home/BlackboardPending/images/ticket-plus.svg" mode="aspectFit" aria-hidden="true"></image>
+              <text class="pending-empty-btn-text">{{texts.emptyAddAction}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <list-load-state state="{{listLoadState}}" loading-text="{{texts.loadingMore}}" finished-text="{{texts.noMore}}" bindretry="retryArrangementList" />
+  </view>
+
+  <!-- 回到顶部：滚过阈值后在右下角像水滴一样鼓出来，与吸顶控件同一套液态玻璃（lg-glass / lg-ring / lg-shine 常亮）。
+       常驻挂载、只用缩放显隐；层级低于抽屉遮罩，抽屉打开时一起被遮罩盖住 -->
+  <view class="pending-back-top {{isBackTopVisible ? 'is-visible' : ''}}" bindtap="scrollToTop" hover-class="back-top-hover" hover-stay-time="80" aria-role="button" aria-label="回到顶部" aria-hidden="{{!isBackTopVisible}}">
+    <view class="lg-glass"></view>
+    <view class="lg-ring"></view>
+    <view class="lg-shine"></view>
+    <view class="pending-back-top-icon">
+      <view class="pending-back-top-bar"></view>
+      <view class="pending-back-top-chevron"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{detailVisible}}" class="sheet-mask detail-sheet-mask {{detailEntered ? 'is-visible' : ''}}" bindtap="closeDetailDialog" catchtouchmove="noop">
+    <view class="sheet-panel add-sheet detail-sheet {{detailEntered ? 'is-visible' : ''}}" catchtap="noop">
+      <view class="sheet-ambient sheet-ambient-a"></view>
+      <view class="sheet-ambient sheet-ambient-b"></view>
+      <view class="sheet-handle add-sheet-handle"></view>
+
+      <view class="sheet-head add-sheet-head">
+        <view class="add-sheet-head-copy">
+          <text class="sheet-title add-sheet-title">{{detailMode === 'dispatch' ? texts.detailDispatchTitle : texts.detailEditTitle}}</text>
+        </view>
+        <view class="sheet-close add-sheet-close" bindtap="closeDetailDialog">
+          <view class="add-sheet-close-icon">
+            <view class="add-sheet-close-line add-sheet-close-line-a"></view>
+            <view class="add-sheet-close-line add-sheet-close-line-b"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-mode-row">
+        <view
+          class="detail-mode-btn {{detailMode === 'edit' ? 'is-active' : ''}}"
+          data-mode="edit"
+          bindtap="onDetailModeTap"
+          hover-class="card-hover"
+          hover-stay-time="80"
+        >
+          <view class="detail-mode-btn-inner">
+            <text class="detail-mode-btn-text">{{texts.detailEditAction}}</text>
+          </view>
+        </view>
+        <view
+          class="detail-mode-btn {{detailMode === 'dispatch' ? 'is-active' : ''}}"
+          data-mode="dispatch"
+          bindtap="onDetailModeTap"
+          hover-class="card-hover"
+          hover-stay-time="80"
+        >
+          <view class="detail-mode-btn-inner">
+            <text class="detail-mode-btn-text">{{texts.detailDispatchAction}}</text>
+          </view>
+        </view>
+        <view class="detail-mode-indicator" style="transform: translateX({{detailModeTabIndex * 100}}%);">
+          <view class="detail-mode-indicator-track" style="transform: translateX(-{{detailModeTabIndex * 50}}%);">
+            <view class="detail-mode-indicator-item">
+              <view class="detail-mode-btn-inner">
+                <text class="detail-mode-btn-text is-on-indicator">{{texts.detailEditAction}}</text>
+              </view>
+            </view>
+            <view class="detail-mode-indicator-item">
+              <view class="detail-mode-btn-inner">
+                <text class="detail-mode-btn-text is-on-indicator">{{texts.detailDispatchAction}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="add-sheet-scroll-shell detail-sheet-scroll-shell">
+        <scroll-view scroll-y class="sheet-scroll add-sheet-scroll detail-sheet-scroll" enhanced="true" show-scrollbar="false">
+          <view class="add-sheet-scroll-content">
+            <view class="add-section-card">
+              <view class="add-section-head">
+                <view class="add-section-copy">
+                  <text class="add-section-title">{{texts.detailSummaryTitle}}</text>
+                </view>
+              </view>
+
+              <view class="sheet-highlight detail-sheet-highlight">
+                <text class="sheet-highlight-title">{{detailItem.customerName}}</text>
+                <text class="sheet-highlight-subtitle">{{detailItem.apparatusModel}}</text>
+              </view>
+
+              <view class="detail-summary-card">
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.refNoLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.refNo}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.locationLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.locationText}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.producerBuLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.producerText}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.dateSummaryLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.scheduleText}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.swoLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.swoSummaryText}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.contractStatusLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.contractStatus}}</text>
+                </view>
+                <view class="detail-summary-row">
+                  <text class="detail-summary-label">{{texts.dispatchTimeLabel}}</text>
+                  <text class="detail-summary-value">{{detailItem.dispatchDateText}}</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-mode-content-shell {{detailModeContentVisible ? 'is-visible' : 'is-hidden'}}">
+            <view wx:if="{{detailMode === 'edit'}}" class="add-section-card">
+              <view class="add-section-head">
+                <view class="add-section-copy">
+                  <text class="add-section-title">{{texts.detailEditSectionTitle}}</text>
+                </view>
+              </view>
+
+              <view class="add-form-grid">
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.swoLabel}}</text>
+                  <input
+                    class="add-form-input"
+                    value="{{detailForm.swo}}"
+                    data-field="swo"
+                    placeholder="{{texts.swoLabel}}"
+                    placeholder-class="add-form-placeholder"
+                    bindinput="onDetailFieldInput"
+                  />
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.swoDateLabel}}</text>
+                  <picker mode="date" value="{{detailForm.swoDate}}" bindchange="onDetailDateChange" data-field="swoDate">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailForm.swoDate ? '' : 'is-placeholder'}}">{{detailForm.swoDate || texts.swoDateLabel}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.startDateLabel}}</text>
+                  <picker mode="date" value="{{detailForm.startDate}}" bindchange="onDetailDateChange" data-field="startDate">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailForm.startDate ? '' : 'is-placeholder'}}">{{detailForm.startDate || texts.startDateLabel}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.endDateLabel}}</text>
+                  <picker mode="date" value="{{detailForm.endDate}}" bindchange="onDetailDateChange" data-field="endDate">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailForm.endDate ? '' : 'is-placeholder'}}">{{detailForm.endDate || texts.endDateLabel}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.projectionLabel}}</text>
+                  <input
+                    class="add-form-input"
+                    value="{{detailForm.projection}}"
+                    data-field="projection"
+                    placeholder="{{texts.projectionPlaceholder}}"
+                    placeholder-class="add-form-placeholder"
+                    bindinput="onDetailFieldInput"
+                  />
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.statusLabel}}</text>
+                  <input
+                    class="add-form-input"
+                    value="{{detailForm.status}}"
+                    data-field="status"
+                    placeholder="{{texts.statusPlaceholder}}"
+                    placeholder-class="add-form-placeholder"
+                    bindinput="onDetailFieldInput"
+                  />
+                </view>
+
+                <view class="add-form-field add-link-field-full">
+                  <text class="add-field-label">{{texts.engineerLabel}}</text>
+                  <picker mode="selector" range="{{workerDisplayOptions}}" value="{{detailEditWorkerIndex}}" bindchange="onDetailEngineerPickerChange" data-mode="edit">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailEditWorkerIndex === 0 ? 'is-placeholder' : ''}}">{{workerDisplayOptions[detailEditWorkerIndex] || texts.selectEngineer}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+            </view>
+
+            <view wx:else class="add-section-card">
+              <view class="add-section-head">
+                <view class="add-section-copy">
+                  <text class="add-section-title">{{texts.detailDispatchSectionTitle}}</text>
+                </view>
+              </view>
+
+              <view class="add-form-grid">
+                <view class="add-form-field add-link-field-full">
+                  <text class="add-field-label">{{texts.engineerLabel}}</text>
+                  <picker mode="selector" range="{{workerDisplayOptions}}" value="{{detailDispatchWorkerIndex}}" bindchange="onDetailEngineerPickerChange" data-mode="dispatch">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailDispatchWorkerIndex === 0 ? 'is-placeholder' : ''}}">{{workerDisplayOptions[detailDispatchWorkerIndex] || texts.selectEngineer}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.dispatchDateLabel}}</text>
+                  <picker mode="date" value="{{detailForm.refNoDate}}" bindchange="onDetailDateChange" data-field="refNoDate">
+                    <view class="add-picker-shell">
+                      <text class="add-picker-text {{detailForm.refNoDate ? '' : 'is-placeholder'}}">{{detailForm.refNoDate || texts.dispatchDateLabel}}</text>
+                      <view class="add-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="add-form-field">
+                  <text class="add-field-label">{{texts.workTimeLabel}}</text>
+                  <input
+                    class="add-form-input"
+                    value="{{detailForm.refNoManhour}}"
+                    data-field="refNoManhour"
+                    placeholder="{{texts.workTimeLabel}}"
+                    placeholder-class="add-form-placeholder"
+                    bindinput="onDetailFieldInput"
+                  />
+                </view>
+              </view>
+            </view>
+            </view>
+
+            <view class="add-section-card add-section-card-memo">
+              <view class="add-section-head">
+                <view class="add-section-copy">
+                  <text class="add-section-title">{{texts.memoLabel}}</text>
+                </view>
+              </view>
+
+              <view class="add-memo-shell">
+                <textarea
+                  class="add-form-textarea"
+                  value="{{detailForm.memo}}"
+                  data-field="memo"
+                  placeholder="{{texts.memoPlaceholder}}"
+                  placeholder-style="color:#9AA7B8;line-height:40rpx;"
+                  placeholder-class="add-form-placeholder"
+                  bindinput="onDetailFieldInput"
+                  maxlength="300"
+                ></textarea>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="sheet-action-row add-sheet-action-row detail-sheet-action-row">
+        <view class="sheet-secondary-btn" bindtap="closeDetailDialog" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-secondary-btn-text">{{texts.cancelAction}}</text>
+        </view>
+        <view class="sheet-primary-btn" bindtap="submitDetailAction" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isDetailSubmitting ? texts.submittingAction : texts.submitAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 条件搜索抽屉常驻挂载（不用 wx:if）：打开时只切换可见与位移，点击后首帧即开始滑入，不再现建整棵表单。
+       遮罩的模糊与压暗放在底层 drawer-backdrop 上，进度只驱动它的 opacity -->
+  <view class="filter-mask {{searchVisible ? 'is-open' : ''}}" aria-hidden="{{!searchVisible}}" bindtap="closeSearchDialog" catchtouchmove="noop">
+    <view class="drawer-backdrop filter-backdrop" style="{{searchBackdropStyle}}"></view>
+    <view
+      class="filter-panel {{searchEntered ? 'is-visible' : ''}}"
+      style="{{searchPanelStyle}}"
+      catchtap="noop"
+    >
+      <view
+        class="filter-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="handleSearchTouchMove"
+        catchtouchend="handleSearchTouchEnd"
+        catchtouchcancel="handleSearchTouchCancel"
+      >
+        <view
+          class="filter-drag-bar"
+          catchtouchstart="handleSearchTouchStart"
+          catchtouchmove="handleSearchTouchMove"
+          catchtouchend="handleSearchTouchEnd"
+          catchtouchcancel="handleSearchTouchCancel"
+        >
+          <view class="filter-drag-indicator"></view>
+        </view>
+        <view class="filter-head">
+          <view class="filter-head-copy">
+            <text class="filter-title">{{texts.searchTitle}}</text>
+          </view>
+          <view
+            class="filter-close"
+            catchtouchstart="noop"
+            catchtouchend="closeSearchDialog"
+            catchtap="closeSearchDialog"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="filter-close-x">
+              <view class="filter-close-line filter-close-line-a"></view>
+              <view class="filter-close-line filter-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="filter-scroll" enhanced="true" show-scrollbar="false">
+        <view class="filter-grid">
+          <view class="filter-item full filter-search-top">
+            <text class="filter-label">{{texts.keywordLabel}}</text>
+            <view class="filter-search-shell">
+              <input
+                class="filter-search-input"
+                value="{{searchForm.keyword}}"
+                placeholder="{{texts.keywordPlaceholder}}"
+                placeholder-class="filter-search-placeholder"
+                data-field="keyword"
+                bindinput="onSearchFieldInput"
+                bindblur="onSearchFieldBlur"
+                bindconfirm="onKeywordConfirm"
+                confirm-type="search"
+              />
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.areaLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.area}}" value="{{searchPickerIndexes.area}}" bindchange="onSearchPickerChange" data-field="area">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.area === 0 ? 'is-all' : ''}}">{{searchOptionLists.area[searchPickerIndexes.area] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.regionLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.region}}" value="{{searchPickerIndexes.region}}" bindchange="onSearchPickerChange" data-field="region">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.region === 0 ? 'is-all' : ''}}">{{searchOptionLists.region[searchPickerIndexes.region] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.buLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.bu}}" value="{{searchPickerIndexes.bu}}" bindchange="onSearchPickerChange" data-field="bu">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.bu === 0 ? 'is-all' : ''}}">{{searchOptionLists.bu[searchPickerIndexes.bu] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.producerLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.producer}}" value="{{searchPickerIndexes.producer}}" bindchange="onSearchPickerChange" data-field="producer">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.producer === 0 ? 'is-all' : ''}}">{{searchOptionLists.producer[searchPickerIndexes.producer] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view class="filter-item full">
+            <text class="filter-label">{{texts.deviceSearchLabel}}</text>
+            <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.apparatusModel}}" value="{{searchPickerIndexes.apparatusModel}}" bindchange="onSearchPickerChange" data-field="apparatusModel">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{searchPickerIndexes.apparatusModel === 0 ? 'is-all' : ''}}">{{searchOptionLists.apparatusModel[searchPickerIndexes.apparatusModel] || texts.allOption}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+
+          <view class="filter-item full">
+            <text class="filter-label">{{texts.customerLabel}}</text>
+            <input class="filter-input" value="{{searchForm.customerName}}" data-field="customerName" placeholder="{{texts.inputPlaceholder}}" placeholder-class="filter-input-ph" bindinput="onSearchFieldInput" />
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.projectionSearchLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.projection}}" value="{{searchPickerIndexes.projection}}" bindchange="onSearchPickerChange" data-field="projection">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.projection === 0 ? 'is-all' : ''}}">{{searchOptionLists.projection[searchPickerIndexes.projection] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.statusSearchLabel}}</text>
+                <picker class="filter-picker-control" mode="selector" range="{{searchOptionLists.status}}" value="{{searchPickerIndexes.status}}" bindchange="onSearchPickerChange" data-field="status">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchPickerIndexes.status === 0 ? 'is-all' : ''}}">{{searchOptionLists.status[searchPickerIndexes.status] || texts.allOption}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.startDateFromLabel}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{searchForm.startDateFrom}}" bindchange="onSearchDateChange" data-field="startDateFrom">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchForm.startDateFrom ? '' : 'is-placeholder'}}">{{searchForm.startDateFrom || texts.startDateFromLabel}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.startDateToLabel}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{searchForm.startDateTo}}" bindchange="onSearchDateChange" data-field="startDateTo">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchForm.startDateTo ? '' : 'is-placeholder'}}">{{searchForm.startDateTo || texts.startDateToLabel}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.endDateFromLabel}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{searchForm.endDateFrom}}" bindchange="onSearchDateChange" data-field="endDateFrom">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchForm.endDateFrom ? '' : 'is-placeholder'}}">{{searchForm.endDateFrom || texts.endDateFromLabel}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            <view class="filter-cell">
+              <view class="filter-item half">
+                <text class="filter-label">{{texts.endDateToLabel}}</text>
+                <picker class="filter-picker-control" mode="date" value="{{searchForm.endDateTo}}" bindchange="onSearchDateChange" data-field="endDateTo">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{searchForm.endDateTo ? '' : 'is-placeholder'}}">{{searchForm.endDateTo || texts.endDateToLabel}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="filter-actions">
+        <view class="filter-btn filter-btn-reset" bindtap="clearSearch" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{texts.searchResetAction}}</text>
+        </view>
+        <view class="filter-btn filter-btn-submit" bindtap="submitSearchDialog" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{texts.searchSubmitAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{addVisible}}" class="sheet-mask add-sheet-mask {{addEntered ? 'is-visible' : ''}}" bindtap="closeAddDialog" catchtouchmove="noop">
+    <!-- 与条件搜索抽屉同一套遮罩：模糊压暗固定在底层，进度只驱动 opacity -->
+    <view class="drawer-backdrop add-sheet-backdrop" style="{{addBackdropStyle}}"></view>
+    <view class="sheet-panel add-sheet {{addEntered ? 'is-visible' : ''}}" style="{{addPanelStyle}}" catchtap="noop">
+      <view class="sheet-ambient sheet-ambient-a"></view>
+      <view class="sheet-ambient sheet-ambient-b"></view>
+      <view
+        class="add-sheet-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="handleAddTouchMove"
+        catchtouchend="handleAddTouchEnd"
+        catchtouchcancel="handleAddTouchCancel"
+      >
+        <view
+          class="sheet-handle add-sheet-handle"
+          catchtouchstart="handleAddTouchStart"
+          catchtouchmove="handleAddTouchMove"
+          catchtouchend="handleAddTouchEnd"
+          catchtouchcancel="handleAddTouchCancel"
+        ></view>
+
+        <view class="sheet-head add-sheet-head">
+          <view class="add-sheet-head-copy">
+            <text class="sheet-title add-sheet-title">{{texts.addTitle}}</text>
+          </view>
+          <view
+            class="sheet-close add-sheet-close"
+            catchtouchstart="noop"
+            catchtouchend="closeAddDialog"
+            catchtap="closeAddDialog"
+          >
+            <view class="add-sheet-close-icon">
+              <view class="add-sheet-close-line add-sheet-close-line-a"></view>
+              <view class="add-sheet-close-line add-sheet-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="add-sheet-scroll-shell">
+      <scroll-view scroll-y class="sheet-scroll add-sheet-scroll" enhanced="true" show-scrollbar="false">
+        <view class="add-sheet-scroll-content">
+        <view class="add-section-card add-section-card-search">
+          <view class="add-section-head">
+            <view class="add-section-copy">
+              <text class="add-section-title">搜索用户</text>
+            </view>
+          </view>
+
+          <view class="add-search-shell">
+            <input
+              class="add-search-input"
+              value="{{customerKeyword}}"
+              placeholder="{{texts.customerKeywordPlaceholder}}"
+              placeholder-class="add-search-placeholder"
+              bindinput="onCustomerKeywordInput"
+              bindconfirm="searchCustomers"
+              confirm-type="search"
+            />
+            <view class="add-search-btn" bindtap="searchCustomers" hover-class="card-hover" hover-stay-time="80">
+              <text class="add-search-btn-text">{{texts.customerSearchAction}}</text>
+            </view>
+          </view>
+          <text wx:if="{{isSearchingCustomers}}" class="form-helper add-helper-text">{{texts.searchingCustomers}}</text>
+        </view>
+
+        <view class="add-section-card">
+          <view class="add-section-head">
+            <view class="add-section-copy">
+              <text class="add-section-title">关联信息</text>
+            </view>
+          </view>
+
+          <view class="add-link-grid">
+            <view class="add-link-field add-link-field-full">
+              <text class="add-field-label">{{texts.customerLabel}}</text>
+              <picker mode="selector" range="{{customerDisplayOptions}}" value="{{customerIndex}}" bindchange="onCustomerPickerChange">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{customerIndex === 0 ? 'is-placeholder' : ''}}">{{customerDisplayOptions[customerIndex] || texts.selectCustomer}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view class="add-link-field add-link-field-full">
+              <text class="add-field-label">{{texts.deviceLabel}}</text>
+              <picker mode="selector" range="{{deviceDisplayOptions}}" value="{{deviceIndex}}" bindchange="onDevicePickerChange">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{deviceIndex === 0 ? 'is-placeholder' : ''}}">{{deviceDisplayOptions[deviceIndex] || texts.selectDevice}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+              <text wx:if="{{isLoadingDevices}}" class="form-helper add-helper-text">{{texts.loadingDevices}}</text>
+            </view>
+
+            <view class="add-link-field add-link-field-full">
+              <text class="add-field-label">{{texts.engineerLabel}}</text>
+              <picker mode="selector" range="{{workerDisplayOptions}}" value="{{workerIndex}}" bindchange="onEngineerPickerChange">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{workerIndex === 0 ? 'is-placeholder' : ''}}">{{workerDisplayOptions[workerIndex] || texts.selectEngineer}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+              <text wx:if="{{isLoadingWorkers}}" class="form-helper add-helper-text">{{texts.loadingWorkers}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="add-section-card">
+          <view class="add-section-head">
+            <view class="add-section-copy">
+              <text class="add-section-title">计划信息</text>
+            </view>
+          </view>
+
+          <view class="add-form-grid">
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.projectionLabel}}</text>
+              <input
+                class="add-form-input"
+                value="{{form.projection}}"
+                data-field="projection"
+                placeholder="{{texts.projectionPlaceholder}}"
+                placeholder-class="add-form-placeholder"
+                bindinput="onFormFieldInput"
+              />
+            </view>
+
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.statusLabel}}</text>
+              <input
+                class="add-form-input"
+                value="{{form.status}}"
+                data-field="status"
+                placeholder="{{texts.statusPlaceholder}}"
+                placeholder-class="add-form-placeholder"
+                bindinput="onFormFieldInput"
+              />
+            </view>
+
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.swoLabel}}</text>
+              <input
+                class="add-form-input"
+                value="{{form.swo}}"
+                data-field="swo"
+                placeholder="输入派单单号"
+                placeholder-class="add-form-placeholder"
+                bindinput="onFormFieldInput"
+              />
+            </view>
+
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.swoDateLabel}}</text>
+              <picker mode="date" value="{{form.swoDate}}" bindchange="onDateFieldChange" data-field="swoDate">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{form.swoDate ? '' : 'is-placeholder'}}">{{form.swoDate || texts.swoDateLabel}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.startDateLabel}}</text>
+              <picker mode="date" value="{{form.startDate}}" bindchange="onDateFieldChange" data-field="startDate">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{form.startDate ? '' : 'is-placeholder'}}">{{form.startDate || texts.startDateLabel}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view class="add-form-field">
+              <text class="add-field-label">{{texts.endDateLabel}}</text>
+              <picker mode="date" value="{{form.endDate}}" bindchange="onDateFieldChange" data-field="endDate">
+                <view class="add-picker-shell">
+                  <text class="add-picker-text {{form.endDate ? '' : 'is-placeholder'}}">{{form.endDate || texts.endDateLabel}}</text>
+                  <view class="add-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+          </view>
+        </view>
+
+        <view class="add-section-card add-section-card-memo">
+          <view class="add-section-head">
+            <view class="add-section-copy">
+              <text class="add-section-title">{{texts.memoLabel}}</text>
+            </view>
+          </view>
+
+          <view class="add-memo-shell">
+            <textarea
+              class="add-form-textarea"
+              value="{{form.memo}}"
+              data-field="memo"
+              placeholder="{{texts.memoPlaceholder}}"
+              placeholder-style="color:#9AA7B8;line-height:40rpx;"
+              placeholder-class="add-form-placeholder"
+              bindinput="onFormFieldInput"
+              maxlength="300"
+            ></textarea>
+          </view>
+        </view>
+        </view>
+      </scroll-view>
+      </view>
+
+      <view class="sheet-action-row add-sheet-action-row">
+        <view class="sheet-secondary-btn" bindtap="closeAddDialog" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-secondary-btn-text">{{texts.cancelAction}}</text>
+        </view>
+        <view class="sheet-primary-btn" bindtap="submitAdd" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isSubmitting ? texts.submittingAction : texts.submitAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

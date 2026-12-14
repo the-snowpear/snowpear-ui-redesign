@@ -1,0 +1,424 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-dispatch travel-page-canonxc" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <auth-state state="{{authState}}" message="{{authMessage}}" bind:retry="retryAuth" />
+  <view wx:if="{{authState === 'authenticated'}}" class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <view class="travel-section-head">
+          <view class="travel-section-copy">
+            <text class="travel-section-title">{{resultTitle}}</text>
+            <text class="travel-section-count">{{summaryText}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="review-section-action {{filterVisible ? 'is-active' : ''}}" bindtap="toggleSearchPanel" hover-class="icon-hover" hover-stay-time="80">
+              <view class="review-section-icon">
+                <view class="review-section-icon-lens"></view>
+                <view class="review-section-icon-handle"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel canonxc-tabs-card">
+        <view class="detail-tabs canonxc-detail-tabs">
+          <view
+            wx:for="{{categoryTabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onCategoryTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator canonxc-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(50% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 200%; transform: translateX(-{{activeTabIndex * 50}}%);">
+              <view wx:for="{{categoryTabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 50%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{showManyWarning}}" class="canonxc-warn-capsule">
+        <text class="canonxc-warn-capsule-text">{{texts.warnManyText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered" style="transition-delay: 110ms;">
+      <view class="travel-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="idx">
+          <view class="travel-skeleton-card travel-depth-{{idx % 3}} travel-card-entered" style="animation-delay: {{60 + idx * 94}}ms;">
+            <view class="travel-skeleton-accent"></view>
+            <view class="travel-skeleton-main">
+              <view class="travel-skeleton-line travel-skeleton-line-title"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line travel-skeleton-line-address"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="idx">
+          <view class="travel-card-shell travel-depth-{{idx % 3}} {{isEntered ? 'travel-card-entered' : ''}}" style="animation-delay: {{120 + idx * 84}}ms;">
+            <view class="travel-card" bindtap="onCardTap" data-index="{{idx}}" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-accent-bar canonxc-accent-bar"></view>
+              <view class="travel-card-main">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title canonxc-code-title">{{item.displayCode}}</text>
+                    <text wx:if="{{item.code}}" class="travel-card-pill canonxc-card-pill">{{item.code}}</text>
+                  </view>
+                </view>
+                <view class="travel-card-body">
+                  <view class="travel-field-row" wx:if="{{item.detail}}">
+                    <text class="travel-field-label">{{texts.cardDetail}}</text>
+                    <text class="travel-field-value canonxc-field-pre canonxc-detail-preview">{{item.detail}}</text>
+                  </view>
+                  <view class="travel-field-row" wx:if="{{item.type}}">
+                    <text class="travel-field-label">{{texts.cardType}}</text>
+                    <text class="travel-field-value">{{item.type}}</text>
+                  </view>
+                  <view class="travel-field-row" wx:if="{{item.description}}">
+                    <text class="travel-field-label">{{texts.cardDescription}}</text>
+                    <text class="travel-field-value canonxc-field-pre canonxc-description-preview">{{item.descriptionPreview}}</text>
+                  </view>
+                  <view class="travel-field-row" wx:if="{{item.hasFlowchart}}">
+                    <text class="travel-field-label">{{texts.cardFlowchart}}</text>
+                    <text class="travel-field-value">{{texts.flowchartAvailable}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <list-load-state
+        state="{{listLoadState}}"
+        loading-text="{{texts.loadingMore}}"
+        finished-text="{{texts.noMoreData}}"
+        bindretry="retryBrowseList"
+      />
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-empty-card">
+        <text class="travel-empty-title">{{emptyTitle}}</text>
+        <text class="travel-empty-subtitle">{{emptyHint}}</text>
+        <view wx:if="{{hasListError}}" class="manager-action ghost" bindtap="retryBrowseList">
+          <text>{{isLoading ? texts.retrying : texts.retryAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索抽屉：结构对齐 NoServiceAudit 详情抽屉（top-shell / scroll / sticky actions） -->
+  <view
+    wx:if="{{filterVisible && authState === 'authenticated'}}"
+    class="manager-popup-mask charges-popup-mask canonxc-search-mask"
+    style="{{filterBackdropStyle}}"
+    catchtap="closeFilter"
+    catchtouchmove="noop"
+  >
+    <view
+      class="manager-popup-panel charges-popup-panel canonxc-search-panel"
+      style="{{filterPanelStyle}}"
+      catchtap="noopTap"
+    >
+      <view
+        class="charges-popup-top-shell canonxc-search-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="noop"
+        catchtouchend="handleFilterTouchEnd"
+        catchtouchcancel="handleFilterTouchCancel"
+      >
+        <view
+          class="charges-popup-drag-bar"
+          catchtouchstart="handleFilterTouchStart"
+          catchtouchmove="handleFilterTouchMove"
+          catchtouchend="handleFilterTouchEnd"
+          catchtouchcancel="handleFilterTouchCancel"
+        >
+          <view class="charges-popup-drag-handle"></view>
+        </view>
+
+        <view class="manager-popup-head charges-popup-head">
+          <view class="charges-popup-title-group canonxc-search-title-group">
+            <text class="manager-popup-title charges-popup-title canonxc-search-title">{{filterTitle}}</text>
+            <text class="manager-popup-subtitle canonxc-search-subtitle">{{filterSubtitle}}</text>
+          </view>
+          <view
+            class="manager-popup-close charges-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closeFilter"
+            catchtap="closeFilter"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="charges-popup-close-x">
+              <view class="charges-popup-close-line charges-popup-close-line-a"></view>
+              <view class="charges-popup-close-line charges-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 72KW：代码 C / 掩码 R（复用本页顶部双栏 detail-tabs，避免三栏 charges-detail 比例错乱） -->
+      <view wx:if="{{!is42}}" class="charges-popup-tabs-shell canonxc-search-tabs-shell" catchtouchmove="noop">
+        <view class="detail-tabs canonxc-mode-tabs">
+          <view
+            wx:for="{{mode72Tabs}}"
+            wx:key="key"
+            class="detail-tab {{mode72Index === index ? 'is-active' : ''}}"
+            data-tab="{{item.key}}"
+            bindtap="onMode72TabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+            </view>
+          </view>
+          <view
+            class="detail-tab-indicator canonxc-mode-tab-indicator"
+            style="transform: translateX({{mode72Index * 100}}%); width: calc(50% - 3rpx);"
+          >
+            <view class="detail-tab-indicator-track" style="width: 200%; transform: translateX(-{{mode72Index * 50}}%);">
+              <view wx:for="{{mode72Tabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 50%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view
+        scroll-y="{{true}}"
+        show-scrollbar="{{false}}"
+        enable-flex="{{true}}"
+        class="manager-popup-scroll charges-popup-scroll canonxc-search-scroll"
+      >
+        <view class="charges-popup-scroll-inner">
+          <view class="charges-popup-content-shell {{isFilterContentEntered ? 'is-visible' : 'is-hidden'}}">
+            <!-- 42KW 结构化表单卡 -->
+            <block wx:if="{{is42}}">
+              <view class="manager-block-card charges-popup-card travel-depth-0 {{isFilterContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.formTitle42}}</text>
+
+                <view class="manager-form-item">
+                  <text class="manager-form-label">{{texts.filterPosition}}</text>
+                  <picker range="{{positionLabels}}" value="{{positionIndex}}" bindchange="onPositionChange">
+                    <view class="manager-form-picker canonxc-search-picker {{positionIndex > 0 ? 'is-filled' : ''}}">
+                      <text class="canonxc-search-picker-value">{{positionLabels[positionIndex]}}</text>
+                      <text class="canonxc-search-picker-arrow"></text>
+                    </view>
+                  </picker>
+                </view>
+
+                <view class="manager-form-item">
+                  <text class="manager-form-label">{{texts.filterErrorCode}}</text>
+                  <input
+                    class="manager-form-input"
+                    value="{{errorCode42}}"
+                    maxlength="8"
+                    bindinput="onErrorCode42Input"
+                    placeholder="{{texts.errorCode42Placeholder}}"
+                  />
+                </view>
+              </view>
+            </block>
+
+            <!-- 72KW：按标签切换代码 / 掩码内容 -->
+            <block wx:else>
+              <view class="manager-block-card charges-popup-card travel-depth-0 {{isFilterContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.formTitle72}}</text>
+                <text class="canonxc-hint-danger">{{texts.keywordPriorityHint}}</text>
+
+                <view class="manager-form-item" wx:if="{{mode72 === 'code'}}">
+                  <text class="manager-form-label">{{texts.filterErrorCodeC}}</text>
+                  <input
+                    class="manager-form-input"
+                    value="{{errorCode72}}"
+                    bindinput="onErrorCode72Input"
+                    placeholder="{{texts.errorCode72Placeholder}}"
+                  />
+                </view>
+
+                <view class="manager-form-item" wx:if="{{mode72 === 'mask'}}">
+                  <text class="manager-form-label">{{texts.filterErrorCodeR}}</text>
+                  <input
+                    class="manager-form-input"
+                    value="{{mask72}}"
+                    bindinput="onMask72Input"
+                    placeholder="{{texts.mask72Placeholder}}"
+                  />
+                </view>
+
+                <view class="manager-form-item">
+                  <text class="manager-form-label">{{texts.filterKeyword}}</text>
+                  <input
+                    class="manager-form-input"
+                    value="{{keyword72}}"
+                    bindinput="onKeyword72Input"
+                    placeholder="{{texts.keywordPlaceholder}}"
+                  />
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions charges-popup-actions canonxc-search-actions {{isFilterContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost" bindtap="resetFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="charges-popup-action-text">{{texts.reset}}</text>
+        </view>
+        <view class="manager-action primary canonxc-search-primary" bindtap="submitFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="charges-popup-action-text">{{texts.submit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详情抽屉 -->
+  <view wx:if="{{detailVisible && authState === 'authenticated'}}" class="canonxc-detail-mask {{detailEntered ? 'is-visible' : ''}}" bindtap="closeDetail" catchtouchmove="noop">
+    <view class="canonxc-detail-panel {{detailEntered ? 'is-visible' : ''}}" catchtap="noopTap">
+      <view class="canonxc-detail-top">
+        <view class="filter-drag-bar">
+          <view class="filter-drag-indicator"></view>
+        </view>
+        <view class="filter-head">
+          <view class="filter-head-copy">
+            <text class="filter-title">{{texts.detailTitle}}</text>
+          </view>
+          <view class="filter-close" catchtap="closeDetail" hover-class="icon-hover" hover-stay-time="80">
+            <view class="filter-close-x">
+              <view class="filter-close-line filter-close-line-a"></view>
+              <view class="filter-close-line filter-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="canonxc-detail-scroll" show-scrollbar="{{false}}">
+        <view class="canonxc-detail-body">
+          <view class="canonxc-detail-card">
+            <view class="canonxc-detail-row">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailDisplayCode}}</text>
+                <text class="canonxc-detail-value canonxc-code-title">{{detailItem.displayCode}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.code}}">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailCode}}</text>
+                <text class="canonxc-detail-value">{{detailItem.code}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.detail}}">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailDetail}}</text>
+                <text class="canonxc-detail-value is-pre">{{detailItem.detail}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.type}}">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailType}}</text>
+                <text class="canonxc-detail-value">{{detailItem.type}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.description}}">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailDescription}}</text>
+                <text class="canonxc-detail-value is-pre">{{detailItem.description}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.note}}">
+              <view class="canonxc-detail-field is-full">
+                <text class="canonxc-detail-label">{{texts.detailNote}}</text>
+                <text class="canonxc-detail-value is-pre">{{detailItem.note}}</text>
+              </view>
+            </view>
+            <view class="canonxc-detail-row" wx:if="{{detailItem.codeLocation || detailItem.hexCode}}">
+              <view class="canonxc-detail-field">
+                <text class="canonxc-detail-label">{{texts.detailLocation}}</text>
+                <text class="canonxc-detail-value">{{detailItem.codeLocation || '—'}}</text>
+              </view>
+              <view class="canonxc-detail-field">
+                <text class="canonxc-detail-label">{{texts.detailHex}}</text>
+                <text class="canonxc-detail-value">{{detailItem.hexCode || '—'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="canonxc-detail-actions">
+        <view wx:if="{{detailItem.hasFlowchart}}" class="canonxc-detail-btn is-primary" bindtap="openFlowchart" hover-class="card-hover" hover-stay-time="80">
+          <text class="canonxc-detail-btn-text">{{texts.flowchartOpen}}</text>
+        </view>
+        <view wx:if="{{detailItem.hasFlowchart}}" class="canonxc-detail-btn is-secondary" bindtap="copyFlowchart" hover-class="card-hover" hover-stay-time="80">
+          <text class="canonxc-detail-btn-text">{{texts.flowchartCopy}}</text>
+        </view>
+        <view class="canonxc-detail-btn is-ghost" bindtap="closeDetail" hover-class="card-hover" hover-stay-time="80">
+          <text class="canonxc-detail-btn-text">{{texts.close}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

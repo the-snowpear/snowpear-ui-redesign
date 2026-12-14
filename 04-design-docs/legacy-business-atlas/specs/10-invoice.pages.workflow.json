@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "开票、到款与认领",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "业务页面"
+        },
+        "backend": {
+          "label": "业务处理"
+        },
+        "security": {
+          "label": "条件与审批"
+        },
+        "database": {
+          "label": "业务数据"
+        },
+        "messagebus": {
+          "label": "通知消息"
+        },
+        "external": {
+          "label": "关联结果"
+        },
+        "cloud": {
+          "label": "外部资料"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "start",
+      "label": "入口与内容"
+    },
+    {
+      "id": "work",
+      "label": "业务处理"
+    },
+    {
+      "id": "end",
+      "label": "结果与接续"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "lane": "start",
+      "col": 0,
+      "type": "frontend",
+      "label": "收费或已审合同",
+      "sublabel": "ChargesDetail.html 等2页",
+      "width": 172
+    },
+    {
+      "id": "n1",
+      "lane": "start",
+      "col": 1,
+      "type": "frontend",
+      "label": "开票申请",
+      "sublabel": "ReceiptApply.html",
+      "width": 172
+    },
+    {
+      "id": "n2",
+      "lane": "work",
+      "col": 1,
+      "type": "database",
+      "label": "发票与尾款查询",
+      "sublabel": "ReceiptBrowse.html 等2页",
+      "width": 172
+    },
+    {
+      "id": "n3",
+      "lane": "work",
+      "col": 2,
+      "type": "frontend",
+      "label": "到款选择与认领",
+      "sublabel": "IncomeBrowse.html",
+      "width": 172
+    },
+    {
+      "id": "n4",
+      "lane": "end",
+      "col": 2,
+      "type": "database",
+      "label": "保存认领明细",
+      "sublabel": "后台或外部，无独立页面",
+      "width": 172
+    },
+    {
+      "id": "n5",
+      "lane": "end",
+      "col": 3,
+      "type": "external",
+      "label": "认领查询和汇总",
+      "sublabel": "ClaimBrowse.html",
+      "width": 172
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1",
+      "label": "来源键",
+      "role": "main"
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "保存申请",
+      "role": "main"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "关联款项",
+      "role": "main"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "label": "校验与认领",
+      "role": "main"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "label": "形成台账",
+      "role": "main"
+    }
+  ],
+  "mainPath": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "业务关联键",
+      "items": [
+        "Receipt_ApplyTable.ID 与 source_ID",
+        "FinanceIncomeTable.ID"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "链路边界",
+      "items": [
+        "页面文件标在节点；后台动作无独立页面",
+        "多页面与保存后去向见图集的页面链路表"
+      ]
+    }
+  ]
+}

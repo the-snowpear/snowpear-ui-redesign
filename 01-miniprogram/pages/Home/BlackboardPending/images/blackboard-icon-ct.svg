@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E5B7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- 图形沿用 TravelList 的 travel-list-ct-icon，仅按本页图标规范调整描边色与线宽 -->
+  <!-- 扫描架下沿接到底座，避免底部出现额外短横线。 -->
+  <path d="M3 14V9a7.5 7.5 0 0 1 15 0v5.6"/>
+  <circle cx="10.5" cy="9" r="3.7"/>
+  <!-- 底座左侧竖直、底边水平，右侧斜坡以圆角收口并闭合。 -->
+  <path d="M3 14H16.5Q17.5 14 18.1 14.7L21.5 18.5Q22 19.1 22 19.8V20Q22 20.5 21.5 20.5H5Q3 20.5 3 18.5Z"/>
+</svg>

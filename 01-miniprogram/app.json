@@ -1,0 +1,222 @@
+{
+  "pages": [
+    "pages/Home/Home",
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/websocket/websocket",
+    "pages/LivePusher/LivePusher",
+    "pages/QrCode/QrCode",
+    "pages/websocket_signalr/websocket_signalr",
+    "pages/Login/EmployeeBind/EmployeeBind",
+    "pages/Profile/PersonalInfo/PersonalInfo",
+    "pages/Apply/DispatchApply/DispatchApply",
+    "pages/Apply/NoServiceApply/NoServiceApply",
+    "pages/Apply/VisitPlanApply/VisitPlanApply",
+    "pages/Apply/PartsApply/PartsApply",
+    "pages/Apply/quickapply/Directories/Directories",
+    "pages/Apply/quickapply/DirectoryProfile/DirectoryProfile",
+    "pages/Apply/quickapply/Calendar/Calendar"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/Home/BlackboardPending",
+      "pages": [
+        "BlackboardPending",
+        "Detail/Detail",
+        "VisitPlanDetail/VisitPlanDetail",
+        "ReportDetail/ReportDetail"
+      ]
+    },
+    {
+      "root": "pages/Home/OnlineSupportList",
+      "pages": [
+        "OnlineSupportList",
+        "Detail/Detail"
+      ]
+    },
+    {
+      "root": "pages/Home/MyLocation",
+      "pages": [
+        "MyLocation"
+      ]
+    },
+    {
+      "root": "pages/Home/TravelList",
+      "pages": [
+        "TravelList"
+      ]
+    },
+    {
+      "root": "pages/Home/Announcement",
+      "pages": [
+        "List/List",
+        "Detail/Detail",
+        "Publish/Publish"
+      ]
+    },
+    {
+      "root": "pages/Home/NoArrivalDispatch",
+      "pages": [
+        "NoArrivalDispatch"
+      ]
+    },
+    {
+      "root": "pages/Home/NoFinishDispatch",
+      "pages": [
+        "NoFinishDispatch"
+      ]
+    },
+    {
+      "root": "pages/Home/DispatchDetail",
+      "pages": [
+        "DispatchDetail"
+      ]
+    },
+    {
+      "root": "pages/Home/WeatherSky",
+      "pages": [
+        "WeatherSky"
+      ]
+    },
+    {
+      "root": "pages/ReviewConfirmation",
+      "pages": [
+        "ManagerDispatch/ManagerDispatch",
+        "NoServiceAudit/NoServiceAudit",
+        "NoChargeAudit/NoChargeAudit",
+        "ChargesAudit/ChargesAudit",
+        "VisitPlanAudit/VisitPlanAudit",
+        "PartsAudit/PartsAudit",
+        "ContractAudit/ContractAudit",
+        "PurchaseAudit/PurchaseAudit",
+        "PaymentAudit/PaymentAudit",
+        "LeaveAudit/LeaveAudit"
+      ]
+    },
+    {
+      "root": "pages/QuickAccess",
+      "pages": [
+        "OfficeLocations/OfficeLocations",
+        "HelpCenter/HelpCenter"
+      ]
+    },
+    {
+      "root": "pages/Dispatch",
+      "pages": [
+        "DispatchBrowse/DispatchBrowse",
+        "MaintainBrowse/MaintainBrowse",
+        "MaintainDetail/MaintainDetail",
+        "OnlineSupportBrowse/OnlineSupportBrowse",
+        "ReimburseBrowse/ReimburseBrowse",
+        "ReimburseDetail/ReimburseDetail",
+        "DispatchScoreBrowse/DispatchScoreBrowse",
+        "ShuKunSWOBrowse/ShuKunSWOBrowse"
+      ]
+    },
+    {
+      "root": "pages/FinanceManagement",
+      "pages": [
+        "ChargesBrowse/ChargesBrowse",
+        "ChargesAdd/ChargesAdd",
+        "ChargesDetail/ChargesDetail",
+        "ChargesReceiptApply/ChargesReceiptApply",
+        "ReceiptBrowse/ReceiptBrowse",
+        "ReceiptDetail/ReceiptDetail",
+        "IncomeBrowse/IncomeBrowse",
+        "ClaimBrowse/ClaimBrowse",
+        "ContractBrowse/ContractBrowse",
+        "ContractDetail/ContractDetail",
+        "PurchaseBrowse/PurchaseBrowse",
+        "PaymentBrowse/PaymentBrowse",
+        "InvoiceBrowse/InvoiceBrowse"
+      ]
+    },
+    {
+      "root": "pages/PartManagement",
+      "pages": [
+        "PartsBrowse/PartsBrowse",
+        "PartStockBrowse/PartStockBrowse",
+        "PartsDeliverBrowse/PartsDeliverBrowse",
+        "PartsRepairBrowse/PartsRepairBrowse",
+        "PartsRepairDetail/PartsRepairDetail",
+        "PartsDoaBrowse/PartsDoaBrowse",
+        "PartsDoaDetail/PartsDoaDetail"
+      ]
+    },
+    {
+      "root": "pages/CRM",
+      "pages": [
+        "CRMBrowse/CRMBrowse",
+        "CRMDetail/CRMDetail",
+        "VisitPlanBrowse/VisitPlanBrowse",
+        "FunnelBrowse/FunnelBrowse",
+        "FunnelDetail/FunnelDetail",
+        "UIPriceBrowse/UIPriceBrowse",
+        "PhilipsPriceBrowse/PhilipsPriceBrowse",
+        "SimensPriceBrowse/SimensPriceBrowse"
+      ]
+    },
+    {
+      "root": "pages/HumanResources",
+      "pages": [
+        "LeaveBrowse/LeaveBrowse",
+        "LeaveApplyBrowse/LeaveApplyBrowse",
+        "SwapLeaveBrowse/SwapLeaveBrowse"
+      ]
+    },
+    {
+      "root": "pages/Document",
+      "name": "document",
+      "pages": [
+        "CANONXCBrowse/CANONXCBrowse",
+        "ManualBrowse/ManualBrowse",
+        "FSMBrowse/FSMBrowse",
+        "ReportBrowse/ReportBrowse",
+        "Mx16Browse/Mx16Browse",
+        "AccessCTBrowse/AccessCTBrowse",
+        "HologicErrorBrowse/HologicErrorBrowse",
+        "CompanyDocumentBrowse/CompanyDocumentBrowse"
+      ]
+    },
+    {
+      "root": "pages/Other",
+      "pages": [
+        "UserBrowse/UserBrowse",
+        "UserDetail/UserDetail",
+        "DeviceBrowse/DeviceBrowse",
+        "DeviceDetail/DeviceDetail",
+        "CompanyBrowse/CompanyBrowse",
+        "CompanyDetail/CompanyDetail",
+        "ProductBrowse/ProductBrowse",
+        "WechatVerify/WechatVerify",
+        "MessageBoard/MessageBoard"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/Home/Home": {
+      "network": "all",
+      "packages": [
+        "pages/Home/WeatherSky"
+      ]
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#D6E9FF",
+    "backgroundColorTop": "#EBF5FF",
+    "backgroundColorBottom": "#C4DEFF",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "WeChat",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取当前位置，以便记录到岗位置并支持后续工作流程"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "sitemapLocation": "sitemap81.json"
+}

@@ -1,0 +1,333 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<!-- 查看和填写共用附件骨架，附件请求独立完成时只替换这一小块。 -->
+<template name="report-attachment-skeleton">
+  <view aria-hidden="true">
+    <view wx:for="{{[0, 1]}}" wx:key="*this" class="report-attachment-item report-skeleton-attachment">
+      <view class="report-attachment-copy">
+        <view class="report-skeleton-bar report-skeleton-file"></view>
+        <view class="report-skeleton-bar report-skeleton-file-meta"></view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="report-page">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitleText}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <view class="report-content-stack">
+      <view class="report-hero-card report-enter-item report-enter-item-1 is-entered">
+        <view class="report-hero-main">
+          <view class="report-hero-copy">
+            <text class="report-hero-title">{{pageTitleText}}</text>
+            <text class="report-hero-subtitle">{{modeHintText}}</text>
+          </view>
+          <view class="report-ref-chip">
+            <text class="report-ref-chip-text">{{refNo || texts.emptySubtitle}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 卡片外壳始终挂载，骨架、错误和正文切换只更新内部，避免中间卡片重复入场。 -->
+      <view class="report-section-card report-enter-item report-enter-item-2 is-entered">
+      <view wx:if="{{isLoading}}" aria-label="{{texts.loadingText}}">
+        <view aria-hidden="true">
+          <view class="report-section-head">
+            <view class="report-skeleton-bar report-skeleton-heading"></view>
+          </view>
+          <view class="report-info-grid">
+            <view class="report-info-row">
+              <view wx:for="{{[0, 1]}}" wx:key="*this" class="report-info-field">
+                <view class="report-skeleton-bar report-skeleton-label"></view>
+                <view class="report-skeleton-bar report-skeleton-value"></view>
+              </view>
+            </view>
+            <view class="report-info-field is-full">
+              <view class="report-skeleton-bar report-skeleton-label"></view>
+              <view class="report-skeleton-bar report-skeleton-status"></view>
+            </view>
+            <view wx:for="{{[0, 1, 2]}}" wx:key="*this" class="report-info-field is-full report-skeleton-paragraph">
+              <view class="report-skeleton-bar report-skeleton-label"></view>
+              <view class="report-skeleton-bar report-skeleton-line"></view>
+              <view class="report-skeleton-bar report-skeleton-line is-short"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:elif="{{detailError}}">
+        <text class="report-upload-hint">{{detailError}}</text>
+        <view wx:if="{{refNo}}" class="sheet-secondary-btn" bindtap="loadReportDetail"><text class="sheet-secondary-btn-text">{{texts.retry}}</text></view>
+      </view>
+
+      <view wx:elif="{{hasLoaded}}">
+        <view class="report-section-head">
+          <text class="report-section-title">{{texts.reportSectionTitle}}</text>
+        </view>
+
+        <view wx:if="{{isEditMode}}" class="report-form-grid">
+          <view wx:if="{{optionsError}}" class="report-form-field is-full">
+            <text class="report-upload-hint">{{texts.optionsLoadFailed}}</text>
+            <view class="sheet-secondary-btn" bindtap="loadFaultOptions"><text class="sheet-secondary-btn-text">{{texts.retry}}</text></view>
+          </view>
+          <view class="report-form-row">
+            <view class="report-form-field">
+              <text class="report-form-label">{{texts.faultTypeLabel}}</text>
+              <picker mode="selector" range="{{faultTypeOptions}}" value="{{faultTypeIndex}}" disabled="{{optionsLoading}}" bindchange="onFaultTypeChange">
+                <view class="report-picker with-arrow">
+                  <text class="report-picker-value">{{optionsLoading ? texts.loadingText : faultTypeOptions[faultTypeIndex]}}</text>
+                  <text class="report-picker-arrow">&gt;</text>
+                </view>
+              </picker>
+              <input
+                class="report-form-input"
+                value="{{reportForm.faultType}}"
+                data-field="faultType"
+                bindinput="onFieldInput"
+                maxlength="-1"
+                placeholder="{{texts.faultTypeLabel}}"
+                placeholder-class="report-placeholder"
+              />
+            </view>
+
+            <view class="report-form-field">
+              <text class="report-form-label">{{texts.faultSubTypeLabel}}</text>
+              <picker mode="selector" range="{{faultSubTypeOptions}}" value="{{faultSubTypeIndex}}" disabled="{{optionsLoading}}" bindchange="onFaultSubTypeChange">
+                <view class="report-picker with-arrow">
+                  <text class="report-picker-value">{{optionsLoading ? texts.loadingText : faultSubTypeOptions[faultSubTypeIndex]}}</text>
+                  <text class="report-picker-arrow">&gt;</text>
+                </view>
+              </picker>
+              <input
+                class="report-form-input"
+                value="{{reportForm.faultSubType}}"
+                data-field="faultSubType"
+                bindinput="onFieldInput"
+                maxlength="-1"
+                placeholder="{{texts.faultSubTypeLabel}}"
+                placeholder-class="report-placeholder"
+              />
+            </view>
+          </view>
+
+          <view class="report-form-field is-full">
+            <text class="report-form-label">{{texts.modelStatusLabel}}</text>
+            <picker mode="selector" range="{{modelStatusDisplayOptions}}" value="{{modelStatusIndex}}" bindchange="onModelStatusChange">
+              <view class="report-picker with-arrow">
+                <text class="report-picker-value">{{modelStatusDisplayOptions[modelStatusIndex]}}</text>
+                <text class="report-picker-arrow">></text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="report-form-field is-full">
+            <text class="report-form-label">{{texts.descriptionLabel}}</text>
+            <textarea
+              class="report-textarea"
+              value="{{reportForm.description}}"
+              data-field="description"
+              bindinput="onFieldInput"
+              placeholder="{{texts.descriptionLabel}}"
+              placeholder-class="report-placeholder"
+              maxlength="-1"
+            ></textarea>
+          </view>
+
+          <view class="report-form-field is-full">
+            <text class="report-form-label">{{texts.solutionLabel}}</text>
+            <textarea
+              class="report-textarea"
+              value="{{reportForm.solution}}"
+              data-field="solution"
+              bindinput="onFieldInput"
+              placeholder="{{texts.solutionLabel}}"
+              placeholder-class="report-placeholder"
+              maxlength="-1"
+            ></textarea>
+          </view>
+
+          <view class="report-form-field is-full">
+            <text class="report-form-label">{{texts.memoLabel}}</text>
+            <textarea
+              class="report-textarea is-compact"
+              value="{{reportForm.memo}}"
+              data-field="memo"
+              bindinput="onFieldInput"
+              placeholder="{{texts.memoLabel}}"
+              placeholder-class="report-placeholder"
+              maxlength="-1"
+            ></textarea>
+          </view>
+        </view>
+
+        <view wx:else class="report-info-grid">
+          <view class="report-info-row">
+            <view class="report-info-field">
+              <text class="report-info-label">{{texts.faultTypeLabel}}</text>
+              <text class="report-info-value">{{reportDetail.faultType || '--'}}</text>
+            </view>
+            <view class="report-info-field">
+              <text class="report-info-label">{{texts.faultSubTypeLabel}}</text>
+              <text class="report-info-value">{{reportDetail.faultSubType || '--'}}</text>
+            </view>
+          </view>
+          <view class="report-info-field is-full">
+            <text class="report-info-label">{{texts.modelStatusLabel}}</text>
+            <text class="report-info-value">{{reportDetail.modelStatusText}}</text>
+          </view>
+          <view class="report-info-field is-full">
+            <text class="report-info-label">{{texts.descriptionLabel}}</text>
+            <rich-text class="report-info-value multiline" nodes="{{reportDetail.descriptionHtml}}"></rich-text>
+          </view>
+          <view class="report-info-field is-full">
+            <text class="report-info-label">{{texts.solutionLabel}}</text>
+            <rich-text class="report-info-value multiline" nodes="{{reportDetail.solutionHtml}}"></rich-text>
+          </view>
+          <view class="report-info-field is-full">
+            <text class="report-info-label">{{texts.memoLabel}}</text>
+            <rich-text class="report-info-value multiline" nodes="{{reportDetail.memoHtml}}"></rich-text>
+          </view>
+        </view>
+
+        <view wx:if="{{embeddedFiles.length}}" class="report-inline-attachment">
+          <text class="report-form-label">正文中的图片和链接</text>
+          <view wx:for="{{embeddedFiles}}" wx:key="id" class="report-attachment-item" data-scope="body" data-index="{{index}}" bindtap="openAttachment">
+            <text class="report-attachment-name">{{item.fileName}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{isEditMode}}" class="report-inline-attachment">
+          <view class="report-section-head is-inline">
+            <text class="report-section-title">{{texts.attachmentSectionTitle}}</text>
+          </view>
+
+          <view wx:if="{{attachmentsLoading}}" aria-label="{{texts.loadingText}}">
+            <template is="report-attachment-skeleton" />
+          </view>
+          <view wx:elif="{{attachmentsError}}" class="report-attachment-error">
+            <text class="report-upload-hint">{{texts.attachmentLoadFailed}}</text>
+            <view class="sheet-secondary-btn" bindtap="loadAttachments"><text class="sheet-secondary-btn-text">{{texts.retry}}</text></view>
+          </view>
+          <view wx:elif="{{reportAttachments.length}}">
+            <view
+              wx:for="{{reportAttachments}}"
+              wx:key="id"
+              class="report-attachment-item"
+              data-index="{{index}}"
+              bindtap="openAttachment"
+              hover-class="card-hover"
+              hover-stay-time="80"
+            >
+              <view class="report-attachment-copy">
+                <text class="report-attachment-name">{{item.fileName}}</text>
+                <text wx:if="{{item.fileType && item.fileType !== '--'}}" class="report-attachment-meta">{{item.fileType}}</text>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="report-empty-inline">
+            <text class="report-empty-inline-text">{{texts.noAttachment}}</text>
+          </view>
+
+          <view class="report-upload-panel">
+            <text class="report-upload-hint">{{texts.uploadHint}}</text>
+            <view wx:if="{{pendingAttachments.length}}" class="report-pending-files">
+              <text class="report-form-label">{{texts.pendingAttachments}}</text>
+              <checkbox-group bindchange="onPendingSelectionChange">
+                <view wx:for="{{pendingAttachments}}" wx:key="id" class="report-attachment-item">
+                  <label><checkbox value="{{item.id}}" checked="{{item.selected}}" disabled="{{isUploading || isSaving}}" /></label>
+                  <view class="report-attachment-copy" data-scope="pending" data-index="{{index}}" bindtap="openAttachment">
+                    <text class="report-attachment-name">{{item.fileName}}</text>
+                    <text class="report-attachment-meta">{{item.status === 'ready' ? '已上传，待保存' : item.status === 'failed' ? item.error : item.status === 'uploading' ? '上传中 ' + item.progress + '%' : '等待上传'}}</text>
+                    <progress wx:if="{{item.status === 'uploading'}}" percent="{{item.progress}}" stroke-width="3" />
+                  </view>
+                </view>
+              </checkbox-group>
+              <view class="sheet-secondary-btn" bindtap="uploadPendingAttachments"><text class="sheet-secondary-btn-text">{{texts.retryUploads}}</text></view>
+            </view>
+            <view class="report-upload-actions">
+              <file-upload-picker
+                text="{{isUploading ? texts.uploadingText : texts.uploadAction}}"
+                disabled="{{isUploading || isSaving}}"
+                count="{{9}}"
+                extensions="{{uploadFileExtensions}}"
+                variant="secondary"
+                bindselect="chooseAndUploadAttachment"
+                bindfail="onAttachmentChooseFailed"
+              />
+            </view>
+            <text wx:if="{{uploadStatusText}}" class="report-upload-status">{{uploadStatusText}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{isEditMode}}" class="report-action-row">
+          <view class="sheet-primary-btn {{isSaving || isUploading ? 'is-disabled' : ''}}" bindtap="saveReport" hover-class="card-hover" hover-stay-time="80">
+            <text class="sheet-primary-btn-text">{{isSaving ? texts.savingText : texts.saveAction}}</text>
+          </view>
+        </view>
+      </view>
+      </view>
+
+      <view wx:if="{{refNo && !isEditMode}}" class="report-section-card report-enter-item report-enter-item-3 is-entered">
+        <view class="report-section-head">
+          <text class="report-section-title">{{texts.attachmentSectionTitle}}</text>
+        </view>
+
+        <!-- 请求仍并行，首次先呈现正文结果，再释放附件内容，保持从上到下的顺序。 -->
+        <view wx:if="{{!hasLoaded || attachmentsLoading}}" aria-label="{{texts.loadingText}}">
+          <template is="report-attachment-skeleton" />
+        </view>
+        <view wx:elif="{{attachmentsError}}" class="report-attachment-error">
+          <text class="report-upload-hint">{{texts.attachmentLoadFailed}}</text>
+          <view class="sheet-secondary-btn" bindtap="loadAttachments"><text class="sheet-secondary-btn-text">{{texts.retry}}</text></view>
+        </view>
+        <view wx:elif="{{reportAttachments.length}}">
+          <view
+            wx:for="{{reportAttachments}}"
+            wx:key="id"
+            class="report-attachment-item"
+            data-index="{{index}}"
+            bindtap="openAttachment"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="report-attachment-copy">
+              <text class="report-attachment-name">{{item.fileName}}</text>
+              <text wx:if="{{item.fileType && item.fileType !== '--'}}" class="report-attachment-meta">{{item.fileType}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="report-empty-inline">
+          <text class="report-empty-inline-text">{{texts.noAttachment}}</text>
+        </view>
+
+      </view>
+    </view>
+  </view>
+</view>
+
+</block>

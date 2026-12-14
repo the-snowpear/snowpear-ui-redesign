@@ -1,0 +1,413 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle || (isPopupVisible ? 'overflow:hidden;height:100vh;' : '')}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-parts-audit" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <view class="section-header-row">
+          <text class="travel-section-title">{{texts.sectionTitle}}</text>
+          <view class="review-section-action {{isSearchExpanded ? 'is-active' : ''}}" bindtap="toggleSearchPanel" hover-class="icon-hover" hover-stay-time="80">
+            <view class="review-section-icon">
+              <view class="review-section-icon-lens"></view>
+              <view class="review-section-icon-handle"></view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 搜索按钮在上（标题行右侧），计数与“所有/本人”切换胶囊在下行 -->
+        <view class="section-toolbar-row">
+          <text class="travel-section-count">{{texts.countPrefix}}{{totalCount}}{{texts.countSuffix}}</text>
+          <view class="filter-toggle">
+            <view class="filter-toggle-track">
+              <view class="filter-toggle-indicator {{filterMode === 'mine' ? 'is-right' : ''}}"></view>
+              <view class="filter-toggle-btn {{filterMode === 'all' ? 'is-active' : ''}}" data-mode="all" bindtap="onFilterTap" hover-class="none">
+                <text class="filter-toggle-text">{{texts.filterAll}}</text>
+              </view>
+              <view class="filter-toggle-btn {{filterMode === 'mine' ? 'is-active' : ''}}" data-mode="mine" bindtap="onFilterTap" hover-class="none">
+                <text class="filter-toggle-text">{{texts.filterMine}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isSearchVisible}}" class="review-search-shell-wrap {{isSearchExpanded ? 'is-expanded' : ''}}">
+      <view class="review-search-shell {{isSearchExpanded ? 'is-expanded' : ''}}">
+        <view class="travel-section-card review-search-inline">
+          <view class="review-search-row">
+            <input
+              class="review-search-input"
+              value="{{keyword}}"
+              placeholder="{{texts.searchPlaceholder}}"
+              bindinput="onKeywordInput"
+              bindconfirm="onKeywordConfirm"
+              confirm-type="search"
+            />
+            <view class="review-search-button is-primary" bindtap="submitSearch" hover-class="card-hover" hover-stay-time="80">
+              <text>{{texts.searchActionLabel}}</text>
+            </view>
+          </view>
+          <view class="review-search-actions">
+            <view class="review-search-button is-ghost {{keyword ? '' : 'is-disabled'}}" bindtap="clearKeyword" hover-class="card-hover" hover-stay-time="80">
+              <text>{{texts.clearActionLabel}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered" style="transition-delay: 90ms;">
+      <view class="travel-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+          <view class="travel-skeleton-card travel-depth-{{index % 3}} travel-card-entered" style="animation-delay: {{60 + index * 90}}ms;">
+            <view class="travel-skeleton-accent"></view>
+            <view class="travel-skeleton-main">
+              <view class="travel-skeleton-line travel-skeleton-line-title"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line travel-skeleton-line-address"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+          <view class="travel-card-shell travel-depth-{{index % 3}} {{isEntered ? 'travel-card-entered' : ''}}" style="animation-delay: {{120 + index * 84 + (index % 3) * 28}}ms;">
+            <view class="travel-card" data-index="{{index}}" bindtap="onCardTap" hover-class="card-hover" hover-stay-time="80">
+            <view class="travel-card-accent-bar" style="{{item.accentStyle}}"></view>
+            <view class="travel-card-main">
+              <view class="travel-card-header">
+                <view class="travel-card-title-row">
+                  <text class="travel-card-title">{{item.customerName}}</text>
+                  <text class="travel-card-pill" style="{{item.pillStyle}}">{{item.auditSeq}}</text>
+                </view>
+              </view>
+              <view class="travel-card-body">
+                <view class="travel-field-row">
+                  <text class="travel-field-label">{{texts.refNoLabel}}</text>
+                  <text class="travel-field-value">{{item.refNo}}</text>
+                </view>
+                <view class="travel-field-row">
+                  <text class="travel-field-label">{{texts.modelLabel}}</text>
+                  <text class="travel-field-value">{{item.apparatusModel}}</text>
+                </view>
+                <view class="travel-field-row">
+                  <text class="travel-field-label">{{texts.applierLabel}}</text>
+                  <text class="travel-field-value">{{item.applier}}</text>
+                </view>
+                <view class="travel-field-row">
+                  <text class="travel-field-label">{{texts.applyDateLabel}}</text>
+                  <text class="travel-field-value">{{item.applyDate}}</text>
+                </view>
+                <view class="travel-field-row">
+                  <text class="travel-field-label">{{texts.auditorLabel}}</text>
+                  <text class="travel-field-value">{{item.auditor}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-empty-card">
+        <text class="travel-empty-title">{{hasListError ? '加载失败' : texts.emptyTitle}}</text>
+        <view wx:if="{{hasListError}}" bindtap="retryList"><text>{{isLoading ? '正在加载' : '重试刷新'}}</text></view>
+        <text class="travel-empty-subtitle">{{hasListError ? '请重试刷新' : texts.emptySubtitle}}</text>
+      </view>
+    </view>
+    <list-load-state state="{{listLoadState}}" bindretry="retryList" />
+  </view>
+
+  <view wx:if="{{isPopupVisible}}" class="manager-popup-mask parts-popup-mask charges-popup-mask" style="{{popupBackdropStyle}}" catchtap="closePopup" catchtouchmove="noop">
+    <view class="manager-popup-panel parts-popup-panel charges-popup-panel" style="{{popupPanelStyle}}" catchtap="noop">
+      <view class="parts-popup-top-shell charges-popup-top-shell" catchtouchstart="noop" catchtouchmove="handlePopupTouchMove" catchtouchend="handlePopupTouchEnd" catchtouchcancel="handlePopupTouchCancel">
+        <view class="parts-popup-drag-bar charges-popup-drag-bar" catchtouchstart="handlePopupTouchStart" catchtouchmove="handlePopupTouchMove" catchtouchend="handlePopupTouchEnd" catchtouchcancel="handlePopupTouchCancel">
+          <view class="parts-popup-drag-handle charges-popup-drag-handle"></view>
+        </view>
+        <view class="manager-popup-head parts-popup-head charges-popup-head">
+          <view class="parts-popup-title-group charges-popup-title-group visit-popup-title-group">
+            <view class="parts-popup-title-row">
+              <text class="manager-popup-title parts-popup-title charges-popup-title visit-popup-title">{{texts.popupTitle}}</text>
+              <text wx:if="{{detailHeaderRefNo}}" class="parts-ref-pill visit-ref-pill">{{detailHeaderRefNo}}</text>
+            </view>
+            <text class="parts-popup-subtitle charges-popup-subtitle-inline">{{texts.popupSubtitle}}</text>
+          </view>
+          <view class="sheet-close parts-popup-close charges-popup-close" catchtouchstart="noop" catchtouchend="closePopup" catchtap="closePopup" hover-class="icon-hover" hover-stay-time="80">
+            <view class="sheet-close-icon parts-popup-close-x charges-popup-close-x">
+              <view class="sheet-close-line sheet-close-line-a charges-popup-close-line charges-popup-close-line-a"></view>
+              <view class="sheet-close-line sheet-close-line-b charges-popup-close-line charges-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="parts-tabs-shell" catchtouchmove="noop">
+        <view class="parts-detail-tabs">
+          <block wx:for="{{detailTabs}}" wx:key="key">
+            <view class="parts-detail-tab {{activeDetailTab === item.key ? 'is-active' : ''}}" data-tab="{{item.key}}" bindtap="onDetailTabTap" hover-class="card-hover" hover-stay-time="80">
+              <view class="parts-detail-tab-inner">
+                <text class="parts-detail-tab-text">{{item.label}}</text>
+                <view wx:if="{{item.key !== 'audit'}}" class="parts-detail-tab-badge">
+                  <text class="parts-detail-tab-badge-text">{{detailTabBadges[item.key]}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view class="parts-detail-indicator" style="transform: translateX({{detailTabIndex * 100}}%);">
+            <view class="parts-detail-indicator-track" style="transform: translateX(-{{detailTabIndex * 33.333333}}%);">
+              <block wx:for="{{detailTabs}}" wx:key="key">
+                <view class="parts-detail-indicator-item">
+                  <view class="parts-detail-tab-inner">
+                    <text class="parts-detail-tab-text is-on-indicator">{{item.label}}</text>
+                    <view wx:if="{{item.key !== 'audit'}}" class="parts-detail-tab-badge is-on-indicator">
+                      <text class="parts-detail-tab-badge-text is-on-indicator">{{detailTabBadges[item.key]}}</text>
+                    </view>
+                  </view>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{isDetailLoading}}" class="manager-detail-loading">
+        <text class="manager-detail-loading-text">{{texts.detailLoading}}</text>
+      </view>
+
+      <scroll-view wx:else scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="parts-popup-scroll" bindscrolltolower="onPopupScrollToLower" lower-threshold="120">
+        <view class="parts-popup-scroll-inner">
+          <view class="parts-tab-content-shell {{detailTabContentVisible ? 'is-visible' : 'is-hidden'}}">
+            <block wx:if="{{detailTab === 'audit'}}">
+              <view class="manager-block-card parts-popup-card parts-approval-card travel-depth-0 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.auditBlockTitle}}</text>
+                <view class="contract-info-grid parts-approval-info-grid">
+                  <view class="contract-info-row parts-approval-info-row">
+                    <view class="contract-info-cell parts-approval-sequence-cell">
+                      <text class="manager-info-label contract-info-label parts-approval-label">{{texts.auditSequenceLabel}}</text>
+                      <text class="manager-info-value contract-info-value parts-approval-sequence">{{detailInfo.AuditSequence || detailInfo.auditSequence || texts.emptyValue}}</text>
+                    </view>
+                    <view class="contract-info-cell parts-approval-auditor-cell">
+                      <text class="manager-info-label contract-info-label parts-approval-label">{{texts.auditorLabel}}</text>
+                      <text class="manager-info-value contract-info-value parts-approval-auditor">{{detailInfo.Auditor || detailInfo.auditor || texts.emptyValue}}</text>
+                    </view>
+                  </view>
+                </view>
+                <view class="manager-form-item parts-approval-result-item">
+                  <text class="manager-form-label">{{texts.auditResultLabel}}</text>
+                  <picker mode="selector" range="{{auditResultOptions}}" range-key="label" value="{{auditResultIndex}}" bindchange="onAuditResultChange">
+                    <view class="manager-picker-field {{selectedAuditResultLabel ? 'has-value' : ''}}">
+                      <text class="manager-picker-value {{selectedAuditResultLabel ? 'has-value' : 'is-placeholder'}}">{{selectedAuditResultLabel || texts.auditResultPlaceholder}}</text>
+                      <view class="manager-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+                <view class="manager-form-item">
+                  <text class="manager-form-label">{{texts.auditOpinionLabel}}</text>
+                  <textarea class="manager-form-textarea" value="{{formData.auditOpinion}}" placeholder="{{texts.auditOpinionPlaceholder}}" bindinput="onAuditOpinionInput" auto-height="true"></textarea>
+                </view>
+                <view class="parts-submit-row">
+                  <view class="manager-action primary parts-submit-action {{isSubmitting ? 'is-disabled' : ''}}" bindtap="submitAudit" hover-class="card-hover" hover-stay-time="80">
+                    <text class="parts-submit-text">{{isSubmitting ? texts.submittingLabel : texts.submitLabel}}</text>
+                  </view>
+                </view>
+              </view>
+
+              <view class="manager-block-card parts-popup-card travel-depth-1 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.partsBlockTitle}}</text>
+                <view wx:if="{{partsItems.length}}" class="parts-card-list">
+                  <block wx:for="{{partsItems}}" wx:key="id" wx:for-item="item">
+                    <view class="parts-item-card">
+                      <view class="parts-item-head">
+                        <text class="parts-item-title">{{item.partsName}}</text>
+                        <text class="parts-item-qty">{{texts.qtyLabel}}：{{item.qty}}</text>
+                      </view>
+                      <view class="parts-item-row">
+                        <text class="parts-item-label">{{texts.partNoLabel}}</text>
+                        <text class="parts-item-value">{{item.partsNo}}</text>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+                <view wx:else class="charges-empty-state is-visible">
+                  <text class="manager-empty-hint">{{texts.partsEmpty}}</text>
+                </view>
+              </view>
+
+              <view class="manager-block-card parts-popup-card travel-depth-2 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.flowBlockTitle}}</text>
+                <view wx:if="{{flowItems.length}}" class="charges-history-list parts-flow-list">
+                  <block wx:for="{{flowItems}}" wx:key="id" wx:for-item="item">
+                    <view class="charges-history-card parts-flow-card tone-{{item.tone}}">
+                      <view class="parts-flow-top">
+                        <view class="parts-flow-main">
+                          <text class="parts-flow-sequence">{{item.title}}</text>
+                          <view class="parts-flow-auditor-row">
+                            <text class="parts-flow-auditor-label">{{texts.auditorLabel}}</text>
+                            <text class="parts-flow-auditor">{{item.auditor}}</text>
+                          </view>
+                        </view>
+                        <text class="parts-flow-status">{{item.status}}</text>
+                      </view>
+                      <text wx:if="{{item.meta && item.meta !== texts.emptyValue}}" class="parts-flow-time">{{item.meta}}</text>
+                      <view wx:if="{{item.result && item.result !== texts.emptyValue}}" class="parts-flow-result-row">
+                        <view class="parts-flow-result-cell">
+                          <text class="parts-flow-result-label">{{texts.flowResultLabel}}</text>
+                          <text class="parts-flow-result">{{item.result}}</text>
+                        </view>
+                        <view wx:if="{{item.opinion && item.opinion !== texts.emptyValue}}" class="parts-flow-opinion-cell">
+                          <text class="parts-flow-result-label">{{texts.flowOpinionLabel}}</text>
+                          <text class="parts-flow-opinion">{{item.opinion}}</text>
+                        </view>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+                <view wx:else class="charges-empty-state is-visible">
+                  <text class="manager-empty-hint">{{texts.flowEmpty}}</text>
+                </view>
+              </view>
+
+              <view class="manager-block-card parts-popup-card travel-depth-2 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.applyBlockTitle}}</text>
+                <view class="contract-info-grid">
+                  <block wx:for="{{applyRowPairs}}" wx:key="id" wx:for-item="row">
+                    <view class="contract-info-row {{row.wide ? 'is-wide' : ''}} {{row.single ? 'is-single' : ''}}">
+                      <view class="contract-info-cell">
+                        <text class="manager-info-label contract-info-label">{{row.left.label}}</text>
+                        <text class="manager-info-value contract-info-value">{{row.left.value}}</text>
+                      </view>
+                      <view wx:if="{{row.right}}" class="contract-info-cell">
+                        <text class="manager-info-label contract-info-label">{{row.right.label}}</text>
+                        <text class="manager-info-value contract-info-value">{{row.right.value}}</text>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </block>
+
+            <block wx:elif="{{detailTab === 'history'}}">
+              <view class="manager-block-card parts-popup-card travel-depth-0 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.historyBlockTitle}}</text>
+                <view class="parts-history-filter-row">
+                  <view wx:for="{{historyFilters}}" wx:key="key" class="parts-filter-chip tone-{{item.tone}} {{item.checked ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="toggleHistoryFilter" hover-class="card-hover" hover-stay-time="80">
+                    <text class="parts-filter-chip-text">{{item.label}}</text>
+                    <text class="parts-filter-chip-count">{{item.count}}</text>
+                  </view>
+                </view>
+                <view class="charges-history-list parts-history-motion-list">
+                  <block wx:for="{{visibleHistoryItems}}" wx:key="id" wx:for-item="item">
+                    <view class="parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}">
+                      <view class="charges-history-card tone-{{item.tone}}">
+                        <view class="charges-history-head">
+                          <text class="charges-history-title">{{item.title}}</text>
+                        </view>
+                        <block wx:for="{{item.rows}}" wx:key="label" wx:for-item="row">
+                          <view class="charges-history-field">
+                            <text class="charges-history-field-label">{{row.label}}</text>
+                            <text class="charges-history-field-value">{{row.value}}</text>
+                          </view>
+                        </block>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+                <view class="charges-empty-state parts-history-empty-state {{visibleHistoryItems.length ? 'is-hidden' : 'is-visible'}}">
+                  <text class="manager-empty-hint">{{texts.historyEmpty}}</text>
+                </view>
+              </view>
+            </block>
+
+            <block wx:else>
+              <view class="manager-block-card parts-popup-card travel-depth-0 {{isPopupContentEntered ? 'is-entered' : ''}}">
+                <text class="manager-block-title">{{texts.chargeBlockTitle}}</text>
+                <view wx:if="{{chargeItems.length}}" class="charges-history-list">
+                  <block wx:for="{{chargeItems}}" wx:key="id" wx:for-item="item">
+                    <view class="charges-history-card tone-{{item.tone}}">
+                      <view class="charges-history-head parts-charge-head">
+                        <view class="parts-charge-title-group">
+                          <text class="charges-history-title">{{item.title}}</text>
+                          <text class="parts-charge-amount-pill">{{item.amountPill}}</text>
+                        </view>
+                      </view>
+                      <block wx:for="{{item.rows}}" wx:key="key" wx:for-item="row">
+                        <view wx:if="{{row.type === 'pair'}}" class="parts-charge-pair-row">
+                          <view class="charges-history-field parts-charge-inline-field">
+                            <text class="charges-history-field-label">{{row.left.label}}</text>
+                            <text class="charges-history-field-value">{{row.left.value}}</text>
+                          </view>
+                          <view class="charges-history-field parts-charge-inline-field">
+                            <text class="charges-history-field-label">{{row.right.label}}</text>
+                            <text class="charges-history-field-value">{{row.right.value}}</text>
+                          </view>
+                        </view>
+                        <view wx:else class="charges-history-field">
+                          <text class="charges-history-field-label">{{row.label}}</text>
+                          <text class="charges-history-field-value">{{row.value}}</text>
+                        </view>
+                      </block>
+                    </view>
+                  </block>
+                </view>
+                <view wx:else class="charges-empty-state is-visible">
+                  <view wx:if="{{chargeHasListError}}" bindtap="retryChargeHistory"><text>{{chargeLoading ? '正在加载' : '重试刷新'}}</text></view>
+                  <text class="manager-empty-hint">{{chargeHasListError ? '费用履历加载失败' : texts.chargeEmpty}}</text>
+                </view>
+                <list-load-state state="{{chargeListLoadState}}" bindretry="retryChargeHistory" />
+              </view>
+            </block>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

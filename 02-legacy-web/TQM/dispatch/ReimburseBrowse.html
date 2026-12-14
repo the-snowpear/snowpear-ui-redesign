@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" onclick="StatisticsClick()">统计</a>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+            
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">FSM文档查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">区域</label>
+                                    <select class="form-control selectpicker" id="Area">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">报销人</label>
+                                    <select class="form-control selectpicker" id="Worker">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6" id="searchcontent1">
+                                <div class="form-group">
+                                    <label class="text-mute small">RefNo</label>
+                                    <input type="text" class="form-control" id="RefNo" >
+                                </div>
+                            </div>
+                            <div class="col-6" id="searchcontent2">
+                                <div class="form-group">
+                                    <label class="text-mute small">报销单状态</label>
+                                    <select class="form-control selectpicker" id="Status" >
+                                        <option value="All">All</option>
+                                        <option value="NV">未审核</option>
+                                        <option value="NA">未审批</option>
+                                        <option value="NR">未报销</option>
+                                        <option value="YV">已审核</option>
+                                        <option value="YA">已审批</option>
+                                        <option value="YR">已保修</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12" id="searchcontent3">
+                                <div class="form-group">
+                                    <label class="text-mute small">事由（用户名称）</label>
+                                    <input type="text" class="form-control" id="CustomerName" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>提交日期</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="DateFm" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="DateTo" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" id="btn-Sumbit" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords,areaajax,strSearch
+        var strID, workerajax,department,strTitle
+        var CustomerName,strSTA
+        var strAuthority,strInit,strArea
+
+        $(document).ready(function() {
+            GetAreaList();
+            Uselog();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+             if (diliauthority.indexOf("GM") != -1 || diliauthority.indexOf("GS") != -1 || diliauthority.indexOf("FD") != -1)                      //经理以上可查全国人员派工
+                    {
+                    //    strAuthority = "";
+                    //    strArea = "All";
+                        Getworkerselect();
+                    }
+                    else if (diliauthority.indexOf("AS") != -1 || diliauthority.indexOf("M") != -1)                //文员查询本区域
+                    {
+                    //    strAuthority = " and Area = '" + diliarea + "'";
+                    //    strArea = diliarea;
+                        $("#Area").selectpicker('val', diliarea).trigger("change");       //默认勾选选
+                        $('#Area').prop('disabled', true);
+                        $("#Area").selectpicker('refresh');
+                        Getworkerselect();
+                    }
+                    else{                                                   //其它人员查询本人派工、负责设备、关联人设备的派工
+                    //    strAuthority = " and 姓名 like '%" + diliname + "%' ";
+                    //    strArea = diliarea;
+                        $('select[id="Worker"]').html("");
+                        var html = '<option value = "' + diliname + '">' + diliname + '</option>';
+                        $('#Worker').append(html);
+                        $("#Worker").selectpicker('refresh');
+                    }
+            strTitle = "本人最近报销";
+            $.when(areaajax).done(function(){
+                
+                    keywords = "";
+                    strSearch = "select top 10 ID,RefNo,baoxiaocode,Area,CONVERT(varchar(100), Date, 23) as Date1,姓名,事由,审核人,审批人,报销人,CONVERT(varchar(100), 审批时间, 23) as AuditDate,CONVERT(varchar(100), 报销时间, 23) as ReimburseDate,CONVERT(varchar(100), 审核时间, 23) as verifyDate,CONVERT(varchar(100), leave, 23) as leave1,CONVERT(varchar(100), goback, 23) as goback1,天数 from ReimburseSearchView where 姓名 like '%" + diliname + "%'";
+                    GetReimburseList();
+                //  Getworkerselect();
+		    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                    if (department.indexOf("GM") != -1 || department.indexOf("GS") != -1 || department.indexOf("FD") != -1)                      //经理以上可查全国人员派工
+                    {
+                    //    strAuthority = "";
+                    //    strArea = "All";
+                        Getworkerselect();
+                    }
+                    else if (department.indexOf("AS") != -1 || department.indexOf("M") != -1)                //文员查询本区域
+                    {
+                    //    strAuthority = " and Area = '" + diliarea + "'";
+                    //    strArea = diliarea;
+                        $("#Area").selectpicker('val', diliarea).trigger("change");       //默认勾选选
+                        $('#Area').prop('disabled', true);
+                        $("#Area").selectpicker('refresh');
+                        Getworkerselect();
+                    }
+                    else{                                                   //其它人员查询本人派工、负责设备、关联人设备的派工
+                    //    strAuthority = " and 姓名 like '%" + diliname + "%' ";
+                    //    strArea = diliarea;
+                        $('select[id="Worker"]').html("");
+                        var html = '<option value = "' + diliname + '">' + diliname + '</option>';
+                        $('#Worker').append(html);
+                        $("#Worker").selectpicker('refresh');
+                    }
+                //    strInit = " and 姓名 like '%" + diliname + "%' ";
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#Worker').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#Worker').append(html);
+                $('#Worker').selectpicker('refresh');
+                $('#Worker').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取区域列表，
+    function GetAreaList() {        
+        var strSQL = "select distinct department as Area from HRPersonalInfoTable where 在职状态 = '正式' order by department asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        areaajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Area"]').html("");
+                        $('#Area').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#Area').append('<option value="' + item.Area + '">' + item.Area + '</option>');
+                        });
+                }
+                $('#Area').selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+	//Area改变时，列出报销人
+	$("#Area").on('change', function () {
+    /*	var Area = $("#Area").val();
+    	if(Area == "All"){
+            Getworkerselect();
+    	}
+        else{
+            var strSQL = "select rtrim(姓名) as name from HRPersonalInfoTable where 在职状态 <> '离职' and 二级部门 = '"+ Area +"' order by login asc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('select[id="Worker"]').html("");
+                            $('#Worker').append('<option value="All" >All</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                $('#Worker').append('<option value="' + item.name + '">' + item.name + '</option>');
+                            });
+                    }
+                    $('#Worker').selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }*/
+	});
+    //获取查询结果
+    function GetReimburseList() {
+        $('#searchtitle').html(strTitle);
+        var strSQL = strSearch + " order by Date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#SearchCount').html(data.tatol);
+                if (data.tatol > 100)            
+                {
+                    alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                }
+                var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $("#listcontent").empty();       //清空DIV
+                $.each(DataObj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    var html = '<div class="col-12 col-md-6">' ;
+                    if (item.报销人 == "")
+                    {
+                        html += '<div class="card border-0 shadow-light mb-2 ">';
+                    }
+                    else {
+                        html += '<div class="card border-0 shadow-light mb-2 bg-info text-white">';
+                    }
+                //    html += '<div class="card  border-0 shadow-light mb-2">';
+                    html += '<div class="card-body position-relative">' +
+                                '<a class="row" onclick="ReimburseClick(this)" type="' + item.RefNo + '">' +
+                                    '<div class="col">' +
+                                        '<h5 class="mb-1">' + item.姓名 + '---' + item.RefNo +'</h5>' +
+                                        '<h6 class="text-mute"><b>事由：</b><span>' + item.事由 +'</span></h6>' +
+                                        '<h6 class="text-mute"><b>行程：</b><span>' + item.leave1 +'至'+ item.goback1 + '，共:'+ item.天数+ '天</span></h6>' +
+                                        '<h6 class="text-mute"><B>提交：</B><span>' + item.Date1 + '</span></h6>' ;
+                    if (item.verifyDate != "")
+                    {
+                        html += '<h6 class="text-mute"><B>审核：</B><span>' + item.审核人 + ',' + item.verifyDate +'</span></h6>';
+                    }
+                    if (item.AuditDate != "")
+                    {
+                        html += '<h6 class="text-mute"><B>审批：</B><span>' + item.审批人 + ',' + item.AuditDate +'</span></h6>';
+                    }
+                    if (item.ReimburseDate != "")
+                    {
+                        html += '<h6 class="text-mute"><B>报销：</B><span>' + item.报销人 + ',' + item.ReimburseDate +'</span></h6>';
+                    }
+                    html += '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+        $('#SearchModal').modal('hide');
+    }
+    //点击，获取ID，跳转详情页面
+        function ReimburseClick(data){
+           // strID = data.type;
+         //   window.open('VisitPlanDetail.html?ID=' + data.type);
+            window.location.href = "ReimburseDetail.html?RefNo=" + data.type;
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+            $("#SearchModalTitle").text("报销查询条件");
+            $("[id^='searchcontent']").show();
+            $('#btn-Sumbit').text("查询");
+            strSTA = 'search';
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+        function StatisticsClick(){
+            $('#SearchModal').modal();
+            $("#SearchModalTitle").text("统计条件");
+            $("[id^='searchcontent']").hide();
+            $('#btn-Sumbit').text("统计");
+            strSTA = 'statis';
+        }
+//搜索确认按键
+        function SearchSumbit(){
+            var DateFm = $('#DateFm').val();
+            var DateTo = $('#DateTo').val();
+            var Area = $('#Area').val();
+            var Worker = $('#Worker').val();
+            var RefNo = $('#RefNo').val();
+            var CustomerName = $('#CustomerName').val();
+            var Status = $('#Status').val();
+            if (strSTA == 'search')
+            {
+                strTitle = "报销查询结果";
+                strSearch = "select ID,RefNo,baoxiaocode,Area,CONVERT(varchar(100), Date, 23) as Date1,姓名,事由,审核人,审批人,报销人,CONVERT(varchar(100), 审批时间, 23) as AuditDate,CONVERT(varchar(100), 报销时间, 23) as ReimburseDate,CONVERT(varchar(100), 审核时间, 23) as verifyDate,CONVERT(varchar(100), leave, 23) as leave1,CONVERT(varchar(100), goback, 23) as goback1,天数 from ReimburseSearchView where ID is not NULL ";
+            //strSQL += strAuthority;
+                if (DateFm != "")
+                {
+                    strSearch += " and CONVERT(varchar(100), Date, 23) > '" + DateFm + "'";
+                }
+                if (DateTo != "")
+                {
+                    strSearch += " and CONVERT(varchar(100), Date, 23) < '" + DateTo + "'";
+                }            
+                if (Area != "All")
+                {
+                    strSearch += " and Area like '%" + Area + "%'";
+                }
+                if (CustomerName != "")
+                {
+                    strSearch += " and 事由 like '%" + CustomerName + "%'";
+                }
+                if (Worker != "All")
+                {
+                    strSearch += " and 姓名 like '%" + Worker + "%'";
+                }
+                if (RefNo != "")
+                {
+                    strSearch += " and RefNo like '%" + RefNo + "%'";
+                }
+                if (Status != "All")
+                {
+                    if (Status == "NV")
+                    {
+                        strSearch += " and (审核人 is null or 审核人 = '')";
+                    }
+                    if (Status == "YV")
+                    {
+                        strSearch += " and (审核人 <> '' or 审核人 is not null)";
+                    }
+                    if (Status == "NA")
+                    {
+                        strSearch += " and (审批人 is null or 审批人 = '')";
+                    }
+                    if (Status == "YA")
+                    {
+                        strSearch += " and (审批人 <> '' or 审批人 is not null)";
+                    }
+                    if (Status == "NR")
+                    {
+                        strSearch += " and (报销人 is null or 报销人 = '')";
+                    }
+                    if (Status == "YR")
+                    {
+                        strSearch += " and (报销人 <> '' or 报销人 is not null)";
+                    }
+                }
+                GetReimburseList();
+            }
+            if (strSTA == 'statis')
+            {
+                strTitle = "报销统计结果";
+                $('#searchtitle').html(strTitle);
+                var strSQL = "SELECT 姓名, SUM(出差天数) AS 天数 ,SUM(出差天补) +SUM(出差住补) +SUM(出差交补) +SUM(加班) +SUM(other)  AS 补贴,SUM(出差天补) +SUM(出差住补) +SUM(出差交补) +SUM(加班) +SUM(other)+SUM(交金1) +SUM(交金2)+SUM(交金3)+SUM(交金4)+SUM(交金5)+SUM(交金6)+SUM(住宿)+ SUM(车费) + SUM(邮费) + SUM(办公) + SUM(其它) - SUM(预借) as 总额 from 报销统计View";
+                if (DateFm != "" && DateTo != "")
+                {
+                    strSQL += " where 出发时间1 >= '"+ DateFm +"' and 出发时间1<='"+ DateTo +"' ";
+                    if (Area != "All")
+                    {
+                        strSQL += " and Area like '%"+ Area +"%'";
+                    }
+                    if (Worker != "All")
+                    {
+                        strSQL += " and 姓名 like '%" + Worker + "%'";
+                    }
+                    strSQL += " GROUP BY 姓名 ";
+                    var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            $('#SearchCount').html(data.tatol);
+                            if (data.tatol == 0)            
+                            {
+                                alert("未查询到对应条件的统计结果！");
+                            }
+                            var DataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                            $("#listcontent").empty();       //清空DIV
+                            $.each(DataObj.root, function (i, item) {         //循环数据
+                            //设置html文本
+                                var html = '<div class="col-12 col-md-6">' ;
+                                    html += '<div class="card border-0 shadow-light mb-2 ">';
+                                html += '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.姓名 + '</h5>' +
+                                                    '<h6 class="text-mute"><b>出差天数：</b><span>' + item.天数 +'天</span></h6>' +
+                                                    '<h6 class="text-mute"><B>出差补助：</B><span>' + parseFloat(item.补贴) + '元</span></h6>' +
+                                                    '<h6 class="text-mute"><B>报销总额：</B><span>' + parseFloat(item.总额) + '元</span></h6>';
+                                
+                                html += '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                                $('#listcontent').append(html);               //向DIV中添加html
+                            });
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                        }
+                    });
+                    $('#SearchModal').modal('hide');
+                }
+                else{
+                    alert("必须输入统计开始日期、结束日期！"); 
+                }
+            }
+        }
+    </script>
+</body>
+</html>

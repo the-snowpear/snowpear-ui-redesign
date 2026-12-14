@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <link rel="stylesheet" href="/js/jquery-editable-select-master/dist/jquery-editable-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/iosselect-master/src/iosSelect.css">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+<style>
+	.table .thead-blue th {
+            color:#fff;
+            background-color: #3195f1;
+            border-color: #0d7adf;
+        }
+        .table {
+            font-size: 12px; /* 设置表格的字体大小 */
+        /*    table-layout:fixed;*/
+        }
+        .table td,.table th {
+            padding: 2px; /* 设置单元格的内边距 */
+        }
+        .table thead th {
+            font-size: 14px; /* 设置表头单元格的字体大小 */
+        }
+</style>
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span>联影价格查询</span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle">
+                </div>
+            </div>
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active text-primary" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true"><strong>2022年</strong><small><span class="badge badge-primary badge-pill" id="Count22"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false"><strong>2024年</strong><small><span class="badge badge-primary badge-pill" id="Count24"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                            </div>
+                            <div class="col-6 ">
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick2022()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="listcontent2022">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3 ">
+                            </div>
+                            <div class="col-6 ">
+                                <h4 class="page-subtitle text-center"><span class="badge badge-primary badge-pill" id="Search2024"></span></h4>
+                            </div>
+                            <div class="col-3 pl-0 align-self-center text-right">
+                                <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick2024()">搜索</button>
+                            </div>
+                        </div>
+                        <div class="row" id="listcontent2024">
+                        </div>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="searchModalTitle">2022年价格查询条件</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <div class="tab-content">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">BU</span>
+                                                <select class="form-control selectpicker" id="BUselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">Model</span>
+                                                <select class="selectpicker form-control" id="Modelselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">服务类别</span>
+                                                <select class="form-control selectpicker" id="Categoryselect">
+                                                    <option value="All">All</option>
+                                                    <option >保修合同</option>
+                                                    <option >现场服务</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">服务类型</span>
+                                                <select class="form-control selectpicker" id="Typeselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel">
+            <div class="modal-dialog  modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="detailModalLabel">价格信息</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small">BU</span>
+                                    <p id="BU" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="form-group">
+                                    <span class="text-mute small">服务类别</span>
+                                    <p id="Category" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备型号</span>
+                                    <p id="Model" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">服务类型</span>
+                                    <p id="Class" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">数量</span>
+                                    <p id="Qty" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12" id="ScanConditiondiv">
+                                <div class="form-group">
+                                    <span class="text-mute small">扫描条件</span>
+                                    <p id="ScanCondition" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">产品价格(人民币含税)(元)</span>
+                                    <p id="Price" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">备注</span>
+                                    <p id="Memo" class="textcontainer" ></p>
+                                </div>
+                            </div>
+                        </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+						<button type="button" id="DRModelEditbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+					</div>
+				</div>
+			</div>
+		</div>
+        <div class="modal fade" id="searchModal2024" tabindex="-1" role="dialog" aria-labelledby="searchModal2024Title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="searchModal2024Title">2024年价格查询条件</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <div class="tab-content">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">BU</span>
+                                                <select class="form-control selectpicker" id="BU24select">
+                                                    <option value="All">All</option>
+                                                    <option value="CT">CT</option>
+                                                    <option value="MR">MR</option>
+                                                    <option value="DR">DR</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">Model</span>
+                                                <select class="selectpicker form-control" id="Model24select">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit24()"><span>查询</span></a>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+    <script src="/js/jquery-editable-select-master/dist/jquery-editable-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <script src="/js/iosselect-master/demo/datepicker/zepto.js"></script>
+    <script src="/js/iosselect-master/src/iosSelect.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea
+        var strSearch, strSApparatusID, modelajax,department,strTitle,strID
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            GetUIPriceBU();
+            Uselog();
+            
+        //    $.when(authajax).done(function(){
+                GetUIPriceModel();
+                $.when(modelajax).done(function(){
+                    GetUIPriceClass();
+		        });
+		//    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//页签点击事件
+    $('.nav-tabs a').click(function(){
+        var _id = $(this).attr('id');
+        $('.nav-tabs a').removeClass("text-primary");
+        switch(_id){
+            case "Audit-tab":                    //2022
+                $('#Audit-tab').addClass("text-primary");
+            break;
+            case "History-tab":                    //2024
+                $('#History-tab').addClass("text-primary");
+            break;
+            default:
+            break;
+        }
+    });
+    //获取BU列表，
+	    function GetUIPriceBU() {
+            var strSQL = "select distinct BU from UI_PriceTable order by BU asc";
+            $('select[id="Classselect"]').html("");
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSQL };
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$('select[id="BUselect"]').html("");
+							$('#BUselect').append('<option value="All" >All</option>');
+							$.each(dataobj.root, function (i, item) {
+								$('#BUselect').append('<option value="' + item.BU + '">' + item.BU + '</option>');
+							});
+					}
+					$('#BUselect').selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //BU选择框改变时，获取AJAX值，列出Model
+        $('#BUselect').on('change', function () {
+            var buselected = $(this).val();
+    		$('select[id="Modelselect"]').html("");
+            if (buselected  && buselected  != '') {
+                GetUIPriceModel();
+                $.when(modelajax).done(function(){
+                    GetUIPriceClass();
+		        });
+            }
+        })
+    //获取Model列表，
+	    function GetUIPriceModel() {
+            var strBU = $('#BUselect').val();
+            var strSQL = "select distinct Model from UI_PriceTable";
+            if (strBU != "All")
+            {
+                strSQL += " where BU = '" + strBU + "'";
+            }
+            strSQL += " order by Model asc";
+            $('select[id="Classselect"]').html("");
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSQL };
+            modelajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$('select[id="Modelselect"]').html("");
+							$('#Modelselect').append('<option value="All" >All</option>');
+							$.each(dataobj.root, function (i, item) {
+								$('#Modelselect').append('<option value="' + item.Model + '">' + item.Model + '</option>');
+							});
+					}
+					$('#Modelselect').selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //Model选择框改变时，获取AJAX值，列出Class
+        $('#Modelselect').on('change', function () {
+            var Modelselected = $(this).val();
+            if (Modelselected  && Modelselected  != '') {
+                GetUIPriceClass();
+            }
+        })
+    //服务类型选择框改变时，获取AJAX值，列出Class
+        $('#Categoryselect').on('change', function () {
+            var Categoryselected = $(this).val();
+            if (Categoryselected  && Categoryselected  != '') {
+                GetUIPriceClass();
+            }
+        })
+    //获取服务类型LIST
+        function GetUIPriceClass() {
+            var strBU = $('#BUselect').val();
+            var Model = $('#Modelselect').val();
+            var Category = $('#Categoryselect').val();
+            var strSQL = "select distinct Class from UI_PriceTable where ID > '0'";
+            if (strBU != "All")
+            {
+                strSQL += " and BU = '" + strBU + "'";
+            }
+            if (Model != "All")
+            {
+                strSQL += " and Model = '" + Model + "'";
+            }
+            if (Category != "All")
+            {
+                strSQL += " and Category = '" + Category + "'";
+            }
+            strSQL += " order by Class asc";
+            
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSQL };
+            $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            $('select[id="Typeselect"]').html("");
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#Typeselect').append('<option value="All" >All</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                $('#Typeselect').append('<option value="' + item.Class + '">' + item.Class + '</option>');
+                            }
+                            );
+                            $('#Typeselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+            });
+        }
+    //点击搜索按键，显示搜索弹窗
+        function SearchClick2022(){
+            $('#searchModal').modal();
+        }
+    //搜索确认按键
+        function SearchSumbit(){
+            var Class = $('#Typeselect').val();
+            var Model = $('#Modelselect').val();
+            var BU = $('#BUselect').val();
+            var Category = $('#Categoryselect').val();
+            strSearch = "";
+            if (Class != "All")
+            {
+                strSearch += " and Class like '%" + Class + "%'";
+            }
+            if (Model != "All")
+            {
+                strSearch += " and Model like '%" + Model + "%'";
+            }
+            if (BU != "All")
+            {
+                strSearch += " and BU like '%" + BU + "%'";
+            }
+            if (Category != "All")
+            {
+                strSearch += " and Category like '%" + Category + "%'";
+            }
+            GetUIPriceList();
+        }
+    //由关键字查询
+        function btnsearchclick() {
+            var keywords = $("#searchkeywords").val();
+            strSearch = " and (Class like '%" + keywords + "%' or Category like '%" + keywords + "%' or BU like '%" + keywords + "%' or Model like '%" + keywords + "%' or ScanCondition like '%" + keywords + "%' or Price like '%" + keywords + "%' or Qty like '%" + keywords + "%' or Memo like '%" + keywords + "%')";
+            GetUIPriceList();
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+    //获UIPrice列表
+        function GetUIPriceList() {
+            var pd = { "t": "GetUIPriceList", "strSearch": strSearch}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#Count22').html(data.tatol);
+                    $("#listcontent2022").empty();       //清空DIV
+                    if (data.tatol < 100)            
+                    {
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html = '<div class="col-12 col-md-6">' ;
+                            html += '<div class="card  border-0 shadow-light mb-4">';
+                            html += '<div class="card-body position-relative">' +
+                                        '<a class="row" onclick="DetailClick(this)" type="' + item.ID + '&' + item.BU + '&' + item.Model + '&' + item.Category + '&' + item.Class1 + '&' + item.Qty + '&' + item.ScanCondition + '&' + item.Price + '&' + item.Memo1 + '">' +
+                                            '<div class="col-12 col-md-6">' +
+                                                '<h5 class="mb-1">' + item.BU +'__' + item.Model + '</h5>' +
+                                                '<h6 class="text-mute">类型：<span>' + item.Category + '__' + item.Class1 + '</span></h6>' +
+                                                '<h6 class="text-mute">条件：<span>' + item.Qty + '__' + item.ScanCondition + '</span></h6>' +
+                                                '<h6 class="text-mute">价格：<span>' + item.Price + '元</span></h6>' +
+                                                '<h6 class="text-mute">备注：<span>' + item.Memo1 + '</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                            $('#listcontent2022').append(html);               //向DIV中添加html
+                        });
+                    }
+                    else{
+                        alert("查询到记录数超100个，请选择合适条件查询！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            $('#searchModal').modal('hide');
+        }
+        //点击计划，获取ID，跳转CRM详情页面
+        function DetailClick(data){
+            var type = data.type;
+            var array = type.split('&');
+            strID = array[0];
+            $('#BU').html(array[1]);
+            $('#Model').html(array[2]);
+            $('#Category').html(array[3]);
+            $('#Class').html(array[4]);
+            $('#Qty').html(array[5]);
+            $('#ScanCondition').html(array[6]);
+            $('#Price').html(array[7]);
+            $('#Memo').html(array[8]);
+            if (array[6] == "")
+            {
+                $('#ScanConditiondiv').hide();
+            }
+            else{
+                $('#ScanConditiondiv').show();
+            }
+            $('#detailModal').modal();
+        }
+    //点击搜索按键，显示搜索弹窗
+        function SearchClick2024(){
+            $('#searchModal2024').modal();
+                GetUIPriceModel24();
+        }
+    //BU选择框改变时，获取AJAX值，列出Model
+        $('#BU24select').on('change', function () {
+            var buselected = $(this).val();
+    		$('select[id="Model24select"]').html("");
+            if (buselected  && buselected  != '') {
+                GetUIPriceModel24();
+            }
+        })
+    //获取Model列表，
+	    function GetUIPriceModel24() {
+            var strBU = $('#BU24select').val();
+            var strSQL = "select distinct Model from UIPrice2024s";
+            if (strBU != "All")
+            {
+                strSQL += " where BU = '" + strBU + "'";
+            }
+            strSQL += " order by Model asc";
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSQL };
+            modelajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+							var dataobj = eval("(" + data.status + ")");
+							$('select[id="Model24select"]').html("");
+							$('#Model24select').append('<option value="All" >All</option>');
+							$.each(dataobj.root, function (i, item) {
+								$('#Model24select').append('<option value="' + item.Model + '">' + item.Model + '</option>');
+							});
+					}
+					$('#Model24select').selectpicker('refresh');
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //搜索确认按键
+        function SearchSumbit24(){
+            var Model = $('#Model24select').val();
+            var BU = $('#BU24select').val();
+            strSearch = "";
+            if (BU != "All")
+            {
+                strSearch += " and BU like '%" + BU + "%'";
+                if (Model != "All")
+                {
+                    strSearch += " and Model like '%" + Model + "%'";
+                }
+                $('#Search2024').html(BU);
+                GetUIPrice24List();
+            }
+            else{
+                alert("请选择BU查询！");
+            }
+        }
+    //获UIPrice列表
+        function GetUIPrice24List() {
+            var pd = { "t": "GetUIPrice24List", "strSearch": strSearch}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#listcontent2024").empty();       //清空DIV
+                    if (data.tatol < 100)            
+                    {
+                        var html = "",Model = "";
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            if (item.BU == "CT")
+                            {
+                                if (Model == item.Model)
+                                {
+                                    if (item.Year == "2")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'</td>'+
+                                                    '<td  align="center">'+ item.Q1 +'</td>'+
+                                                    '<td  align="center">'+ item.Q2 +'</td>'+
+                                                    '<td  align="center">'+ item.Q3 +'</td>'+
+                                                    '<td  align="center">'+ item.Q4 +'</td>'+
+                                                    '<td  align="center">'+ item.Q5 +'</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                '</tr>';
+                                    }
+                                    if (item.Year == "3")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'</td>'+
+                                                    '<td  align="center">'+ item.Q1 +'</td>'+
+                                                    '<td  align="center">'+ item.Q2 +'</td>'+
+                                                    '<td  align="center">'+ item.Q3 +'</td>'+
+                                                    '<td  align="center">'+ item.Q4 +'</td>'+
+                                                    '<td  align="center">'+ item.Q5 +'</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                '</tr>'+
+                                            '</table>' +
+                                        '</div>'+
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>';
+                                        $('#listcontent2024').append(html);               //向DIV中添加html
+                                    }
+                                }
+                                else{
+                                    Model = item.Model;
+                                    html = '<div class="col-12 col-md-6">' +
+                                                '<div class="card  border-0 shadow-light mb-4">' +
+                                                    '<div class="card-body position-relative">' +
+                                                        '<div class="row">' +
+                                                            '<div class="col-12">' +
+                                                                '<h5 class="mb-1 text-primary">' + item.Model + '</h5>' +
+                                                            '</div>' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center" rowspan = "2"><b>用心保</b></td>'+
+                                                                        '<td  align="center" colspan = "3"><b>随心保</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>安心保</b></td>'+
+                                                                        '<td  align="center" colspan = "3"><b>焕新保养</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>基础</b></td>'+
+                                                                        '<td  align="center"><b>探测器模块</b></td>'+
+                                                                        '<td  align="center"><b>高压</b></td>'+
+                                                                        '<td  align="center"><b>4次</b></td>'+
+                                                                        '<td  align="center"><b>2次</b></td>'+
+                                                                        '<td  align="center"><b>1次</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.YB +'</td>'+
+                                                                        '<td  align="center">'+ item.SB1 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB2 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB3 +'</td>'+
+                                                                        '<td  align="center">'+ item.AB +'</td>'+
+                                                                        '<td  align="center">'+ item.FB1 +'</td>'+
+                                                                        '<td  align="center">'+ item.FB2 +'</td>'+
+                                                                        '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                    '</tr>'+
+                                                                '</table>' +
+                                                            '</div>' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center" colspan = "7"><b>全心保</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>年限</b></td>'+
+                                                                        '<td  align="center"><b>10万/年</b></td>'+
+                                                                        '<td  align="center"><b>15万/年</b></td>'+
+                                                                        '<td  align="center"><b>20万/年</b></td>'+
+                                                                        '<td  align="center"><b>25万/年</b></td>'+
+                                                                        '<td  align="center"><b>30万/年</b></td>'+
+                                                                        '<td  align="center"><b>不限扫</b></td>'+
+                                                                    '</tr>' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.Year +'</td>'+
+                                                                        '<td  align="center">'+ item.Q1 +'</td>'+
+                                                                        '<td  align="center">'+ item.Q2 +'</td>'+
+                                                                        '<td  align="center">'+ item.Q3 +'</td>'+
+                                                                        '<td  align="center">'+ item.Q4 +'</td>'+
+                                                                        '<td  align="center">'+ item.Q5 +'</td>'+
+                                                                        '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                    '</tr>';
+                                }
+                            }
+                            if (item.BU == "MR")
+                            {
+                                if (Model == item.Model)
+                                {
+                                    if (item.Year == "2")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ item.SB1 +'</td>'+
+                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                    '<td  align="center">'+ item.SB3 +'</td>'+
+                                                    '<td  align="center">'+ item.SB4 +'</td>'+
+                                                '</tr>';
+                                    }
+                                    if (item.Year == "3")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ item.SB1 +'</td>'+
+                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                    '<td  align="center">'+ item.SB3 +'</td>'+
+                                                    '<td  align="center">'+ item.SB4 +'</td>'+
+                                                '</tr>'+
+                                            '</table>' +
+                                        '</div>'+
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>';
+                                        $('#listcontent2024').append(html);               //向DIV中添加html
+                                    }
+                                }
+                                else{
+                                    Model = item.Model;
+                                    html = '<div class="col-12 col-md-6">' +
+                                                '<div class="card  border-0 shadow-light mb-4">' +
+                                                    '<div class="card-body position-relative">' +
+                                                        '<div class="row">' +
+                                                            '<div class="col-12">' +
+                                                                '<h4 class="mb-1 text-primary">' + item.Model + '</h4>' +
+                                                            '</div>' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center" rowspan = "2"><b>安心保</b></td>'+
+                                                                        '<td  align="center" colspan = "3"><b>焕新保养</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>4次</b></td>'+
+                                                                        '<td  align="center"><b>2次</b></td>'+
+                                                                        '<td  align="center"><b>1次</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.AB +'</td>'+
+                                                                        '<td  align="center">'+ item.FB1 +'</td>'+
+                                                                        '<td  align="center">'+ item.FB2 +'</td>'+
+                                                                        '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                    '</tr>'+
+                                                                '</table>' +
+                                                            '</div>' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center" rowspan = "2"><b>年限</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>全心保</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>用心保</b></td>'+
+                                                                        '<td  align="center" colspan = "4"><b>随心保</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>基础</b></td>'+
+                                                                        '<td  align="center"><b>磁体及液氦</b></td>'+
+                                                                        '<td  align="center"><b>冷头及更换</b></td>'+
+                                                                        '<td  align="center"><b>压缩机吸附器</b></td>'+
+                                                                    '</tr>' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.Year +'</td>'+
+                                                                        '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                        '<td  align="center">'+ item.YB +'</td>'+
+                                                                        '<td  align="center">'+ item.SB1 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB2 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB3 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB4 +'</td>'+
+                                                                    '</tr>';
+                                }
+                            }
+                            if (item.BU == "DR")
+                            {
+                                var str = item.Model;
+                                if (str.indexOf("uA") != -1)
+                                {
+                                    if(item.Year == "1")
+                                    {
+                                        html = '<div class="col-12 col-md-6">' +
+                                                '<div class="card  border-0 shadow-light mb-4">' +
+                                                    '<div class="card-body position-relative">' +
+                                                        '<div class="row">' +
+                                                            '<div class="col-12">' +
+                                                                '<h4 class="mb-1 text-primary">' + item.Model + '</h4>' +
+                                                            '</div>' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>年限</b></td>'+
+                                                                        '<td  align="center"><b>全心保</b></td>'+
+                                                                        '<td  align="center"><b>用心保</b></td>'+
+                                                                        '<td  align="center"><b>安心保</b></td>'+
+                                                                        '<td  align="center"><b>焕新保养</b></td>'+
+                                                                        '<td  align="center"><b>平板保(单板)</b></td>'+
+                                                                        '<td  align="center"><b>uSpace</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.Year +'年</td>'+
+                                                                        '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                        '<td  align="center">'+ item.YB +'</td>'+
+                                                                        '<td  align="center">'+ item.AB +'</td>'+
+                                                                        '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                        '<td  align="center">'+ item.PBD +'</td>'+
+                                                                        '<td  align="center">'+ item.uSpace +'</td>'+
+                                                                    '</tr>';
+                                    }
+                                    if (item.Year == "3")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'年</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                    '<td  align="center">'+ item.uSpace +'</td>'+
+                                                '</tr>'+
+                                            '</table>' +
+                                        '</div>'+
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>';
+                                        $('#listcontent2024').append(html);               //向DIV中添加html
+                                    }
+                                }
+                                else if (str.indexOf("uDR 2") != -1 || str.indexOf("uM") != -1 )
+                                {
+                                    html = '<div class="col-12 col-md-6">' +
+                                            '<div class="card  border-0 shadow-light mb-4">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row">' +
+                                                        '<div class="col-12">' +
+                                                            '<h4 class="mb-1 text-primary">' + item.Model + '</h4>' +
+                                                        '</div>' +
+                                                        '<div class="col-12">' +
+                                                            '<table class="table table-bordered table-sm" width="100%">' +
+                                                                '<tr>'+
+                                                                    '<td  align="center" rowspan = "2"><b>年限</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>全心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>用心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>安心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>焕新保养</b></td>'+
+                                                                    '<td  align="center" colspan = "2"><b>舒心保</b></td>'+
+                                                                    '<td  align="center"><b>平板保</b></td>'+
+                                                                '</tr>'+
+                                                                '<tr>'+
+                                                                    '<td  align="center"><b>按次人工(2次起)</b></td>'+
+                                                                    '<td  align="center"><b>单次人工+保养</b></td>'+
+                                                                    '<td  align="center"><b>单板</b></td>'+
+                                                                '</tr>'+
+                                                                '<tr>'+
+                                                                    '<td  align="center">'+ item.Year +'年</td>'+
+                                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                    '<td  align="center">'+ item.SB1 +'/次</td>'+
+                                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                                '</tr>'+
+                                                            '</table>' +
+                                                        '</div>'+
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                                    $('#listcontent2024').append(html);               //向DIV中添加html
+                                }
+                                else if (str.indexOf("uDR 3") != -1)
+                                {
+                                    var strtt = Number(item.YB) - 1.5;
+                                    if(item.Year == "1")
+                                    {
+                                        html = '<div class="col-12 col-md-6">' +
+                                                '<div class="card  border-0 shadow-light mb-4">' +
+                                                    '<div class="card-body position-relative">' +
+                                                        '<div class="row">' +
+                                                            '<div class="col-12">' +
+                                                                '<h4 class="mb-1 text-primary">' + item.Model + '</h4>' +
+                                                            '</div>' +
+                                                        '</div>' +
+                                                        '<div class="row">' +
+                                                            '<div class="col-12">' +
+                                                                '<table class="table table-bordered table-sm" width="100%">' +
+                                                                    '<tr>'+
+                                                                        '<td  align="center" rowspan = "2"><b>年限</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>全心保</b></td>'+
+                                                                        '<td  align="center" colspan = "2"><b>用心保</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>安心保</b></td>'+
+                                                                        '<td  align="center" rowspan = "2"><b>焕新保养</b></td>'+
+                                                                        '<td  align="center" colspan = "2"><b>舒心保</b></td>'+
+                                                                        '<td  align="center" colspan = "2"><b>平板保</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center"><b>含电池</b></td>'+
+                                                                        '<td  align="center"><b>不含电池</b></td>'+
+                                                                        '<td  align="center"><b>按次人工(2次起)</b></td>'+
+                                                                        '<td  align="center"><b>单次人工+保养</b></td>'+
+                                                                        '<td  align="center"><b>单板</b></td>'+
+                                                                        '<td  align="center"><b>双板</b></td>'+
+                                                                    '</tr>'+
+                                                                    '<tr>'+
+                                                                        '<td  align="center">'+ item.Year +'年</td>'+
+                                                                        '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                        '<td  align="center">'+ item.YB +'</td>'+
+                                                                        '<td  align="center">'+ strtt +'</td>'+
+                                                                        '<td  align="center">'+ item.AB +'</td>'+
+                                                                        '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                        '<td  align="center">'+ item.SB1 +'/次</td>'+
+                                                                        '<td  align="center">'+ item.SB2 +'</td>'+
+                                                                        '<td  align="center">'+ item.PBD +'</td>'+
+                                                                        '<td  align="center">'+ item.PBS +'</td>'+
+                                                                    '</tr>';
+                                    }
+                                    if (item.Year == "3")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+ item.Year +'年</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ strtt +'</td>'+
+                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                    '<td  align="center">'+ item.SB1 +'/次</td>'+
+                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                    '<td  align="center">'+ item.PBS +'</td>'+
+                                                '</tr>'+
+                                            '</table>' +
+                                        '</div>'+
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>' +
+                                        '</div>';
+                                        $('#listcontent2024').append(html);               //向DIV中添加html
+                                    }
+                                }
+                                else{
+                                    var strp = "",strs = "";
+                                    if (item.PB == "d")
+                                    {
+                                        strp = "单板";
+                                    }
+                                    if (item.PB == "s")
+                                    {
+                                        strp = "双板";
+                                    }
+                                    strp += item.Year;
+                                    if (item.SB1 != "")
+                                    {
+                                        strs = item.SB1 + "/次";
+                                    }
+                                    if (strp == "1" || strp == "单板1")
+                                    {
+                                        html = '<div class="col-12 col-md-6">' +
+                                            '<div class="card  border-0 shadow-light mb-4">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row">' +
+                                                        '<div class="col-12">' +
+                                                            '<h4 class="mb-1 text-primary">' + item.Model + '</h4>' +
+                                                        '</div>' +
+                                                        '<div class="col-12">' +
+                                                            '<table class="table table-bordered table-sm" width="100%">' +
+                                                                '<tr>'+
+                                                                    '<td  align="center" rowspan = "2"><b>年限</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>全心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>用心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>安心保</b></td>'+
+                                                                    '<td  align="center" rowspan = "2"><b>焕新保养</b></td>'+
+                                                                    '<td  align="center" colspan = "2"><b>舒心保</b></td>'+
+                                                                    '<td  align="center" colspan = "2"><b>平板保</b></td>'+
+                                                                '</tr>'+
+                                                                '<tr>'+
+                                                                    '<td  align="center"><b>按次人工(2次起)</b></td>'+
+                                                                    '<td  align="center"><b>单次人工+保养</b></td>'+
+                                                                    '<td  align="center"><b>单板</b></td>'+
+                                                                    '<td  align="center"><b>双板</b></td>'+
+                                                                '</tr>'+
+                                                                '<tr>'+
+                                                                    '<td  align="center">'+strp +'年</td>'+
+                                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                                    '<td  align="center">'+ strs +'</td>'+
+                                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                                    '<td  align="center">'+ item.PBS +'</td>'+
+                                                                '</tr>';
+                                    }
+                                    else if (strp == "3" || strp == "双板3")
+                                    {
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+strp +'年</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                    '<td  align="center">'+ strs +'</td>'+
+                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                    '<td  align="center">'+ item.PBS +'</td>'+
+                                                '</tr>'+
+                                                            '</table>' +
+                                                        '</div>'+
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                                        $('#listcontent2024').append(html);               //向DIV中添加html
+                                    }
+                                    else{
+                                        html += '<tr>'+
+                                                    '<td  align="center">'+strp +'年</td>'+
+                                                    '<td  align="center">'+ item.Q0 +'</td>'+
+                                                    '<td  align="center">'+ item.YB +'</td>'+
+                                                    '<td  align="center">'+ item.AB +'</td>'+
+                                                    '<td  align="center">'+ item.FB3 +'</td>'+
+                                                    '<td  align="center">'+ strs +'</td>'+
+                                                    '<td  align="center">'+ item.SB2 +'</td>'+
+                                                    '<td  align="center">'+ item.PBD +'</td>'+
+                                                    '<td  align="center">'+ item.PBS +'</td>'+
+                                                '</tr>';
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    else{
+                        alert("查询到记录数超100个，请选择合适条件查询！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            $('#searchModal2024').modal('hide');
+        }
+    </script>
+</body>
+</html>

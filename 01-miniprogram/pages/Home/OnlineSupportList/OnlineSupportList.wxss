@@ -1,0 +1,574 @@
+@import './cross-package-page-styles.wxss';
+
+.online-page {
+  min-height: 100vh;
+  padding: 0 0 56rpx;
+  box-sizing: border-box;
+  background: linear-gradient(168deg, #F0F6FF 0%, #F7F9FC 35%, #F4F7FB 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.online-ambient {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-a {
+  top: -60rpx;
+  right: -80rpx;
+  width: 400rpx;
+  height: 400rpx;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 70%);
+}
+
+.ambient-b {
+  bottom: 200rpx;
+  left: -100rpx;
+  width: 360rpx;
+  height: 360rpx;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+}
+
+.ambient-c {
+  top: 50%;
+  right: 10%;
+  width: 280rpx;
+  height: 280rpx;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+}
+
+.icon-hover {
+  opacity: 0.7;
+  transform: scale(0.92);
+}
+
+.card-hover {
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.top-nav-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 18;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0.96) 0%, rgba(247, 249, 252, 0.9) 68%, rgba(247, 249, 252, 0) 100%);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  pointer-events: none;
+}
+
+.top-nav-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.top-nav-side {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.top-nav-side.is-trailing {
+  justify-content: flex-end;
+}
+
+.top-nav-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-nav-title {
+  max-width: 100%;
+  font-size: 30rpx;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+  color: #0F172A;
+  text-shadow: 0 2rpx 10rpx rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-nav-placeholder {
+  width: 100%;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.nav-back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.26) 52%, rgba(255, 255, 255, 0.15) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 16rpx 34rpx rgba(77, 125, 198, 0.14),
+    0 6rpx 14rpx rgba(55, 97, 168, 0.08),
+    0 2rpx 8rpx rgba(255, 255, 255, 0.16),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.62),
+    inset 0 8rpx 18rpx rgba(255, 255, 255, 0.05),
+    inset 0 -8rpx 16rpx rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(32rpx) saturate(210%);
+  -webkit-backdrop-filter: blur(32rpx) saturate(210%);
+}
+
+.nav-back-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.2) 58%, rgba(255, 255, 255, 0.11) 100%);
+  pointer-events: none;
+}
+
+.nav-back-arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 4rpx solid #2563EB;
+  border-bottom: 4rpx solid #2563EB;
+  border-radius: 2rpx;
+  position: relative;
+  z-index: 1;
+  transform: rotate(45deg);
+  margin-left: 4rpx;
+}
+
+.online-content {
+  position: relative;
+  z-index: 1;
+  padding: 24rpx;
+}
+
+.online-enter-block {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(100rpx) scale(0.94);
+  transform-origin: 50% 100%;
+  filter: blur(4rpx);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 400ms ease-out;
+  will-change: opacity, transform, filter;
+}
+
+.online-enter-block.entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.online-section-card {
+  border-radius: 32rpx;
+  padding: 30rpx 32rpx;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(167, 139, 250, 0.08) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 20rpx 40rpx rgba(139, 92, 246, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.online-section-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: 1rpx;
+}
+
+.online-section-count {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #7C3AED;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10rpx 24rpx rgba(139, 92, 246, 0.08);
+}
+
+.online-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 26rpx;
+  perspective: 1600rpx;
+  transform-style: preserve-3d;
+}
+
+.online-card-shell {
+  margin-bottom: 2rpx;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+/* 内容卡片：玻璃紫风格，与顶部标题卡同一质感。 */
+.online-card {
+  border-radius: 40rpx;
+  padding: 34rpx 34rpx 32rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 238, 255, 0.80) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 16rpx 32rpx rgba(139, 92, 246, 0.10),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+}
+
+.online-case-heading {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.online-customer-mark {
+  width: 76rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(139, 92, 246, 0.10);
+}
+
+.online-customer-mark-icon {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.online-customer-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.online-customer-name {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0.2rpx;
+  color: #342941;
+  word-break: break-all;
+}
+
+.online-case-number {
+  display: block;
+  margin-top: 8rpx;
+  font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 1.2rpx;
+  color: #7C3AED;
+  word-break: break-all;
+}
+
+.online-case-chevron {
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.online-case-chevron-icon {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+/* 字段区：设备独占一行，时间与区域双列、上标签下内容。 */
+.online-case-fields {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 32rpx;
+  row-gap: 28rpx;
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid rgba(139, 92, 246, 0.10);
+}
+
+.online-case-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  min-width: 0;
+}
+
+.online-case-field.field-device {
+  width: 100%;
+}
+
+/* 时间与区域：图标与"时间""区域"标签文字顶部对齐。 */
+.online-case-field.field-clock,
+.online-case-field.field-pin {
+  width: calc(50% - 16rpx);
+}
+
+.online-field-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+
+.online-case-field.field-clock .online-field-icon,
+.online-case-field.field-pin .online-field-icon {
+  margin-top: 2rpx;
+}
+
+.online-field-label {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: #8B7A98;
+}
+
+.online-field-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #5E4D6E;
+  word-break: break-all;
+}
+
+.online-field-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.online-field-meta-label {
+  font-size: 21rpx;
+  line-height: 1.5;
+  letter-spacing: 2.4rpx;
+  color: #8B7A98;
+}
+
+.online-field-meta-value {
+  font-size: 25rpx;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #5E4D70;
+  word-break: break-all;
+}
+
+/* 空状态与骨架屏沿用同一玻璃紫轮廓与留白，状态切换不跳变。 */
+.online-empty-card {
+  margin-top: 26rpx;
+  min-height: 730rpx;
+  box-sizing: border-box;
+  border-radius: 46rpx;
+  padding: 60rpx 26rpx 100rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(243, 238, 255, 0.78) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 20rpx 40rpx rgba(139, 92, 246, 0.10),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.online-empty-art {
+  width: 286rpx;
+  height: 266rpx;
+  margin-bottom: 30rpx;
+}
+
+.online-empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 0.2rpx;
+  color: #7458B5;
+}
+
+.online-empty-subtitle {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  line-height: 1.8;
+  color: #9386B8;
+}
+
+.online-skeleton-card {
+  box-sizing: border-box;
+  min-height: 354rpx;
+  border-radius: 40rpx;
+  padding: 36rpx 34rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 238, 255, 0.80) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 16rpx 32rpx rgba(139, 92, 246, 0.10),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+}
+
+.online-skeleton-heading {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin-bottom: 32rpx;
+}
+
+.online-skeleton-mark {
+  width: 76rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+}
+
+.online-skeleton-lines {
+  flex: 1;
+  min-width: 0;
+}
+
+.online-skeleton-bar {
+  width: 72%;
+  height: 18rpx;
+  border-radius: 10rpx;
+  margin: 22rpx 0;
+}
+
+.online-skeleton-bar.is-title {
+  width: 76%;
+  height: 26rpx;
+  margin: 6rpx 0 20rpx;
+}
+
+.online-skeleton-bar.is-short {
+  width: 52%;
+}
+
+.online-skeleton-meta-grid {
+  display: flex;
+  gap: 32rpx;
+  margin: 30rpx 0 4rpx;
+}
+
+.online-skeleton-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.online-skeleton-meta-label {
+  width: 62rpx;
+  height: 14rpx;
+  border-radius: 8rpx;
+  margin-bottom: 18rpx;
+}
+
+.online-skeleton-meta-value {
+  width: 90%;
+  height: 22rpx;
+  border-radius: 10rpx;
+}
+
+/* 骨架微光：玻璃紫渐变，透出卡面底色。 */
+.online-shimmer {
+  background: linear-gradient(100deg, rgba(139, 92, 246, 0.10) 20%, rgba(139, 92, 246, 0.035) 45%, rgba(139, 92, 246, 0.10) 70%);
+  background-size: 220% 100%;
+  animation: onlineShimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes onlineShimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* 卡片入场与 TravelList 一致：按深度分三档 3D 浮入。 */
+.online-card-entered.online-depth-0 {
+  animation: onlineCardFloatNear 760ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.online-card-entered.online-depth-1 {
+  animation: onlineCardFloatMid 820ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.online-card-entered.online-depth-2 {
+  animation: onlineCardFloatFar 880ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+@keyframes onlineCardFloatNear {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 84rpx, -240rpx) rotateX(16deg) scale(0.92);
+    filter: blur(5rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes onlineCardFloatMid {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108rpx, -320rpx) rotateX(20deg) scale(0.9);
+    filter: blur(6rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes onlineCardFloatFar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 132rpx, -420rpx) rotateX(24deg) scale(0.88);
+    filter: blur(7rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}

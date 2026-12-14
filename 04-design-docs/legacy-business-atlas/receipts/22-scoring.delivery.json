@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\22-scoring.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\22-scoring.html",
+  "specification": {
+    "sha256": "ce22c9031b81bc38b98681d1637e930ffe2ca63705d313b2081196519e890f78",
+    "bytes": 3096
+  },
+  "artifact": {
+    "sha256": "a9d3125c5193b7e885046baadb699ad81ceebe41e5451300064ca108d67e95d7",
+    "bytes": 707340
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,319 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle || (isPopupVisible ? 'overflow:hidden;height:100vh;' : '')}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-contract" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+        <view class="travel-section-card">
+          <view class="section-header-row">
+            <text class="travel-section-title">{{texts.sectionTitle}}</text>
+            <view class="review-section-action {{isSearchExpanded ? 'is-active' : ''}}" bindtap="toggleSearchPanel">
+              <view class="review-section-icon">
+                <view class="review-section-icon-lens"></view>
+                <view class="review-section-icon-handle"></view>
+              </view>
+            </view>
+          </view>
+
+          <view class="section-toolbar-row">
+            <text class="travel-section-count">{{texts.countPrefix}}{{totalCount}}{{texts.countSuffix}}</text>
+            <view class="filter-toggle">
+              <view class="filter-toggle-track">
+                <view class="filter-toggle-indicator {{filterMode === 'mine' ? 'is-right' : ''}}"></view>
+                <view class="filter-toggle-btn {{filterMode === 'all' ? 'is-active' : ''}}" data-mode="all" bindtap="onFilterTap" hover-class="none">
+                  <text class="filter-toggle-text">{{texts.filterAll}}</text>
+                </view>
+                <view class="filter-toggle-btn {{filterMode === 'mine' ? 'is-active' : ''}}" data-mode="mine" bindtap="onFilterTap" hover-class="none">
+                  <text class="filter-toggle-text">{{texts.filterMine}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+    </view>
+
+    <view wx:if="{{isSearchVisible}}" class="review-search-shell-wrap {{isSearchExpanded ? 'is-expanded' : ''}}">
+      <view class="review-search-shell {{isSearchExpanded ? 'is-expanded' : ''}}">
+      <view class="travel-section-card review-search-inline">
+        <view class="review-search-row">
+          <input
+            class="review-search-input"
+            value="{{keyword}}"
+            placeholder="{{texts.searchPlaceholder}}"
+            bindinput="onKeywordInput"
+            bindconfirm="onKeywordConfirm"
+            confirm-type="search"
+          />
+          <view class="review-search-button is-primary" bindtap="submitSearch">
+            <text>{{texts.searchAction}}</text>
+          </view>
+        </view>
+        <view class="review-search-actions">
+          <view class="review-search-button is-ghost {{keyword ? '' : 'is-disabled'}}" bindtap="clearKeyword">
+            <text>{{texts.clearAction}}</text>
+          </view>
+        </view>
+      </view>
+      </view>
+    </view>
+
+    <view class="contract-stage {{listData.length ? 'has-list' : 'no-list'}} {{isLoading ? 'is-loading' : 'is-ready'}}" style="transition-delay: 90ms;">
+      <view wx:if="{{listData.length}}" class="contract-stage-layer contract-stage-list {{isEntered ? 'is-entered' : ''}}">
+        <view class="travel-list">
+          <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+            <view class="travel-card-shell travel-depth-{{index % 3}} {{isEntered ? 'travel-card-entered' : ''}}" style="animation-delay: {{120 + index * 84 + (index % 3) * 28}}ms;">
+              <view class="travel-card" data-index="{{index}}" bindtap="onCardTap" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-accent-bar" style="{{item.accentStyle}}"></view>
+              <view class="travel-card-main">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title">{{item.customerName}}</text>
+                    <text class="travel-card-pill" style="{{item.pillStyle}}">{{item.auditSequence}}</text>
+                  </view>
+                </view>
+
+                <view class="travel-card-body">
+                  <view class="travel-field-row">
+                    <text class="travel-field-label">{{texts.contractLabel}}</text>
+                    <text class="travel-field-value">{{item.contractId}} / {{item.contractSummary}}</text>
+                  </view>
+                  <view class="travel-field-row">
+                    <text class="travel-field-label">{{texts.signLabel}}</text>
+                    <text class="travel-field-value">{{item.signSummary}}</text>
+                  </view>
+                  <view class="travel-field-row">
+                    <text class="travel-field-label">{{texts.auditorLabel}}</text>
+                    <text class="travel-field-value">{{item.auditSummary}}</text>
+                  </view>
+                  <view class="travel-field-row">
+                    <text class="travel-field-label">{{texts.detailTitle}}</text>
+                    <text class="travel-field-value">{{item.apparatusModel}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{hasLoaded && !isLoading && !listData.length}}" class="contract-stage-layer contract-stage-empty {{isEntered ? 'is-entered' : ''}}">
+        <view class="travel-empty-card">
+          <text class="travel-empty-title">{{texts.emptyTitle}}</text>
+          <text class="travel-empty-subtitle">{{texts.emptySubtitle}}</text>
+        </view>
+      </view>
+
+      <list-load-state
+        state="{{listLoadState}}"
+        loading-text="{{texts.loadingMore}}"
+        finished-text="{{texts.noMore}}"
+        bindretry="retryList"
+      />
+
+      <view wx:if="{{showLoadingOverlay}}" class="contract-stage-overlay {{isLoading ? 'is-visible' : 'is-leaving'}}">
+        <view class="contract-stage-overlay-inner">
+          <view class="travel-list contract-stage-skeleton-list">
+            <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index">
+              <view class="travel-skeleton-card travel-depth-{{index % 3}} travel-card-entered" style="animation-delay: {{60 + index * 94 + (index % 3) * 26}}ms;">
+                <view class="travel-skeleton-accent"></view>
+                <view class="travel-skeleton-main">
+                  <view class="travel-skeleton-line travel-skeleton-line-title"></view>
+                  <view class="travel-skeleton-line"></view>
+                  <view class="travel-skeleton-line"></view>
+                  <view class="travel-skeleton-line"></view>
+                  <view class="travel-skeleton-line travel-skeleton-line-address"></view>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isPopupVisible}}" class="manager-popup-mask contract-popup-mask {{isPopupEntered ? 'is-visible' : 'is-hidden'}}" style="{{popupBackdropStyle}}" catchtap="closePopup" catchtouchmove="noop">
+    <view class="manager-popup-panel contract-popup-panel {{isPopupEntered ? 'is-visible' : 'is-hidden'}}" style="{{popupPanelStyle}}" catchtap="noop">
+      <view
+        class="contract-popup-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="handlePopupTouchMove"
+        catchtouchend="finishPopupTouch"
+        catchtouchcancel="finishPopupTouch"
+      >
+        <view
+          class="contract-popup-handle"
+          catchtouchstart="handlePopupTouchStart"
+          catchtouchmove="handlePopupTouchMove"
+          catchtouchend="finishPopupTouch"
+          catchtouchcancel="finishPopupTouch"
+        ></view>
+
+        <view class="manager-popup-head contract-popup-head">
+          <view class="contract-popup-title-group">
+            <text class="manager-popup-title contract-popup-title">{{texts.popupTitle}}</text>
+            <text class="manager-popup-subtitle contract-popup-subtitle-inline">{{texts.popupSubtitle}}</text>
+          </view>
+          <view
+            class="manager-popup-close contract-popup-close"
+            catchtouchstart="noop"
+            catchtouchend="closePopup"
+            catchtap="closePopup"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="contract-popup-close-x">
+              <view class="contract-popup-close-line contract-popup-close-line-a"></view>
+              <view class="contract-popup-close-line contract-popup-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{isDetailLoading}}" class="manager-detail-loading">
+        <text class="manager-detail-loading-text">{{texts.detailLoading}}</text>
+      </view>
+
+      <scroll-view wx:else scroll-y="true" enhanced="true" show-scrollbar="false" enable-flex="true" class="manager-popup-scroll contract-popup-scroll" bindscrolltolower="onPopupScrollToLower">
+        <view class="contract-popup-scroll-inner">
+          <view class="manager-block-card contract-popup-card travel-depth-0 {{isPopupContentEntered ? 'is-entered' : ''}}">
+            <text class="manager-block-title">{{texts.formTitle}}</text>
+
+            <view class="manager-form-item">
+              <text class="manager-form-label">{{texts.resultLabel}}</text>
+              <picker disabled="{{!canAudit}}" range="{{resultOptions}}" value="{{resultIndex}}" bindchange="onResultChange">
+                <view class="manager-form-picker contract-popup-picker {{formData.auditResult ? 'is-filled' : ''}} {{!canAudit ? 'is-disabled' : ''}}">
+                  <text class="contract-popup-picker-value">{{formData.auditResult || texts.resultLabel}}</text>
+                  <text class="contract-popup-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+
+            <view class="manager-form-item">
+              <view class="contract-finance-label-row">
+                <text class="manager-form-label contract-finance-label">{{texts.financeLabel}}</text>
+                <view class="contract-finance-desc-toggle" bindtap="toggleFinanceDesc" hover-class="card-hover" hover-stay-time="80" aria-role="button">
+                  <text class="contract-finance-desc-toggle-text">{{financeDescVisible ? texts.financeDescHide : texts.financeDescShow}}</text>
+                </view>
+              </view>
+              <view wx:if="{{financeDescVisible}}" class="contract-finance-desc">
+                <text class="contract-finance-desc-title">{{texts.financeDescTitle}}</text>
+                <block wx:for="{{financeDescriptions}}" wx:key="*this" wx:for-item="desc">
+                  <text class="contract-finance-desc-line">{{desc}}</text>
+                </block>
+              </view>
+              <picker disabled="{{!canAudit}}" range="{{financeProjectOptions}}" range-key="label" value="{{financeProjectIndex}}" bindchange="onFinanceProjectChange">
+                <view class="manager-form-picker contract-popup-picker {{formData.financeProject ? 'is-filled' : ''}} {{!canAudit ? 'is-disabled' : ''}}">
+                  <text class="contract-popup-picker-value">{{selectedFinanceProjectLabel || texts.financeLabel}}</text>
+                  <text class="contract-popup-picker-arrow"></text>
+                </view>
+              </picker>
+            </view>
+
+            <view class="manager-inline-actions" wx:if="{{canAudit}}">
+              <view class="manager-inline-action {{isFinanceSaving ? 'is-disabled' : ''}}" bindtap="saveFinanceProject">
+                <text>{{isFinanceSaving ? texts.savingFinanceAction : texts.saveFinanceAction}}</text>
+              </view>
+            </view>
+
+            <view class="manager-form-item">
+              <text class="manager-form-label">{{texts.opinionLabel}}</text>
+              <textarea
+                class="manager-form-textarea"
+                value="{{formData.auditOpinion}}"
+                placeholder="{{texts.opinionLabel}}"
+                bindinput="onAuditOpinionInput"
+                disabled="{{!canAudit}}"
+                auto-height="{{true}}"
+              ></textarea>
+            </view>
+          </view>
+
+          <view class="manager-block-card contract-popup-card travel-depth-1 {{isPopupContentEntered ? 'is-entered' : ''}}">
+            <text class="manager-block-title">{{texts.detailTitle}}</text>
+            <view class="contract-info-grid">
+              <block wx:for="{{detailRowPairs}}" wx:key="id" wx:for-item="row">
+                <view class="contract-info-row {{row.wide ? 'is-wide' : ''}} {{row.single ? 'is-single' : ''}}">
+                  <view class="contract-info-cell">
+                    <text class="manager-info-label contract-info-label">{{row.left.label}}</text>
+                    <text class="manager-info-value contract-info-value">{{row.left.value}}</text>
+                  </view>
+                  <view wx:if="{{row.right}}" class="contract-info-cell">
+                    <text class="manager-info-label contract-info-label">{{row.right.label}}</text>
+                    <text class="manager-info-value contract-info-value">{{row.right.value}}</text>
+                  </view>
+                </view>
+              </block>
+            </view>
+          </view>
+
+          <view class="manager-block-card contract-popup-card travel-depth-2 {{isPopupContentEntered ? 'is-entered' : ''}}">
+            <text class="manager-block-title">{{texts.historyTitle}}</text>
+            <view wx:if="{{historyItems.length}}" class="manager-history-list">
+              <block wx:for="{{historyItems}}" wx:key="_historyKey" wx:for-item="item">
+                <view class="manager-history-card">
+                  <view class="manager-history-header">
+                    <text class="manager-history-title">{{item.title}}</text>
+                    <text class="manager-history-meta">{{item.meta}}</text>
+                  </view>
+                  <text wx:if="{{item.content && item.content !== texts.emptyValue}}" class="manager-history-content">{{item.content}}</text>
+                </view>
+              </block>
+            </view>
+            <text wx:else class="manager-empty-hint">{{texts.emptyHistory}}</text>
+              <list-load-state state="{{historyPaging.history.loadState}}" data-key="history" bindretry="retryHistory" />
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="manager-popup-actions contract-popup-actions {{isPopupContentEntered ? 'is-ready' : 'is-pending'}}">
+        <view class="manager-action ghost" bindtap="closePopup">
+          <text class="contract-popup-action-text">{{texts.closeAction}}</text>
+        </view>
+        <view wx:if="{{canAudit}}" class="manager-action primary {{isSubmitting ? 'is-disabled' : ''}}" bindtap="submitAudit">
+          <text class="contract-popup-action-text">{{isSubmitting ? texts.submittingAction : texts.submitAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

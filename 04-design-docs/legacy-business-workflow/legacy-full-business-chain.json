@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "待移植旧系统全业务端到端链路图（页面级）",
+    "locale": "zh-CN",
+    "quality_profile": "standard",
+    "output": "docs/legacy-business-workflow/legacy-full-business-chain.html",
+    "legend": {
+      "entries": {
+        "frontend": { "label": "业务页面" },
+        "backend": { "label": "业务处理" },
+        "security": { "label": "审批与确认" },
+        "database": { "label": "台账与数据" },
+        "messagebus": { "label": "执行与通知" },
+        "external": { "label": "仓库外程序" }
+      }
+    },
+    "views": [
+      {
+        "id": "service-main",
+        "label": "维修服务主链",
+        "focus": ["svc_apply", "svc_online", "svc_dispatch", "svc_exec", "svc_close", "charge_submit", "charge_audit", "charge_ledger"],
+        "note": "报修受付→在线支持→经理派工→现场执行→收费确认→收费台账。"
+      },
+      {
+        "id": "dispatch-sources",
+        "label": "正式派工五大来源",
+        "focus": ["ns_apply", "ns_audit", "bb_query", "mt_arrange", "sk_order", "plan_follow", "svc_exec"],
+        "note": "非维修审核、点检安排、数坤接单、计划派工与维修受付最终都写 STD_Table 进入同一执行链。"
+      },
+      {
+        "id": "crm-plan",
+        "label": "CRM计划商机链",
+        "focus": ["crm_browse", "crm_detail", "plan_apply", "plan_audit", "plan_follow", "funnel"],
+        "note": "客户设备维护、计划申请审批、跟进与 F/P 商机闭环。"
+      },
+      {
+        "id": "finance-chain",
+        "label": "财务结算链",
+        "focus": ["ct_apply", "ct_audit", "ct_detail", "pay_audit", "pay_ledger", "receipt_apply", "receipt_track", "income_claim", "claim_ledger"],
+        "note": "合同多级审批、付款审核、开票申请与到款认领。"
+      },
+      {
+        "id": "parts-chain",
+        "label": "部品全流程",
+        "focus": ["pt_apply", "pt_audit", "pt_stock", "pt_deliver", "pt_verify", "pt_repair", "svc_exec"],
+        "note": "部品申请四级审批、出库发货、现场签收使用返回、库房收货销账与成本核销。"
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "svc", "label": "维修服务主线" },
+    { "id": "sup", "label": "非维修·点检·数坤" },
+    { "id": "crm", "label": "CRM·计划·商机" },
+    { "id": "fin_ct", "label": "合同·采购·付款" },
+    { "id": "fin_chg", "label": "收费确认" },
+    { "id": "fin_rcp", "label": "开票·到款·认领" },
+    { "id": "part", "label": "部品供应与流转" },
+    { "id": "hr", "label": "人事·协同办公" },
+    { "id": "doc", "label": "资料·报价查询" },
+    { "id": "msg", "label": "通知触达" }
+  ],
+  "phases": [
+    { "id": "p0", "label": "发起·录入", "fromCol": 0, "toCol": 0, "variant": "default" },
+    { "id": "p1", "label": "受理·审批", "fromCol": 1, "toCol": 1, "variant": "emphasis" },
+    { "id": "p2", "label": "安排·跟进", "fromCol": 2, "toCol": 2, "variant": "default" },
+    { "id": "p3", "label": "执行·确认", "fromCol": 3, "toCol": 3, "variant": "emphasis" },
+    { "id": "p4", "label": "台账·归档", "fromCol": 4, "toCol": 4, "variant": "default" },
+    { "id": "p5", "label": "通知·触达", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["svc_apply", "svc_online", "svc_dispatch", "svc_exec", "charge_submit", "charge_audit", "charge_ledger"],
+  "semanticChecks": {
+    "allowedRoots": ["svc_apply", "ns_apply", "bb_query", "sk_order", "crm_browse", "ct_apply", "po_audit", "einvoice", "pt_apply", "leave_apply", "reimb", "home_collab", "doc_query", "price_query"],
+    "allowedTerminals": ["svc_close", "funnel", "pay_ledger", "claim_ledger", "einvoice", "pt_repair", "leave_cal", "swap", "doc_query", "price_query", "msg_send", "po_audit"],
+    "requiredEdges": [
+      { "from": "svc_exec", "to": "charge_submit" },
+      { "from": "msg_queue", "to": "msg_send" }
+    ],
+    "requiredPaths": [
+      { "from": "svc_apply", "to": "msg_send" },
+      { "from": "ns_apply", "to": "msg_send" },
+      { "from": "pt_apply", "to": "msg_send" },
+      { "from": "leave_apply", "to": "msg_send" },
+      { "from": "ct_apply", "to": "msg_send" }
+    ]
+  },
+  "nodes": [
+    { "id": "svc_apply", "lane": "svc", "col": 0, "type": "frontend", "label": "维修受付申请", "sublabel": "客户·设备·故障登记", "tag": "DispatchApply", "width": 168 },
+    { "id": "svc_online", "lane": "svc", "col": 1, "type": "backend", "label": "在线支持处理", "sublabel": "处理结果·分类·故障母号", "tag": "OnlineSupportDetail", "width": 168 },
+    { "id": "svc_dispatch", "lane": "svc", "col": 2, "type": "security", "label": "经理派工", "sublabel": "生成正式RefNo·写STD", "tag": "BUManagerDispatch", "width": 168 },
+    { "id": "svc_exec", "lane": "svc", "col": 3, "type": "messagebus", "label": "现场执行", "sublabel": "旅途·到达·工时·报告·技术关闭", "tag": "DispatchDetail", "width": 168 },
+    { "id": "svc_close", "lane": "svc", "col": 4, "type": "database", "label": "关闭与台账", "sublabel": "实时出差·未完成·历史查询", "tag": "DispatchBrowse·Realtime", "width": 168 },
+
+    { "id": "ns_apply", "lane": "sup", "col": 0, "type": "frontend", "label": "非维修申请", "sublabel": "协同·培训·库房·第三方·出差", "tag": "NoServiceApply", "width": 168 },
+    { "id": "bb_query", "lane": "sup", "col": 0, "type": "frontend", "label": "小黑板·点检查询", "sublabel": "待安排事项按类型分流", "tag": "BlackBoard·MaintainBrowse", "width": 168, "yOffset": 76 },
+    { "id": "ns_audit", "lane": "sup", "col": 1, "type": "security", "label": "非维修审核", "sublabel": "同意才生成STD派工", "tag": "NoServicetobeAudit", "width": 168 },
+    { "id": "mt_arrange", "lane": "sup", "col": 2, "type": "backend", "label": "点检安排工程师", "sublabel": "日期·工时·财务项目", "tag": "MaintainDetail", "width": 168, "yOffset": 76 },
+    { "id": "sk_order", "lane": "sup", "col": 2, "type": "frontend", "label": "数坤工单接单派工", "sublabel": "接单后四表同建", "tag": "ShuKunSWOBrowse", "width": 168 },
+
+    { "id": "crm_browse", "lane": "crm", "col": 0, "type": "frontend", "label": "客户设备查询", "sublabel": "区域·负责人·关键词", "tag": "CRMBrowse", "width": 168 },
+    { "id": "plan_apply", "lane": "crm", "col": 0, "type": "frontend", "label": "拜访计划申请", "sublabel": "目标·计划日·阻碍·措施", "tag": "VisitPlanApply", "width": 168, "yOffset": 76 },
+    { "id": "crm_detail", "lane": "crm", "col": 1, "type": "frontend", "label": "CRM详情维护", "sublabel": "医院·人员·目标·资源·履历", "tag": "CRMDetail", "width": 168 },
+    { "id": "plan_audit", "lane": "crm", "col": 1, "type": "security", "label": "计划审批", "sublabel": "公司意见·通知申请人", "tag": "VisitPlantobeAudit", "width": 168, "yOffset": 76 },
+    { "id": "plan_follow", "lane": "crm", "col": 2, "type": "backend", "label": "计划跟进", "sublabel": "小结·目标·F/P·派工", "tag": "VisitPlanDetail", "width": 168 },
+    { "id": "funnel", "lane": "crm", "col": 4, "type": "frontend", "label": "商机F/P维护", "sublabel": "概率·金额·方案·合同", "tag": "FunnelBrowse·FunnelDetail", "width": 168 },
+
+    { "id": "ct_apply", "lane": "fin_ct", "col": 0, "type": "frontend", "label": "合同录入与查询", "sublabel": "客户·设备·金额·项目", "tag": "ContractBrowse", "width": 168 },
+    { "id": "ct_audit", "lane": "fin_ct", "col": 1, "type": "security", "label": "合同多级审批", "sublabel": "逐级推进·生效邮件", "tag": "ContracttobeAudit", "width": 168 },
+    { "id": "po_audit", "lane": "fin_ct", "col": 1, "type": "security", "label": "采购审批", "sublabel": "独立分支·结果入采购台账", "tag": "PurchasetobeAudit", "width": 168, "yOffset": 76 },
+    { "id": "ct_detail", "lane": "fin_ct", "col": 2, "type": "frontend", "label": "合同详情", "sublabel": "附件·关联·开票·付款申请", "tag": "ContractDetail", "width": 168 },
+    { "id": "pay_audit", "lane": "fin_ct", "col": 3, "type": "security", "label": "付款审核", "sublabel": "同意转财务·拒绝退申请人", "tag": "PaymenttobeAudit", "width": 168 },
+    { "id": "pay_ledger", "lane": "fin_ct", "col": 4, "type": "database", "label": "付款·采购台账", "sublabel": "付款与采购查询", "tag": "Payment·PurchaseBrowse", "width": 168 },
+
+    { "id": "charge_submit", "lane": "fin_chg", "col": 3, "type": "backend", "label": "收费提交", "sublabel": "派工费用弹窗·新增SFD", "tag": "DispatchDetail·ChargesBrowse", "width": 168 },
+    { "id": "charge_audit", "lane": "fin_chg", "col": 4, "type": "security", "label": "收费/无收费确认", "sublabel": "区域确认→财务确认", "tag": "ChargestobeAudit·NoCharges", "width": 168 },
+    { "id": "charge_ledger", "lane": "fin_chg", "col": 5, "type": "database", "label": "收费台账", "sublabel": "责任人·设备·更新履历", "tag": "ChargesBrowse·ChargesDetail", "width": 168 },
+
+    { "id": "einvoice", "lane": "fin_rcp", "col": 0, "type": "frontend", "label": "数电票据维护", "sublabel": "上传·识别·保存·状态", "tag": "InvoiceBrowse", "width": 168 },
+    { "id": "receipt_apply", "lane": "fin_rcp", "col": 3, "type": "frontend", "label": "开票申请", "sublabel": "HT合同/SF收费来源", "tag": "ReceiptApply", "width": 168 },
+    { "id": "receipt_track", "lane": "fin_rcp", "col": 4, "type": "frontend", "label": "发票与尾款查询", "sublabel": "申请·开票·已收·未收", "tag": "ReceiptBrowse", "width": 168 },
+    { "id": "income_claim", "lane": "fin_rcp", "col": 4, "type": "backend", "label": "到款认领", "sublabel": "FP解析回收费/合同", "tag": "IncomeBrowse", "width": 168, "yOffset": 76 },
+    { "id": "claim_ledger", "lane": "fin_rcp", "col": 5, "type": "database", "label": "认领查询汇总", "sublabel": "认领明细与汇总", "tag": "ClaimBrowse", "width": 168, "yOffset": 76 },
+
+    { "id": "pt_apply", "lane": "part", "col": 0, "type": "frontend", "label": "部品申请", "sublabel": "选本人派工·部品·收货信息", "tag": "PartsApply", "width": 168 },
+    { "id": "pt_audit", "lane": "part", "col": 1, "type": "security", "label": "部品多级审批", "sublabel": "一至四级审核推进", "tag": "PartsApplytobeAudit", "width": 168 },
+    { "id": "pt_stock", "lane": "part", "col": 2, "type": "database", "label": "库存与出库", "sublabel": "出入库·批次·履历", "tag": "PartStock·PartDetail", "width": 168 },
+    { "id": "pt_repair", "lane": "part", "col": 2, "type": "frontend", "label": "部品维修档案", "sublabel": "外观·故障·过程·结果", "tag": "PartsRepairBrowse·Detail", "width": 168, "yOffset": 76 },
+    { "id": "pt_deliver", "lane": "part", "col": 3, "type": "messagebus", "label": "发货流转", "sublabel": "发货→签收→使用→返回→收货", "tag": "PartsDeliverDetail", "width": 168 },
+    { "id": "pt_verify", "lane": "part", "col": 4, "type": "security", "label": "成本核销与财务确认", "sublabel": "核销记录·库存履历", "tag": "PartsDeliverDetail", "width": 168 },
+
+    { "id": "leave_apply", "lane": "hr", "col": 0, "type": "frontend", "label": "休假申请", "sublabel": "额度·假别·附件", "tag": "LeaveApplyBrowse", "width": 168 },
+    { "id": "reimb", "lane": "hr", "col": 0, "type": "frontend", "label": "报销填写确认", "sublabel": "费用·补贴·借款·半天精度", "tag": "ReimburseBrowse·Detail", "width": 168, "yOffset": 76 },
+    { "id": "home_collab", "lane": "hr", "col": 0, "type": "frontend", "label": "公告·通讯录·位置", "sublabel": "发布·收件·已读·定位", "tag": "Announcement·Directories", "width": 168, "yOffset": 152 },
+    { "id": "leave_audit", "lane": "hr", "col": 1, "type": "security", "label": "休假多级审批", "sublabel": "按岗位审核链推进", "tag": "LeaveApplytobeAudit", "width": 168 },
+    { "id": "swap", "lane": "hr", "col": 1, "type": "backend", "label": "换休维护", "sublabel": "节假日规则·撤销", "tag": "SwapLeaveBrowse", "width": 168, "yOffset": 76 },
+    { "id": "leave_cal", "lane": "hr", "col": 2, "type": "database", "label": "休假日历", "sublabel": "终审同意写日历事件", "tag": "calander", "width": 168 },
+
+    { "id": "doc_query", "lane": "doc", "col": 0, "type": "frontend", "label": "技术资料查询", "sublabel": "手册·FSM·报告·错误码·文档", "tag": "document 各页", "width": 168 },
+    { "id": "price_query", "lane": "doc", "col": 0, "type": "frontend", "label": "报价查询", "sublabel": "联影·飞利浦·西门子·佳能", "tag": "各 PriceBrowse", "width": 168, "yOffset": 76 },
+
+    { "id": "msg_queue", "lane": "msg", "col": 4, "type": "messagebus", "label": "消息队列", "sublabel": "微信/邮件·及时/定时", "tag": "SendMessage·SendMail", "width": 168 },
+    { "id": "msg_send", "lane": "msg", "col": 5, "type": "external", "label": "外部发送程序", "sublabel": "轮询队列发微信+邮件", "tag": "仓库外·未提供", "width": 168 }
+  ],
+  "edges": [
+    { "id": "e01", "from": "svc_apply", "to": "svc_online", "label": "写受付与在线记录", "variant": "emphasis", "role": "main" },
+    { "id": "e02", "from": "svc_online", "to": "svc_dispatch", "label": "提交区域处理", "variant": "emphasis", "role": "main" },
+    { "id": "e03", "from": "svc_dispatch", "to": "svc_exec", "label": "生成RefNo派工", "variant": "emphasis", "role": "main" },
+    { "id": "e04", "from": "svc_exec", "to": "svc_close", "label": "技术关闭后关闭", "variant": "emphasis" },
+
+    { "id": "e05", "from": "ns_apply", "to": "ns_audit", "label": "提交审核" },
+    { "id": "e06", "from": "ns_audit", "to": "svc_exec", "label": "同意生成STD", "role": "branch" },
+    { "id": "e07", "from": "bb_query", "to": "mt_arrange", "label": "TQD进点检详情" },
+    { "id": "e08", "from": "mt_arrange", "to": "svc_exec", "label": "安排工程师", "role": "branch" },
+    { "id": "e09", "from": "sk_order", "to": "svc_exec", "label": "接单派工四表同建", "role": "branch" },
+
+    { "id": "e10", "from": "crm_browse", "to": "crm_detail", "label": "打开详情" },
+    { "id": "e11", "from": "crm_detail", "to": "plan_apply", "label": "新计划", "variant": "dashed" },
+    { "id": "e12", "from": "plan_apply", "to": "plan_audit", "label": "查重后提交" },
+    { "id": "e13", "from": "plan_audit", "to": "plan_follow", "label": "审批通过" },
+    { "id": "e14", "from": "plan_follow", "to": "funnel", "label": "新增F/P" },
+    { "id": "e15", "from": "plan_follow", "to": "svc_exec", "label": "计划派工写STD", "variant": "dashed", "role": "branch" },
+
+    { "id": "e16", "from": "ct_apply", "to": "ct_audit", "label": "提交审核" },
+    { "id": "e17", "from": "ct_audit", "to": "ct_detail", "label": "审批完成" },
+    { "id": "e18", "from": "ct_detail", "to": "pay_audit", "label": "付款申请" },
+    { "id": "e19", "from": "pay_audit", "to": "pay_ledger", "label": "结果入台账" },
+    { "id": "e21", "from": "ct_detail", "to": "receipt_apply", "label": "合同开票HT", "role": "branch" },
+
+    { "id": "e22", "from": "svc_exec", "to": "charge_submit", "label": "提交收费/无收费", "variant": "emphasis", "role": "main" },
+    { "id": "e23", "from": "charge_submit", "to": "charge_audit", "label": "提交确认", "variant": "emphasis", "role": "main" },
+    { "id": "e24", "from": "charge_audit", "to": "charge_ledger", "label": "确认入台账", "variant": "emphasis", "role": "main" },
+    { "id": "e25", "from": "charge_ledger", "to": "receipt_apply", "label": "SF来源开票", "variant": "dashed" },
+    { "id": "e26", "from": "receipt_apply", "to": "receipt_track", "label": "保存申请" },
+    { "id": "e27", "from": "receipt_track", "to": "income_claim", "label": "按FP认领" },
+    { "id": "e28", "from": "income_claim", "to": "claim_ledger", "label": "认领明细入库" },
+
+    { "id": "e29", "from": "pt_apply", "to": "pt_audit", "label": "提交并通知首审" },
+    { "id": "e30", "from": "pt_audit", "to": "pt_stock", "label": "审批合格出库" },
+    { "id": "e31", "from": "pt_stock", "to": "pt_deliver", "label": "出库发货" },
+    { "id": "e32", "from": "pt_deliver", "to": "svc_exec", "label": "签收/使用/返回", "role": "branch" },
+    { "id": "e33", "from": "pt_deliver", "to": "pt_verify", "label": "库房核销" },
+    { "id": "e34", "from": "pt_verify", "to": "pt_stock", "label": "销账回补库存", "variant": "dashed" },
+    { "id": "e35", "from": "pt_deliver", "to": "pt_repair", "label": "PDDID关联", "variant": "dashed" },
+
+    { "id": "e36", "from": "leave_apply", "to": "leave_audit", "label": "提交通知首审" },
+    { "id": "e37", "from": "leave_audit", "to": "leave_cal", "label": "终审写日历" },
+    { "id": "e38", "from": "reimb", "to": "swap", "label": "报销关联换休" },
+
+    { "id": "e40", "from": "svc_exec", "to": "msg_queue", "label": "执行各动作通知", "variant": "dashed", "role": "async" },
+    { "id": "e41", "from": "pt_deliver", "to": "msg_queue", "label": "流转各步通知", "variant": "dashed", "role": "async" },
+    { "id": "e42", "from": "leave_audit", "to": "msg_queue", "label": "终审通知", "variant": "dashed", "role": "async" },
+    { "id": "e43", "from": "pay_audit", "to": "msg_queue", "label": "审核结果通知", "variant": "dashed", "role": "async" },
+    { "id": "e44", "from": "home_collab", "to": "msg_queue", "label": "公告写双队列", "variant": "dashed", "role": "async" },
+    { "id": "e45", "from": "msg_queue", "to": "msg_send", "label": "轮询发送", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "派工汇聚与通知落点",
+      "items": [
+        "维修受付、非维修审核、点检安排、数坤接单、计划派工五个来源都写 STD_Table，进入同一 DispatchDetail 执行链",
+        "各业务动作统一写 SendMessageTable(微信)/SendMailTable(邮件) 队列，SendType 分及时/定时，收件人按区域经理、审核链、工程师、客户微信名等规则确定"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "通知发送在仓库外",
+      "items": [
+        "全仓只有队列 INSERT，无微信/邮件发送实现；实际发送由仓库外程序轮询完成，不能据队列写入推定已送达",
+        "页面内公告与私信另走 notification/notification_user 表；经理派工、在线处理、合同与部品审批推进、收费提交、开票申请等也写队列，图中仅画代表性通知边"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "页面级事实口径",
+      "items": [
+        "节点标注旧页面文件名；正式派工 STD、消息队列为后台数据，无独立页面",
+        "入口可见、列表范围、详情读取、写操作资格四层分别判断；Authority 为子串匹配，各审核页资格规则不同"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "旧系统待确认事项",
+      "items": [
+        "FunnelDetail 的 planFPsave 指向当前快照缺该 case 的 HandlerTemp.ashx，现役实现在 Temp.ashx/HandlerT.ashx，需核实部署版本",
+        "采购/付款部分新增按钮旧版占位完善中；部品财务核销按钮接线待确认；非维修巡访类型不通知区域经理"
+      ]
+    }
+  ]
+}

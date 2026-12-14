@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="allSearchClick()">所有</button>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle">待审核采购</span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="mySearchClick()">本人</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+                <div class="col-12 col-md-6">
+                    <div class="card  border-0 shadow-light mb-4">
+                        <div class="card-body position-relative">
+                            <h4>无可操作数据！</h4> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="AuditModal" tabindex="-1" role="dialog" aria-labelledby="AuditModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="AuditModalTitle">采购审批</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">采购审批</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="Detail-tab" data-toggle="tab" href="#Detail" role="tab" aria-controls="Detail-tab" aria-selected="false">采购信息</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核次序</label>
+                                                    <p id="Auditcx"></p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核人</label>
+                                                    <p id="Auditor"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核结果</label>
+                                                    <select class="form-control selectpicker" id="AuditResult">
+                                                        <option value="select">请选择</option>
+                                                        <option >同意</option>
+                                                        <option >不同意</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">审核意见</label>
+                                                    <textarea class="form-control" aria-label="With textarea" id="AuditAdvice" ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="AuditSumbit()"><span>确认</span></a>
+                                            </div>
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="Detail" role="tabpanel" aria-labelledby="Detail-tab">
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">采购申请单状态</span>
+                                                    <p id="ApplyStatusL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请部门</span>
+                                                    <p id="DepartmentL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">采购类别</span>
+                                                    <p id="ApplyTypeL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">采购方式</span>
+                                                    <p id="ApplyWayL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">希望到货日期</span>
+                                                    <p id="ApplyArriveDateL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请人</span>
+                                                    <p id="ApplyerL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请日期</span>
+                                                    <p id="ApplyDateL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">采购原因、用途</span>
+                                                    <p id="ApplyReasonL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">备注</span>
+                                                    <p id="ApplyNoteL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">录入人</span>
+                                                    <p id="RecorderL"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">录入日期</span>
+                                                    <p id="RecordDateL"></p>
+                                                </div>
+                                            </div>                                            
+                                        </div>
+                                        <div class="row" id="Detaillist"></div>
+                                        <div class="row" id="Auditlist"></div>
+                                    </div>
+                                </div>   
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+   
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,strDispatch="",strKeywords = ""
+        var strID,strSApparatusID,Applyer,strAuditcx,strApparatusModel,strCustomerName,strClass,strContractAmount
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+        //    $.when(authajax).done(function(){
+                GetListtobeAdult();
+		//    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //由关键字查询待审核合同列表
+        function btnsearchclick() {
+            var keywords = $("#searchkeywords").val();
+            strDispatch = "";
+            if (keywords != "")
+            {
+                strDispatch = " and ( PAID like '%"+keywords+"%' or Department like '%"+keywords+"%' or Applyer like '%"+keywords+"%' or ApplyType like '%"+keywords+"%' or ApplyWay like '%"+keywords+"%' or ApplyStatus like '%"+keywords+"%' or AuditStatus like '%"+keywords+"%' or AuditSequence like '%"+keywords+"%' or Auditor like '%"+keywords+"%' or ApplyReason like '%"+keywords+"%' or ApplyNote like '%"+keywords+"%')";
+                GetListtobeAdult() ;
+            }
+            else{
+                alert("请输入关键字查询！")
+            }
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        //    strTitle = "在线案件查询结果";
+        //    $('#searchtitle').html(strTitle);
+        //    $('#VisitPlanCount').show();
+        }
+        function mySearchClick(){
+            strDispatch = " and Auditor = '"+ diliname +"'";
+            GetListtobeAdult();
+        }
+        function allSearchClick(){
+            strDispatch = "";
+            GetListtobeAdult();
+        }
+    //获取待审核合同列表
+        function GetListtobeAdult() {
+            var strSQL = "select PAID,Department,Applyer,CONVERT(varchar(100), ApplyDate, 23) as ApplyDate1,ApplyType,ApplyWay,ApplyStatus,AuditStatus,AuditSequence,Auditor,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(ApplyReason, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as ApplyReason1,CONVERT(varchar(100), ApplyArriveDate, 23) as ApplyArriveDate1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(ApplyNote, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as ApplyNote1,RecordDate,Recorder from PurchasetobeAuditView ";
+            strSQL += " where ApplyStatus like '%审批中%'";
+            strSQL += strDispatch;
+            strSQL += " order by ApplyDate desc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+    		        $("#listcontent").empty();       //清空DIV
+                    //设置html文本
+                    $('#SearchCount').html(data.tatol);
+                    var html = '<div class="col-12 col-md-6">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row" onclick="AuditClick(this)" type="' + item.PAID + '&' + item.Department +'&' + item.Applyer +'&' + item.ApplyDate1 +'&' + item.ApplyType +'&' + item.ApplyWay +'&' + item.ApplyStatus +'&' + item.ApplyReason1 +'&' + item.ApplyArriveDate1 +'&' + item.ApplyNote1 + '&' + item.Recorder +'&' + item.RecordDate + '&' + item.AuditSequence + '&' + item.Auditor +'" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.PAID + '</h5>' +
+                                                    '<h6 class="text-mute">申请：<span>' + item.Department + '，'+ item.Applyer + '，' + item.ApplyDate1 + '</span></h6>' +
+                                                    '<h6 class="text-mute">类别：<span>' + item.ApplyType + '，'+ item.ApplyWay + '</span></h6>' +
+                                                    '<h6 class="text-mute">内容：<span>' + item.ApplyReason1 + '</span></h6>' +
+                                                    '<h6 class="text-mute">审核：<span>' + item.AuditSequence + '：' + item.Auditor + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                '</div>';
+                    });
+                    html += '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+     //弹窗，获取合同审核信息
+        function AuditClick(data){
+            strID = data.type;
+        //    alert(strID);
+            var array = strID.split('&');
+            strID = array[0];
+            $('#AuditModalTitle').text("采购审批__"+ array[0]);
+            $('#AuditModal').modal();
+            $("#Auditcx").html(array[12]);
+            $("#Auditor").html(array[13]);
+            $("#ApplyStatusL").html(array[6]);
+            $("#DepartmentL").html(array[1]);
+            $("#ApplyTypeL").html(array[4]);
+            $("#ApplyWayL").html(array[5]);
+            $("#ApplyArriveDateL").html(array[8]);
+            $("#ApplyerL").html(array[2]);
+            Applyer = array[2];
+            $("#ApplyDateL").html(array[3]);
+            $("#ApplyReasonL").html(array[7]);
+            $("#ApplyNoteL").html(array[9]);
+            $("#RecorderL").html(array[10]);
+            $("#RecordDateL").html(array[11]);
+
+            GetDetailList(); 
+            GetAuditList();         
+	    }
+    //获取待审核合同列表
+        function GetDetailList() {
+            var strSQL = "select ID,CargoName,CargoSpeci,Unit,Price,Amount from PurchaseApplyDetailTable ";
+            strSQL += " where PAID like '%" + strID + "%'";
+            strSQL += " order by ID asc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+    		        $("#Detaillist").empty();       //清空DIV
+                    //设置html文本
+                    var html = '<div class="col-12 col-md-6"><h6 class="mb-1 text-info">采购部品明细</h6></div>';
+                    html += '<div class="col-12 col-md-6">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row"  >' +
+                                                '<div class="col-12">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">采购物品</span>' +
+                                                        '<p >' + item.CargoName +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-12">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">规格型号/参数/描述</span>' +
+                                                        '<p >' + item.CargoSpeci +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-3">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">单位</span>' +
+                                                        '<p >' + item.Unit +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-3">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">数量</span>' +
+                                                        '<p >' + item.Amount +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-6">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">单价</span>' +
+                                                        '<p >' + item.Price +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                '</div>';
+                    });
+                    html += '</div>';
+                    $('#Detaillist').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取待审核合同列表
+        function GetAuditList() {
+            var strSQL = "select ID,AuditSequence,AuditResult,AuditAdvice,Auditor,AuditDate from PurchaseApplyAuditTable ";
+            strSQL += " where PAID like '%" + strID + "%'";
+            strSQL += " order by ID asc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+    		        $("#Auditlist").empty();       //清空DIV
+                    //设置html文本
+                    var html = '<div class="col-12 col-md-6"><h6 class="mb-1 text-info">采购审批</h6></div>';
+                    html += '<div class="col-12 col-md-6">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row"  >' +
+                                                '<div class="col-6">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">审核次序</span>' +
+                                                        '<p >' + item.AuditSequence +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-6">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">审核人</span>' +
+                                                        '<p >' + item.Auditor +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-12">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">审核意见</span>' +
+                                                        '<p >' + item.AuditAdvice +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-6">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">审核结果</span>' +
+                                                        '<p >' + item.AuditResult +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                                '<div class="col-6">' +
+                                                    '<div class="form-group">' +
+                                                        '<span class="text-mute small">审核时间</span>' +
+                                                        '<p >' + item.AuditDate +'</p>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                '</div>';
+                    });
+                    html += '</div>';
+                    $('#Auditlist').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //审核保存
+    function AuditSumbit() {
+        if(confirm("确实要审批吗？")){
+            var AdultWorker = $('#Auditor').html();
+            var AdultAdvice = $('#AuditAdvice').val();
+            var AdultResult = $('#AuditResult').val();
+            var AuditSequence = $('#Auditcx').html();
+            if (diliauthority.indexOf("GM") != -1 || AdultWorker == diliname )
+            {
+                if (AdultResult != "select")
+                {
+                    var pd = { "t": "PAAuditSave","PAID": strID, "AdultAdvice": AdultAdvice, "AdultResult": AdultResult, "AuditSequence": AuditSequence, "Applyer": Applyer, "name": diliname};
+                //    alert(AdultWorker+';'+AdultAdvice+';'+AdultResult+';'+AuditSequence);    
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerH.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            GetListtobeAdult();
+                            $('#AuditModal').modal('hide');
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("审批时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+                else{
+                    alert("请选择审核结果！");
+                }
+            }
+            else{
+                alert("只有总经理、审核人有权审批！！");
+            }
+        }
+        else {
+            alert("已经取消了审批操作");
+        }
+    }
+    </script>
+</body>
+</html>

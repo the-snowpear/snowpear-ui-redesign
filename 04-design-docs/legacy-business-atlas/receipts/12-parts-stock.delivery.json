@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\12-parts-stock.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\12-parts-stock.html",
+  "specification": {
+    "sha256": "a526ea09217be66f412074ef7832966d24f51071dbdf480bed31f621b343dc57",
+    "bytes": 3148
+  },
+  "artifact": {
+    "sha256": "afed6f15b370d0cd2f8c8ea0fc649a2f63d63ade2a8cba3513e520d06f92edb5",
+    "bytes": 707042
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

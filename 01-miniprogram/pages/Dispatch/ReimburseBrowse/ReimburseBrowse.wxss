@@ -1,0 +1,85 @@
+@import '../DispatchBrowse/DispatchBrowse.wxss';
+
+.travel-page-reimburse .reimburse-stats-btn {
+  padding: 0;
+}
+
+.travel-page-reimburse .reimburse-filter-panel {
+  height: auto;
+  max-height: 82vh;
+}
+
+.travel-page-reimburse .filter-top-shell {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.travel-page-reimburse .reimburse-filter-scroll {
+  flex: 0 1 auto;
+  height: auto;
+  max-height: 60vh;
+}
+
+.travel-page-reimburse .reimburse-chart-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6rpx;
+  height: 30rpx;
+}
+
+.reimburse-chart-bar {
+  width: 8rpx;
+  border-radius: 2rpx 2rpx 0 0;
+  background: #1D4ED8;
+}
+
+.reimburse-chart-bar-a { height: 14rpx; }
+.reimburse-chart-bar-b { height: 22rpx; }
+.reimburse-chart-bar-c { height: 30rpx; }
+
+.reimburse-stats-card .travel-card-title {
+  color: #1D4ED8;
+}
+
+/* 超 100 条提示气泡：对齐旧页 alert，分页后改为标题卡片下的常驻提示 */
+.travel-page-reimburse .reimburse-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-reimburse .reimburse-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 首屏加载失败的重试入口 */
+.travel-page-reimburse .reimburse-empty-retry {
+  margin-top: 24rpx;
+  min-height: 72rpx;
+  padding: 0 36rpx;
+  border-radius: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(96, 165, 250, 0.16) 100%);
+  border: 1rpx solid rgba(37, 99, 235, 0.2);
+}
+
+.travel-page-reimburse .reimburse-empty-retry.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-reimburse .reimburse-empty-retry-text {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #1D4ED8;
+}

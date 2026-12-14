@@ -1,0 +1,344 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+  page-style="{{pageLockStyle}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-dispatch travel-page-simens" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card">
+        <view class="travel-section-head">
+          <view class="travel-section-copy">
+            <text class="travel-section-title">{{resultTitle}}</text>
+            <text class="travel-section-count">{{summaryText}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="review-section-action {{filterVisible ? 'is-active' : ''}}" bindtap="toggleSearchPanel" hover-class="icon-hover" hover-stay-time="80">
+              <view class="review-section-icon">
+                <view class="review-section-icon-lens"></view>
+                <view class="review-section-icon-handle"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel simens-tabs-card">
+        <view class="detail-tabs simens-detail-tabs">
+          <view
+            wx:for="{{categoryTabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onCategoryTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator simens-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(50% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 200%; transform: translateX(-{{activeTabIndex * 50}}%);">
+              <view wx:for="{{categoryTabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 50%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 旧页超 100 条时 alert 提醒收窄条件；分页后改为标题卡片下的常驻提示气泡（对齐 VisitPlanBrowse/OnlineSupportBrowse） -->
+      <view wx:if="{{showManyResultTip}}" class="simens-many-tip">
+        <text class="simens-many-tip-text">{{texts.manyResultTip}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered" style="transition-delay: 110ms;">
+      <view class="travel-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="idx">
+          <view class="travel-skeleton-card travel-depth-{{idx % 3}} travel-card-entered" style="animation-delay: {{60 + idx * 94}}ms;">
+            <view class="travel-skeleton-accent"></view>
+            <view class="travel-skeleton-main">
+              <view class="travel-skeleton-line travel-skeleton-line-title"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line"></view>
+              <view class="travel-skeleton-line travel-skeleton-line-address"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list">
+        <block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="idx">
+          <view class="travel-card-shell travel-depth-{{idx % 3}} {{isEntered ? 'travel-card-entered' : ''}}" style="animation-delay: {{120 + idx * 84}}ms;">
+            <view class="travel-card" bindtap="onCardTap" data-index="{{idx}}" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-accent-bar simens-accent-bar"></view>
+              <view class="travel-card-main">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title">{{item._titleText}}</text>
+                    <text wx:if="{{item.bl}}" class="travel-card-pill simens-card-pill">{{item.bl}}</text>
+                  </view>
+                </view>
+                <view class="travel-card-body">
+                  <!-- Service：服务类型 + 设备 + 价格 -->
+                  <block wx:if="{{isService}}">
+                    <view class="travel-field-row" wx:if="{{item.serviceType}}">
+                      <text class="travel-field-label">{{texts.cardServiceType}}</text>
+                      <text class="travel-field-value">{{item.serviceType}}</text>
+                    </view>
+                    <view class="travel-field-row">
+                      <text class="travel-field-label">{{texts.cardEquipment}}</text>
+                      <text class="travel-field-value">{{item._deviceText}}</text>
+                    </view>
+                    <view class="travel-field-row">
+                      <text class="travel-field-label">{{texts.cardPrice}}</text>
+                      <text class="travel-field-value simens-price-value">{{item._priceText}}</text>
+                    </view>
+                  </block>
+                  <!-- Maintenance：三档工时价 -->
+                  <block wx:else>
+                    <view class="travel-field-row">
+                      <text class="travel-field-label">{{texts.cardFy20Mp}}</text>
+                      <text class="travel-field-value simens-price-value">{{item._fy20MpText}}</text>
+                    </view>
+                    <view class="travel-field-row">
+                      <text class="travel-field-label">{{texts.cardBpTp}}</text>
+                      <text class="travel-field-value simens-price-value">{{item._bpTpText}}</text>
+                    </view>
+                    <view class="travel-field-row">
+                      <text class="travel-field-label">{{texts.cardLabor}}</text>
+                      <text class="travel-field-value simens-price-value">{{item._laborText}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <list-load-state
+        state="{{listLoadState}}"
+        loading-text="{{texts.loadingMore}}"
+        finished-text="{{texts.noMoreData}}"
+        bindretry="retryBrowseList"
+      />
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-empty-card">
+        <text class="travel-empty-title">{{hasListError ? texts.loadListFailed : emptyTitle}}</text>
+        <text class="travel-empty-subtitle">{{hasListError ? texts.retryHint : emptyHint}}</text>
+        <view
+          wx:if="{{hasListError}}"
+          class="simens-empty-retry {{isLoading ? 'is-disabled' : ''}}"
+          bindtap="retryBrowseList"
+          hover-class="{{isLoading ? 'none' : 'card-hover'}}"
+          hover-stay-time="80"
+          aria-role="button"
+          aria-disabled="{{isLoading}}"
+        >
+          <text class="simens-empty-retry-text">{{isLoading ? texts.loadingMore : texts.retryAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filterVisible}}" class="filter-mask {{filterEntered ? 'is-visible' : ''}}" bindtap="closeFilter" catchtouchmove="noop">
+    <view class="filter-panel {{filterEntered ? 'is-visible' : ''}}" catchtap="noopTap">
+      <view class="filter-drag-bar">
+        <view class="filter-drag-indicator"></view>
+      </view>
+      <view class="filter-head">
+        <view class="filter-head-copy">
+          <text class="filter-title">{{filterTitle}}</text>
+        </view>
+        <view class="filter-close" catchtap="closeFilter" hover-class="icon-hover" hover-stay-time="80">
+          <view class="filter-close-x">
+            <view class="filter-close-line filter-close-line-a"></view>
+            <view class="filter-close-line filter-close-line-b"></view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="filter-scroll" enhanced="true" show-scrollbar="false">
+        <view class="filter-grid">
+          <view class="filter-item full">
+            <text class="filter-label">{{texts.filterBl}}</text>
+            <picker class="filter-picker-control" range="{{blOptions}}" value="{{filterBL}}" bindchange="onFilterBLChange">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{blOptions[filterBL] === 'All' ? 'is-all' : ''}}">{{blOptions[filterBL]}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+
+          <view class="filter-item full">
+            <text class="filter-label">{{texts.filterEquipment}}</text>
+            <picker class="filter-picker-control" range="{{equipmentOptions}}" value="{{filterEquipment}}" bindchange="onFilterEquipmentChange">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{equipmentOptions[filterEquipment] === 'All' ? 'is-all' : ''}}">{{equipmentOptions[filterEquipment]}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+
+          <view class="filter-item full" wx:if="{{showServiceFilter}}">
+            <text class="filter-label">{{texts.filterService}}</text>
+            <picker class="filter-picker-control" range="{{serviceOptions}}" value="{{filterService}}" bindchange="onFilterServiceChange">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{serviceOptions[filterService] === 'All' ? 'is-all' : ''}}">{{serviceOptions[filterService]}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="filter-actions">
+        <view class="filter-btn filter-btn-reset" bindtap="resetFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{texts.reset}}</text>
+        </view>
+        <view class="filter-btn filter-btn-submit" bindtap="submitFilter" hover-class="card-hover" hover-stay-time="80">
+          <text class="filter-btn-text">{{texts.submit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{detailVisible}}" class="simens-detail-mask {{detailEntered ? 'is-visible' : ''}}" bindtap="closeDetail" catchtouchmove="noop">
+    <view class="simens-detail-panel {{detailEntered ? 'is-visible' : ''}}" catchtap="noopTap">
+      <view class="simens-detail-top">
+        <view class="filter-drag-bar">
+          <view class="filter-drag-indicator"></view>
+        </view>
+        <view class="filter-head">
+          <view class="filter-head-copy">
+            <text class="filter-title">{{texts.detailTitle}}</text>
+          </view>
+          <view class="filter-close" catchtap="closeDetail" hover-class="icon-hover" hover-stay-time="80">
+            <view class="filter-close-x">
+              <view class="filter-close-line filter-close-line-a"></view>
+              <view class="filter-close-line filter-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="simens-detail-scroll" enhanced="true" show-scrollbar="false">
+        <view class="simens-detail-body">
+          <view class="simens-detail-card">
+            <block wx:if="{{isService}}">
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailService}}</text>
+                  <text class="simens-detail-value">{{detailItem.service}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailServiceType}}</text>
+                  <text class="simens-detail-value">{{detailItem.serviceType}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field">
+                  <text class="simens-detail-label">{{texts.detailBl}}</text>
+                  <text class="simens-detail-value">{{detailItem.bl}}</text>
+                </view>
+                <view class="simens-detail-field">
+                  <text class="simens-detail-label">{{texts.detailEquipment}}</text>
+                  <text class="simens-detail-value">{{detailItem.equipment}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailPrice}}</text>
+                  <text class="simens-detail-value simens-price-value">{{detailItem._priceText}}</text>
+                </view>
+              </view>
+            </block>
+            <block wx:else>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field">
+                  <text class="simens-detail-label">{{texts.detailBl}}</text>
+                  <text class="simens-detail-value">{{detailItem.bl}}</text>
+                </view>
+                <view class="simens-detail-field">
+                  <text class="simens-detail-label">{{texts.detailEquipment}}</text>
+                  <text class="simens-detail-value">{{detailItem.equipment}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailFy20Mp}}</text>
+                  <text class="simens-detail-value simens-price-value">{{detailItem._fy20MpText}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailBpTp}}</text>
+                  <text class="simens-detail-value simens-price-value">{{detailItem._bpTpText}}</text>
+                </view>
+              </view>
+              <view class="simens-detail-row">
+                <view class="simens-detail-field is-full">
+                  <text class="simens-detail-label">{{texts.detailLabor}}</text>
+                  <text class="simens-detail-value simens-price-value">{{detailItem._laborText}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="simens-detail-actions">
+        <view class="simens-detail-close-btn" bindtap="closeDetail" hover-class="card-hover" hover-stay-time="80">
+          <text class="simens-detail-close-text">{{texts.close}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

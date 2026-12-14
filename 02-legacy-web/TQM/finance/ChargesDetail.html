@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- #include file="tqloader.html" -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-12 text-center">
+                            <h4 class="text-danger" id="SFDNo"></h4>
+                    </div>
+                    <div class="col-12">
+                        <p class="text-mute small" id="CustomerName" ></p>
+                    </div>
+                    <div class="col-12">
+                            <p class="text-mute small" id="ApparatusModel" ></p>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" id="myTab"  role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">详情</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">收费履历<small><span class="badge badge-primary badge-pill" id="ChargesHistoryCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">发票履历<small><span class="badge badge-primary badge-pill" id="ReceiptHistoryCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row mb-2">
+                            <div class="col-4">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-primary btn-sm" onclick="EditClick()">编辑</button>
+                            </div>
+                            <div class="col-4">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-success btn-sm" onclick="ReceiptClick()">开票</button>
+                            </div>
+                            <div class="col-4">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-info btn-sm" onclick="RefNoClick()">关联号码</button>
+                            </div>
+                        </div>
+                        <div class="row" id="partslistdiv">
+                            <div class="col-9"  id="">
+                                <h6 class="text-left">部品明细表</h6>
+                            </div>
+                            <div class="col-3 align-self-center text-right">
+                                <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="partsAddSumbit()" id="btn-partsAdd"><i class="icon_plus"></i></a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12" id="PartsDetailList"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">部品费</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="Partsjine" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">差旅费</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="AddTravel">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">工时费</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="AddGS">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">其它费</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="AddOther">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">收费项目</span>&nbsp;&nbsp;
+                                    <span class="text-mute small text-info" id="ContractType"></span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="xiangmu" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">费用合计</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="AddTatol" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">大写(人民币)</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small"  id="Addhan" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">费用情况</label>
+                                    <div class="radio-inline">&nbsp;&nbsp;<input type="radio" value="SF" name="SFstatus"><label class="text-mute small">正常收费</label>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="DD" name="SFstatus"><label class="text-mute small">费用待定</label>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="JS" name="SFstatus"><label class="text-mute small">厂家结算</label>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="WS" name="SFstatus"><label class="text-mute small">不收费</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">关联号码</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small"  id="Relation" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">开票金额</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="fpsum" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">到款金额</span>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="text" class="form-control" aria-label="Small" id="daokuan" disabled>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">元</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">责任人</span>
+                                    <select class="form-control selectpicker small" id="selectWorker">
+                                        <option value="select">请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">SWO（厂家结算码）</span>
+                                    <input type="text" class="form-control" id="SWO">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">备注</span>
+                                    <textarea rows="3" class="form-control small" required=""  id="memo" ></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="btn_div">
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-info text-white btn-block btn-rounded shadow" onclick="CancelInput()" id="btn-VisitPlanCancel"><span>取消</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()" id="btn-VisitPlanSumbit"><span>确     认</span></a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <p class="small" id="recoder"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <p class="small" id="Manager_confirm"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <p class="small" id="Finance_confirm"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="receiptlist">
+                        </div>
+                        <div class="row" id="attachfilelist">
+                        </div>
+                        <div class="row" >
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small text-info" id="UpdateDetail"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="container my-4">
+                        <div class="form-group">
+                            <div class="row" id="ChargesHistoryList">
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="container my-4">
+                        <div class="row">
+                            <div class="col-4">
+                                <small>总额：<span id="fpjine"></span>元</small>
+                            </div>
+                            <div class="col-4">
+                                <small>已付：<span id="yfjine"></span>元</small>
+                            </div>
+                            <div class="col-4">
+                                <small>未付：<span id="wfjine"></span>元</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row" id="ReceiptHistoryList">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="PartsModal" tabindex="-1" role="dialog" aria-labelledby="PartsModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="PartsModalLabel">部品</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group ">
+                                    <label class="text-mute small">商品名称</label>
+                                    <input type="text" class="form-control" id="PartaddName" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">规格型号</label>
+                                    <input type="text" class="form-control" id="PartaddNo" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">编号SN</label>
+                                    <input type="text" class="form-control" id="PartaddSN" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">价格（元）</label>
+                                    <input type="text" class="form-control" id="PartaddPrice" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group ">
+                                    <label class="text-mute small">数量</label>
+                                    <input type="text" class="form-control" id="PartaddQty" >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="partbtn_delete" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>删除</button>
+                        <button type="button" id="partbtn_submit" class="btn btn-info" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="RefNoModal" tabindex="-1" role="dialog" aria-labelledby="RefNoModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="RefNoModalLabel">添加关联号码</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="relationDIV">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">关&nbsp;&nbsp;键&nbsp;&nbsp;字: </span>
+                            </div>
+                            <input type="text" class="form-control" id="RelationKeyWord" placeholder="请输入用户关键字">&nbsp;&nbsp;&nbsp;&nbsp;
+                            <button id="Relationsearch" type="button" class="btn btn-info" onclick="RelationSearch_Click()">查询</button>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">用户名称: </span>
+                            </div>
+                            <select class="selectpicker form-control" id="RelationUserSelect">
+                                <option value="select" >请选择</option>
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">关联类别: </span>
+                            </div>
+                            &nbsp;&nbsp;<span class="form-control"><input type="radio" value="SF" name="RelationType">&nbsp;&nbsp;收费单</span>
+                            &nbsp;&nbsp;<span class="form-control"><input type="radio" value="HT" name="RelationType" checked>&nbsp;&nbsp;合同</span>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">关联选择: </span>
+                            </div>
+                            <select class="selectpicker form-control" id="RelationRefNo">
+                                <option value="select" >请选择</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="Relationbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department
+        var strID,detailajax,EditorNew,workerajax,Recoder,RefNo,Area,Conti,RecoderDate
+        var DRTemp,SFD_ID,strSFDID,SFD_sum,Partsjine,strxiaozhang,arrayID,arrayPartFee,CustomerName
+        var OrderArray = new Array(),RelationArray = new Array(),RelationArray_old = new Array()
+
+        $(document).ready(function() {
+            SFD_ID = getQueryVariable("ID");
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            Getworkerselect();
+            GetRelationforID();
+        //    GetSFDPartsList();
+            $('#btn_div').hide();
+            $.when(workerajax).done(function(){
+                GetDetailforID();
+                $.when(detailajax).done(function(){
+            //        GetContractReceipt();
+            //        GetContractMaintain();
+                    GetChargesHistory();
+                    GetReceiptHistory();
+		        });
+		    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //日期输入框初始化为可拾取日期
+        $("[id^='Date']").datepicker({
+            language: "zh-CN"
+	    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        } 
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#selectWorker').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="select" >请选择</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#selectWorker').append(html);
+                $('#selectWorker').selectpicker('refresh');
+                $('#selectWorker').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }      
+//由ID获取详情
+	    function GetDetailforID(){
+            var strSQL = "select ID,CustomerName,RefNo,Area,BU,ApparatusModel,SApparatusID,PersonInChargeSales,Xiangmu,Xiangmu_Code,recoder,PersonInCharge,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Note, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as Note1,CONVERT(varchar(100), Manager_confirm_date, 23) as Manager_confirm_date1,CONVERT(varchar(100), recoder_date, 23) as recoder_date1,CONVERT(varchar(100), Finance_confirm_date, 23) as Finance_confirm_date1,fapiao,CONVERT(DEC(18,2),FeeSUM) as FeeSUM1,CONVERT(DEC(18,2),daokuan) as daokuan1,CONVERT(DEC(18,2),fpsum) as fpsum1,CONVERT(DEC(18,2),ManHourFee) as ManHourFee1,CONVERT(DEC(18,2),TravelFee) as TravelFee1,CONVERT(DEC(18,2),OtherFee) as OtherFee1,Manager_confirm,Finance_confirm,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(UpdateDetail, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as UpdateDetail1,Manager_advice as SFstatus,SWO from ShoufeidanDetailView where ID = '"+SFD_ID+"'";
+			var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+			detailajax = $.ajax({
+				type: "post",
+				url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        SApparatusID = item.SApparatusID;
+                        CustomerName = item.CustomerName;
+                        RefNo = item.RefNo;
+                        $('#SFDNo').html("收费单__"+item.RefNo);
+                        $('#CustomerName').html(item.CustomerName);
+                        $('#ApparatusModel').html(item.ApparatusModel);
+                        $('#xiangmu').val(item.Xiangmu_Code.trim() +"："+item.Xiangmu);
+                        $('#AddTravel').val(item.TravelFee1);
+                        $('#AddGS').val(item.ManHourFee1);
+                        if (item.PersonInChargeSales != "")
+                        {
+                            $('#selectWorker').selectpicker('val', item.PersonInChargeSales).trigger("change");       //默认勾选选
+                        } 
+                        if (item.SFstatus != "")
+                        {
+                            $("input[type=radio][name=SFstatus][value="+ item.SFstatus +"]").prop("checked","checked");
+                        }
+                        $('#SWO').val(item.SWO);
+                        $('#fpsum').val(item.fpsum1);
+                        $('#daokuan').val(item.daokuan1);
+                        $('#memo').val(item.Note1);
+                        $('#AddOther').val(item.OtherFee1);
+                        $('#recoder').html("提交情况：" + item.recoder + "&nbsp;&nbsp;&nbsp;&nbsp;" + item.recoder_date1);
+                        Recoder = item.recoder;
+                        RecoderDate = item.recoder_date1;
+                        $('#Manager_confirm').html("区域确认：" + item.Manager_confirm +"&nbsp;&nbsp;&nbsp;&nbsp;" + item.Manager_confirm_date1);
+                        $('#Finance_confirm').html("财务确认：" + item.Finance_confirm +"&nbsp;&nbsp;&nbsp;&nbsp;"+item.Finance_confirm_date1);
+                        $('#UpdateDetail').html(item.UpdateDetail1);
+                        $("[id^='select']").selectpicker('refresh');
+                    } 
+                    );
+                    SumChange();
+                    GetPartsListforRefNo();
+                    GetContractType();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }     
+//由ID获取关联号码
+	    function GetRelationforID(){
+            var strSQL = "select ID,RelationType,RelationNo,RelationID from ContractRalationTable where SourceID = '"+SFD_ID+"' and SourceType = 'SF' ";
+			var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    RelationArray = [];
+                    RelationArray_old = [];
+                    $("#relationDIV").empty();       //清空DIV
+                    if (data.tatol != '0')
+                    {
+                        $('#relationDIV').show();
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            var ArrayType = item.RelationType.split(',');
+                            var ArrayNo = item.RelationNo.split(',');
+                            var ArrayID = item.RelationID.split(',');
+                            for( var i=0; i < ArrayType.length; i++)
+                            {
+                                RelationArray.push([ArrayType[i],ArrayID[i],ArrayNo[i]]);
+                                RelationArray_old.push([ArrayType[i],ArrayID[i],ArrayNo[i]]);
+                            }
+                            $("#Relation").val(item.RelationNo);
+                        } 
+                        );
+                    }
+                    else{
+                        $('#relationDIV').hide();
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }
+    //遍历数组显示
+    function RelationArrayDisplay(){
+        if ( RelationArray.length != '0')
+        {
+            $('#relationDIV').show();
+            $("#relationDIV").empty();       //清空
+            var html = '<h6 class="mb-1">已关联号码：</h6>' +
+                            '<div class="list-group">';
+            for (let i = 0; i < RelationArray.length; i++) {
+                html += '<li class="list-group-item text-info">';
+                if ( RelationArray[i][0] == "SF")
+                {
+                    html += '收费单：'; 
+                }
+                else{
+                    html += '合同：';
+                }
+                html += RelationArray[i][2] + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="btn btn-danger badge " onclick="RelationDelete_Click(this)" type = "' + i +'">解除关联</a></li>';
+            }
+            html += '</div>';
+            $('#relationDIV').append(html); 
+        }
+        else{
+            $('#relationDIV').hide();
+        }
+    }
+    //删除明细，
+    function RelationDelete_Click(data){
+        if(confirm("确实要解除该号码的关联吗？确定后，还需按下方保存键，以完成号码关联操作！！")){
+            var i = data.type;
+        //    DeleteArray.push([RelationArray[i][0],RelationArray[i][1],RelationArray[i][2]]);
+            RelationArray.splice(i,1);       //数组中删除
+            RelationArrayDisplay();
+        }
+        else{
+            alert("你已取消解除该关联！！");
+        }
+    }
+    //编辑按键
+        function EditClick() {
+            if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                EditorNew = "Edit";
+                $('#btn_div').show();
+                $('#btn-VisitPlanSumbit').text("编辑保存");
+            }
+            else{
+                alert("只有签订者本人、经理、文员及财务有权限！！");
+            }
+        }
+    //开票按键
+    function ReceiptClick() {
+        if (SFD_sum != '0')
+        {
+            if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                window.location.href = "ReceiptApply.html?ID=SF" + SFD_ID;
+            }
+            else{
+                alert("只有提交者本人、经理、文员及财务有权限！！");
+            }
+        }
+        else{
+            alert("收费单金额为0，不能开票，请修改金额后再申请发票！！");
+        }
+    }
+    //添加关联按键
+        function RefNoClick() {
+            if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                $('#RefNoModal').modal();
+                $('#RelationKeyWord').val(CustomerName);
+			    var CustomerID = SApparatusID.substring(0,8);
+			    $('select[id="RelationUserSelect"]').html("");
+			    $('#RelationUserSelect').append('<option value="'+ CustomerID +'">'+ CustomerName +'</option>');
+			    $('#RelationUserSelect').selectpicker('refresh');
+			    GetContractIDfromCustomerID();
+                RelationArrayDisplay();
+            }
+            else{
+                alert("只有签订者本人、经理、文员及财务有权限！！");
+            }
+        }
+//添加关联---关键字查询,列出用户列表
+	function RelationSearch_Click(){
+		var KeyWord = $("#RelationKeyWord").val();
+		if (KeyWord.length != 0){
+			$('select[id="RelationRefNo"]').html("");
+			$('#RelationRefNo').append('<option value="select" >请选择</option>');
+			$('#RelationRefNo').selectpicker('refresh');
+            var pd = { "t": "GetCustomerNameSelectList", "keyword": KeyWord }
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+						$('select[id="RelationUserSelect"]').html("");
+						$('#RelationUserSelect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Customer;
+                            var value = item.CustomerID;
+                            $('#RelationUserSelect').append('<option value="' + value + '">' + title + '</option>');
+                        }
+                        );
+						$('#RelationUserSelect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+	}
+//添加关联--- 用户选择框改变时，获取合同号码AJAX值
+	$('#RelationUserSelect').on('change', function () {
+		GetContractIDfromCustomerID();
+	});
+//收费单、合同选择响应
+	$('input[type=radio][name=RelationType]').change(function() {
+        GetContractIDfromCustomerID();
+	})
+//添加关联---由CustomerID获取合同号码列表
+	function GetContractIDfromCustomerID(){
+		var CustomerID = $("#RelationUserSelect").val();
+        var RelationType = $('input:radio[name="RelationType"]:checked').val();
+        var strSQL;
+		if (CustomerID != "select"){
+            if (RelationType == 'HT')
+            {
+                strSQL = "select ID, ContractID as RefNo from 保修合同 where SApparatusID like '"+ CustomerID +"%' order by ID desc";
+            }
+            else{
+                strSQL = "select ID, RefNo from ShouFeiDanTable where SApparatusID like '"+ CustomerID +"%' order by ID desc";
+            }
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+						$('select[id="RelationRefNo"]').html("");
+						$('#RelationRefNo').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.RefNo;
+                            var value = item.ID;
+                            $('#RelationRefNo').append('<option value="' + value + '">' + title + '</option>');
+                        }
+                        );
+						$('#RelationRefNo').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+		else{
+			$('select[id="RelationRefNo"]').html("");
+			$('#RelationRefNo').append('<option value="select" >请选择</option>');
+			$('#RelationRefNo').selectpicker('refresh');
+		}
+	}
+//添加关联--- 关联号码选择框改变时，获取关联号码并加入数组
+	$('#RelationRefNo').on('change', function () {
+		var RelationID = $('#RelationRefNo').val();
+        var RelationType = $('input:radio[name="RelationType"]:checked').val();  
+		var RelationNo = $('#RelationRefNo option:selected').text();     //获取选中的文本
+		if (RelationID != "select")
+		{
+            RelationArray.push([RelationType,RelationID,RelationNo]);
+            RelationArrayDisplay();
+        }
+	});
+//查找被删除的关联号码、及相同关联号数量
+    function findObjOperate(obj1,obj2){
+        var resultObj = new Array();
+        //遍历obj1数组,
+        var k = 0, t = 0;
+        for(var i = 0; i < obj1.length; i++)
+        {
+            for (var j = 0; j < obj2.length; j++)
+            {
+                if (obj1[i][0] == obj2[j][0] && obj1[i][1] == obj2[j][1] && obj1[i][2] == obj2[j][2] )
+                {
+                    k++;  
+                }
+            }
+            if (k > 0)
+            {
+                t++;  
+            }
+            else{
+                resultObj.push([obj1[i][0],obj1[i][1],obj1[i][2]]);
+            }
+            k = 0;
+        }
+        return {resultObj,t};
+    }
+//添加关联---保存
+	$("#Relationbtn_submit").click(function () {
+        var obj = findObjOperate(RelationArray_old,RelationArray);
+        var DeleteArray = obj.resultObj;
+        var tlen = obj.t;
+        var strOK = "OK";
+        if (RelationArray.length == '0' && RelationArray_old.length == '0')
+        {
+            strOK = "请选择关联号码！";
+        }
+        if (RelationArray.length == RelationArray_old.length && RelationArray_old.length == tlen)
+        {
+            strOK = "关联号码没有改变！";
+        }
+        if ( strOK == "OK")
+        {
+            if(confirm("确实要保存关联操作吗？")){
+                var pd = { "t": "SaveRelation", "SourceType": "SF", "SourceID": SFD_ID, "SourceNo": RefNo, "RelationArray": RelationArray, "Rnum": RelationArray.length, "DeleteArray": DeleteArray, "Dnum": DeleteArray.length}  
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerH.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    traditional:"true",
+                    success: function (data) {
+                        alert(data.status);
+                        GetRelationforID();
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert("保存时出错，请刷新页面再试。如果仍有问题，请联系管理员！");
+                    }
+                });
+            }
+            else {
+                alert("已经取消了保存关联操作！");
+            }
+		}
+		else{
+			alert(strOK);
+		}
+	})
+    //取消按键    禁止输入框，原值填充
+        function CancelInput() {
+            $('#btn_div').hide();
+            $('#btn-VisitPlanSumbit').text("确认");
+            GetDetailforID();
+        }
+        //新增部品按键
+        function partsAddSumbit() {
+            $('#PartsModalLabel').text("新增收费商品");
+            $('#PartsModal').modal();
+            $("#partbtn_delete").hide();
+            $("[id^='Partadd']").val('');    //清空输入框
+        }
+    //获取派工部品使用情况
+        function  GetPartsListforRefNo() {
+            var strRefNo,strSource
+            if (RefNo.indexOf("SFD") != -1)
+		    {
+			    strSource = "SFD";
+			    strRefNo = SFD_ID;
+		    }
+		    else{
+			    strSource = "WX";
+			    strRefNo = RefNo;
+			}
+		    var pd = { "t": "GetSFDPartsList", "strID": strRefNo, "strSource": strSource}        //获取收费单的部品明细
+           
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerH.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#PartsDetailList").empty();       //清空DIV
+                    if (data.count != 0)
+                    {
+                        var html = '<div class="col-12 ">'+
+                                            '<h5 class="text-danger">有未销账部品，请督促部品归还、销账！</h5>'+ 
+                                '</div>';
+                        $('#PartsDetailList').append(html);  
+                        strxiaozhang = "N";
+                    }
+                    else{
+                        strxiaozhang = "Y";
+                    }
+                    arrayID = "";
+                    arrayPartFee = "";
+                    Partsjine = 0;
+                    OrderArray=[];
+                    if (data.tatol != "0")
+                    {
+                        $("#partslistdiv").show();
+			            var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                            if (strSource == "SFD")
+                            {
+                                $("#btn-partsAdd").show();
+                                OrderArray.push([item.PartsName,item.PartsNo,item.ManageNo,item.Qty,item.Price1,item.ID]);
+                                OrderArrayDisplay();
+                            }
+                            else{
+                                $("#btn-partsAdd").hide();
+                                arrayID += item.ID +",";
+                                arrayPartFee += item.Price1 + ",";
+                            //设置html文本
+                                var html = 
+                                            '<div class="card  border-0 shadow-light mb-2">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row" >' +
+                                                        '<div class="col">' +
+                                                            '<div class="media">'+
+                                                                '<div class="media-body">'+
+                                                                    '<h6 class="mb-1">' + item.PartsName + '</h6>'+
+                                                                    '<p class="small text-mute">型号：' + item.PartsNo + '，ID：'+ item.ManageNo + '</p>'+
+                                                                '</div>'+
+                                                                '<div class="text-right"><p class="small text-mute">Qty: '+ item.Qty +'</p></div>'+
+                                                            '</div>'+
+                                                            '<div class="input-group input-group-sm mb-2">'+
+                                                                '<div class="input-group-prepend">' +
+                                                                    '<span class="input-group-text" id="inputGroup-sizing-sm">单价：</span>'+
+                                                                '</div>'+
+                                                                '<input type="text"  id="PartFee' + item.ID + '" value="'+ item.Price1 +'" onchange="PartFee()" aria-label="Small" aria-describedby="inputGroup-sizing-sm">'+
+                                                                '<div class="input-group-append">' +
+                                                                    '<span class="input-group-text">元</span>'+
+                                                                '</div>'+
+                                                            '</div>'+
+                                                        '</div>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                        '</div>';
+                                $('#PartsDetailList').append(html);               //向DIV中添加html
+                            }
+                        });
+                    }
+                    else{
+                        $("#partslistdiv").hide();
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //部品价格改变后，计算总价
+        function PartFee(){
+            if (arrayID != "")
+            {
+                var strq,Sum = "",Tatol = 0;
+                var array = arrayID.split(',');
+                for( var i = 0; i < array.length-1; i++)
+                {
+                    strq = "#PartFee" + array[i];
+                    Sum = $(strq).val();
+                    Tatol = Tatol + Number(Sum);
+                }
+                if (Tatol != 0)
+                {
+                    $('#Partsjine').val(Tatol);
+                }
+                else{
+                    $('#Partsjine').val(PartsFee_old);
+                }
+            }
+            SumChange();
+        }
+    //遍历数组显示
+    function OrderArrayDisplay(){
+    //    $("#PartsDetailList").empty();       //清空DIV
+        for (let i = 0; i < OrderArray.length; i++) {
+            if (OrderArray[i][3] == "" || OrderArray[i][3] == "0" )
+            {
+                Partsjine += Number(OrderArray[i][4]);
+            }
+            else{
+                Partsjine += Number(OrderArray[i][4]) * Number(OrderArray[i][3]);
+            }
+            var html =  '<div class="card  border-0 shadow-light mb-2">' +
+                            '<div class="card-body position-relative">' +
+                                '<a class="row" onclick="ChargesClick(this)" type="'+ i +',' + OrderArray[i][0] + ',' + OrderArray[i][1] + ',' + OrderArray[i][2] + ',' + OrderArray[i][3] + ',' + OrderArray[i][4] + ',' + OrderArray[i][5] + '">' +
+                                    '<div class="col">' +
+                                        '<div class="media">'+
+                                            '<div class="media-body">'+
+                                                '<h6 class="mb-1">' + OrderArray[i][0] + '</h6>'+
+                                                '<span class="small text-mute">型号：' + OrderArray[i][1] + '，ID：'+ OrderArray[i][2] + '</span><br>'+
+                                                '<span class="small text-mute">价格：' + OrderArray[i][4] + '元</span>'+
+                                            '</div>'+
+                                            '<div class="text-right"><span class="small text-mute">数量: '+ OrderArray[i][3] +'</span></div>'+
+                                        '</div>'+
+                                    '</div>'+
+                                '</a>' +
+                            '</div>' +
+                        '</div>';
+            $('#PartsDetailList').append(html);               //向DIV中添加html
+        }
+        $('#Partsjine').val(Partsjine);
+        alert(Partsjine);
+        SumChange();
+    }
+    //删除明细，
+    function DeleteClick(data){
+        if(confirm("确实要移出该明细吗？")){
+            var i = data.type;
+            OrderArray.splice(i,1);       //数组中删除
+            OrderArrayDisplay();
+        }
+        else{
+            alert("你已取消移出该明细！！");
+        }
+    }
+    
+    //点击后弹窗，获取收费信息
+    function ChargesClick(data){
+            var strType = data.type;
+            var array = strType.split(',');
+            Conti = array[0];
+            strID = array[6];
+            $('#PartsModalLabel').text("编辑商品");
+            $('#PartsModal').modal();
+            $("#PartaddName").val(array[1]);
+            $("#PartaddNo").val(array[2]);
+            $("#PartaddSN").val(array[3]);
+            $("#PartaddPrice").val(array[5]);
+            $("#PartaddQty").val(array[4]);
+        /*    ManHourFee_old = array[6];
+            PartsFee_old = array[7];
+            TravelFee_old = array[8];
+            OtherFee_old = array[9];
+            Note_old = array[11];*/
+            $("#partbtn_delete").show();
+        }
+	$("#AddGS").bind("input propertychange",function(event){
+		SumChange();
+	})
+	$("#AddTravel").bind("input propertychange",function(event){
+		SumChange();
+	})
+	$("#AddOther").bind("input propertychange",function(event){
+		SumChange();
+	})
+//计算收费单总价	
+	function SumChange(){
+		var Sum = $('#Partsjine').val();
+        var Tatol = Number(Sum);
+		Sum = $('#AddGS').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#AddTravel').val();
+        Tatol = Tatol + Number(Sum);
+		Sum = $('#AddOther').val();
+        Tatol = Tatol + Number(Sum);
+		if (Tatol != "0")
+		{
+			Tatol = Tatol.toFixed(2);
+			$('#AddTatol').val(Tatol);
+			SFD_sum = Tatol;
+			var strsum = changeNumMoneyToChinese(Tatol);
+			$('#Addhan').val(strsum);
+		}
+		else{
+			$('#AddTatol').val('');
+			$('#Addhan').val('');
+            SFD_sum = '0';
+		}
+	}  
+    //获取保修类型
+    function GetContractType() {
+        var strSQL = "select Type FROM 保修合同 where SApparatusID = '" + SApparatusID + "' and Class = '保修类' and BeginDate < '"+ RecoderDate +"' and EndDate > '"+ RecoderDate +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0")
+                {
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        $('#ContractType').html("（" + item.Type +"）");               //向DIV中添加html
+                    });
+                }
+                else{
+                    $('#ContractType').html("");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }     
+    function PaymentAddClick(){
+        alert("付款信息新增功能完善中......");
+    }
+    function PaymentEditClick(data){
+        alert("付款信息修改功能完善中......");
+    }
+    //获取收费单发票信息
+    function GetContractReceipt() {
+        var strSQL = "select ID,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_no, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as fp_no1,CONVERT(varchar(100), fp_date, 23) as fp_date1,fp_worker,fp_danwei,fp_neirong,fp_xiangmu,CONVERT(DEC(18,2),IncomeAmount) as IncomeAmount1,CONVERT(DEC(18,2),SUMMARY) as SUMMARY1,CONVERT(DEC(18,2),SUMMARY-IncomeAmount) as WEIKUAN1,CONVERT(varchar(100), fp_kaipiao_date, 23) as fp_kaipiao_date1 from ReceiptApplyBrowView where RefNo = '" + strContractID + "' order by fp_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#receiptlist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '<h6 class="mb-1 text-info">发票与到款表</h6>';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">票号：' + item.fp_no1 + '</h6>' +
+                                                    '<h6 class="mb-1">申请：' + item.fp_date1 + "，开票：" + item.fp_kaipiao_date1 + '</h6>' +
+                                                    '<h6 class="mb-1">金额：' + item.SUMMARY1 + "元，到款：" + item.IncomeAmount1 + '元</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    $('#receiptlist').append(html);               //向DIV中添加html
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取收费单附件信息
+    function GetContractAttachFile() {
+        var strSQL = "select ID,REPLACE(FileName,CHAR(13) + CHAR(10),',') as FileName1,Location from Contract_AttachFileTable where Contract_ID = '" + Contract_ID + "' and Source = 'HT' ";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#attachfilelist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '<h6 class="mb-1 text-info">合同附件</h6>';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                    //    html += '<a class="list-group-item" href="' + item.Location +'">' + item.FileName1 + '</a>';
+                        html += '<div class="col-12 col-md-6">' +
+                            '<a class="list-group-item" href="' + item.Location +'">' + item.FileName1 + '</a>' +
+                            /*        '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<a class="card-body position-relative" href="' + item.Location +'">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">' + item.FileName1 + '</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +*/
+                                '</div>';
+                    });
+                    $('#attachfilelist').append(html);               //向DIV中添加html
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击附件，打开附件
+    function AttachFileClick(data){
+        alert("更多功能，完善之中！");
+        window.location.href = data.type;
+    }
+    
+    //获取收费单履历
+    function GetChargesHistory() {
+        var strSQL = "select ID,RefNo,recoder,CONVERT(varchar(100), recoder_date, 23) as recoder_date1,CONVERT(varchar(100), Finance_confirm_date, 23) as Finance_confirm_date1,CONVERT(varchar(100), Manager_confirm_date, 23) as Manager_confirm_date1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Note, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as Note1,CONVERT(DEC(18,2),FeeSUM) as FeeSUM1,CONVERT(DEC(18,2),fpsum) as fpsum1,CONVERT(DEC(18,2),daokuan) as daokuan1 from ShoufeidanDetailView where SApparatusID = '" + SApparatusID + "' order by recoder_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#ChargesHistoryList").empty();       //清空DIV
+                $('#ChargesHistoryCount').html(data.tatol);
+                if (data.tatol != "0")
+                {
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        var quyu;
+                        if (item.Manager_confirm_date1 == "" || item.Manager_confirm_date1.indexOf('1905') != -1)
+                        {
+                            quyu = "未确认";
+                        }
+                        else{
+                            quyu = item.Manager_confirm_date1.substring(0,10);
+                        }
+                        var caiwu;
+                        if (item.Finance_confirm_date1 == "" || item.Finance_confirm_date1.indexOf('1905') != -1)
+                        {
+                            caiwu = "未确认";
+                        }
+                        else{
+                            caiwu = item.Finance_confirm_date1.substring(0,10);
+                        }
+                        var html = '<div class="col-12 col-md-6">' ;
+                        if ( item.fpsum1 != "")                     //已开票
+                        {
+                    //        html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                            if (item.daokuan1 != "")               //已付款
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+                            }
+                            if (item.daokuan1 == "")               //未付款
+                            {
+                                html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                            }
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2">';
+                        }
+                        html += '<a class="card-body position-relative" onclick="ChargesHistoryClick(this)" type="' + item.ID + '">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">RefNo：' + item.RefNo + '----' + item.FeeSUM1 + '元</h5>' +
+                                                    '<h6 class="mb-1">';
+                        if (item.fpsum1 != "")
+                        {
+                            html += '开票：' + item.fpsum1 + '元；';
+                        }
+                        if (item.daokuan1 != "")
+                        {
+                            html += '到款：' + item.daokuan1 + '元；';
+                        }
+                        html += '</h6>' +
+                                    '<h6 class="mb-1">提交：' + item.recoder + "，" + item.recoder_date1 + '</h6>' +
+                                                    '<h6 class="mb-1">区域确认：' + quyu + "，财务确认：" + caiwu + '</h6>' ;
+                        if (item.Note1 != "")
+                        {
+                            html += '<h6 class="mb-1">备注：' + item.Note1 + '</h6>' ;
+                        }
+                        html += '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#ChargesHistoryList').append(html);               //向DIV中添加html
+                    });
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击货单号，获取零件领用申请单号，获取返回部品明细
+    function ChargesHistoryClick(data){
+        SFD_ID = data.type;
+        GetDetailforID();
+        GetSFDPartsList();
+        $('#myTab li:eq(0) a').tab('show');
+    }
+    //获取发票履历
+    function GetReceiptHistory() {
+        var strSQL = "select ID,RefNo,fp_danwei,fp_neirong,CONVERT(varchar(100), fp_date, 23) as fp_date1,fp_worker,CONVERT(varchar(100), fp_kaipiao_date, 23) as fp_kaipiao_date1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_no, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as fp_no1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_memo, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as fp_memo1,CONVERT(DEC(18,2),SUMMARY) as SUMMARY1,CONVERT(DEC(18,2),IncomeAmount) as IncomeAmount1 from ReceiptApplyBrowView where SApparatusID = '" + SApparatusID + "' order by fp_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#ReceiptHistoryList").empty();       //清空DIV
+                $('#ReceiptHistoryCount').html(data.tatol);
+                if (data.tatol != "0")
+                {
+                    var fpjine = 0, yfjine = 0;
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' ;
+                        var SUMMARY = item.SUMMARY1;
+                        var IncomeAmount = item.IncomeAmount1;
+                        SUMMARY = Number(SUMMARY);
+                        IncomeAmount = Number(IncomeAmount);
+                        if ( IncomeAmount == 0)
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-black">';
+                        }
+                        else if (SUMMARY - IncomeAmount != 0)
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+                        }
+                        html += '<div class="card-body position-relative">' +
+                                            '<div class="col" >' +
+                                                '<h6 class="text-mute"><span><B>票号: </B>' + item.fp_no1 + '，<B>开票: </B>' + item.fp_kaipiao_date1 + '</span></h6>' +
+                                                '<h6 class="text-mute"><span><B>金额: </B>' + item.SUMMARY1 + '<B>元，到款: </B>'+ item.IncomeAmount1 + '<B>元</B></span></h6>' +
+                                                '<h6 class="text-mute"><span><B>申请: </B>' + item.fp_worker + '，<B>时间: </B>' + item.fp_date1 +'</span></h6>' ;
+                    
+                        if (item.fp_memo1 != "")
+                        {
+                            html += '<h6 class="text-mute"><B>备注：</B><span>' + item.fp_memo1 +'</span></h6>';
+                        } 
+                        html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' ;
+                        fpjine += SUMMARY;
+                        yfjine += IncomeAmount;     
+                        $('#ReceiptHistoryList').append(html);               //向DIV中添加html
+                    });
+                    $('#fpjine').html(fpjine);
+                    $('#yfjine').html(yfjine);
+                    $('#wfjine').html(fpjine-yfjine);
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    } 
+//************************* 把数字金额转换成中文大写数字的函数(可处理负值) *********************************//
+function changeNumMoneyToChinese(money)
+{
+    var cnNums = new Array("零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"); //汉字的数字
+    var cnIntRadice = new Array("", "拾", "佰", "仟"); //基本单位
+    var cnIntUnits = new Array("", "万", "亿", "兆"); //对应整数部分扩展单位
+    var cnDecUnits = new Array("角", "分", "毫", "厘"); //对应小数部分单位
+    var cnInteger = "整"; //整数金额时后面跟的字符
+    var cnIntLast = "元"; //整型完以后的单位
+    var maxNum = 999999999999999.9999; //最大处理的数字
+    var IntegerNum; //金额整数部分
+    var DecimalNum; //金额小数部分
+    var ChineseStr = ""; //输出的中文金额字符串
+    var parts; //分离金额后用的数组，预定义    
+    var Symbol="";//正负值标记
+    if (money == "") {
+        return "";
+    }
+
+    money = parseFloat(money);
+    if (money >= maxNum) {
+        alert('超出最大处理数字');
+        return "";
+    }
+    if (money == 0) {
+        ChineseStr = cnNums[0] + cnIntLast + cnInteger;
+        return ChineseStr;
+    }
+    if(money<0)
+    {
+        money=-money;
+        Symbol="负 ";        
+    }
+    money = money.toString(); //转换为字符串
+    if (money.indexOf(".") == -1) {
+        IntegerNum = money;
+        DecimalNum = '';
+    } else {
+        parts = money.split(".");
+        IntegerNum = parts[0];
+        DecimalNum = parts[1].substr(0, 4);
+    }
+    if (parseInt(IntegerNum, 10) > 0) { //获取整型部分转换
+        var zeroCount = 0;
+        var IntLen = IntegerNum.length;
+        for (var i = 0; i < IntLen; i++) {
+            var n = IntegerNum.substr(i, 1);
+            var p = IntLen - i - 1;
+            var q = p / 4;
+            var m = p % 4;
+            if (n == "0") {
+                zeroCount++;
+            }
+            else {
+                if (zeroCount > 0) {
+                    ChineseStr += cnNums[0];
+                }
+                zeroCount = 0; //归零
+                ChineseStr += cnNums[parseInt(n)] + cnIntRadice[m];
+            }
+            if (m == 0 && zeroCount < 4) {
+                ChineseStr += cnIntUnits[q];
+            }
+        }
+        ChineseStr += cnIntLast;
+        //整型部分处理完毕
+    }
+    if (DecimalNum != '') { //小数部分
+        var decLen = DecimalNum.length;
+        for (var i = 0; i < decLen; i++) {
+            var n = DecimalNum.substr(i, 1);
+            if (n != '0') {
+                ChineseStr += cnNums[Number(n)] + cnDecUnits[i];
+            }
+        }
+    }
+    if (ChineseStr == '') {
+        ChineseStr += cnNums[0] + cnIntLast + cnInteger;
+    } else if (DecimalNum == '') {
+        ChineseStr += cnInteger;
+    }
+    ChineseStr = Symbol +ChineseStr;
+    
+    return ChineseStr;
+}
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

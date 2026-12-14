@@ -1,0 +1,869 @@
+<!-- 抽屉关闭动画结束前只锁定滚动，不改变主体布局或重设滚动位置。 -->
+<page-meta
+  root-background-color="{{pageMetaRootBackground}}"
+  background-color="{{pageMetaBackground}}"
+  background-text-style="light"
+  page-style="{{(travelSheetVisible || reportPopupVisible || financeProjectVisible) ? 'overflow:hidden;' : ''}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page dispatch-page theme-{{themeKey}}">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="enter-block entered">
+      <view class="pending-skeleton-card detail-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-short loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="detail-hero-card sheet-panel detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title" bindtap="openCustomerDetail">{{detail.customerName || texts.emptyValue}}</text>
+            <text class="detail-hero-subtitle">{{detail.apparatusModel || texts.emptyValue}}</text>
+          </view>
+          <view class="detail-ref-chip dispatch-ref-chip">
+            <text class="detail-ref-chip-text dispatch-ref-chip-text">{{detail.refNo || texts.emptyValue}}</text>
+          </view>
+        </view>
+        <text wx:if="{{dispatchLabel}}" class="detail-dispatch-banner">{{dispatchLabel}}</text>
+      </view>
+
+      <view
+        wx:if="{{canCloseDispatch}}"
+        class="dispatch-close-card detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}} {{isClosingDispatch ? 'is-saving' : ''}}"
+        bindtap="closeDispatch"
+        hover-class="dispatch-close-card-hover"
+        hover-stay-time="80"
+      >
+        <view class="dispatch-close-copy">
+          <text class="dispatch-close-title">{{texts.dispatchCloseAction}}</text>
+          <text class="dispatch-close-subtitle">{{texts.dispatchCloseHint}}</text>
+        </view>
+        <view class="dispatch-close-pill">
+          <text class="dispatch-close-pill-text">{{isClosingDispatch ? texts.loadingText : texts.dispatchCloseAction}}</text>
+        </view>
+      </view>
+      <view
+        wx:elif="{{canReimburseDispatch}}"
+        class="dispatch-close-card is-reimburse detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}"
+        bindtap="goReimburseDetail"
+        hover-class="dispatch-reimburse-card-hover"
+        hover-stay-time="80"
+      >
+        <view class="dispatch-close-copy">
+          <text class="dispatch-close-title">{{texts.dispatchReimburseAction}}</text>
+          <text class="dispatch-close-subtitle">{{texts.dispatchReimburseHint}}</text>
+        </view>
+        <view class="dispatch-close-pill">
+          <text class="dispatch-close-pill-text">{{texts.dispatchReimburseAction}}</text>
+        </view>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tabs">
+          <view
+            wx:for="{{tabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text wx:if="{{item.key === 'history'}}" class="detail-tab-badge">{{filteredHistoryRows.length}}</text>
+              <text wx:elif="{{item.key === 'parts'}}" class="detail-tab-badge">{{filteredPartsRows.length}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(33.3333% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 300%; transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text wx:if="{{item.key === 'history'}}" class="detail-tab-badge is-on-indicator">{{filteredHistoryRows.length}}</text>
+                  <text wx:elif="{{item.key === 'parts'}}" class="detail-tab-badge is-on-indicator">{{filteredPartsRows.length}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+        <block wx:if="{{activeTab === 'process'}}">
+          <view class="detail-section-card sheet-panel process-main-card">
+            <view class="detail-section-head process-head">
+              <view class="detail-section-title-row">
+                <text class="detail-section-title">{{texts.processTitle}}</text>
+              </view>
+            </view>
+
+            <view class="process-card-block summary-block">
+              <view class="process-info-stack">
+                <view wx:for="{{processSummaryRows}}" wx:for-item="row" wx:key="id" class="process-info-row">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="process-info-field {{field.isFull ? 'is-full' : ''}} {{field.variant === 'finance-project' ? 'finance-summary-field' : ''}}">
+                    <text class="process-info-label">{{field.label}}</text>
+                    <text class="process-info-value">{{field.value}}</text>
+                    <button wx:if="{{field.variant === 'finance-project'}}" class="finance-edit-button" aria-label="修改财务项目" bindtap="openFinanceProject" hover-class="finance-edit-hover" hover-stay-time="80">
+                      <view class="finance-edit-icon"></view>
+                    </button>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <block wx:for="{{workflowSections}}" wx:for-item="section" wx:key="key">
+            <view class="detail-section-card sheet-panel workflow-section-card {{section.toneClass}}">
+              <view class="detail-section-head workflow-section-head">
+                <view class="workflow-title-wrap">
+                  <text class="detail-section-title workflow-section-title">{{section.title}}</text>
+                </view>
+                <view
+                  wx:if="{{section.canAdd}}"
+                  class="workflow-add-btn"
+                  data-action="{{section.actionType}}"
+                  data-travel-type="{{section.actionTravelType}}"
+                  data-title="{{section.title}}"
+                  bindtap="openWorkflowAction"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <text class="workflow-add-symbol">+</text>
+                  <text class="workflow-add-text">{{texts.workflowAddAction}}</text>
+                </view>
+              </view>
+              <view wx:if="{{section.rows.length}}" class="workflow-row-list">
+                <view wx:for="{{section.rows}}" wx:for-item="row" wx:key="id" class="workflow-row-card">
+                  <block wx:if="{{row.isTravelRoute}}">
+                    <view class="workflow-route-card">
+                      <view class="workflow-route-main">
+                        <view class="workflow-route-node is-start">
+                          <text class="workflow-route-node-label">出发</text>
+                          <text class="workflow-route-node-time">{{row.startTime}}</text>
+                          <text class="workflow-route-node-place">{{row.startPlace}}</text>
+                        </view>
+                        <view class="workflow-route-arrow">
+                          <view class="workflow-route-arrow-line"></view>
+                          <view class="workflow-route-arrow-head"></view>
+                        </view>
+                        <view class="workflow-route-node is-arrive">
+                          <text class="workflow-route-node-label">到达</text>
+                          <text class="workflow-route-node-time">{{row.arriveTime}}</text>
+                          <text class="workflow-route-node-place">{{row.arrivePlace}}</text>
+                        </view>
+                      </view>
+                    </view>
+                  </block>
+                  <block wx:else>
+                    <view class="process-info-row workflow-info-row">
+                      <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="process-info-field workflow-info-field {{field.isFull ? 'is-full' : ''}}">
+                        <block wx:if="{{field.isSummary}}">
+                          <text class="process-info-label tone-summary-main">{{field.value}}</text>
+                          <text wx:if="{{field.subValue}}" class="process-info-value">{{field.subValue}}</text>
+                        </block>
+                        <block wx:else>
+                          <text wx:if="{{!field.hideLabel}}" class="process-info-label">{{field.label}}</text>
+                          <view class="workflow-value-wrap">
+                          <text class="process-info-value">{{field.value}}</text>
+                          <text wx:if="{{field.badgeText}}" class="workflow-duration-badge">{{field.badgeText}}</text>
+                          </view>
+                          <text wx:if="{{field.subValue}}" class="process-info-value">{{field.subValue}}</text>
+                        </block>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline workflow-empty-inline">
+                <text class="detail-empty-inline-text">{{section.emptyText}}</text>
+              </view>
+            </view>
+          </block>
+        </block>
+
+        <block wx:elif="{{activeTab === 'history'}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.historyTitle}}</text>
+            </view>
+
+            <view class="history-filter-row">
+              <view
+                wx:for="{{historyFilters}}"
+                wx:key="key"
+                class="history-filter-chip {{item.checked ? 'is-active' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="toggleHistoryFilter"
+                hover-class="card-hover"
+                hover-stay-time="80"
+              >
+                <text class="history-filter-chip-text">{{item.label}}</text>
+              </view>
+            </view>
+
+            <view class="detail-history-list parts-history-motion-list">
+              <view
+                wx:for="{{filteredHistoryRows}}"
+                wx:key="id"
+                class="parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}"
+              >
+                <view
+                  class="detail-history-card detail-dispatch-card tone-{{item.tone}}"
+                  data-refno="{{item.refNo}}"
+                  bindtap="openHistoryItem"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <view class="detail-history-row">
+                    <text class="detail-history-label">{{item.requesterBy}}----{{item.refNo}}</text>
+                  </view>
+                  <text class="detail-history-content">{{texts.historyTimeLabel}}：{{item.timeText}}</text>
+                  <text class="detail-history-content">{{texts.historyTravelLabel}}：{{item.travelText}}</text>
+                  <text class="detail-history-content">{{texts.historyResultLabel}}：{{item.resultLineText}}</text>
+                  <text class="detail-history-operator">{{texts.historyDescriptionLabel}}：{{item.description}}</text>
+                </view>
+              </view>
+            </view>
+            <view class="detail-empty-inline parts-history-empty-state {{filteredHistoryRows.length ? 'is-hidden' : 'is-visible'}}">
+              <text class="detail-empty-inline-text">{{texts.emptyHistory}}</text>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{activeTab === 'parts'}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.partsTitle}}</text>
+            </view>
+
+            <view class="history-filter-row">
+              <view
+                wx:for="{{partsFilters}}"
+                wx:key="key"
+                class="history-filter-chip {{item.checked ? 'is-active' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="togglePartsFilter"
+                hover-class="card-hover"
+                hover-stay-time="80"
+              >
+                <text class="history-filter-chip-text">{{item.label}}</text>
+              </view>
+            </view>
+
+            <view class="detail-history-list parts-history-motion-list">
+              <view
+                wx:for="{{filteredPartsRows}}"
+                wx:key="id"
+                class="parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}"
+              >
+                <view class="detail-history-card detail-dispatch-card dispatch-parts-card tone-{{item.tone}}">
+                  <view class="detail-history-row parts-head-row">
+                    <text class="detail-history-label">{{item.partsName}}</text>
+                    <text class="dispatch-parts-tag">{{item.type}}</text>
+                  </view>
+                   <text class="detail-history-content">{{texts.partsNoLabel}}：{{item.partsNo}}，序列号：{{item.seriesNo || texts.emptyValue}}，验证码：{{item.captcha || texts.emptyValue}}</text>
+                  <text class="detail-history-content">{{texts.partsRefNoLabel}}：{{item.refNo}}，{{item.engineer}}，{{item.receiveDateText}}</text>
+                  <text class="detail-history-operator">{{texts.partsTypeLabel}}：{{item.type}}，{{item.usageDateText}}</text>
+                </view>
+              </view>
+            </view>
+            <view class="detail-empty-inline parts-history-empty-state {{filteredPartsRows.length ? 'is-hidden' : 'is-visible'}}">
+              <text class="detail-empty-inline-text">{{texts.emptyParts}}</text>
+            </view>
+          </view>
+        </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="enter-block entered">
+      <view class="pending-empty-card detail-empty-card">
+        <text class="pending-empty-title">{{texts.emptyTitle}}</text>
+        <text class="pending-empty-subtitle">{{texts.emptySubtitle}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{financeProjectVisible}}" class="finance-modal-mask {{financeProjectEntered ? 'is-entered' : ''}}" catchtap="closeFinanceProject" catchtouchmove="noop">
+    <view class="finance-modal-backdrop"></view>
+    <view class="finance-modal-panel" catchtap="noop">
+      <view class="finance-modal-header" catchtouchmove="noop">
+        <view class="finance-modal-heading">
+          <text class="finance-modal-title">修改财务项目</text>
+          <view class="dispatch-ref-chip finance-modal-ref-chip">
+            <text class="dispatch-ref-chip-text">{{refNo}}</text>
+          </view>
+        </view>
+        <button class="finance-modal-close" aria-label="关闭财务项目弹窗" disabled="{{financeProjectForm.saving}}" bindtap="closeFinanceProject" hover-class="finance-edit-hover">×</button>
+      </view>
+      <view class="finance-modal-body">
+        <text class="finance-modal-label">财务项目</text>
+        <picker mode="selector" range="{{financeProjectForm.options}}" range-key="label" value="{{financeProjectForm.index}}" disabled="{{financeProjectForm.loading || financeProjectForm.saving || !!financeProjectForm.error}}" bindchange="onFinanceProjectChange">
+          <view class="finance-modal-select {{financeProjectForm.loading || financeProjectForm.saving || financeProjectForm.error ? 'is-disabled' : ''}}" hover-class="finance-select-hover">
+            <text class="finance-modal-value {{!financeProjectForm.index ? 'is-placeholder' : ''}}">{{financeProjectForm.loading ? '正在加载财务项目…' : (financeProjectForm.options.length ? financeProjectForm.options[financeProjectForm.index].label : '请选择财务项目')}}</text>
+            <view class="detail-picker-arrow"></view>
+          </view>
+        </picker>
+        <view wx:if="{{financeProjectForm.error}}" class="finance-modal-feedback">
+          <text class="finance-modal-error">{{financeProjectForm.error}}</text>
+          <button class="finance-modal-retry" bindtap="loadFinanceProjectOptions" disabled="{{financeProjectForm.loading}}" hover-class="finance-edit-hover">重新加载</button>
+        </view>
+        <text wx:else class="finance-modal-hint">选择后，点击“确认保存”生效。</text>
+      </view>
+      <view class="finance-modal-actions">
+        <button class="finance-modal-button finance-modal-cancel" disabled="{{financeProjectForm.saving}}" bindtap="closeFinanceProject" hover-class="finance-button-hover">取消</button>
+        <button class="finance-modal-button finance-modal-save" loading="{{financeProjectForm.saving}}" disabled="{{financeProjectForm.loading || financeProjectForm.saving || !financeProjectForm.changed || !!financeProjectForm.error}}" bindtap="saveFinanceProject" hover-class="finance-button-hover">{{financeProjectForm.saving ? '保存中' : '确认保存'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{travelSheetVisible}}" class="travel-sheet-mask" style="{{travelBackdropStyle}}" catchtap="closeTravelSheet" catchtouchmove="noop">
+    <view class="travel-sheet-panel" style="{{travelPanelStyle}}" catchtap="stopTravelSheet">
+      <view class="travel-sheet-top" catchtouchmove="handleTravelSheetTouchMove" catchtouchend="handleTravelSheetTouchEnd" catchtouchcancel="handleTravelSheetTouchEnd">
+        <view
+          class="travel-sheet-handle"
+          catchtouchstart="handleTravelSheetTouchStart"
+          catchtouchmove="handleTravelSheetTouchMove"
+          catchtouchend="handleTravelSheetTouchEnd"
+          catchtouchcancel="handleTravelSheetTouchEnd"
+        ></view>
+        <view class="travel-sheet-head">
+          <view class="travel-sheet-title-wrap">
+            <text class="travel-sheet-title">{{travelForm.title || texts.travelSheetTitle}}</text>
+            <text class="travel-sheet-subtitle">{{travelForm.subtitle || texts.travelSheetSubtitle}}</text>
+          </view>
+          <view class="travel-sheet-close" catchtouchstart="noop" catchtouchend="closeTravelSheet" catchtap="closeTravelSheet">
+            <text class="travel-sheet-close-text">×</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y enhanced="true" class="travel-sheet-scroll">
+        <view class="travel-sheet-scroll-content">
+        <view class="travel-form-section">
+          <block wx:if="{{travelForm.actionType === 'travel'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.travelTimeTypeLabel}}</text>
+              <picker mode="selector" range="{{travelTimeTypeOptions}}" value="{{travelForm.timeTypeIndex}}" bindchange="onTravelTimeTypeChange">
+                <view class="detail-picker travel-picker-frame with-arrow">
+                  <text class="detail-picker-value">{{travelForm.timeType}}</text>
+                  <view class="detail-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.travelAddressLabel}}</text>
+              <input class="travel-form-input" value="{{travelForm.address}}" placeholder="{{texts.travelAddressPlaceholder}}" bindinput="onTravelAddressInput" />
+            </view>
+
+            <block wx:if="{{travelForm.timeType === '到达'}}">
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.travelTrafficLabel}}</text>
+                <picker mode="selector" range="{{travelTrafficOptions}}" value="{{travelForm.trafficIndex}}" bindchange="onTravelTrafficChange">
+                  <view class="detail-picker travel-picker-frame with-arrow">
+                    <text class="detail-picker-value">{{travelTrafficOptions[travelForm.trafficIndex]}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.travelReceiptCountLabel}}</text>
+                <input class="travel-form-input" type="number" value="{{travelForm.receiptCount}}" placeholder="{{texts.travelReceiptPlaceholder}}" bindinput="onTravelReceiptInput" />
+              </view>
+
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.travelAmountLabel}}</text>
+                <input class="travel-form-input" type="digit" value="{{travelForm.amount}}" placeholder="{{texts.travelAmountPlaceholder}}" bindinput="onTravelAmountInput" />
+              </view>
+            </block>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'arrival'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.arrivalTimeLabel}}</text>
+              <view class="travel-readonly-value">
+                <text>{{travelForm.currentTimeText}}</text>
+              </view>
+            </view>
+
+            <view class="travel-switch-row">
+              <text class="travel-switch-text">{{texts.arrivalLinkWorkStartLabel}}</text>
+              <switch checked="{{travelForm.linkWorkStart}}" bindchange="onArrivalLinkChange" color="#2563EB" />
+            </view>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'work'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.workTimeTypeLabel}}</text>
+              <picker mode="selector" range="{{workTimeTypeOptions}}" value="{{travelForm.workTimeTypeIndex}}" bindchange="onWorkTimeTypeChange">
+                <view class="detail-picker travel-picker-frame with-arrow">
+                  <text class="detail-picker-value">{{travelForm.workTimeType}}</text>
+                  <view class="detail-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view wx:if="{{travelForm.workTimeType === '结束'}}" class="travel-form-notice">
+              <text>{{texts.workEndNotice}}</text>
+            </view>
+            <view wx:if="{{isInstallDispatch}}" class="travel-form-field">
+              <text class="travel-form-label">{{texts.workContentLabel}}</text>
+              <textarea class="travel-form-textarea" value="{{travelForm.workContent}}" placeholder="{{texts.workContentPlaceholder}}" bindinput="onWorkContentInput"></textarea>
+            </view>
+            <view class="travel-form-spacer"></view>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'exposure'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.exposureCountLabel}}</text>
+              <input class="travel-form-input" type="number" value="{{travelForm.exposureCount}}" placeholder="{{texts.exposureCountPlaceholder}}" bindinput="onExposureCountInput" />
+            </view>
+
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.exposureNoteLabel}}</text>
+              <textarea class="travel-form-textarea" value="{{travelForm.exposureNote}}" placeholder="{{texts.exposureNotePlaceholder}}" bindinput="onExposureNoteInput"></textarea>
+            </view>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'partsSign' || travelForm.actionType === 'partsUsageConfirm' || travelForm.actionType === 'partsReturn'}}">
+            <view wx:if="{{travelForm.partsLoadingOptions}}" class="travel-form-notice">
+              <text>{{texts.partsLoadingOptions}}</text>
+            </view>
+
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.partsOptionLabel}}</text>
+              <picker mode="selector" range="{{travelForm.partsOptionLabels}}" value="{{travelForm.selectedPartsIndex}}" bindchange="onPartsOptionChange">
+                <view class="detail-picker travel-picker-frame with-arrow">
+                  <text class="detail-picker-value">{{travelForm.partsOptionLabels[travelForm.selectedPartsIndex]}}</text>
+                  <view class="detail-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+
+            <view wx:if="{{!travelForm.partsLoadingOptions && !travelForm.partsOptions.length}}" class="travel-form-notice">
+              <text>{{texts.partsNoOptions}}</text>
+            </view>
+
+            <view wx:if="{{travelForm.partsLoadingDetail}}" class="travel-form-notice">
+              <text>{{texts.partsLoadingDetail}}</text>
+            </view>
+
+            <block wx:if="{{travelForm.partsItems.length}}">
+              <view class="parts-workflow-list">
+                <view wx:for="{{travelForm.partsItems}}" wx:for-item="part" wx:for-index="partIndex" wx:key="id" class="parts-workflow-card">
+                  <view class="parts-workflow-head">
+                    <text class="parts-workflow-title">{{part.partsName}}</text>
+                    <text class="parts-workflow-qty">{{part.quantity}}件</text>
+                  </view>
+                  <text class="parts-workflow-meta">PN：{{part.partsNo}}</text>
+                  <text class="parts-workflow-meta">SN：{{part.seriesNo || texts.emptyValue}}---{{part.captcha || texts.emptyValue}}</text>
+                  <text wx:if="{{travelForm.actionType === 'partsReturn'}}" class="parts-workflow-meta">使用：{{part.usageStatus || texts.emptyValue}}---{{part.usageMemo || texts.emptyValue}}</text>
+                  <view class="travel-form-grid parts-workflow-grid">
+                    <view class="travel-form-field">
+                      <text class="travel-form-label">{{travelForm.actionType === 'partsReturn' ? texts.partsReturnWayLabel : texts.partsItemStatusLabel}}</text>
+                      <picker mode="selector" range="{{travelForm.partsStatusOptions}}" value="{{part.statusIndex}}" data-index="{{partIndex}}" bindchange="onPartsItemStatusChange">
+                        <view class="detail-picker travel-picker-frame with-arrow">
+                          <text class="detail-picker-value">{{travelForm.partsStatusOptions[part.statusIndex]}}</text>
+                          <view class="detail-picker-arrow"></view>
+                        </view>
+                      </picker>
+                    </view>
+                    <view class="travel-form-field">
+                      <text class="travel-form-label">{{texts.partsItemMemoLabel}}</text>
+                      <input class="travel-form-input" value="{{part.memo}}" data-index="{{partIndex}}" bindinput="onPartsItemMemoInput" />
+                    </view>
+                  </view>
+                </view>
+              </view>
+
+              <view wx:if="{{travelForm.actionType === 'partsSign'}}" class="travel-form-grid">
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsDeliveryWayLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.deliverWay}}" data-field="deliverWay" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsDeliveryCompanyLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.deliverCompany}}" data-field="deliverCompany" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsDeliveryNoLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.deliverNo}}" data-field="deliverNo" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsDeliveryDateLabel}}</text>
+                  <picker mode="date" value="{{travelForm.deliverDate}}" data-field="deliverDate" bindchange="onPartsDateChange">
+                    <view class="detail-picker travel-picker-frame with-arrow">
+                      <text class="detail-picker-value">{{travelForm.deliverDate || texts.partsDeliveryDateLabel}}</text>
+                      <view class="detail-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+
+              <view wx:if="{{travelForm.actionType === 'partsSign'}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.partsDeliveryMemoLabel}}</text>
+                <textarea class="travel-form-textarea" value="{{travelForm.deliverMemo}}" data-field="deliverMemo" bindinput="onPartsFieldInput"></textarea>
+              </view>
+
+              <view wx:if="{{travelForm.actionType === 'partsReturn'}}" class="travel-form-grid">
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsReturnWayLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.returnWay}}" data-field="returnWay" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsReturnNoLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.returnNo}}" data-field="returnNo" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsReturnAcceptLabel}}</text>
+                  <input class="travel-form-input" value="{{travelForm.returnAccept}}" data-field="returnAccept" bindinput="onPartsFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsReturnDateLabel}}</text>
+                  <picker mode="date" value="{{travelForm.returnDate}}" data-field="returnDate" bindchange="onPartsDateChange">
+                    <view class="detail-picker travel-picker-frame with-arrow">
+                      <text class="detail-picker-value">{{travelForm.returnDate || texts.partsReturnDateLabel}}</text>
+                      <view class="detail-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+
+              <view wx:if="{{travelForm.actionType === 'partsReturn'}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.partsReturnMemoLabel}}</text>
+                <textarea class="travel-form-textarea" value="{{travelForm.returnMemo}}" data-field="returnMemo" bindinput="onPartsFieldInput"></textarea>
+              </view>
+
+              <view wx:if="{{travelForm.actionType !== 'partsUsageConfirm'}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.partsAttachmentLabel}}</text>
+                <view class="travel-upload-picker-gap">
+                  <file-upload-picker
+                    text="{{texts.partsChooseImage}}"
+                    disabled="{{travelForm.isSaving}}"
+                    count="{{9}}"
+                    extensions="{{partsImageExtensions}}"
+                    variant="outline"
+                    bindselect="onPartsChooseFiles"
+                    bindfail="onPartsChooseFailed"
+                  />
+                </view>
+                <view wx:if="{{travelForm.partsExistingAttachments.length || travelForm.partsAttachmentFiles.length}}" class="travel-file-list">
+                  <view wx:for="{{travelForm.partsExistingAttachments}}" wx:for-item="file" wx:key="id" class="travel-file-item">
+                    <text class="travel-file-name" data-index="{{index}}" bindtap="openPartsAttachment">{{file.name}}</text>
+                    <text class="travel-file-remove is-muted">已上传</text>
+                  </view>
+                  <view wx:for="{{travelForm.partsAttachmentFiles}}" wx:for-item="file" wx:key="id" class="travel-file-item">
+                    <text class="travel-file-name">{{file.name}}</text>
+                    <text class="travel-file-remove" data-id="{{file.id}}" bindtap="removePartsAttachmentFile">删除</text>
+                  </view>
+                </view>
+                <view wx:else class="travel-form-notice">
+                  <text>{{texts.partsNoAttachment}}</text>
+                </view>
+              </view>
+            </block>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'reportUpload'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.reportFileLabel}}</text>
+              <view class="travel-upload-picker-gap">
+                <file-upload-picker
+                  text="{{texts.reportChooseFile}}"
+                  disabled="{{travelForm.isSaving}}"
+                  count="{{9}}"
+                  extensions="{{uploadFileExtensions}}"
+                  variant="outline"
+                  bindselect="onReportChooseFiles"
+                  bindfail="onReportChooseFailed"
+                />
+              </view>
+              <view wx:if="{{travelForm.reportFiles.length}}" class="travel-file-list">
+                <view wx:for="{{travelForm.reportFiles}}" wx:for-item="file" wx:key="id" class="travel-file-item">
+                  <text class="travel-file-name">{{file.name}}</text>
+                  <text class="travel-file-remove" data-id="{{file.id}}" bindtap="removeReportFile">删除</text>
+                </view>
+              </view>
+              <view wx:else class="travel-form-notice">
+                <text>{{texts.reportNoFile}}</text>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'techClose'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.solvedStatusLabel}}</text>
+              <picker mode="selector" range="{{techCloseStatusOptions}}" value="{{travelForm.solvedStatusIndex}}" bindchange="onTechCloseStatusChange">
+                <view class="detail-picker travel-picker-frame with-arrow">
+                  <text class="detail-picker-value">{{techCloseStatusOptions[travelForm.solvedStatusIndex]}}</text>
+                  <view class="detail-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+            <view class="travel-form-grid">
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.contactNameLabel}}</text>
+                <input class="travel-form-input" value="{{travelForm.contactName}}" bindinput="onContactNameInput" />
+              </view>
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.contactPhoneLabel}}</text>
+                <input class="travel-form-input" value="{{travelForm.contactPhone}}" bindinput="onContactPhoneInput" />
+              </view>
+            </view>
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.contactPostLabel}}</text>
+              <picker mode="selector" range="{{contactPostOptions}}" value="{{travelForm.contactPostIndex}}" bindchange="onContactPostChange">
+                <view class="detail-picker travel-picker-frame with-arrow">
+                  <text class="detail-picker-value">{{contactPostOptions[travelForm.contactPostIndex]}}</text>
+                  <view class="detail-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+            <block wx:if="{{isInstallDispatch || isAcceptanceDispatch}}">
+              <view class="travel-form-grid">
+                <view wx:if="{{isInstallDispatch}}" class="travel-form-field">
+                  <text class="travel-form-label">{{texts.installedStatusLabel}}</text>
+                  <picker mode="selector" range="{{installedStatusOptions}}" value="{{travelForm.installedStatusIndex}}" bindchange="onInstalledStatusChange">
+                    <view class="detail-picker travel-picker-frame with-arrow">
+                      <text class="detail-picker-value">{{installedStatusOptions[travelForm.installedStatusIndex]}}</text>
+                      <view class="detail-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+              <view wx:if="{{isAcceptanceDispatch || (isInstallDispatch && travelForm.installedStatus === '已完成')}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.acceptanceStatusLabel}}</text>
+                <picker mode="selector" range="{{acceptanceStatusOptions}}" value="{{travelForm.acceptanceStatusIndex}}" bindchange="onAcceptanceStatusChange">
+                  <view class="detail-picker travel-picker-frame with-arrow">
+                    <text class="detail-picker-value">{{acceptanceStatusOptions[travelForm.acceptanceStatusIndex]}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+              <view wx:if="{{(isAcceptanceDispatch || travelForm.installedStatus === '已完成') && travelForm.acceptanceStatus === '已验收'}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.acceptanceTimeLabel}}</text>
+                <input class="travel-form-input" value="{{travelForm.acceptanceTime}}" bindinput="onAcceptanceTimeChange" />
+              </view>
+              <view wx:if="{{travelForm.installedStatus === '未完成' || ((isAcceptanceDispatch || travelForm.installedStatus === '已完成') && travelForm.acceptanceStatus === '未验收')}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.reasonTypeLabel}}</text>
+                <picker mode="selector" range="{{unfinishedReasonOptions}}" value="{{travelForm.reasonTypeIndex}}" bindchange="onReasonTypeChange">
+                  <view class="detail-picker travel-picker-frame with-arrow">
+                    <text class="detail-picker-value">{{unfinishedReasonOptions[travelForm.reasonTypeIndex]}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+              <view wx:if="{{travelForm.installedStatus === '未完成' || ((isAcceptanceDispatch || travelForm.installedStatus === '已完成') && travelForm.acceptanceStatus === '未验收')}}" class="travel-form-field">
+                <text class="travel-form-label">{{texts.reasonDetailLabel}}</text>
+                <textarea class="travel-form-textarea" value="{{travelForm.reasonDetail}}" bindinput="onReasonDetailInput"></textarea>
+              </view>
+            </block>
+          </block>
+
+          <block wx:elif="{{travelForm.actionType === 'feeSubmit'}}">
+            <view class="travel-form-field">
+              <text class="travel-form-label">{{texts.feeModeLabel}}</text>
+              <radio-group wx:if="{{!travelForm.feeForceCharge}}" class="travel-radio-row" bindchange="onFeeModeChange">
+                <label class="travel-radio-item">
+                  <radio value="charge" checked="{{travelForm.feeIsCharge}}" color="#2563EB" />
+                  <text>{{texts.feeChargeLabel}}</text>
+                </label>
+                <label class="travel-radio-item">
+                  <radio value="noCharge" checked="{{!travelForm.feeIsCharge}}" color="#2563EB" />
+                  <text>{{texts.feeNoChargeLabel}}</text>
+                </label>
+              </radio-group>
+            </view>
+            <view wx:if="{{travelForm.feeSubmitted && travelForm.feeIsCharge}}" class="travel-form-notice">
+              <text>该收费已经提交，如果再次提交保存，将会重新发起区域、财务确认！</text>
+            </view>
+            <block wx:if="{{travelForm.feeIsCharge}}">
+              <view wx:if="{{travelForm.soldParts.length}}" class="travel-form-field">
+                <text class="travel-form-label">售出部品明细</text>
+                <view wx:for="{{travelForm.soldParts}}" wx:key="id" class="parts-workflow-card">
+                  <text class="parts-workflow-title">{{item.partsName}}（{{item.quantity}}件）</text>
+                  <text class="parts-workflow-meta">PN：{{item.partsNo}}　SN：{{item.seriesNo}}　{{item.captcha}}</text>
+                  <view class="travel-form-grid">
+                    <view class="travel-form-field">
+                      <text class="travel-form-label">单价</text>
+                      <input class="travel-form-input" type="digit" value="{{item.unitPrice}}" data-index="{{index}}" bindinput="onSoldPartPriceInput" />
+                    </view>
+                    <view class="travel-form-field">
+                      <text class="travel-form-label">金额</text>
+                      <input class="travel-form-input is-readonly" disabled value="{{item.amount}}" />
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view class="travel-form-grid">
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.partsFeeLabel}}</text>
+                  <input class="travel-form-input" type="digit" value="{{travelForm.partsFee}}" data-field="partsFee" bindinput="onFeeFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.workFeeLabel}}</text>
+                  <input class="travel-form-input" type="digit" value="{{travelForm.workFee}}" data-field="workFee" bindinput="onFeeFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.travelFeeLabel}}</text>
+                  <input class="travel-form-input" type="digit" value="{{travelForm.travelFee}}" data-field="travelFee" bindinput="onFeeFieldInput" />
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.otherFeeLabel}}</text>
+                  <input class="travel-form-input" type="digit" value="{{travelForm.otherFee}}" data-field="otherFee" bindinput="onFeeFieldInput" />
+                </view>
+              </view>
+              <view class="travel-form-grid">
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.personInChargeLabel}}</text>
+                  <picker mode="selector" range="{{travelForm.personInChargeOptions}}" value="{{travelForm.personInChargeIndex}}" bindchange="onPersonInChargeChange">
+                    <view class="detail-picker travel-picker-frame with-arrow">
+                      <text class="detail-picker-value">{{travelForm.personInChargeOptions[travelForm.personInChargeIndex]}}</text>
+                      <view class="detail-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+                <view class="travel-form-field">
+                  <text class="travel-form-label">{{texts.feeTotalLabel}}</text>
+                  <input class="travel-form-input is-readonly" disabled value="{{travelForm.feeTotal}}" />
+                </view>
+              </view>
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.feeMemoLabel}}</text>
+                <textarea class="travel-form-textarea" value="{{travelForm.feeMemo}}" data-field="feeMemo" bindinput="onFeeFieldInput"></textarea>
+              </view>
+            </block>
+            <block wx:else>
+              <view class="travel-form-field">
+                <text class="travel-form-label">{{texts.noChargeReasonLabel}}</text>
+                <textarea class="travel-form-textarea" value="{{travelForm.noChargeReason}}" data-field="noChargeReason" bindinput="onFeeFieldInput"></textarea>
+              </view>
+            </block>
+          </block>
+        </view>
+
+        <view class="travel-sheet-action-row">
+          <view class="sheet-secondary-btn" bindtap="closeTravelSheet" hover-class="card-hover" hover-stay-time="80">
+            <text class="sheet-secondary-btn-text">{{texts.travelClose}}</text>
+          </view>
+          <view class="sheet-primary-btn {{travelForm.isSaving ? 'is-disabled' : ''}}" bindtap="saveWorkflowAction" hover-class="card-hover" hover-stay-time="80">
+            <text class="sheet-primary-btn-text">{{travelForm.isSaving ? texts.loadingText : texts.travelSave}}</text>
+          </view>
+        </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view wx:if="{{reportPopupVisible}}" class="report-popup-mask" bindtap="closeReportPopup">
+    <view class="report-popup-sheet" catchtap="stopReportPopup">
+      <view class="report-popup-head">
+        <text class="report-popup-title">{{reportPopupTitle}}</text>
+        <text class="report-popup-close" bindtap="closeReportPopup">{{texts.reportPopupClose}}</text>
+      </view>
+
+      <scroll-view scroll-y class="report-popup-scroll">
+        <view wx:if="{{reportPopupLoading}}" class="report-popup-loading">
+          <text class="report-popup-loading-text">{{texts.reportPopupLoading}}</text>
+        </view>
+
+        <block wx:else>
+          <view class="report-popup-section">
+            <text class="report-popup-section-title">{{texts.reportSectionTitle}}</text>
+            <view class="report-popup-grid">
+              <view class="report-popup-field">
+                <text class="report-popup-label">{{texts.faultTypeLabel}}</text>
+                <text class="report-popup-value">{{reportPopupDetail.faultType}}</text>
+              </view>
+              <view class="report-popup-field">
+                <text class="report-popup-label">{{texts.faultSubTypeLabel}}</text>
+                <text class="report-popup-value">{{reportPopupDetail.faultSubType}}</text>
+              </view>
+              <view class="report-popup-field is-full">
+                <text class="report-popup-label">{{texts.modelStatusLabel}}</text>
+                <text class="report-popup-value">{{reportPopupDetail.modelStatus}}</text>
+              </view>
+              <view class="report-popup-field is-full">
+                <text class="report-popup-label">{{texts.descriptionLabel}}</text>
+                <text class="report-popup-value multiline">{{reportPopupDetail.description}}</text>
+              </view>
+              <view class="report-popup-field is-full">
+                <text class="report-popup-label">{{texts.solutionLabel}}</text>
+                <text class="report-popup-value multiline">{{reportPopupDetail.solution}}</text>
+              </view>
+              <view class="report-popup-field is-full">
+                <text class="report-popup-label">{{texts.memoLabel}}</text>
+                <text class="report-popup-value multiline">{{reportPopupDetail.memo}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="report-popup-section">
+            <text class="report-popup-section-title">{{texts.attachmentSectionTitle}}</text>
+            <view wx:if="{{reportPopupAttachments.length}}">
+              <view
+                wx:for="{{reportPopupAttachments}}"
+                wx:key="id"
+                class="report-popup-attachment"
+                data-index="{{index}}"
+                bindtap="openReportAttachment"
+                hover-class="card-hover"
+                hover-stay-time="80"
+              >
+                <text class="report-popup-attachment-name">{{item.fileName}}</text>
+              </view>
+            </view>
+            <view wx:else class="report-popup-empty">
+              <text class="report-popup-empty-text">{{texts.noAttachment}}</text>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

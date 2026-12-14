@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\14-leave.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\14-leave.html",
+  "specification": {
+    "sha256": "da42c9439ac080025b18a78faca8b19d89d6b9e144d367c2496d6b7c52f88192",
+    "bytes": 3462
+  },
+  "artifact": {
+    "sha256": "b13e06a67d0de1eb6c137e55de82640c22dbf43711b8bdb9ac6797bee73b7eb1",
+    "bytes": 709339
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

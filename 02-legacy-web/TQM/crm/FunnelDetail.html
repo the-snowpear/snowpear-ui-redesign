@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/iosselect-master/src/iosSelect.css">
+    
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist"  id="myTab">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">F/P详情</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">F/P履历</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">台账</a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPService_Type">成单类型</span>
+                                    <select class="form-control selectpicker" id="FPService_Type" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>Labor</option>
+                                        <option>Standard</option>
+                                        <option>Platinum</option>
+                                        <option>Tube</option>
+                                        <option>IBD</option>
+                                        <option>Spare Part</option>
+                                        <option>Playjob</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPMC_Target_Month">预计结单月份</span>
+                                    <input type="text" class="form-control " required=""  id="FPMC_Target_Month" onblur="inputFPBlur()" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPClass">F/P分级（重要程度）</span>
+                                    <select class="form-control selectpicker" id="FPClass" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>紧急</option>
+                                        <option>重要</option>
+                                        <option>一般</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPProgress">成单概率</span>
+                                    <select class="form-control selectpicker" id="FPProgress" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>10%</option>
+                                        <option>20%</option>
+                                        <option>30%</option>
+                                        <option>40%</option>
+                                        <option>50%</option>
+                                        <option>60%</option>
+                                        <option>70%</option>
+                                        <option>80%</option>
+                                        <option>90%</option>
+                                        <option>100%</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPBenefit">预计进单金额（元）</span>
+                                    <input type="text" class="form-control" id="FPBenefit" onblur="inputFPBlur()">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同金额（元）</span>
+                                    <input type="text" class="form-control " required=""  id="FPTotal_OIT" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同开始时间</span>
+                                    <input type="text" class="form-control " required=""  id="FPFC_MC_Start_Date" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同结束时间</span>
+                                    <input type="text" class="form-control " required=""  id="FPFC_MC_End_Date" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPNeeds">客户需求</span>
+                                    <textarea class="form-control" id="FPNeeds" rows="2" onblur="inputFPBlur()"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPScheme">可提供解决方案</span>
+                                    <textarea class="form-control" id="FPScheme" rows="2" onblur="inputFPBlur()"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small text-danger" id="spanFPStatus">F/P状态</span>
+                                    <select class="form-control selectpicker" id="FPStatus" disabled>
+                                        <option value="select">请选择</option>
+                                        <option>完成</option>
+                                        <option>进行中</option>
+                                        <option>延迟</option>
+                                        <option>取消</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6 form-group" >
+                                <span class="text-mute small text-danger" id="spanFPBiddingProcedure">项目完成方式</span>
+                                <select id="FPBiddingProcedure" class="form-control selectpicker">
+                                    <option value="select">请选择</option>
+                                    <option>公开招标</option>
+                                    <option>电子卖场</option>
+                                    <option>院内议标</option>
+                                    <option>直接采购</option>
+                                    <option>待定</option>
+                                </select>
+                            </div>
+                            <div class="col-12 form-group" id="divFPReason">
+                                <span class="text-mute small text-danger" id="spanFPReason">延迟、取消原因</span>
+                                <select id="FPReason" class="form-control selectpicker">
+                                    <option value="select">请选择</option>
+                                    <option>Lose - 丢单ISO</option>
+                                    <option>Lose - ISM托管医院</option>
+                                    <option>Lose - 设备报废</option>
+                                    <option>Lose - 项目取消</option>
+                                    <option>Lose - Warranty Issue</option>
+                                    <option>Lose - EOS/Producer不能维修</option>
+                                    <option>Lose - 设备自愈/诊断错误</option>
+                                    <option>Lose - 医院自行维修</option>
+                                    <option>Lose - 其他</option>
+                                    <option>Pending - 决策人变动</option>
+                                    <option>Pending - 意愿不急</option>
+                                    <option>Pending - 采购形式变化</option>
+                                    <option>Pending - 预算变化</option>
+                                    <option>Pending - 其他</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">备注</span>
+                                    <textarea class="form-control" id="FPRemarks" rows="2" placeholder=""></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12" id="editbtn_div">
+                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="EditClick()" id="btn-Edit"><span>编辑修改</span></a>
+                        </div>
+                        <div class="row" id="btn_div">
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-info text-white btn-block btn-rounded shadow" onclick="CancelInput()" id="btn-Cancel"><span>取消</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="FPSumbit()" id="btn-Sumbit"><span>修改保存</span></a>
+                            </div>
+                        </div>
+                        <div class="row"> 
+                            <br>
+                            <div class="col-12">
+                                <span class="text-mute small" id="CustomerName"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="ApparatusModel"></span>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-mute small" id="Area"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="Recoder"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="RecoderData"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="PersonInCharge"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="PersonInChargeSales"></span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-mute small" id="PersonInChargeSales08"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="container my-4">
+                        <div class="tab-content">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h5 class=" text-center"><span>共有记录</span><small><span class="badge badge-primary badge-pill" id="FPCount"></span></small></h5>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-inline">
+                                            <span class="checkbox-inline">
+                                                F/P状态：
+                                            </span>
+                                            <span class="checkbox-inline">
+                                                <input type="checkbox" name="DRTableCheckbox1" id="DRTableCheckbox1"value="F"> 完成&nbsp;&nbsp;
+                                            </span>
+                                            <span class="checkbox-inline">
+                                                <input type="checkbox" name="DRTableCheckbox2" id="DRTableCheckbox2"value="O" checked> 进行中&nbsp;&nbsp;
+                                            </span>
+                                            <span class="checkbox-inline">
+                                                <input type="checkbox" name="DRTableCheckbox3" id="DRTableCheckbox3"value="D"> 延迟&nbsp;&nbsp;
+                                            </span>
+                                            <span class="checkbox-inline">
+                                                <input type="checkbox" name="DRTableCheckbox4" id="DRTableCheckbox4"value="C"> 取消
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="PipelineList">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="container my-4">
+                        <div class="tab-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        
+        <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/iosselect-master/src/iosSelect.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department
+        var strFunnel,CustomerName,ApparatusModel,ScheduleDate,strdataobj,strDRTemp = ''
+        var strID,detailajax,EditorNew,Status,Recoder,RefNo,Area,AuditDate
+        var Benefit_old,MC_Target_Month_old,Total_MC_w_VAT_old,FC_MC_Start_Date_old,FC_MC_End_Date_old,Needs_old,Scheme_old
+        var Remarks_old,Service_Type_old,Class_old,Status_old,Progress_old
+        $(document).ready(function() {
+            strID = getQueryVariable("ID");
+            SApparatusID = getQueryVariable("SApparatusID");
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            getFPdetailforID();
+            CancelInput();
+            $.when(detailajax).done(function(){
+             //   GetGeneralTarget();
+		    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //日期输入框初始化为可拾取日期
+    $.fn.datepicker.dates['cn'] = {   //切换为中文显示
+        days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+        daysShort: ["日", "一", "二", "三", "四", "五", "六", "七"],
+        daysMin: ["日", "一", "二", "三", "四", "五", "六", "七"],
+        months: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+        monthsShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一", "十二"],
+        today: "今天",
+        clear: "清除"
+    };
+    //日期输入框初始化为可拾取日期
+    $('#FPFC_MC_Start_Date').datepicker({
+        language: "zh-CN",
+        todayHighlight: true      // 今日高亮
+    });
+    $('#FPFC_MC_End_Date').datepicker({
+        language: "zh-CN",
+        todayHighlight: true      // 今日高亮
+    });
+    $('#FPMC_Target_Month').datepicker({
+        autoclose: true, //自动关闭
+        beforeShowDay: $.noop,    //在显示日期之前调用的函数
+        clearBtn: true,          //显示清除按钮
+        forceParse: true,         //是否强制转换不符合格式的字符串
+        format: 'yyyy-mm',     //日期格式
+        language: 'cn',           //语言
+        minViewMode: 1,   // 最小精度选择
+        startView: 1,             //开始显示
+        WeekHighlighted: true,      // 本周高亮
+        //   endDate:new Date()
+    });
+ //JS获取url传递来的参数    
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            query = decodeURIComponent(query);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }       
+//由ID获取计划详情
+    function getFPdetailforID(){
+        var strSQL = "select SApparatusID,CustomerName,Area,Region,City,ApparatusModel,Producer,MC_Target_Month,Service_Type,Class,REPLACE(REPLACE(Remarks, '\r', '\\r'), '\n','\\n') as Remarks1,Total_MC_w_VAT,FC_MC_Start_Date,FC_MC_End_Date,REPLACE(REPLACE(Needs, '\r', '\\r'), '\n','\\n') as Needs1,Benefit,REPLACE(REPLACE(Scheme, '\r', '\\r'), '\n','\\n') as Scheme1,Status,Progress,Reason,BiddingProcedure,Recoder,RecoderDate,PersonInCharge,PersonInChargeSales,PersonInChargeSales08,TYPE from FunnelPipelineView where SIMENSPipeline_id = '" + strID + "'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != '0')
+                {
+                    $("#planFPModalLabel").html("Funnel/Pipeline详情");
+                    EditorNew = "Edit";
+                    strdataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    dateobjDisplay(); 
+                    $('#planFPModal').modal();
+                }
+                else{
+                /*    $("#planFPModalLabel").html("新增Funnel/Pipeline");
+                    $("[id^='FP']").val('');
+                //    $("[id^='FP']").html("");
+                    $("[id^='FP']").selectpicker('val', "select").trigger("change");
+                    $("[id^='FP']").selectpicker('refresh');
+                    EditorNew = "New";
+                    strDRTemp = "|||||||||||||";  */
+                    alert("未查询到该F/P，如需新增，请到计划页面，查询并选择计划，点击FP按键添加！") ;
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("获取数据时出差！请刷新页面，重新操作。");
+            }
+        });
+    }
+    //F/P详情dateobj显示
+    function dateobjDisplay(){
+        if ( strdataobj != "")
+        {
+            var DRTemp = "";
+            $.each(strdataobj.root, function (i, item) {
+			//	ID_Temp = item.SIMENSPipeline_id;
+                $('#CustomerName').html(item.CustomerName);
+                $('#ApparatusModel').html(item.Producer + '__' + item.TYPE + '__' +item.ApparatusModel);
+                $('#Area').html(item.Area + '__' + item.Region + '__' +item.City);
+                $('#Recoder').html('提交人：' + item.Recoder);
+                $('#RecoderData').html('提交日期：' + formatTime(item.RecoderDate));
+                $('#PersonInCharge').html('责任人：' + item.PersonInCharge);
+                $('#PersonInChargeSales').html('业务员：' + item.PersonInChargeSales);
+                $('#PersonInChargeSales08').html('关联人：' + item.PersonInChargeSales08);
+                var str = item.Service_Type.toString();
+                str = str.replace(/\s+/g,"");        //去除所有空格
+                if (str == "")
+                {
+                    $('#FPService_Type').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPService_Type').selectpicker('val', str).trigger("change");       //默认勾选选
+                }
+                DRTemp += str;
+                if (item.Class == "")
+                {
+                    $('#FPClass').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPClass').selectpicker('val', item.Class).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Class;
+                if (item.Progress == "")
+                {
+                    $('#FPProgress').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPProgress').selectpicker('val', item.Progress).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Progress;
+                $('#FPMC_Target_Month').val(formatMonth(item.MC_Target_Month));
+                DRTemp += "|" + formatMonth(item.MC_Target_Month);
+                if (item.MC_Target_Month != '')
+                {
+                    $('#spanFPMC_Target_Month').removeClass("text-danger");
+                }
+                $('#FPBenefit').val(item.Benefit);
+                DRTemp += "|" + item.Benefit;
+                if (item.Benefit != '')
+                {
+                    $('#spanFPBenefit').removeClass("text-danger");
+                }
+                if (item.BiddingProcedure == "")
+                {
+                    $('#FPBiddingProcedure').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPBiddingProcedure').selectpicker('val', item.BiddingProcedure).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.BiddingProcedure;
+                $('#FPTotal_MC_w_VAT').val(formatTwo(item.Total_MC_w_VAT));
+                DRTemp += "|" + formatTwo(item.Total_MC_w_VAT);
+                $('#FPFC_MC_Start_Date').val(formatDate(item.FC_MC_Start_Date));
+                DRTemp += "|" + formatDate(item.FC_MC_Start_Date);
+                $('#FPFC_MC_End_Date').val(formatDate(item.FC_MC_End_Date));
+                DRTemp += "|" + formatDate(item.FC_MC_End_Date);
+                $('#FPNeeds').val(item.Needs1);
+                DRTemp += "|" + item.Needs1;
+                if (item.Needs1 != '')
+                {
+                    $('#spanFPNeeds').removeClass("text-danger");
+                }
+                $('#FPScheme').val(item.Scheme1);
+                DRTemp += "|" + item.Scheme1;
+                if (item.Scheme1 != '')
+                {
+                    $('#spanFPScheme').removeClass("text-danger");
+                }
+                if (item.Status == "")
+                {
+                    $('#FPStatus').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPStatus').selectpicker('val', item.Status).trigger("change");       //默认勾选选
+                }
+                DRTemp += "|" + item.Status;
+                if (item.Reason == "")
+                {
+                    $('#FPReason').selectpicker('val', "select").trigger("change");       //默认勾选选
+                }
+                else{
+                    $('#FPReason').selectpicker('val', item.Reason).trigger("change");       //默认勾选选
+                }
+                if (item.Status == "完成" || item.Status == "进行中")
+                {
+                    $('#FPReason').prop('disabled',true);
+                }
+                else{
+                    $('#FPReason').prop('disabled',false);
+                }
+                DRTemp += "|" + item.Reason;
+                $('#FPRemarks').val(item.Remarks1);
+                DRTemp += "|" + item.Remarks1;
+                $("[id^='FP']").selectpicker('refresh');
+                strDRTemp = DRTemp; 
+                if (diliname == item.Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)  
+                {
+                //    $('#planFPbtn_submit').prop('disabled',false);
+                }
+                else{
+                //    $('#planFPbtn_submit').prop('disabled',true);
+                }
+            });
+        }
+    }
+    //禁止输入框
+    function CancelInput() {
+        $('#btn_div').hide();
+        $('#editbtn_div').show();
+        $("[id^='FP']").prop('disabled',true);    //禁用输入
+    //    $("[id^='Pipeline']").prop('contenteditable',false);    //禁用输入
+        $("[id^='FP']").selectpicker('refresh');
+    }
+    //编辑按键
+    function EditClick() {
+        //本人、经理、文员可修改
+        if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+        {
+            $("[id^='FP']").prop('disabled',false);    //启用输入
+        //    $("[id^='Pipeline']").prop('contenteditable',true);    //启用输入
+            $("[id^='FP']").selectpicker('refresh');
+            $('#btn_div').show();
+            $('#editbtn_div').hide();
+        }
+        else{
+            alert("只有申请者本人或者经理及文员有权限修改！！");
+        }
+    } 
+//F/P 输入框失去焦点时，改变标签颜色
+	function inputFPBlur() {
+        var str = event.target.id;      //获取当前元素id
+        var qqq = $("#"+str).val();
+        if (qqq != "" )
+        {
+            $('#span'+str).removeClass("text-danger");
+        }
+        else{
+            $('#span'+str).addClass("text-danger");
+        }
+        console.log(qqq);
+	}
+//F/P 选择框改变时，改变标签颜色
+	function changeSpanClass(strFP) {
+		var str = $("#FP"+strFP).val();
+        if (str != "select" || str == '')
+        {
+            $('#spanFP'+strFP).removeClass("text-danger");
+        }
+        else{
+            $('#spanFP'+strFP).addClass("text-danger");
+        }
+	}
+//F/P状态选择框改变时，原因使能
+	$('#FPStatus').on('change', function () {
+		var FPStatus = $("#FPStatus").val();
+        if (FPStatus == "延迟" || FPStatus == "取消")
+        {
+            $('#divFPReason').show();
+        }
+        else{
+            $('#divFPReason').hide();
+        }
+        var strFP = "Status";
+        changeSpanClass(strFP);
+	})
+//F/P Service_Type选择框改变时，改变标签颜色
+	$('#FPService_Type').on('change', function () {
+        var strFP = "Service_Type";
+        changeSpanClass(strFP);
+	})
+//F/P Class选择框改变时，改变标签颜色
+	$('#FPClass').on('change', function () {
+        var strFP = "Class";
+        changeSpanClass(strFP);
+	})
+//F/P Progress选择框改变时，改变标签颜色
+	$('#FPProgress').on('change', function () {
+        var strFP = "Progress";
+        changeSpanClass(strFP);
+	})
+//F/P FPBiddingProcedure选择框改变时，改变标签颜色
+	$('#FPBiddingProcedure').on('change', function () {
+        var strFP = "BiddingProcedure";
+        changeSpanClass(strFP);
+	})
+//F/P Reason选择框改变时，改变标签颜色
+	$('#FPReason').on('change', function () {
+        var strFP = "Reason";
+        changeSpanClass(strFP);
+	})   
+    //页签点击事件
+    $('.nav-tabs a').click(function(){
+        var _id = $(this).attr('id');
+        CancelInput();
+        switch(_id){
+            case "Cost-tab":                             //F/P履历
+                GetFPcheckboxs();
+                GetFunnelList();
+            break;
+            case "History-tab":                          //台账
+                
+            break;
+        }
+    });
+    //获取F/P页签的checkbox
+    function GetFPcheckboxs() {
+        var type1 = $('input:checkbox[name="DRTableCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="DRTableCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="DRTableCheckbox3"]:checked').val(); 
+        var type4 = $('input:checkbox[name="DRTableCheckbox4"]:checked').val(); 
+        var str = '';
+        if (type1 == 'F')
+        {
+            str += " or Status = '完成'";
+        }
+        if (type2 == 'O')
+        {
+            str += " or Status = '进行中'";
+        }
+        if (type3 == 'D')
+        {
+            str += " or Status = '延迟'";
+        }
+        if (type4 == 'C')
+        {
+            str += " or Status = '取消'";
+        }
+        if (str != '')
+        {
+            strFunnel = str.substring(3); 
+        }
+        else{
+            strFunnel = '';
+        } 
+    }
+
+    //F/P---显示选择
+    $("input[name^='DRTableCheckbox']:checkbox").click(function () {
+        GetFPcheckboxs();
+        GetFunnelList();
+    });
+        
+    function GetFunnelList() {
+        if (strFunnel == "")
+        {
+            strFunnel = " and SApparatusID like '" + SApparatusID.substring(0,8) + "%'";
+        }
+        else{
+            strFunnel = " and SApparatusID like '" + SApparatusID.substring(0,8) + "%' and (" + strFunnel + ")";
+        }
+        var pd = { "t": "GetFunnelList", "strVisitPlan": strFunnel, "keywords": ""}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#FPCount').html(data.tatol);
+                $("#PipelineList").empty();       //清空DIV
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                    var html = '<div class="col-12 col-md-6">' ;
+                    if (item.Status == "进行中")
+                    {
+                        if (item.Class == "一般")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">';
+                        }
+                        else if (item.Class == "重要")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">';
+                        }
+                        else if (item.Class == "紧急")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">';
+                        }
+                    }
+                    else {
+                        html += '<div class="card  border-0 shadow-light mb-4">';
+                    }
+                    html += '<div class="card-body position-relative">' +
+                                '<a class="row" onclick="FunnelClick(this)" type="' + item.SIMENSPipeline_id + '">' +
+                                    '<div class="col">' +
+                                        '<h5 class="mb-1">' + item.Producer + '__' + item.TYPE +'__' + item.ApparatusModel + '</h5>' +
+                                        '<h6 class="text-mute">提交：<span>' + item.Recoder + '__' + item.RecoderDate1 + '</span></h6>' +
+                                        '<h6 class="text-mute">状态：<span>' + item.Service_Type + '__' + item.Class + '__' + item.Status + '</span></h6>' +
+                                        '<h6 class="text-mute">F/P：<span>' + item.ProgressShort + '__' + formatMonth(item.MC_Target_Month1) + '__' + item.Benefit + '元</span></h6>' ;
+                    if (item.Total_MC_w_VAT1 != "" && item.FC_MC_Start_Date1 != "" && item.FC_MC_End_Date1 != "")
+                    {
+                        html += '<h6 class="text-mute">合同：<span>' + item.Total_MC_w_VAT1 + '元__' + item.FC_MC_Start_Date1 +'~' + item.FC_MC_End_Date1 + '</span></h6>';
+                    }
+                                  //      '<h6 class="text-mute">合同：<span>' +  + '元__' + item.FC_MC_Start_Date1 +'~' + item.FC_MC_End_Date1 + '</span></h6>' +
+                                html +=        '<h6 class="text-mute">需求：<span>' + item.Needs1 + '</span></h6>' +
+                                        '<h6 class="text-mute">方案：<span>' + item.Scheme1 + '</span></h6>' +
+                                    '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $('#PipelineList').append(html);               //向DIV中添加html
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击F/P，获取ID，跳转FP详情标签页面
+    function FunnelClick(data){
+        strID = data.type;
+        getFPdetailforID();
+        $('#myTab li:eq(0) a').tab('show');
+    }
+    //EDIT保存按键
+    function FPSumbit(){
+        
+		if(confirm("确认保存吗？")){
+            var Service_Type = $('#FPService_Type').val();
+            var Class = $('#FPClass').val();
+            var Progress = $('#FPProgress').val();
+            var MC_Target_Month = $('#FPMC_Target_Month').val();
+            var Benefit = $('#FPBenefit').val();
+            var BiddingProcedure = $('#FPBiddingProcedure').val();
+            var Total_MC_w_VAT = $('#FPTotal_MC_w_VAT').val();
+            var FC_MC_Start_Date = $('#FPFC_MC_Start_Date').val();
+            var FC_MC_End_Date = $('#FPFC_MC_End_Date').val();
+            var Needs = $('#FPNeeds').val().toString();
+            Needs = Needs.replace(/\s+/g,"");        //去除所有空格
+            var Scheme = $('#FPScheme').val().toString();
+            Scheme = Scheme.replace(/\s+/g,"");        //去除所有空格
+            var Status = $('#FPStatus').val();
+            var Reason = $('#FPReason').val();
+            if (Reason == "select")
+            {
+                Reason = "";
+            }
+            var Remarks = $('#FPRemarks').val().toString();
+            Remarks = Remarks.replace(/\s+/g,"");        //去除所有空格
+            var strTemp = "";
+            var str = "";
+			var vars = strDRTemp.split("|");
+            if (Service_Type != 'select')
+            {
+                if (vars[0] != Service_Type)
+                {
+                    strTemp += "成单类型：" + vars[0] + ">>>" + Service_Type + ";";
+                }
+            }
+            else{
+                str += "请选择成单类型；";
+            }
+            if (Class != 'select')
+            {
+                if (vars[1] != Class)
+                {
+                    strTemp += "FP分级：" + vars[1] + ">>>" + Class + ";";
+                }
+            }
+            else{
+                str += "请选择FP分级；";
+            }
+            if (Progress != 'select')
+            {
+                if (vars[2] != Progress)
+                {
+                    strTemp += "成单概率：" + vars[2] + ">>>" + Progress + ";";
+                }
+            }
+            else{
+                str += "请选择成单概率；";
+            }
+            if (MC_Target_Month != '')
+            {
+                if (vars[3] != MC_Target_Month)
+                {
+                    strTemp += "进单月份：" + vars[3] + ">>>" + MC_Target_Month + ";";
+                }
+                MC_Target_Month = MC_Target_Month + "-01";
+            }
+            else{
+                str += "请输入进单月份；";
+            }
+            if (Benefit != '')
+            {
+                if (vars[4] != Benefit)
+                {
+                    strTemp += "进单金额：" + vars[4] + ">>>" + Benefit + ";";
+                }
+            }
+            else{
+                str += "请输入进单金额；";
+            }
+            if (BiddingProcedure != 'select')
+            {
+                if (vars[5] != BiddingProcedure)
+                {
+                    strTemp += "完成方式：" + vars[5] + ">>>" + BiddingProcedure + ";";
+                }
+            }
+            else{
+                str += "请选择完成方式；";
+            }
+            if (vars[6] != Total_MC_w_VAT)
+            {
+                strTemp += "合同金额：" + vars[6] + ">>>" + Total_MC_w_VAT + ";";
+            }
+            if (vars[7] != FC_MC_Start_Date)
+            {
+                strTemp += "开始日期：" + vars[7] + ">>>" + FC_MC_Start_Date + ";";
+            }
+            if (vars[8] != FC_MC_End_Date)
+            {
+                strTemp += "结束日期：" + vars[8] + ">>>" + FC_MC_End_Date + ";";
+            }
+            if (Needs != '')
+            {
+                if (vars[9] != Needs)
+                {
+                    strTemp += "医院需求：" + vars[9] + ">>>" + Needs + ";";
+                }
+            }
+            else{
+                str += "请输入医院需求；";
+            }
+            if (Scheme != '')
+            {
+                if (vars[10] != Scheme)
+                {
+                    strTemp += "解决方案：" + vars[10] + ">>>" + Scheme + ";";
+                }
+            }
+            else{
+                str += "请输入解决方案；";
+            }
+            if (Status != 'select')
+            {
+                if (vars[11] != Status)
+                {
+                    strTemp += "FP状态：" + vars[11] + ">>>" + Status + ";";
+                }
+            }
+            else{
+                str += "请选择FP状态；";
+            }
+            if (Status == '延迟' || Status == "取消")
+            {
+                if (Reason == "")
+                {
+                    str += "请选择延迟或取消的原因；";
+                }
+				else{
+					if (vars[12] != Reason)
+					{
+						strTemp += "原因：" + vars[12] + ">>>" + Reason + ";";
+					}
+				}
+            }
+			else{
+				Reason = '';
+			}
+            if (vars[13] != Remarks)
+            {
+                strTemp += "备注：" + vars[13] + ">>>" + Remarks + ";";
+            }
+            if ( str == "")
+            {
+                if (strTemp == "" && EditorNew == "Edit")
+                {
+                    alert("所有值未修改！！");
+                }
+                else{
+                    var pd = { "t": "planFPsave","ID": strID, "SApparatusID": SApparatusID, "Service_Type": Service_Type, "Class": Class, "Progress": Progress, "MC_Target_Month": MC_Target_Month, "Benefit": Benefit, "BiddingProcedure": BiddingProcedure, "Total_MC_w_VAT": Total_MC_w_VAT, "FC_MC_Start_Date": FC_MC_Start_Date, "FC_MC_End_Date": FC_MC_End_Date, "Needs": encodeURI(Needs), "Scheme": encodeURI(Scheme), "Status": Status, "Reason": Reason, "Remarks": encodeURI(Remarks), "strTemp": encodeURI(strTemp), "EditorNew": EditorNew, "Name": diliname};
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerTemp.ashx", 
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            getFPdetailforID();
+                            CancelInput();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错！请刷新页面，重新操作。");
+                        }
+                    });
+                }
+            }
+            else{
+                alert(str);
+            }
+        }
+		else {
+            alert("已经取消了保存操作。");
+        }
+	}     
+//日期格式化
+    function formatDate(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day);// + ' ' +
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }	
+    //日期格式化
+    function formatMonth(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month);// + ' ' +
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }
+//日期格式化
+    function formatTime(time){
+        if (time != "")
+        {
+            var date = new Date(time);
+            var year = date.getFullYear(),
+                month = date.getMonth()+1,//月份是从0开始的
+                day = date.getDate(),
+                hour = date.getHours(),
+                min = date.getMinutes();
+            //    sec = date.getSeconds();
+            var preArr = Array.apply(null,Array(10)).map(function(elem, index) {
+                return '0'+index;
+            });//开个长度为10的数组 格式为 00 01 02 03
+
+            var newTime = year + '-' +
+                    (preArr[month]||month) + '-' +
+                    (preArr[day]||day) + ' ' +
+                    (preArr[hour]||hour) + ':' +
+                    (preArr[min]||min);
+            return newTime;	
+        }
+        else{
+            return '';
+        }		
+    }		
+    //保留小数点后两位
+    function formatTwo(data){
+        if (data != "")
+        {
+            var num = Number(data);
+            num = num.toFixed(2);
+            return num;	
+        }
+        else{
+            return '';
+        }		
+    }					
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

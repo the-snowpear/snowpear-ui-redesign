@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "休假申请",
+  "navigationBarBackgroundColor": "#F0F6FF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

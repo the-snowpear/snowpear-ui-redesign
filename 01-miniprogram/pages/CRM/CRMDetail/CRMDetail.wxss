@@ -1,0 +1,2313 @@
+@import '../cross-package-page-styles.wxss';
+
+.crm-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(168deg, #F0F6FF 0%, #F7F9FC 38%, #F4F8FB 100%);
+  overflow: visible;
+}
+
+.crm-detail-page .ambient-a {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.10) 0%, transparent 70%);
+}
+
+.crm-detail-page .ambient-b {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+}
+
+.crm-detail-page .ambient-c {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+}
+
+.crm-detail-content {
+  padding: 18rpx;
+  perspective: 1600rpx;
+  transform-style: preserve-3d;
+}
+
+.crm-detail-skeleton-card {
+  min-height: 300rpx;
+}
+
+.crm-hero-card,
+.crm-section-card {
+  border-color: rgba(191, 219, 254, 0.72);
+}
+
+.crm-overview-card,
+.crm-target-section-card,
+.crm-plan-section-card {
+  background: #FFFFFF;
+}
+
+.crm-ref-chip {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.10) 100%);
+}
+
+.crm-hero-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.10) 0%, rgba(14, 165, 233, 0.12) 100%);
+  color: #1E3A8A;
+}
+
+.crm-detail-tabs .detail-tab-indicator {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+}
+
+.crm-resource-card {
+  padding-bottom: 24rpx;
+  background: #FFFFFF;
+}
+
+.crm-resource-tabs {
+  margin-bottom: 20rpx;
+}
+
+.crm-resource-tab-indicator {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+}
+
+.crm-resource-content {
+  margin-top: 0;
+}
+
+.crm-section-head {
+  margin-bottom: 18rpx;
+}
+
+.crm-plan-section-card .detail-section-title-row {
+  justify-content: flex-start;
+  gap: 12rpx;
+}
+
+.crm-plan-section-card .detail-section-title {
+  flex: 0 0 auto;
+}
+
+.crm-plan-section-card .detail-section-title-ref {
+  margin-left: auto;
+}
+
+.crm-plan-device-chip {
+  max-width: 360rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.10) 100%);
+  color: #1D4ED8;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-info-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.crm-info-stack.compact {
+  margin-top: 16rpx;
+}
+
+.crm-info-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.crm-info-row + .crm-info-row {
+  margin-top: 16rpx;
+}
+
+.crm-info-row .crm-info-field {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+
+.crm-info-field + .crm-info-field {
+  margin-left: 16rpx;
+}
+
+.crm-info-field {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18rpx 18rpx 16rpx;
+  border-radius: 18rpx;
+  background: #EAF2FF;
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+}
+
+.crm-overview-card .crm-info-field {
+  background: #F3F8FF;
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+}
+
+.crm-info-field.is-full {
+  width: 100%;
+  flex: none;
+}
+
+.crm-info-label {
+  display: block;
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1E40AF;
+}
+
+.crm-info-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.58;
+  color: #334155;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.crm-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.crm-target-card,
+.crm-simple-card {
+  padding: 22rpx;
+  border-radius: 26rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(226, 232, 240, 0.92);
+  box-shadow: 0 12rpx 28rpx rgba(148, 163, 184, 0.12);
+  overflow: hidden;
+}
+
+.crm-target-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.92) 100%);
+}
+
+.crm-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.crm-card-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.crm-card-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.crm-card-subtitle,
+.crm-card-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: #64748B;
+  word-break: break-all;
+}
+
+.crm-status-tag,
+.crm-plan-status {
+  flex-shrink: 0;
+  max-width: 180rpx;
+  padding: 9rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1D4ED8;
+  font-size: 21rpx;
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+.crm-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 16rpx;
+}
+
+.crm-mini-chip {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(14, 165, 233, 0.10);
+  color: #0369A1;
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.crm-card-action {
+  margin-top: 18rpx;
+  min-height: 66rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crm-card-action-text {
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #1D4ED8;
+}
+
+.crm-action-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.crm-action-btn {
+  flex: 1;
+  min-height: 72rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1rpx solid rgba(191, 219, 254, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crm-action-btn.is-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.crm-action-btn-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #2563EB;
+}
+
+.crm-action-btn.is-primary .crm-action-btn-text {
+  color: #FFFFFF;
+}
+
+.crm-filter-row {
+  margin-bottom: 0;
+}
+
+.crm-plan-card {
+  margin-top: 18rpx;
+}
+
+.crm-detail-page .crm-plan-card,
+.crm-detail-page .crm-plan-card.tone-done,
+.crm-detail-page .crm-plan-card.tone-progress,
+.crm-detail-page .crm-plan-card.tone-warning,
+.crm-detail-page .crm-plan-card.tone-plain {
+  background: #FFFFFF;
+  border: 2rpx solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 12rpx 26rpx rgba(15, 23, 42, 0.07);
+}
+
+.crm-target-plan-card {
+  margin-top: 0;
+}
+
+.crm-plan-card .crm-plan-status {
+  max-width: 190rpx;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #64748B;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.crm-plan-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-top: 14rpx;
+}
+
+.crm-plan-card .detail-history-field.crm-plan-field {
+  display: flex;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-top: 0;
+}
+
+.crm-plan-card .detail-history-field.crm-plan-field.is-full {
+  flex: none;
+  width: 100%;
+}
+
+.crm-plan-card .crm-plan-field .detail-history-field-label {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 1.58;
+  color: #64748B;
+}
+
+.crm-plan-card .crm-plan-field .detail-history-field-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 23rpx;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #000000;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ========== 计划筛选胶囊：四态分色 ========== */
+.crm-filter-row .crm-plan-filter-chip {
+  border: 1rpx solid transparent;
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    filter 260ms ease;
+}
+
+.crm-filter-row .crm-plan-filter-chip:not(.is-active) {
+  opacity: 0.48;
+  filter: saturate(0.74);
+  box-shadow: 0 8rpx 18rpx rgba(15, 23, 42, 0.04);
+}
+
+.crm-filter-row .crm-plan-filter-chip.is-active {
+  opacity: 1;
+  transform: translateY(-1rpx);
+  filter: saturate(1);
+}
+
+/* 进行中：绿（更淡） */
+.crm-filter-row .crm-plan-filter-chip.tone-progress {
+  background: linear-gradient(145deg, rgba(236, 253, 245, 0.72) 0%, rgba(220, 252, 231, 0.58) 100%);
+  border-color: rgba(52, 211, 153, 0.26);
+}
+
+.crm-filter-row .crm-plan-filter-chip.tone-progress.is-active .history-filter-chip-text {
+  color: #047857;
+}
+
+/* 结束：同色蓝、更浅透明 */
+.crm-filter-row .crm-plan-filter-chip.tone-done {
+  background: linear-gradient(145deg, rgba(224, 242, 254, 0.55) 0%, rgba(186, 230, 253, 0.32) 100%);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+.crm-filter-row .crm-plan-filter-chip.tone-done.is-active .history-filter-chip-text {
+  color: #1D4ED8;
+}
+
+/* 未来：紫（更淡） */
+.crm-filter-row .crm-plan-filter-chip.tone-future {
+  background: linear-gradient(145deg, rgba(245, 243, 255, 0.72) 0%, rgba(237, 233, 254, 0.58) 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+.crm-filter-row .crm-plan-filter-chip.tone-future.is-active .history-filter-chip-text {
+  color: #6D28D9;
+}
+
+/* 取消：琥珀（更淡） */
+.crm-filter-row .crm-plan-filter-chip.tone-cancel {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.72) 0%, rgba(254, 243, 199, 0.52) 100%);
+  border-color: rgba(251, 191, 36, 0.26);
+}
+
+.crm-filter-row .crm-plan-filter-chip.tone-cancel.is-active .history-filter-chip-text {
+  color: #B45309;
+}
+
+/* ========== 计划列表卡片视觉（四态分色） ========== */
+.crm-detail-page .crm-visit-plan-card,
+.crm-detail-page .crm-visit-plan-card.tone-done,
+.crm-detail-page .crm-visit-plan-card.tone-progress,
+.crm-detail-page .crm-visit-plan-card.tone-future,
+.crm-detail-page .crm-visit-plan-card.tone-cancel,
+.crm-detail-page .crm-visit-plan-card.tone-warning,
+.crm-detail-page .crm-visit-plan-card.tone-plain {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(191, 219, 254, 0.78);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+  box-shadow:
+    0 12rpx 28rpx rgba(15, 23, 42, 0.07),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.92);
+}
+
+/* 进行中：绿（更淡） */
+.crm-detail-page .crm-visit-plan-card.tone-progress {
+  background: linear-gradient(160deg, rgba(240, 253, 244, 0.72) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(236, 253, 245, 0.55) 100%);
+  border-color: rgba(52, 211, 153, 0.22);
+  box-shadow: 0 12rpx 28rpx rgba(5, 150, 105, 0.05), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 结束：色相不变，透明度降低使背景更浅 */
+.crm-detail-page .crm-visit-plan-card.tone-done {
+  background: linear-gradient(160deg, rgba(224, 242, 254, 0.48) 0%, rgba(255, 255, 255, 0.99) 50%, rgba(186, 230, 253, 0.28) 100%);
+  border-color: rgba(56, 189, 248, 0.20);
+  box-shadow: 0 12rpx 28rpx rgba(37, 99, 235, 0.04), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 未来：紫（更淡） */
+.crm-detail-page .crm-visit-plan-card.tone-future {
+  background: linear-gradient(160deg, rgba(245, 243, 255, 0.70) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(237, 233, 254, 0.50) 100%);
+  border-color: rgba(167, 139, 250, 0.24);
+  box-shadow: 0 12rpx 28rpx rgba(124, 58, 237, 0.05), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 取消：琥珀（更淡） */
+.crm-detail-page .crm-visit-plan-card.tone-cancel,
+.crm-detail-page .crm-visit-plan-card.tone-warning {
+  background: linear-gradient(160deg, rgba(255, 251, 235, 0.70) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(254, 243, 199, 0.45) 100%);
+  border-color: rgba(251, 191, 36, 0.24);
+  box-shadow: 0 12rpx 28rpx rgba(245, 158, 11, 0.05), inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 左侧竖条：四态各一实色 */
+.crm-visit-plan-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  background: #94A3B8;
+}
+
+.crm-visit-plan-card.tone-progress .crm-visit-plan-accent {
+  background: #10B981;
+}
+
+.crm-visit-plan-card.tone-done .crm-visit-plan-accent {
+  background: #2563EB;
+}
+
+.crm-visit-plan-card.tone-future .crm-visit-plan-accent {
+  background: #8B5CF6;
+}
+
+.crm-visit-plan-card.tone-cancel .crm-visit-plan-accent,
+.crm-visit-plan-card.tone-warning .crm-visit-plan-accent {
+  background: #F59E0B;
+}
+
+.crm-visit-plan-inner {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+}
+
+.crm-visit-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 20rpx 22rpx 4rpx 28rpx;
+  /* 不单独铺底/分割线，避免与内容区分层 */
+  background: transparent;
+  border-bottom: 0;
+}
+
+.crm-visit-plan-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.crm-visit-plan-status {
+  flex-shrink: 0;
+  max-width: 200rpx;
+  padding: 7rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(100, 116, 139, 0.12);
+  color: #475569;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  word-break: break-all;
+}
+
+.crm-visit-plan-card.tone-progress .crm-visit-plan-status {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.crm-visit-plan-card.tone-done .crm-visit-plan-status {
+  background: rgba(37, 99, 235, 0.10);
+  color: #1D4ED8;
+}
+
+.crm-visit-plan-card.tone-future .crm-visit-plan-status {
+  background: rgba(139, 92, 246, 0.14);
+  color: #6D28D9;
+}
+
+.crm-visit-plan-card.tone-cancel .crm-visit-plan-status,
+.crm-visit-plan-card.tone-warning .crm-visit-plan-status {
+  background: rgba(245, 158, 11, 0.16);
+  color: #B45309;
+}
+
+.crm-visit-plan-body {
+  padding: 4rpx 22rpx 20rpx 28rpx;
+}
+
+.crm-visit-plan-card .crm-plan-field-row {
+  gap: 18rpx;
+  margin-top: 16rpx;
+}
+
+.crm-visit-plan-card .detail-history-field.crm-plan-field {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10rpx;
+}
+
+/* 标签定宽对齐；字重/字号恢复列表字段原样式 */
+.crm-visit-plan-card .crm-plan-field .detail-history-field-label {
+  width: 120rpx;
+  min-width: 120rpx;
+  box-sizing: border-box;
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 1.58;
+  color: #64748B;
+}
+
+.crm-visit-plan-card .crm-plan-field .detail-history-field-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 23rpx;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #000000;
+}
+
+/* 半宽：强制单行；超长由 JS 升整行 */
+.crm-visit-plan-card .detail-history-field.crm-plan-field:not(.is-full) .detail-history-field-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 占满一行 / 长内容：仍横向标签+值，仅允许换行，无额外底块分层 */
+.crm-visit-plan-card .detail-history-field.crm-plan-field.is-full,
+.crm-visit-plan-card .detail-history-field.crm-plan-field.is-long {
+  flex: none;
+  width: 100%;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10rpx;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.crm-visit-plan-card .detail-history-field.crm-plan-field.is-long .detail-history-field-label {
+  width: 120rpx;
+  min-width: 120rpx;
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 1.58;
+  color: #64748B;
+}
+
+.crm-visit-plan-card .detail-history-field.crm-plan-field.is-long .detail-history-field-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 23rpx;
+  font-weight: 500;
+  line-height: 1.58;
+  color: #000000;
+}
+
+.crm-device-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 100%);
+}
+
+.crm-resource-simple-card {
+  position: relative;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #F0F7FF;
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 10rpx 22rpx rgba(37, 99, 235, 0.1), inset 0 1rpx 0 rgba(255, 255, 255, 0.88);
+}
+
+.crm-resource-arrow {
+  flex-shrink: 0;
+  align-self: center;
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.10);
+  position: relative;
+}
+
+.crm-resource-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13rpx;
+  height: 13rpx;
+  border-right: 3rpx solid #2563EB;
+  border-bottom: 3rpx solid #2563EB;
+  transform: translate(-62%, -50%) rotate(-45deg);
+}
+
+.crm-resource-action-row {
+  overflow: hidden;
+  max-height: 112rpx;
+  margin-bottom: 18rpx;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    max-height 320ms cubic-bezier(0.42, 0, 0.58, 1),
+    margin-bottom 320ms cubic-bezier(0.42, 0, 0.58, 1),
+    opacity 240ms ease,
+    transform 300ms cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.crm-resource-action-row.is-visible {
+  max-height: 112rpx;
+  margin-bottom: 18rpx;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    max-height 380ms cubic-bezier(0.2, 0.7, 0.18, 1),
+    margin-bottom 380ms cubic-bezier(0.2, 0.7, 0.18, 1),
+    opacity 300ms ease,
+    transform 380ms cubic-bezier(0.2, 0.7, 0.18, 1);
+}
+
+.crm-resource-action-row.is-hidden {
+  max-height: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  transform: translateY(-12rpx);
+  pointer-events: none;
+}
+
+.crm-hospital-tabs {
+  margin-bottom: 18rpx;
+  padding: 4rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1rpx solid rgba(191, 219, 254, 0.72);
+  box-shadow: 0 14rpx 34rpx rgba(37, 99, 235, 0.08);
+}
+
+.crm-hospital-tab-indicator {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+}
+
+.crm-hospital-content {
+  margin-top: 0;
+}
+
+.crm-hospital-card {
+  padding-bottom: 24rpx;
+  background: #FFFFFF;
+}
+
+.crm-hospital-edit-slot {
+  flex-shrink: 0;
+  width: 152rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.crm-hospital-edit-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.14) 100%);
+  border: 1rpx solid rgba(96, 165, 250, 0.32);
+}
+
+.crm-hospital-edit-text {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #1D4ED8;
+  line-height: 1;
+}
+
+.crm-hospital-edit-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.crm-hospital-edit-btn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.crm-hospital-mode-stage {
+  position: relative;
+  overflow: hidden;
+  transition: height 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-morph-layer {
+  transition: none;
+}
+
+.crm-hospital-morph-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.crm-hospital-morph-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.crm-hospital-morph-row + .crm-hospital-morph-row {
+  margin-top: 16rpx;
+}
+
+.crm-hospital-field {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18rpx;
+  border-radius: 18rpx;
+  background: #F3F8FF;
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+  transition: background-color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), border-radius 360ms cubic-bezier(0.22, 0.61, 0.36, 1), padding 360ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-field + .crm-hospital-field {
+  margin-left: 16rpx;
+}
+
+.crm-hospital-field.is-full {
+  width: 100%;
+  flex: none;
+}
+
+.crm-hospital-field-label {
+  display: block;
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1E40AF;
+  transform-origin: left center;
+  transition: color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1), font-size 360ms cubic-bezier(0.22, 0.61, 0.36, 1), margin 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-field-shell {
+  position: relative;
+  min-height: 42rpx;
+  margin-top: 8rpx;
+  padding: 0;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0);
+  border: 1rpx solid rgba(96, 165, 250, 0);
+  box-sizing: border-box;
+  transition: min-height 360ms cubic-bezier(0.22, 0.61, 0.36, 1), margin 360ms cubic-bezier(0.22, 0.61, 0.36, 1), padding 360ms cubic-bezier(0.22, 0.61, 0.36, 1), background-color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), border-radius 360ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-value-text {
+  display: block;
+  width: 100%;
+  font-size: 23rpx;
+  line-height: 1.58;
+  color: #334155;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  transform-origin: left center;
+  transition: opacity 260ms ease, color 360ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1), font-size 360ms cubic-bezier(0.22, 0.61, 0.36, 1), line-height 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 医院特色 / 发展规划 / 其它：保证长文多行完整展示 */
+.crm-hospital-field.is-textarea .crm-hospital-value-text {
+  display: block;
+  width: 100%;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.crm-hospital-control {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(-18rpx, -21rpx, 0);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-input-control,
+.crm-hospital-picker-face {
+  display: flex;
+  align-items: center;
+  padding: 0 18rpx;
+  box-sizing: border-box;
+}
+
+.crm-hospital-picker-face {
+  justify-content: space-between;
+}
+
+.crm-hospital-input,
+.crm-hospital-control-text {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 78rpx;
+  padding: 0;
+  font-size: 24rpx;
+  color: #0F172A;
+  line-height: 1.4;
+  background: transparent;
+}
+
+.crm-hospital-control-text {
+  display: block;
+  line-height: 78rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-hospital-control-text.is-placeholder {
+  color: #94A3B8;
+}
+
+.crm-hospital-textarea {
+  width: 100%;
+  min-height: 132rpx;
+  padding: 18rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #0F172A;
+  background: transparent;
+  box-sizing: border-box;
+  transform: translate3d(-18rpx, -18rpx, 0);
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-field {
+  padding: 0;
+  background: transparent;
+  border-color: rgba(96, 165, 250, 0);
+  border-radius: 18rpx;
+  box-shadow: none;
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-field-label {
+  margin-bottom: 10rpx;
+  color: #1E40AF;
+  font-size: 22rpx;
+  transform: translate3d(4rpx, 0, 0) scale(1.02);
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-field-shell {
+  min-height: 78rpx;
+  margin-top: 0;
+  padding: 0;
+  background: #FFFFFF;
+  border-color: rgba(96, 165, 250, 0.32);
+  border-radius: 18rpx;
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.86);
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-field.is-textarea .crm-hospital-field-shell {
+  min-height: 156rpx;
+  align-items: stretch;
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-value-text {
+  opacity: 0;
+  color: #0F172A;
+  font-size: 24rpx;
+  line-height: 1.4;
+  transform: translate3d(18rpx, 21rpx, 0);
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-field.is-textarea .crm-hospital-value-text {
+  line-height: 1.6;
+  transform: translate3d(18rpx, 18rpx, 0);
+}
+
+.crm-hospital-morph-layer.is-edit .crm-hospital-control {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.crm-hospital-morph-layer.is-edit.is-controls-ready .crm-hospital-control {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.crm-hospital-morph-layer.is-edit.is-controls-ready .crm-hospital-value-text {
+  opacity: 0;
+}
+
+.crm-hospital-section + .crm-hospital-section {
+  margin-top: 22rpx;
+}
+
+.crm-hospital-section-title {
+  display: block;
+  margin-bottom: 14rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #1E40AF;
+  letter-spacing: 1rpx;
+}
+
+.crm-hospital-divider {
+  height: 1rpx;
+  margin: 22rpx 4rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.4) 50%, transparent 100%);
+}
+
+.crm-hospital-actions {
+  display: flex;
+  gap: 16rpx;
+  overflow: hidden;
+  max-height: 0;
+  margin-top: 0;
+  transform: translate3d(0, -12rpx, 0);
+  pointer-events: none;
+  transition: max-height 360ms cubic-bezier(0.22, 0.61, 0.36, 1), margin-top 360ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-actions.is-visible {
+  max-height: 96rpx;
+  margin-top: 22rpx;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.crm-hospital-actions.is-hidden {
+  pointer-events: none;
+}
+
+.crm-hospital-actions .crm-action-btn {
+  flex: 1;
+  min-width: 0;
+  opacity: 0;
+  transform: translate3d(0, 12rpx, 0);
+  transition: opacity 180ms ease, transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-hospital-actions.is-visible .crm-action-btn {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 150ms;
+}
+
+.crm-action-btn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.crm-hospital-other-list {
+  display: flex;
+  flex-direction: column;
+  /* 与标签栏 → 第三方信息卡间距一致（.crm-hospital-tabs margin-bottom: 18rpx） */
+  gap: 18rpx;
+}
+
+.crm-hospital-info-card {
+  padding-bottom: 24rpx;
+  background: #FFFFFF;
+  /* 抵消全局 .detail-section-card { margin-bottom: 24rpx }，避免与 gap 叠加偏大 */
+  margin-bottom: 0;
+}
+
+.crm-hospital-other-list .crm-hospital-info-card:last-child {
+  margin-bottom: 0;
+}
+
+.crm-hospital-info-card .crm-section-head {
+  margin-bottom: 16rpx;
+}
+
+/* 其他信息区：对齐 VisitPlanDetail — 标题旁数量胶囊 + 右侧「+ 新增」 */
+.crm-hospital-info-title-row {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.crm-hospital-section-head-main {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.crm-hospital-section-head-main .detail-section-title {
+  flex: none;
+}
+
+.crm-hospital-section-count {
+  flex-shrink: 0;
+  min-width: 40rpx;
+  height: 40rpx;
+  padding: 0 12rpx;
+  border-radius: 999rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  font-size: 20rpx;
+  line-height: 1;
+  font-weight: 800;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.10);
+  transform: translateY(2rpx);
+}
+
+.crm-hospital-section-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.crm-hospital-add-btn {
+  flex-shrink: 0;
+  min-width: 104rpx;
+  height: 52rpx;
+  min-height: 52rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: #DBEAFF;
+  border: 1rpx solid rgba(147, 197, 253, 0.92);
+  box-shadow: 0 8rpx 18rpx rgba(96, 165, 250, 0.12);
+}
+
+.crm-hospital-add-symbol {
+  font-size: 24rpx;
+  line-height: 1;
+  font-weight: 800;
+  color: #1E3A8A;
+  transform: translateY(-1rpx);
+}
+
+.crm-hospital-add-text {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #1E3A8A;
+  line-height: 1;
+}
+
+.crm-hospital-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.crm-hospital-list-card {
+  padding: 22rpx 24rpx;
+  border-radius: 24rpx;
+  background: #F3F8FF;
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+}
+
+.crm-hospital-list-card.is-link {
+  position: relative;
+  padding-right: 56rpx;
+}
+
+.crm-hospital-list-card.is-link::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 24rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid rgba(37, 99, 235, 0.72);
+  border-right: 3rpx solid rgba(37, 99, 235, 0.72);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.crm-hospital-list-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.crm-hospital-list-line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  line-height: 1.65;
+  color: #475569;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.crm-hospital-list-foot {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #64748B;
+  word-break: break-all;
+}
+
+.crm-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.crm-form-field {
+  width: calc(50% - 8rpx);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.crm-form-field.is-full {
+  width: 100%;
+}
+
+.crm-form-label {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #1E40AF;
+  line-height: 1.3;
+  padding-left: 4rpx;
+}
+
+.crm-form-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 0 18rpx;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(96, 165, 250, 0.32);
+  border-radius: 18rpx;
+  min-height: 78rpx;
+  box-sizing: border-box;
+}
+
+.crm-form-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 78rpx;
+  padding: 0;
+  font-size: 24rpx;
+  color: #0F172A;
+  background: transparent;
+}
+
+.crm-form-input-suffix {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.crm-form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 18rpx 20rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(96, 165, 250, 0.32);
+  border-radius: 18rpx;
+  box-sizing: border-box;
+}
+
+/* placeholder-class：与输入文字同字号/行高，避免引导文案行距漂移 */
+.crm-placeholder {
+  color: #94A3B8;
+  font-size: 24rpx;
+  line-height: 38rpx;
+}
+
+.crm-form-picker-control {
+  width: 100%;
+}
+
+.crm-form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 0 18rpx;
+  height: 78rpx;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(96, 165, 250, 0.32);
+  border-radius: 18rpx;
+  box-sizing: border-box;
+}
+
+.crm-form-picker-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #0F172A;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-form-picker-text.is-placeholder {
+  color: #94A3B8;
+}
+
+.crm-form-picker-arrow {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 2rpx solid #94A3B8;
+  border-bottom: 2rpx solid #94A3B8;
+  transform: rotate(45deg);
+  margin-top: -6rpx;
+}
+
+.crm-resource-popup-mask {
+  padding: 0;
+  background: rgba(15, 23, 42, 0);
+}
+
+.crm-resource-popup-panel {
+  width: 100%;
+  height: 86vh;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 36rpx 36rpx 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 250, 255, 0.98) 100%);
+  box-shadow: 0 -24rpx 60rpx rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.crm-resource-popup-top-shell {
+  flex-shrink: 0;
+  padding: 0 24rpx 6rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.96) 100%);
+  box-shadow: 0 16rpx 34rpx rgba(15, 23, 42, 0.06);
+}
+
+.crm-resource-popup-drag-bar {
+  height: 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crm-resource-popup-drag-handle {
+  width: 92rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: rgba(148, 163, 184, 0.7);
+}
+
+.crm-resource-popup-head {
+  align-items: center;
+  padding: 8rpx 12rpx 20rpx 18rpx;
+}
+
+.crm-resource-popup-title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6rpx;
+  padding-right: 12rpx;
+}
+
+.crm-resource-popup-title {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 标题下「谁于何时提交」，对齐 VisitPlanDetail .visit-sheet-subtitle */
+.crm-resource-popup-meta {
+  display: block;
+  max-width: 100%;
+  margin-top: 0;
+  font-size: 22rpx;
+  color: #64748B;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-resource-popup-subtitle {
+  display: inline-block;
+  margin-top: 0;
+  margin-bottom: 4rpx;
+  font-size: 21rpx;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-resource-popup-close {
+  align-self: center;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: rgba(241, 245, 249, 0.9);
+  box-shadow: none;
+}
+
+.crm-resource-popup-close-x {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.crm-resource-popup-close-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: #64748B;
+}
+
+.crm-resource-popup-close-line-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.crm-resource-popup-close-line-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.crm-resource-popup-scroll {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  padding: 0 0 24rpx;
+  box-sizing: border-box;
+}
+
+.crm-resource-popup-scroll-inner {
+  padding: 12rpx 24rpx 8rpx;
+}
+
+.crm-resource-popup-content-shell {
+  opacity: 1;
+}
+
+.crm-resource-popup-content-shell.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.crm-resource-popup-content-shell.is-visible {
+  opacity: 1;
+}
+
+.crm-resource-popup-content-shell > .manager-block-card + .manager-block-card {
+  margin-top: 20rpx;
+}
+
+.crm-resource-popup-card {
+  opacity: 0;
+  transform: translateY(44rpx) scale(0.972);
+  transform-origin: 50% 100%;
+  filter: blur(4rpx);
+  transition:
+    opacity 440ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 360ms ease;
+  will-change: opacity, transform, filter;
+}
+
+.crm-resource-popup-card.is-entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.crm-resource-popup-card.travel-depth-0 {
+  transition-delay: 40ms;
+}
+
+.crm-resource-popup-card.travel-depth-1 {
+  transition-delay: 110ms;
+}
+
+.crm-resource-summary-card {
+  background: linear-gradient(145deg, rgba(239, 246, 255, 0.98) 0%, rgba(224, 242, 254, 0.92) 100%);
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+.crm-resource-summary-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1.42;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.crm-resource-summary-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #475569;
+  word-break: break-all;
+}
+
+/* 人员预览卡：整行双层交叉淡入（防抖后切换，避免逐字闪与删除回弹） */
+.crm-preview-crossfade {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.crm-preview-crossfade-title {
+  min-height: 42rpx;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1.42;
+  color: #0F172A;
+}
+
+.crm-preview-crossfade-subtitle {
+  min-height: 36rpx;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.crm-preview-layer {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-all;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.crm-preview-layer.is-show {
+  position: relative;
+  opacity: 1;
+}
+
+.crm-preview-layer.is-hide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+}
+
+.crm-preview-layer.is-placeholder {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.crm-resource-info-grid {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18rpx;
+}
+
+.crm-resource-info-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.crm-resource-info-row + .crm-resource-info-row {
+  margin-top: 18rpx;
+}
+
+.crm-resource-info-cell {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18rpx 18rpx 16rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(145deg, rgba(248, 251, 255, 0.96) 0%, rgba(239, 246, 255, 0.82) 100%);
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+}
+
+.crm-resource-info-cell + .crm-resource-info-cell {
+  margin-left: 18rpx;
+}
+
+.crm-resource-info-cell.is-full {
+  width: 100%;
+  flex: none;
+}
+
+.crm-resource-info-label {
+  display: block;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1E40AF;
+}
+
+.crm-resource-info-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #334155;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.crm-resource-form-grid .crm-resource-info-row {
+  align-items: stretch;
+}
+
+.crm-resource-form-cell {
+  background: transparent;
+  border-color: rgba(96, 165, 250, 0);
+  box-shadow: none;
+  padding: 0;
+}
+
+.crm-resource-form-cell .crm-resource-info-label {
+  margin-bottom: 10rpx;
+  padding-left: 4rpx;
+  font-size: 22rpx;
+}
+
+/* 字段填写告示（如常联系公司/人括号说明） */
+.crm-resource-form-cell .crm-resource-info-hint {
+  display: block;
+  margin: -4rpx 0 12rpx;
+  padding-left: 4rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #64748B;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.crm-resource-form-input,
+.crm-resource-form-textarea,
+.crm-resource-form-picker,
+.crm-resource-radio-group {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 24rpx;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(96, 165, 250, 0.32);
+  border-radius: 18rpx;
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.86);
+}
+
+.crm-resource-form-input {
+  height: 78rpx;
+  padding: 0 18rpx;
+  line-height: 1.4;
+}
+
+.crm-resource-form-picker {
+  min-height: 78rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.crm-resource-form-picker-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.4;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.crm-resource-form-picker-text.is-placeholder {
+  color: #94A3B8;
+}
+
+.crm-resource-form-textarea {
+  min-height: 156rpx;
+  padding: 18rpx;
+  line-height: 1.6;
+}
+
+.crm-resource-radio-group {
+  min-height: 78rpx;
+  padding: 12rpx 14rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.crm-resource-radio-option {
+  min-height: 50rpx;
+  padding: 0 14rpx 0 4rpx;
+  display: inline-flex;
+  align-items: center;
+}
+
+.crm-resource-radio {
+  transform: scale(0.78);
+  transform-origin: 0 50%;
+}
+
+.crm-resource-radio-text {
+  margin-left: 4rpx;
+  font-size: 23rpx;
+  line-height: 1.3;
+  color: #334155;
+}
+
+.crm-resource-popup-actions {
+  flex-shrink: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40rpx) scale(0.982);
+  pointer-events: none;
+  filter: blur(4rpx);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 440ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 320ms ease,
+    visibility 0s linear 440ms;
+}
+
+.crm-resource-popup-actions.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  filter: blur(0);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 440ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 320ms ease,
+    visibility 0s linear 0s;
+  transition-delay: 240ms;
+}
+
+.crm-resource-popup-actions .manager-action {
+  min-width: 0;
+}
+
+.crm-resource-popup-actions .manager-action.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.crm-resource-popup-action-text {
+  display: block;
+  width: 100%;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-hospital-popup-panel {
+  max-height: 88vh;
+}
+
+.crm-hospital-popup-scroll {
+  max-height: calc(88vh - 264rpx);
+}
+
+.crm-hospital-popup-card {
+  padding: 24rpx;
+}
+
+.crm-hospital-popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.crm-hospital-popup-form .crm-form-field {
+  width: 100%;
+}
+
+.crm-hospital-popup-form .crm-form-textarea {
+  min-height: 180rpx;
+}
+
+.crm-hospital-popup-form .crm-form-input,
+.crm-hospital-popup-form .crm-form-picker-text {
+  min-height: 44rpx;
+}
+
+.crm-hospital-popup-form .crm-form-picker-control {
+  width: 100%;
+}
+
+.crm-hospital-popup-form .crm-form-picker {
+  box-sizing: border-box;
+}
+
+/* 新增记录抽屉：复用 hospital 表单密度，仅补记录类别 chip */
+.crm-record-popup-panel {
+  max-height: 88vh;
+}
+
+.crm-record-popup-scroll {
+  max-height: calc(88vh - 264rpx);
+}
+
+.crm-record-popup-card {
+  padding: 24rpx;
+}
+
+/* 覆盖 hospital 的 picker-text min-height:44rpx，与 78rpx 高 picker 垂直居中 */
+.crm-record-popup-form .crm-form-picker-text {
+  min-height: 0;
+  height: 78rpx;
+  line-height: 78rpx;
+}
+
+/* 引导文案与键入行距对齐：显式 rpx line-height（与 .crm-placeholder 一致） */
+.crm-record-popup-form .crm-form-textarea {
+  min-height: 160rpx;
+  font-size: 24rpx;
+  line-height: 38rpx;
+}
+
+.crm-record-type-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.crm-record-type-chip {
+  min-height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(191, 219, 254, 0.92);
+  background: rgba(248, 250, 252, 0.98);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.crm-record-type-chip.is-active {
+  border-color: rgba(37, 99, 235, 0.42);
+  background: rgba(219, 234, 254, 0.92);
+}
+
+.crm-record-type-chip-text {
+  font-size: 24rpx;
+  line-height: 1.3;
+  color: #475569;
+  font-weight: 600;
+}
+
+.crm-record-type-chip.is-active .crm-record-type-chip-text {
+  color: #1D4ED8;
+}
+
+.crm-target-popup-panel {
+  height: auto;
+  max-height: 78vh;
+}
+
+.crm-target-popup-panel .crm-resource-popup-top-shell {
+  padding-bottom: 0;
+  box-shadow: none;
+}
+
+.crm-target-popup-head {
+  justify-content: space-between;
+  min-height: 58rpx;
+  padding: 0 20rpx 16rpx 24rpx;
+  border-bottom: 0;
+}
+
+.crm-target-popup-scroll {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  max-height: calc(78vh - 190rpx);
+  padding-bottom: 0;
+}
+
+.crm-target-popup-scroll .crm-resource-popup-scroll-inner {
+  padding: 0 24rpx 64rpx;
+}
+
+.crm-target-popup-card {
+  margin-top: 0;
+  padding: 12rpx 0 20rpx;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.crm-target-popup-card .crm-resource-info-grid {
+  margin-top: 0;
+}
+
+.crm-target-popup-panel .crm-resource-popup-actions {
+  padding: 18rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.detail-enter-item {
+  opacity: 0;
+  transform: translate3d(0, 72rpx, -96rpx) scale(0.92) rotateX(12deg);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  filter: blur(8rpx);
+  will-change: transform, opacity, filter;
+}
+
+.detail-enter-item.is-entered {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.detail-enter-item-1 {
+  z-index: 3;
+}
+
+.detail-enter-item-2 {
+  z-index: 2;
+}
+
+.detail-enter-item-3 {
+  z-index: 1;
+}
+
+.detail-enter-item-1.is-entered {
+  animation: crmDetailFloatNear 760ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+  animation-delay: 40ms;
+}
+
+.detail-enter-item-2.is-entered {
+  animation: crmDetailFloatMid 820ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+  animation-delay: 120ms;
+}
+
+.detail-enter-item-3.is-entered {
+  animation: crmDetailFloatFar 880ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+  animation-delay: 200ms;
+}
+
+.parts-history-motion-list {
+  gap: 0;
+  min-height: 0;
+  transform-origin: 50% 0;
+  overflow: hidden;
+  transition: min-height 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.parts-history-motion-list.is-reserving-empty {
+  min-height: 170rpx;
+}
+
+.parts-history-motion-list.is-reserving-handoff {
+  min-height: 220rpx;
+}
+
+.parts-history-empty-state {
+  display: flex;
+  overflow: hidden;
+  max-height: 0;
+  padding: 0 12rpx;
+  opacity: 0;
+  transform: translateY(-10rpx);
+  transition:
+    max-height 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    padding 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 220ms ease,
+    transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.parts-history-empty-state.is-visible {
+  max-height: 160rpx;
+  padding: 26rpx 12rpx 8rpx;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.parts-history-empty-state.is-hidden {
+  pointer-events: none;
+}
+
+.parts-history-motion-item {
+  overflow: hidden;
+  max-height: 1400rpx;
+  margin-top: 18rpx;
+  opacity: 1;
+  transform-origin: 50% 0;
+}
+
+.parts-history-motion-item.is-gapless {
+  margin-top: 0;
+}
+
+.crm-resource-motion-item {
+  max-height: 1000rpx;
+}
+
+.crm-plan-section-card .parts-history-empty-state,
+.crm-resource-content .parts-history-empty-state {
+  box-sizing: border-box;
+  min-height: 0;
+  transform: none;
+  transition:
+    max-height 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    min-height 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    padding 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.crm-plan-section-card .parts-history-empty-state .detail-empty-inline-text,
+.crm-resource-content .parts-history-empty-state .detail-empty-inline-text {
+  transition: opacity 180ms ease;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-hidden .detail-empty-inline-text,
+.crm-resource-content .parts-history-empty-state.is-hidden .detail-empty-inline-text {
+  opacity: 0;
+  transition: none;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-placeholder,
+.crm-resource-content .parts-history-empty-state.is-placeholder {
+  min-height: 170rpx;
+  max-height: 170rpx;
+  padding: 0 12rpx;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-visible,
+.crm-resource-content .parts-history-empty-state.is-visible {
+  min-height: 220rpx;
+  max-height: 220rpx;
+  transform: none;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-fading,
+.crm-resource-content .parts-history-empty-state.is-fading {
+  min-height: 220rpx;
+  max-height: 220rpx;
+  padding: 0 12rpx;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-fading .detail-empty-inline-text,
+.crm-resource-content .parts-history-empty-state.is-fading .detail-empty-inline-text {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.crm-plan-section-card .parts-history-empty-state.is-placeholder .detail-empty-inline-text,
+.crm-resource-content .parts-history-empty-state.is-placeholder .detail-empty-inline-text {
+  opacity: 0;
+  transition: none;
+}
+
+.parts-history-motion-item.is-entering {
+  animation: crmPlanRowEnter 380ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.parts-history-motion-item.is-leaving {
+  animation: crmPlanRowLeave 520ms cubic-bezier(0.18, 0, 0.22, 1) both;
+}
+
+.parts-history-motion-item.is-gapless.is-entering {
+  animation-name: crmPlanFirstRowEnter;
+}
+
+.parts-history-motion-item.is-gapless.is-leaving {
+  animation-name: crmPlanFirstRowLeave;
+}
+
+.crm-resource-motion-item.is-entering {
+  animation-name: crmResourceRowEnter;
+}
+
+.crm-resource-motion-item.is-leaving {
+  animation-name: crmResourceRowLeave;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.18, 0, 0.22, 1);
+}
+
+.crm-resource-motion-item.is-gapless.is-entering {
+  animation-name: crmResourceFirstRowEnter;
+}
+
+.crm-resource-motion-item.is-gapless.is-leaving {
+  animation-name: crmResourceFirstRowLeave;
+}
+
+.parts-history-motion-list.is-reserving-empty .parts-history-motion-item.is-leaving {
+  animation-name: crmPlanReservedRowLeave;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.18, 0.86, 0.22, 1);
+}
+
+.parts-history-motion-list.is-reserving-empty .parts-history-motion-item.is-gapless.is-leaving {
+  animation-name: crmPlanReservedFirstRowLeave;
+}
+
+.parts-history-motion-list.is-reserving-empty .crm-resource-motion-item.is-leaving {
+  animation-name: crmResourceReservedRowLeave;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.18, 0.86, 0.22, 1);
+}
+
+.parts-history-motion-list.is-reserving-empty .crm-resource-motion-item.is-gapless.is-leaving {
+  animation-name: crmResourceReservedFirstRowLeave;
+}
+
+.parts-history-motion-item.is-entering .detail-history-card {
+  animation: crmPlanCardEnter 460ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.parts-history-motion-item.is-leaving .detail-history-card {
+  animation: crmPlanCardLeave 300ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.crm-resource-motion-item.is-entering .crm-resource-simple-card {
+  animation: crmPlanCardEnter 460ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.crm-resource-motion-item.is-leaving .crm-resource-simple-card {
+  animation: crmResourceCardLeave 320ms cubic-bezier(0.28, 0, 0.22, 1) both;
+}
+
+.crm-resource-motion-item.is-leaving .crm-card-title,
+.crm-resource-motion-item.is-leaving .crm-card-subtitle,
+.crm-resource-motion-item.is-leaving .crm-card-meta,
+.crm-resource-motion-item.is-leaving .crm-resource-arrow {
+  animation: crmResourceInnerTextLeave 240ms ease-out both;
+}
+
+.parts-history-motion-item.delay-1 { animation-delay: 42ms; }
+.parts-history-motion-item.delay-2 { animation-delay: 78ms; }
+.parts-history-motion-item.delay-3 { animation-delay: 112ms; }
+.parts-history-motion-item.delay-4 { animation-delay: 144ms; }
+.parts-history-motion-item.delay-5 { animation-delay: 172ms; }
+
+.parts-history-motion-item.is-leaving.delay-1,
+.parts-history-motion-item.is-leaving.delay-2,
+.parts-history-motion-item.is-leaving.delay-3,
+.parts-history-motion-item.is-leaving.delay-4,
+.parts-history-motion-item.is-leaving.delay-5 {
+  animation-delay: 0ms;
+}
+
+@keyframes crmDetailFloatNear {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 76rpx, -120rpx) scale(0.9) rotateX(14deg);
+    filter: blur(10rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes crmDetailFloatMid {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 60rpx, -88rpx) scale(0.93) rotateX(11deg);
+    filter: blur(8rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes crmDetailFloatFar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 48rpx, -60rpx) scale(0.955) rotateX(8deg);
+    filter: blur(6rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes crmPlanRowEnter {
+  0% { max-height: 0; margin-top: 0; opacity: 0; }
+  100% { max-height: 1400rpx; margin-top: 18rpx; opacity: 1; }
+}
+
+@keyframes crmPlanRowLeave {
+  0% { max-height: 520rpx; margin-top: 18rpx; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmPlanFirstRowEnter {
+  0% { max-height: 0; margin-top: 0; opacity: 0; }
+  100% { max-height: 1400rpx; margin-top: 0; opacity: 1; }
+}
+
+@keyframes crmPlanFirstRowLeave {
+  0% { max-height: 520rpx; margin-top: 0; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmPlanReservedRowLeave {
+  0% { max-height: 1400rpx; margin-top: 18rpx; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmPlanReservedFirstRowLeave {
+  0% { max-height: 1400rpx; margin-top: 0; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmResourceRowEnter {
+  0% { max-height: 0; margin-top: 0; opacity: 0; }
+  100% { max-height: 1000rpx; margin-top: 18rpx; opacity: 1; }
+}
+
+@keyframes crmResourceRowLeave {
+  0% { max-height: 420rpx; margin-top: 18rpx; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmResourceFirstRowEnter {
+  0% { max-height: 0; margin-top: 0; opacity: 0; }
+  100% { max-height: 1000rpx; margin-top: 0; opacity: 1; }
+}
+
+@keyframes crmResourceFirstRowLeave {
+  0% { max-height: 420rpx; margin-top: 0; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmResourceReservedRowLeave {
+  0% { max-height: 1000rpx; margin-top: 18rpx; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmResourceReservedFirstRowLeave {
+  0% { max-height: 1000rpx; margin-top: 0; opacity: 1; }
+  100% { max-height: 0; margin-top: 0; opacity: 0; }
+}
+
+@keyframes crmPlanCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34rpx, 0) scale(0.965);
+    filter: blur(6rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes crmPlanCardLeave {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -22rpx, 0) scale(0.97);
+    filter: blur(5rpx);
+  }
+}
+
+@keyframes crmResourceCardLeave {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -20rpx, 0) scale(0.976);
+    filter: blur(5rpx);
+  }
+}
+
+@keyframes crmResourceInnerTextLeave {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

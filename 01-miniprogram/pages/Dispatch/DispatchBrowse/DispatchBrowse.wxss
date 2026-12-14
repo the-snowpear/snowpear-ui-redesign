@@ -1,0 +1,506 @@
+@import '../OnlineSupportBrowse/OnlineSupportBrowse.wxss';
+@import '../cross-package-page-styles.wxss';
+
+.travel-page-dispatch .travel-section-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(96, 165, 250, 0.1) 100%);
+}
+
+.travel-page-dispatch .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(37, 99, 235, 0.16);
+}
+
+/* 超量提示气泡：对齐 VisitPlanBrowse 的 visit-plan-many-tip */
+.travel-page-dispatch .db-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-dispatch .db-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+.travel-page-dispatch .online-add-btn,
+.travel-page-dispatch .review-section-action {
+  border: 1rpx solid rgba(37, 99, 235, 0.2);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(37, 99, 235, 0.1);
+}
+
+.travel-page-dispatch .review-section-action.is-active {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.travel-page-dispatch .online-add-icon-h,
+.travel-page-dispatch .online-add-icon-v,
+.travel-page-dispatch .review-section-icon-handle {
+  background: #1D4ED8;
+}
+
+.travel-page-dispatch .review-section-icon-lens {
+  border-color: #1D4ED8;
+}
+
+/* ─── 派工卡片 / 骨架 / 空态：对齐 design-previews/dispatch-browse-glassblue-20260914.html ───
+   数值按设计稿 390px 视口换算（1px ≈ 2rpx），过小字号取 20rpx 保证可读。 */
+
+.db-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-top: 26rpx;
+  perspective: 1600rpx;
+  transform-style: preserve-3d;
+}
+
+/* 派工卡片：白底圆角纸笺，右上角淡蓝径向光斑作卡面装饰。 */
+.db-card {
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid rgba(37, 99, 235, 0.1);
+  border-radius: 40rpx;
+  padding: 32rpx 34rpx 30rpx;
+  background: #FFFFFF;
+  box-shadow: 0 6rpx 16rpx rgba(51, 63, 96, 0.03);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.db-card::before {
+  content: "";
+  position: absolute;
+  top: -152rpx;
+  right: -120rpx;
+  width: 312rpx;
+  height: 312rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0) 68%);
+  pointer-events: none;
+}
+
+/* 装饰光斑是绝对定位，卡片直接子节点抬到其上，避免遮住文字。 */
+.db-card-head,
+.db-customer-name,
+.db-card-fields,
+.db-trouble {
+  position: relative;
+  z-index: 1;
+}
+
+.db-card-head {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+/* 申请人标记：按卡片序号轮换三档淡蓝底色（图标保持同一蓝色）。 */
+.db-requester-mark {
+  width: 76rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-mark-tint-0 {
+  background: rgba(37, 99, 235, 0.09);
+}
+
+.db-mark-tint-1 {
+  background: rgba(124, 141, 190, 0.12);
+}
+
+.db-mark-tint-2 {
+  background: rgba(110, 139, 196, 0.11);
+}
+
+.db-requester-mark-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.db-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.db-requester-name {
+  min-width: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-ref-no {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 10rpx 16rpx;
+  border-radius: 16rpx;
+  background: rgba(37, 99, 235, 0.09);
+  color: #1D4ED8;
+  font-size: 21rpx;
+  letter-spacing: 1.3rpx;
+}
+
+.db-case-chevron {
+  width: 46rpx;
+  height: 46rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-case-chevron-icon {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+/* 用户名（医院）独占一行：不带标签与图标，比其余字段高一号。 */
+.db-customer-name {
+  display: block;
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(37, 99, 235, 0.08);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.55;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.db-card-fields {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.db-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  min-width: 0;
+  font-size: 22rpx;
+  line-height: 1.65;
+}
+
+.db-field-icon {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.db-field-label {
+  flex-shrink: 0;
+  color: #1E40AF;
+}
+
+.db-field-value {
+  flex: 1;
+  min-width: 0;
+  color: #475569;
+  font-size: 23rpx;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* 设备型号对齐参考页 TravelList：只留图标与型号，不落「设备」标签，稍加粗深色。 */
+.db-device-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.65;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* 描述块：浅蓝渐变纸条，正文保持原页的两行截断。 */
+.db-trouble {
+  margin-top: 24rpx;
+  padding: 22rpx 26rpx 24rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(180deg, #FBFCFF 0%, #F2F6FE 100%);
+  border: 1rpx solid rgba(37, 99, 235, 0.075);
+}
+
+.db-trouble-label {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 19rpx;
+  letter-spacing: 3rpx;
+  color: #64748B;
+}
+
+.db-trouble-label-icon {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+}
+
+.db-trouble-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  line-height: 1.78;
+  color: #475569;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* 加载骨架：与内容卡同留白、同轮廓，左侧细条对应卡面的序号位置。 */
+.db-skeleton-card {
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid #E4ECF8;
+  border-radius: 40rpx;
+  background: #FFFFFF;
+  padding: 32rpx 34rpx 30rpx;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.db-skeleton-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 36rpx;
+  bottom: 36rpx;
+  width: 6rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  background: #DBE3EF;
+}
+
+.db-skeleton-head {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.db-skeleton-mark {
+  width: 76rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+}
+
+.db-skeleton-lines {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.db-skeleton-bar {
+  height: 18rpx;
+  border-radius: 10rpx;
+}
+
+.db-skeleton-bar.is-name {
+  width: 124rpx;
+  height: 26rpx;
+}
+
+.db-skeleton-bar.is-ref {
+  width: 172rpx;
+  height: 42rpx;
+  border-radius: 16rpx;
+}
+
+.db-skeleton-fields {
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #E4ECF8;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.db-skeleton-bar.is-f1 {
+  width: 66%;
+}
+
+.db-skeleton-bar.is-f2 {
+  width: 78%;
+}
+
+.db-skeleton-bar.is-f3 {
+  width: 54%;
+}
+
+.db-skeleton-note {
+  height: 108rpx;
+  border-radius: 26rpx;
+  margin-top: 24rpx;
+}
+
+/* 骨架微光：蓝色调，与卡片描边同族；keyframe 换名避免与公共 shimmer 冲突。 */
+.db-skeleton-mark,
+.db-skeleton-bar,
+.db-skeleton-note {
+  background: linear-gradient(100deg, rgba(37, 99, 235, 0.09) 20%, rgba(37, 99, 235, 0.035) 45%, rgba(37, 99, 235, 0.09) 70%);
+  background-size: 220% 100%;
+  animation: dbShimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes dbShimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* 空列表 / 加载失败态：共用留白与轮廓，中间插画 + 主按钮。 */
+.db-state-card {
+  min-height: 744rpx;
+  margin-top: 26rpx;
+  padding: 56rpx 44rpx 88rpx;
+  border: 1rpx solid #E4ECF8;
+  border-radius: 46rpx;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.db-state-art {
+  width: 296rpx;
+  height: 276rpx;
+  margin-bottom: 24rpx;
+}
+
+.db-state-title {
+  margin: 10rpx 0 20rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #475569;
+}
+
+.db-state-desc {
+  max-width: 536rpx;
+  font-size: 22rpx;
+  line-height: 1.9;
+  color: #64748B;
+}
+
+.db-retry-button {
+  margin-top: 40rpx;
+  min-height: 84rpx;
+  padding: 0 48rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  box-shadow: 0 18rpx 36rpx rgba(37, 99, 235, 0.2);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.db-retry-button.is-disabled {
+  opacity: 0.6;
+}
+
+.db-retry-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.db-retry-icon.is-spinning {
+  animation: dbSpin 0.8s linear infinite;
+}
+
+@keyframes dbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.db-retry-text {
+  color: #FFFFFF;
+  font-size: 25rpx;
+  letter-spacing: 1rpx;
+}
+
+.filter-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.travel-page-dispatch .filter-input {
+  padding-right: 58rpx;
+}
+
+.filter-input-clear {
+  position: absolute;
+  top: 50%;
+  right: 14rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 232, 240, 0.9);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.filter-input-clear-icon {
+  position: relative;
+  width: 18rpx;
+  height: 18rpx;
+}
+
+.filter-input-clear-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18rpx;
+  height: 2rpx;
+  border-radius: 999rpx;
+  background: #94A3B8;
+}
+
+.filter-input-clear-line-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.filter-input-clear-line-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}

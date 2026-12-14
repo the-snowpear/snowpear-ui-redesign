@@ -1,0 +1,182 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="directory-page">
+  <view class="directory-ambient ambient-a"></view>
+  <view class="directory-ambient ambient-b"></view>
+  <view class="directory-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+        <view class="top-nav-badge" wx:if="{{totalCount > 0}}">
+          <text class="top-nav-badge-text">{{totalCount}}</text>
+        </view>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="directory-content">
+    <view wx:if="{{!isLoading || hasLoaded}}" class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="directory-hero-card">
+        <view class="directory-hero-head">
+          <text class="directory-hero-title">{{texts.sectionTitle}}</text>
+          <text class="directory-hero-count">{{texts.countPrefix}}{{totalCount}}{{texts.countSuffix}}</text>
+        </view>
+
+        <view class="directory-sort-block">
+          <text class="directory-sort-label">{{texts.sortLabel}}</text>
+          <view class="directory-sort-main-row">
+            <view class="directory-sort-row">
+              <block wx:for="{{sortOptions}}" wx:key="key">
+                <view
+                  class="directory-sort-chip {{item.key === activeSortKey ? 'is-active' : ''}}"
+                  data-key="{{item.key}}"
+                  bindtap="onSortTap"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <text class="directory-sort-chip-text">{{item.label}}</text>
+                </view>
+              </block>
+            </view>
+            <view
+              class="directory-sort-direction {{activeSortDirection === 'desc' ? 'is-desc' : ''}}"
+              bindtap="onSortDirectionTap"
+              hover-class="card-hover"
+              hover-stay-time="80"
+            >
+              <view class="directory-sort-direction-icon {{activeSortDirection === 'desc' ? 'is-desc' : ''}}">
+                <view class="directory-sort-direction-icon-shaft"></view>
+                <view class="directory-sort-direction-icon-head"></view>
+              </view>
+              <text class="directory-sort-direction-text">{{activeSortDirection === 'desc' ? texts.sortDesc : texts.sortAsc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="directory-search-row">
+          <view class="directory-search-input-wrap">
+            <input
+              class="directory-search-input"
+              value="{{keyword}}"
+              placeholder="{{texts.searchPlaceholder}}"
+              placeholder-class="directory-search-placeholder"
+              bindinput="onKeywordInput"
+              bindconfirm="submitSearch"
+              confirm-type="search"
+            />
+          </view>
+          <view class="directory-search-btn" bindtap="submitSearch" hover-class="card-hover" hover-stay-time="80">
+            <text class="directory-search-btn-text">{{texts.searchAction}}</text>
+          </view>
+          <view class="directory-reset-btn" bindtap="resetSearch" hover-class="card-hover" hover-stay-time="80">
+            <text class="directory-reset-btn-text">{{texts.resetAction}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!isLoading || hasLoaded}}" class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 60ms;">
+      <view class="directory-summary-bar">
+        <text class="directory-summary-text">{{summaryText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !hasLoaded}}" class="directory-loading-panel enter-block entered" style="transition-delay: 90ms;">
+      <view class="directory-list directory-skeleton-list">
+        <block wx:for="{{skeletonRows}}" wx:key="*this">
+          <view class="directory-skeleton-card">
+            <view class="directory-skeleton-avatar loading-shimmer"></view>
+            <view class="directory-skeleton-body">
+              <view class="directory-skeleton-line directory-skeleton-line-title loading-shimmer"></view>
+              <view class="directory-skeleton-line directory-skeleton-line-meta loading-shimmer"></view>
+              <view class="directory-skeleton-line loading-shimmer"></view>
+              <view class="directory-skeleton-line loading-shimmer"></view>
+              <view class="directory-skeleton-line directory-skeleton-line-short loading-shimmer"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{listData.length}}" class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 110ms;">
+      <view class="directory-list">
+        <block wx:for="{{listData}}" wx:key="id">
+          <view
+            class="directory-card"
+            data-login="{{item.login}}"
+            bindtap="onCardTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="directory-avatar-shell">
+              <image
+                class="directory-avatar"
+                src="{{item.avatarUrl}}"
+                mode="aspectFill"
+                data-index="{{index}}"
+                binderror="onAvatarError"
+              ></image>
+            </view>
+            <view class="directory-card-main">
+              <view class="directory-card-head">
+                <view class="directory-title-wrap">
+                  <text class="directory-name">{{item.name}}</text>
+                  <text class="directory-login">{{item.login}}</text>
+                </view>
+                <view wx:if="{{item.tagText}}" class="directory-area-tag">
+                  <text class="directory-area-tag-text">{{item.tagText}}</text>
+                </view>
+              </view>
+
+              <text class="directory-meta-text">{{item.metaText}}</text>
+
+              <view class="directory-field-row">
+                <text class="directory-field-label">{{texts.phoneLabel}}</text>
+                <text class="directory-field-value">{{item.phone}}</text>
+              </view>
+              <view class="directory-field-row">
+                <text class="directory-field-label">{{texts.emailLabel}}</text>
+                <text class="directory-field-value">{{item.emailAddress}}</text>
+              </view>
+              <view class="directory-field-row">
+                <text class="directory-field-label">{{texts.entryLabel}}</text>
+                <text class="directory-field-value">{{item.entryDate}}</text>
+              </view>
+            </view>
+            <view wx:if="{{canViewDetail}}" class="directory-card-arrow">
+              <view class="directory-card-arrow-icon"></view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 110ms;">
+      <view class="directory-empty-card">
+        <text class="directory-empty-title">{{hasListError ? '加载失败' : texts.emptyTitle}}</text>
+        <view wx:if="{{hasListError}}" bindtap="retryList"><text>{{isLoading ? '正在加载' : '重试刷新'}}</text></view>
+        <text class="directory-empty-subtitle">{{hasListError ? '请重试刷新' : texts.emptySubtitle}}</text>
+      </view>
+    </view>
+
+    <list-load-state state="{{listLoadState}}" bindretry="retryList" />
+  </view>
+</view>
+
+</block>

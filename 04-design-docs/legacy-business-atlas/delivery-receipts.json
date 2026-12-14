@@ -1,0 +1,627 @@
+[
+  {
+    "id": "00-overview",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\00-overview.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\00-overview.html",
+    "specification": {
+      "sha256": "ffa42207d8c7a3e3cde904d935a76bd7d6865f56b663a1d5fa2e450b99130f5a",
+      "bytes": 3119
+    },
+    "artifact": {
+      "sha256": "b5670190fc6ed3c48bc8482e3ae1d6e92764748a74909e11edf5ad7a79530265",
+      "bytes": 707435
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "01-service",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\01-service.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\01-service.html",
+    "specification": {
+      "sha256": "f49ba70aa8c05723f1b7ab9dff42930d008a8b26a9316de26f961c37d686946b",
+      "bytes": 3514
+    },
+    "artifact": {
+      "sha256": "38dd90ef0642ceb514895b8107ae6563e5e4b3bae6bf98972d5a6ae927bdc7a3",
+      "bytes": 709833
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "02-nonservice",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\02-nonservice.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\02-nonservice.html",
+    "specification": {
+      "sha256": "c9735582d93bf1b677887b42eb2e7a5d4649e6317362f9cb2db1fa12a48c8452",
+      "bytes": 3389
+    },
+    "artifact": {
+      "sha256": "d0efc7798c019848aaa44e1e4223ddbbad77e90fce57225751e1489478c8fa00",
+      "bytes": 709126
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "03-maintain",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\03-maintain.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\03-maintain.html",
+    "specification": {
+      "sha256": "e71ec15ffdacac63ccf89a40846b3e34a76d918faf6608397e3eed73d49ac0ff",
+      "bytes": 3122
+    },
+    "artifact": {
+      "sha256": "6ad2934c432a538fd9215b3fa48b5b366847b9bf0dc04a2ebeaab29ba67e0adf",
+      "bytes": 707240
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "04-crm",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\04-crm.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\04-crm.html",
+    "specification": {
+      "sha256": "4919382b56925923b8c5daf7f31625da1a53eb85dae0fe9f94321fd550b545fc",
+      "bytes": 3150
+    },
+    "artifact": {
+      "sha256": "a5d162951bfcb54a8bb8387670ad4317694aa2bbfe08cc10e5b7dbb6d661de55",
+      "bytes": 707123
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "05-plan",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\05-plan.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\05-plan.html",
+    "specification": {
+      "sha256": "8c8f3fc26209ebf01c5a39d2afcafb7f327b08be150b557c6a21590747623b0f",
+      "bytes": 3161
+    },
+    "artifact": {
+      "sha256": "797e0039b4369ebf14c258f1ca370819dcfbe0a5c6b052cb5942f460736ab00c",
+      "bytes": 707379
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "06-funnel",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\06-funnel.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\06-funnel.html",
+    "specification": {
+      "sha256": "1d4fbf444f1ad52afa2b7ae79486045b0ed97080732b34450e7161bb5a63185a",
+      "bytes": 3111
+    },
+    "artifact": {
+      "sha256": "4c63947d10d30e40c6c3164af024a634ed8964089673934621443f586e317630",
+      "bytes": 707655
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "07-execution",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\07-execution.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\07-execution.html",
+    "specification": {
+      "sha256": "48efa0ac672bbc88b03091cc5106f7825f619acc460e789f675be219a327c2b9",
+      "bytes": 3124
+    },
+    "artifact": {
+      "sha256": "3c5cbb4d263fa00e25f3efe09299ec2d9476eccbc8cf5c79334730c6ca20a362",
+      "bytes": 706867
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "08-charges",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\08-charges.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\08-charges.html",
+    "specification": {
+      "sha256": "46bd59c2085e5ec396cb27e4d8eb06b9ce7fb02ef4493119bc43329c928fb278",
+      "bytes": 3417
+    },
+    "artifact": {
+      "sha256": "028fa1d569276f16dc440b77ec9998fc1b795929b6ae92c28f353ada69707aab",
+      "bytes": 709205
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "09-contract",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\09-contract.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\09-contract.html",
+    "specification": {
+      "sha256": "f91707061da03ff82373a6df38c0e4781a6964ff685f693bbd112106d83ac865",
+      "bytes": 3287
+    },
+    "artifact": {
+      "sha256": "9941890c1b92c9e945285d99bf95d810a3230af5117ff7cf62f7f4bbb929dbd1",
+      "bytes": 708142
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "10-invoice",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\10-invoice.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\10-invoice.html",
+    "specification": {
+      "sha256": "97cf405a639b4717cdb0cc3e65d26ecc8302f069e1774ab0bc94eecb4e975f26",
+      "bytes": 3124
+    },
+    "artifact": {
+      "sha256": "cde0fd75522673e61218bb003a079c6486e951169ed69f975f11527967f3976e",
+      "bytes": 706886
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "11-parts-apply",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\11-parts-apply.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\11-parts-apply.html",
+    "specification": {
+      "sha256": "6d4c457430b1419db33bd19b162f0ab5066165442646d3d4685521e4543174c5",
+      "bytes": 3418
+    },
+    "artifact": {
+      "sha256": "23a21b7f95d2af7d986fab3a7730e00cf59086a827fdda51ca8ed6591735ad79",
+      "bytes": 709001
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "12-parts-stock",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\12-parts-stock.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\12-parts-stock.html",
+    "specification": {
+      "sha256": "a526ea09217be66f412074ef7832966d24f51071dbdf480bed31f621b343dc57",
+      "bytes": 3148
+    },
+    "artifact": {
+      "sha256": "afed6f15b370d0cd2f8c8ea0fc649a2f63d63ade2a8cba3513e520d06f92edb5",
+      "bytes": 707042
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "13-parts-repair",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\13-parts-repair.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\13-parts-repair.html",
+    "specification": {
+      "sha256": "9b7c997e192f08de27b69ac60f7e542ae4536060789e9cad9f73e4d462eed632",
+      "bytes": 3103
+    },
+    "artifact": {
+      "sha256": "de85ae5122031bbe92c3443aa20a7fa68a841e2a87938d3d279084c9804facd7",
+      "bytes": 707106
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "14-leave",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\14-leave.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\14-leave.html",
+    "specification": {
+      "sha256": "da42c9439ac080025b18a78faca8b19d89d6b9e144d367c2496d6b7c52f88192",
+      "bytes": 3462
+    },
+    "artifact": {
+      "sha256": "b13e06a67d0de1eb6c137e55de82640c22dbf43711b8bdb9ac6797bee73b7eb1",
+      "bytes": 709339
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "15-reimburse",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\15-reimburse.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\15-reimburse.html",
+    "specification": {
+      "sha256": "72793a0766234bebc2b89e58c5db141bcc5f9f233e70cf5a930f562f7e03b636",
+      "bytes": 3111
+    },
+    "artifact": {
+      "sha256": "e6f88aebd884914ec77d98baf54d198fb19cf4e7a4ef50187967eabfddd291dd",
+      "bytes": 707397
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "16-technical",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\16-technical.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\16-technical.html",
+    "specification": {
+      "sha256": "68346ebf4f939482637052474eab858ad37dd35c15265f351a1f9ac776d39124",
+      "bytes": 3217
+    },
+    "artifact": {
+      "sha256": "089003e1e80bb93b8ce03418e2e200c26e53835574d53c5aa34632a170cec846",
+      "bytes": 707419
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "17-documents",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\17-documents.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\17-documents.html",
+    "specification": {
+      "sha256": "7f573a1ed5bbf7281fba0b2ec025f7fdca411360658ddf889507584ce2291aad",
+      "bytes": 3296
+    },
+    "artifact": {
+      "sha256": "805c38d3b4d2d5a9d6c2da20127a15fd2861d98622130c78dbe21755150031ef",
+      "bytes": 707539
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "18-pricing",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\18-pricing.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\18-pricing.html",
+    "specification": {
+      "sha256": "235099c898570f33049866b3ce5d30633dcce4d4d37235dbbe8cbed500be4eed",
+      "bytes": 3172
+    },
+    "artifact": {
+      "sha256": "990037a92c5c87accf622c31e97d846f667c4f8fe70da39216be1c0d46007e7d",
+      "bytes": 707298
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "19-collaboration",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\19-collaboration.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\19-collaboration.html",
+    "specification": {
+      "sha256": "79fcb161053b7d8d66d9052492bb7bc9c23279088c514761b979f90d5a73153d",
+      "bytes": 3255
+    },
+    "artifact": {
+      "sha256": "ad2e814eb4289627b47dc7ba6177800997c5c20137e780ff074bde997272ade4",
+      "bytes": 708406
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "20-identity",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\20-identity.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\20-identity.html",
+    "specification": {
+      "sha256": "818b836911d0dfb252985259eab2bf47a38c72bd70c2eaa75a16785a0238adc3",
+      "bytes": 3453
+    },
+    "artifact": {
+      "sha256": "1d539ccb6fd021c9269717ed0d2a50a2e4407d1feb2d02273204539fe965ea54",
+      "bytes": 709005
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "21-shukun",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\21-shukun.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\21-shukun.html",
+    "specification": {
+      "sha256": "1ced90e468ae1c3f3cc2dd103c664dedcff73defe9c52ebea4529bf99f578262",
+      "bytes": 3094
+    },
+    "artifact": {
+      "sha256": "60e6feb8da66d69e783c27140e4efac10b9c690b188fe5f03974484a20159a32",
+      "bytes": 707660
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "22-scoring",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\22-scoring.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\22-scoring.html",
+    "specification": {
+      "sha256": "ce22c9031b81bc38b98681d1637e930ffe2ca63705d313b2081196519e890f78",
+      "bytes": 3096
+    },
+    "artifact": {
+      "sha256": "a9d3125c5193b7e885046baadb699ad81ceebe41e5451300064ca108d67e95d7",
+      "bytes": 707340
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "23-einvoice",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\23-einvoice.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\23-einvoice.html",
+    "specification": {
+      "sha256": "a231d3b0a4996d413ae62138b2ae16955de59a2a96b2ad6d64db6cd3b59333ed",
+      "bytes": 3202
+    },
+    "artifact": {
+      "sha256": "e671280177b44b3cb45c665ab4c2bb77db9e053d1d3ef0e0aa1db8b7ab219663",
+      "bytes": 707663
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "id": "24-parts-finance",
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "workflow",
+    "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\24-parts-finance.pages.workflow.json",
+    "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\24-parts-finance.html",
+    "specification": {
+      "sha256": "00cf980eb082984573fb2afdeed9c688deec755df117540325cf03eca93a376b",
+      "bytes": 3318
+    },
+    "artifact": {
+      "sha256": "d9936b59fb93ded45dce2165550161797d1ed60b6f30eee38c09a80c65ad3281",
+      "bytes": 707042
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  }
+]

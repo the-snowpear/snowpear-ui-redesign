@@ -1,0 +1,290 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "待移植原网页全业务端到端闭环链路图",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "service-core",
+        "label": "维修核心主流程",
+        "focus": ["req_service", "online_support", "manager_dispatch", "field_service", "tech_close", "charges_audit", "finance_settle", "final_close"],
+        "note": "从报修受付、在线诊断、经理派工，到现场交付、费用确认与最终归档闭环。"
+      },
+      {
+        "id": "nonservice-path",
+        "label": "非维修业务流转",
+        "focus": ["req_nonservice", "nonservice_audit", "manager_dispatch", "field_service", "final_close"],
+        "note": "协同、培训、库房、第三方出差由经理审核后生成STD工单，接入现场执行。"
+      },
+      {
+        "id": "parts-lifecycle",
+        "label": "备件全流程流转",
+        "focus": ["manager_dispatch", "parts_apply", "parts_logistics", "field_service"],
+        "note": "备件申请审核、仓库出库物流、现场工程师签收与使用、残件返还闭环。"
+      },
+      {
+        "id": "finance-settlement",
+        "label": "费用确认与财务结算",
+        "focus": ["field_service", "tech_close", "charges_audit", "finance_settle", "final_close"],
+        "note": "工单技术关闭后，完成收费/无收费确认，生成收费单并推进发票与到款认领。"
+      }
+    ],
+    "output": "docs/legacy-business-workflow/legacy-business-workflow.html"
+  },
+  "lanes": [
+    { "id": "service_flow", "label": "维修交付服务主干网 (Service Delivery Backbone)" },
+    { "id": "collab_support", "label": "协同支持与备件供应 (Collaboration & Parts Support)" },
+    { "id": "finance_settle", "label": "费用确认与财务核销 (Finance & Settlement)" }
+  ],
+  "phases": [
+    { "id": "intake_phase", "label": "需求受理", "fromCol": 0, "toCol": 0, "variant": "default" },
+    { "id": "dispatch_phase", "label": "审核调度", "fromCol": 1, "toCol": 2, "variant": "emphasis" },
+    { "id": "execution_phase", "label": "现场交付", "fromCol": 3, "toCol": 4, "variant": "default" },
+    { "id": "settlement_phase", "label": "结算归档", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": [
+    "req_service",
+    "online_support",
+    "manager_dispatch",
+    "field_service",
+    "tech_close",
+    "charges_audit",
+    "finance_settle",
+    "final_close"
+  ],
+  "nodes": [
+    {
+      "id": "req_service",
+      "lane": "service_flow",
+      "col": 0,
+      "type": "frontend",
+      "label": "维修受付申请",
+      "sublabel": "客户/设备/故障登记",
+      "tag": "DispatchApply",
+      "width": 136
+    },
+    {
+      "id": "online_support",
+      "lane": "service_flow",
+      "col": 1,
+      "type": "backend",
+      "label": "在线专家诊断",
+      "sublabel": "故障定级与派工建议",
+      "tag": "OnlineSupport",
+      "width": 136
+    },
+    {
+      "id": "manager_dispatch",
+      "lane": "service_flow",
+      "col": 2,
+      "type": "security",
+      "label": "区域经理派工",
+      "sublabel": "负荷校验与生成派工单",
+      "tag": "BUManager",
+      "width": 136
+    },
+    {
+      "id": "field_service",
+      "lane": "service_flow",
+      "col": 3,
+      "type": "messagebus",
+      "label": "现场综合交付",
+      "sublabel": "旅途打卡/签到/工时/曝光",
+      "tag": "DispatchDetail",
+      "width": 136
+    },
+    {
+      "id": "tech_close",
+      "lane": "service_flow",
+      "col": 4,
+      "type": "backend",
+      "label": "技术处置闭环",
+      "sublabel": "维修报告上传与技术关闭",
+      "tag": "Tech Close",
+      "width": 136
+    },
+    {
+      "id": "final_close",
+      "lane": "service_flow",
+      "col": 5,
+      "type": "cloud",
+      "label": "派工正式归档",
+      "sublabel": "关闭工单并写入台账履历",
+      "tag": "Final Closed",
+      "width": 136
+    },
+    {
+      "id": "req_nonservice",
+      "lane": "collab_support",
+      "col": 0,
+      "type": "frontend",
+      "label": "非维修申请",
+      "sublabel": "协同/培训/库房/出差",
+      "tag": "NoServiceApply",
+      "width": 136
+    },
+    {
+      "id": "nonservice_audit",
+      "lane": "collab_support",
+      "col": 1,
+      "type": "security",
+      "label": "非维修审核",
+      "sublabel": "经理审批生成STD工单",
+      "tag": "NoServiceAudit",
+      "width": 136
+    },
+    {
+      "id": "parts_apply",
+      "lane": "collab_support",
+      "col": 2,
+      "type": "frontend",
+      "label": "备件申请审批",
+      "sublabel": "工单缺件/领用审批",
+      "tag": "PartsApply",
+      "width": 136
+    },
+    {
+      "id": "parts_logistics",
+      "lane": "collab_support",
+      "col": 3,
+      "type": "database",
+      "label": "备件调拨签收",
+      "sublabel": "出库/签收/使用/旧件返回",
+      "tag": "PartsDelivery",
+      "width": 136
+    },
+    {
+      "id": "charges_audit",
+      "lane": "finance_settle",
+      "col": 4,
+      "type": "security",
+      "label": "费用分类确认",
+      "sublabel": "收费/无收费确认审核",
+      "tag": "Charges Audit",
+      "width": 136
+    },
+    {
+      "id": "finance_settle",
+      "lane": "finance_settle",
+      "col": 5,
+      "type": "database",
+      "label": "财务开票收款",
+      "sublabel": "收费单/发票/到款认领",
+      "tag": "Receipt & Income",
+      "width": 136
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_service_online",
+      "from": "req_service",
+      "to": "online_support",
+      "label": "生成CCNo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_online_dispatch",
+      "from": "online_support",
+      "to": "manager_dispatch",
+      "label": "提交区域",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_dispatch_exec",
+      "from": "manager_dispatch",
+      "to": "field_service",
+      "label": "生成RefNo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_field_tech",
+      "from": "field_service",
+      "to": "tech_close",
+      "label": "报告完工",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_tech_final",
+      "from": "tech_close",
+      "to": "final_close",
+      "label": "技术关闭",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_nonservice_audit",
+      "from": "req_nonservice",
+      "to": "nonservice_audit",
+      "label": "提交审核",
+      "variant": "default"
+    },
+    {
+      "id": "e_nonservice_dispatch",
+      "from": "nonservice_audit",
+      "to": "manager_dispatch",
+      "label": "审核归口",
+      "variant": "default"
+    },
+    {
+      "id": "e_dispatch_parts",
+      "from": "manager_dispatch",
+      "to": "parts_apply",
+      "label": "购买部品",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_parts_logistics",
+      "from": "parts_apply",
+      "to": "parts_logistics",
+      "label": "出库发货",
+      "variant": "default"
+    },
+    {
+      "id": "e_parts_field",
+      "from": "parts_logistics",
+      "to": "field_service",
+      "label": "签收核销",
+      "variant": "dashed"
+    },
+    {
+      "id": "e_tech_charges",
+      "from": "tech_close",
+      "to": "charges_audit",
+      "label": "完工核费",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_charges_finance",
+      "from": "charges_audit",
+      "to": "finance_settle",
+      "label": "生成收费单",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e_finance_final",
+      "from": "finance_settle",
+      "to": "final_close",
+      "label": "销账归档",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "业务准入与派工把关",
+      "items": [
+        "报修受付排查设备在途工单，残件受付必须关联历史故障母号(OriRefNo)",
+        "派工前校验工程师未关闭派工数，超过10单实施熔断拦截"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "现场服务与闭环核销",
+      "items": [
+        "现场执行包含打卡、工时、曝光计数与服务报告原件上传，备件调拨贯穿出库、签收与核销",
+        "派工关闭强依赖技术处置闭环、服务报告上传以及费用/无收费确认审核"
+      ]
+    }
+  ]
+}

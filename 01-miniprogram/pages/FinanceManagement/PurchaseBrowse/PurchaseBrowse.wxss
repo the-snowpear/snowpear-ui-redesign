@@ -1,0 +1,97 @@
+@import '../ContractBrowse/ContractBrowse.wxss';
+@import '../IncomeBrowse/IncomeBrowse.wxss';
+
+.travel-page-finance-purchase .travel-section-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(245, 158, 11, 0.1) 100%);
+}
+
+.travel-page-finance-purchase .review-section-action.is-active {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.32);
+}
+
+.travel-page-finance-purchase .online-add-icon-h,
+.travel-page-finance-purchase .online-add-icon-v,
+.travel-page-finance-purchase .review-section-icon-handle {
+  background: #0369A1;
+}
+
+.travel-page-finance-purchase .review-section-icon-lens {
+  border-color: #0369A1;
+}
+
+.travel-page-finance-purchase .travel-card-main {
+  background: #FFFFFF;
+}
+
+.purchase-accent-bar {
+  background: #0EA5E9;
+}
+
+.purchase-accent-bar.is-done {
+  background: #16A34A;
+}
+
+.purchase-accent-bar.is-progress {
+  background: #F59E0B;
+}
+
+.travel-page-finance-purchase .travel-field-label {
+  width: 92rpx;
+}
+
+/* 与旧卡片一致完整显示理由、备注，点击仍为旧页占位提示。 */
+.purchase-desc {
+  display: block;
+  white-space: normal;
+  word-break: break-all;
+}
+
+/* 复用开票查询页日期标签与独立清空入口，日期选择仍使用微信原生 picker。 */
+.purchase-label-row { display: flex; align-items: center; justify-content: space-between; }
+.purchase-clear-link { padding: 8rpx 12rpx; color: #2563EB; font-size: 22rpx; }
+.purchase-filter-summary,
+.purchase-filter-hint { display: block; font-size: 22rpx; line-height: 1.6; color: #64748B; word-break: break-all; }
+.purchase-filter-summary { margin-top: 12rpx; }
+.purchase-filter-hint { width: 100%; margin-bottom: 16rpx; }
+
+/* 旧页超 100 条 alert 的常驻提示气泡（对齐 OnlineSupportBrowse 的 online-support-many-tip） */
+.travel-page-finance-purchase .purchase-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-finance-purchase .purchase-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 列表加载失败时的重试按钮（空态卡片内） */
+.travel-page-finance-purchase .purchase-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.travel-page-finance-purchase .purchase-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-finance-purchase .purchase-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}

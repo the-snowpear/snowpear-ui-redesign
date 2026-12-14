@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <br>
+            <div id="listcontent">
+                
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="VisitPlanModal" tabindex="-1" role="dialog" aria-labelledby="VisitPlanModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="VisitPlanModalTitle">计划审核</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="VisitPlanAudit-tab" data-toggle="tab" href="#VisitPlanAudit" role="tab" aria-controls="VisitPlanAudit" aria-selected="true">计划审核</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="VisitPlanHistory-tab" data-toggle="tab" href="#VisitPlanHistory" role="tab" aria-controls="VisitPlanHistory" aria-selected="false">计划履历<small><span class="badge badge-primary badge-pill" id="VPCont"></span></small></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="FunnelHistory-tab" data-toggle="tab" href="#FunnelHistory" role="tab" aria-controls="FunnelHistory" aria-selected="false">F/P履历<small><span class="badge badge-primary badge-pill" id="FPCont"></span></small></a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="VisitPlanAudit" role="tabpanel" aria-labelledby="VisitPlanAudit-tab">
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">阶段性目标</span>
+                                                    <p id="PeriodicalTarget"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请时间</span>
+                                                    <p id="RecoderDate"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">计划时间</span>
+                                                    <p id="ScheduleDate"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">阻碍</span>
+                                                    <p id="ScheduleInfo"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">执行措施</span>
+                                                    <p id="ScheduleObjective"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-danger small">公司意见</span>
+                                                    <textarea class="form-control" aria-label="With textarea" id="AuditAdvice" ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="VisitPlanAuditSumbit()"><span>确     认</span></a>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="form-group text-center">
+                                                    <h5>相关信息</h5>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">医院名称</span>
+                                                    <p id="CustomerName"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">设备型号</span>
+                                                    <p id="ApparatusModel"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">区域</span>
+                                                    <p id="Area"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">省份</span>
+                                                    <p id="Region"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">城市</span>
+                                                    <p id="City"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">医院属性</span>
+                                                    <p id="医院属性"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">厂家</span>
+                                                    <p id="Producer"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">BU</span>
+                                                    <p id="BU"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">业务员</span>
+                                                    <p id="PersonInChargeSales"></p>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <span class="text-mute small">申请人</span>
+                                                    <p id="Recoder"></p>
+                                                </div>
+                                            </div>
+                                            
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="VisitPlanHistory" role="tabpanel" aria-labelledby="VisitPlanHistory-tab">
+                                    <div class="container my-4">
+                                        <div class="tab-content">
+                                            <div class="row">
+                                                <div class="form-inline m-auto ">
+                                                    <span class="checkbox-inline text-success">
+                                                        <input type="checkbox" name="DRTableCheckbox1" id="DRTableCheckbox1" value="结束" > 结束&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline text-info">
+                                                        <input type="checkbox" name="DRTableCheckbox2" id="DRTableCheckbox2" value="进行中" checked> 进行中&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline text-warning">
+                                                        <input type="checkbox" name="DRTableCheckbox3" id="DRTableCheckbox3" value="取消" > 取消
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="VisitPlanHistorycontent">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>   
+                                <div class="tab-pane fade " id="FunnelHistory" role="tabpanel" aria-labelledby="FunnelHistory-tab">
+                                    <div class="container my-4">
+                                        <div class="tab-content">
+                                            <div class="row">
+                                                <div class="form-inline m-auto text-warning">
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="TableCheckbox1" id="TableCheckbox1" value="完成"> 完成&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="TableCheckbox2" id="TableCheckbox2" value="进行中" checked> 进行中&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="TableCheckbox3" id="TableCheckbox3" value="取消"> 取消
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="PipelineList">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+<script>
+    "use strict"
+    var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords
+    var strID, strSApparatusID, VPDetailajax,department,strVisitPlan
+    var CustomerName,ApparatusModel,Recoder,ScheduleDate,strSearch,strFunnel
+    var PeriodicalTarget,strScheduleDate,strRecoderDate,strRefNo,strCloseDate,strScheduleInfo,strScheduleObjective,strScheduleResult,strAuditAdvice,strSchedulePlan,strPlanStatus,VPDataObj
+    var fpStatus,fpClass,fpSIMENSPipeline_id,fpProducer,fpTYPE,fpApparatusModel,fpRecoder,fpRecoderDate,fpProgressShort,fpService_Type,fpMC_Target_Month,fpTotal_MC_w_VAT,fpFC_MC_Start_Date
+    var fpFC_MC_End_Date,fpBenefit,fpNeeds,fpScheme,FPDataObj
+    $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+        //    Uselog();
+        Uselog();
+    //    $.when(authajax).done(function(){
+            keywords = "";
+            GetVisitPlantobeAuditList();
+    //    });
+    });
+//获取人员权限，
+    function GetAuthority() {
+        var pd = { "t": "GetAuthority"}
+        authajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                dililogin = data.login;      
+                diliname = data.name;      
+                diliauthority = data.qx_yewu; 
+                diliarea = data.qx_area; 
+                suozaiarea = data.suozai_area;
+                department = data.department;
+                $("#loginname").html(diliname);
+                $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                if (data.PhotoFile != "")
+                {
+                    $("#loginph").attr("src",data.PhotoFile);
+                }
+                else{
+                    $("#loginph").attr("src","assets/img/user3.png");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取待审核计划列表:总经理：全国；区域经理：区域；商务经理：负责区域；其他人员：本人的计划或者本人负责设备的计划
+    function GetVisitPlantobeAuditList() {
+        if (diliauthority.indexOf("GM") != -1)
+        {
+            strVisitPlan = "";
+        }
+        else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+        {
+           
+                strVisitPlan = " and Area = '" + diliarea + "'";
+        }
+        else{
+            strVisitPlan = " and Recoder like '%" + diliname + "%'";
+        }
+        var pd = { "t": "GetVisitPlantobeAuditList", "strVisitPlan": strVisitPlan, "keywords": keywords}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#listcontent").empty();       //清空DIV
+                //设置html文本
+                var html = '<div  class="form-group">' +
+                            '<h4 class="text-center text-info">待审核计划<small><span class="badge badge-primary badge-pill">'+ data.tatol +'</span></small></h4>' +
+                        '</div>' +
+                    '<div class="row">';
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                //设置html文本
+                html += '<div class="col-12 col-md-6">' +
+                                '<div class="card  border-0 shadow-light mb-4">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<a class="row" onclick="VisitPlanClick(this)" type="' + item.ID + '">' +
+                                            '<div class="col">' +
+                                                '<h5 class="mb-1">' + item.Recoder + "--" + item.CustomerName + '</h5>' +
+                                                '<h6 class="text-mute">设备：<span>' + item.ApparatusModel + '</span></h6>' +
+                                                '<h6 class="text-mute">目的：<span>' + item.ScheduleObjective1 + '</span></h6>' +
+                                                '<h6 class="text-mute">计划：<span>' + item.ScheduleDate1 + "，" + item.RefNo + '</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                });
+                html += '</div>';
+                $('#listcontent').append(html);               //向DIV中添加html
+                
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //由关键字查询待审核计划列表
+    function btnsearchclick() {
+        keywords = $("#searchkeywords").val();
+
+        GetVisitPlantobeAuditList() ;
+        $("#searchkeywords").val("");
+        $("#searchdiv").hide();
+    }
+    //点击后弹窗，获取计划信息
+    function VisitPlanClick(data){
+        strID = data.type;
+
+        $('#VisitPlanModalTitle').text("计划("+strID+")审核");
+        $('#VisitPlanModal').modal();
+        $('#AuditAdvice').val("");
+        GetVisitPlanAuditDetail();
+        $.when(VPDetailajax).done(function(){
+            GetFunnelList();
+            GetVisitPlanHistoryList();
+        });
+    }
+    //获取待审核计划信息，
+    function GetVisitPlanAuditDetail() {
+        var pd = { "t": "GetVisitPlanAuditDetail", "ID": strID}
+        VPDetailajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    $("#PeriodicalTarget").html(item.PeriodicalTarget);
+                    $("#RecoderDate").html(item.RecoderDate);
+                    $("#ScheduleDate").html(item.ScheduleDate1);
+                    ScheduleDate = item.ScheduleDate1;
+                    $("#ScheduleInfo").html(item.ScheduleInfo1);
+                    $("#ScheduleObjective").html(item.ScheduleObjective1);
+                    $("#CustomerName").html(item.CustomerName);
+                    CustomerName = item.CustomerName;
+                    $("#ApparatusModel").html(item.ApparatusModel);
+                    ApparatusModel = item.ApparatusModel;
+                    $("#Area").html(item.Area);
+                    $("#Region").html(item.Region);
+                    $("#City").html(item.City);
+                    $("#Producer").html(item.Producer);
+                    $("#BU").html(item.BU);
+                    $("#医院属性").html(item.医院属性);
+                    $("#PersonInChargeSales").html(item.PersonInChargeSales);
+                    $("#Recoder").html(item.Recoder);
+                    Recoder = item.Recoder;
+                    strSApparatusID = item.SApparatusID;
+                });
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取该设备历史计划列表
+    function  GetVisitPlanHistoryList() {
+    //    GetPlancheckboxs();
+        var pd = { "t": "GetVisitPlanHistoryList", "SApparatusID": strSApparatusID, "strSearch": ''}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#VPCont').html(data.tatol);
+                VPDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                DisplayDataObj();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+        
+    function DisplayDataObj(){
+        var planCount = 0;
+        var type1 = $('input:checkbox[name="DRTableCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="DRTableCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="DRTableCheckbox3"]:checked').val();  
+        $("#VisitPlanHistorycontent").empty();       //清空DIV
+        $.each(VPDataObj.root, function (i, item) {         //循环数据
+            PeriodicalTarget = item.PeriodicalTarget;
+            strScheduleDate = item.ScheduleDate1;
+            strRecoderDate = item.RecoderDate;
+            strRefNo = item.RefNo;
+            strCloseDate = item.CloseDate;
+            strScheduleInfo = item.ScheduleInfo1;
+            strScheduleObjective = item.ScheduleObjective1;
+            strScheduleResult = item.ScheduleResult1;
+            strAuditAdvice = item.AuditAdvice1;
+            strSchedulePlan = item.SchedulePlan1;
+            strPlanStatus = item.PlanStatus;
+            if (strPlanStatus == type1)
+            {
+                planCount++;
+                setVPhtml();
+            }
+            else if (strPlanStatus == type2)
+            {
+                planCount++;
+                setVPhtml();
+            }
+            else if (strPlanStatus == type3)
+            {
+                planCount++;
+                setVPhtml();
+            }
+            else
+            {
+        //        planCount++;
+        //        setVPhtml();
+            }
+        })
+        $('#VPCont').html(planCount);
+    }
+
+    function setVPhtml(){
+        //设置html文本
+        var html =  '<div class="col-12 col-md-6">' ;
+        if (strPlanStatus.indexOf("进行中") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+        }
+        else if (strPlanStatus.indexOf("结束") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+        }
+        else if (strPlanStatus.indexOf("取消") != "-1")
+        {
+            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+        }
+        else {
+            html += '<div class="card  border-0 shadow-light mb-2">';
+        }
+        html += '<div class="card-body ">' +
+                    '<div class="row" >' ;
+        if (PeriodicalTarget != "") 
+        {
+            html += '<div class="col-12">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">阶段性目标</span>' +
+                            '<p>' + PeriodicalTarget + '</p>' +
+                        '</div>' +
+                    '</div>';
+        }
+        html += '<div class="col-6">' +
+                    '<div class="form-group">' +
+                        '<span class="text-mute small">计划时间</span>' +
+                        '<p>' + strScheduleDate + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="col-6">' +
+                    '<div class="form-group">' +
+                        '<span class="text-mute small">申请时间</span>' +
+                        '<p>' + strRecoderDate + '</p>' +
+                    '</div>' +
+                '</div>';
+        if (strRefNo != "")
+        { 
+            html += '<div class="col-6">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">RefNo</span>' +
+                            '<p>' + strRefNo + '</p>' +
+                        '</div>' +
+                    '</div>' ;
+        }
+        if (strCloseDate != "")
+        {
+            html += '<div class="col-6">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">结束时间</span>' +
+                            '<p>' + strCloseDate + '</p>' +
+                        '</div>' +
+                    '</div>' ;
+        }
+        html += '<div class="col-12">' +
+                    '<div class="form-group">' +
+                        '<span class="text-mute small">阻碍</span>' +
+                        '<p>' + strScheduleInfo + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="col-12">' +
+                    '<div class="form-group">' +
+                        '<span class="text-mute small">执行措施</span>' +
+                        '<p>' + strScheduleObjective + '</p>' +
+                    '</div>' +
+                '</div>' ;
+        if (strAuditAdvice != "")
+        {
+            html += '<div class="col-12">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">公司意见</span>' +
+                            '<p>' + strAuditAdvice + '</p>' +
+                        '</div>' +
+                    '</div>' ;
+        }
+        if (strScheduleResult != "")
+        {
+            html += '<div class="col-12">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">结果</span>' +
+                            '<p>' + strScheduleResult + '</p>' +
+                        '</div>' +
+                    '</div>' ;
+        }
+        if (strSchedulePlan != "")
+        {
+            html += '<div class="col-12">' +
+                        '<div class="form-group">' +
+                            '<span class="text-mute small">策略</span>' +
+                            '<p>' + strSchedulePlan + '</p>' +
+                        '</div>' +
+                    '</div>' ;
+        }
+        html += '</div>' +
+                '</div>' +
+                '</div>' +
+                '</div>';
+        $('#VisitPlanHistorycontent').append(html);               //向DIV中添加html
+    }
+    //计划履历---显示选择
+    $("input[name='DRTableCheckbox1']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DRTableCheckbox2']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='DRTableCheckbox3']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    //获取F/P页签的checkbox
+    function DisplayFPDataObj() {
+        var type1 = $('input:checkbox[name="TableCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="TableCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="TableCheckbox3"]:checked').val();
+        var funnelCount = 0;      
+        $("#PipelineList").empty();       //清空DIV
+        $.each(FPDataObj.root, function (i, item) {         //循环数据
+            fpStatus = item.Status;
+            fpClass = item.Class;
+            fpSIMENSPipeline_id = item.SIMENSPipeline_id;
+            fpProducer = item.Producer;
+            fpTYPE = item.TYPE;
+            fpApparatusModel = item.ApparatusModel;
+            fpRecoder = item.Recoder;
+            fpRecoderDate = item.RecoderDate1;
+            fpProgressShort = item.ProgressShort;
+            fpService_Type = item.Service_Type;
+            fpMC_Target_Month = item.MC_Target_Month1;
+            fpBenefit = item.Benefit;
+            fpTotal_MC_w_VAT = item.Total_MC_w_VAT1;
+            fpFC_MC_Start_Date = item.FC_MC_Start_Date1;
+            fpFC_MC_End_Date = item.FC_MC_End_Date1;
+            fpNeeds = item.Needs1;
+            fpScheme = item.Scheme1;
+            if (fpStatus == type1)
+            {
+                funnelCount++;
+                setFPhtml();
+            }
+            else if (fpStatus == type2)
+            {
+                funnelCount++;
+                setFPhtml();
+            }
+            else if (fpStatus == type3)
+            {
+                funnelCount++;
+                setFPhtml();
+            }
+            else
+            {
+        //        funnelCount++;
+        //        setFPhtml();
+            }
+        })
+        $('#FPCont').html(funnelCount);
+	}
+    function GetFunnelList() {
+        strFunnel = " and SApparatusID like '" + strSApparatusID.substring(0,8) + "%'";
+        var pd = { "t": "GetFunnelList", "strVisitPlan": strFunnel, "keywords": ""}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#FPCont').html(data.tatol);
+                FPDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                DisplayFPDataObj();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //F/P---显示选择
+    $("input[name='TableCheckbox1']:checkbox").click(function () {
+        DisplayFPDataObj()
+    });
+    $("input[name='TableCheckbox2']:checkbox").click(function () {
+        DisplayFPDataObj()
+    });
+    $("input[name='TableCheckbox3']:checkbox").click(function () {
+        DisplayFPDataObj()
+    });
+    
+    function setFPhtml(){
+    //设置html文本
+        var html = '<div class="col-12 col-md-6">' ;
+        if (fpStatus == "进行中")
+        {
+            if (fpClass == "一般")
+            {
+                html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">';
+            }
+            else if (fpClass == "重要")
+            {
+                html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">';
+            }
+            else if (fpClass == "紧急")
+            {
+                html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">';
+            }
+        }
+        else {
+            html += '<div class="card  border-0 shadow-light mb-4">';
+        }
+        html += '<div class="card-body position-relative">' +
+                    '<a class="row" onclick="FunnelClick(this)" type="' + fpSIMENSPipeline_id + '">' +
+                        '<div class="col-12">' +
+                            '<h5 class="mb-1">' + fpProducer + '__' + fpTYPE +'__' + fpApparatusModel + '</h5>' +
+                            '<h6 class="text-mute">提交：<span>' + fpRecoder + '__' + fpRecoderDate + '</span></h6>' +
+                            '<h6 class="text-mute">状态：<span>' + fpClass + '__' + fpProgressShort + '__' + fpStatus + '</span></h6>' +
+                            '<h6 class="text-mute">F/P：<span>' + fpService_Type + '__' + fpMC_Target_Month.substring(0,7) + '__' + fpBenefit + '元</span></h6>' +
+                            '<h6 class="text-mute">合同：<span>' + fpTotal_MC_w_VAT + '元__' + fpFC_MC_Start_Date +'~' + fpFC_MC_End_Date + '</span></h6>' +
+                            '<h6 class="text-mute">需求：<span>' + fpNeeds + '</span></h6>' +
+                            '<h6 class="text-mute">方案：<span>' + fpScheme + '</span></h6>' +
+                        '</div>' +
+                    '</a>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+        $('#PipelineList').append(html);               //向DIV中添加html
+    }
+    //点击Funnel，获取ID，跳转CRM详情页面
+    function FunnelClick(data){
+        var type = data.type;
+        var strT = "ID=" + type + "&SApparatusID=" + strSApparatusID;
+        window.location.href = "FunnelDetail.html?" + encodeURIComponent(strT);
+    }
+    //审核确认按键
+    function VisitPlanAuditSumbit(){
+        if (diliauthority.indexOf("M") != -1)
+        {
+            var AuditAdvice =  $('#AuditAdvice').val(); 
+        //    AuditAdvice = AuditAdvice.replace(/\s+/g,"");         //去除所有空格
+            AuditAdvice = getHtmlText(AuditAdvice);
+            if (AuditAdvice != "")
+            {
+                if(confirm("确实要保存审核吗？"))
+                {
+                    var pd = { "t": "VisitPlanAuditSave", "name": diliname, "ID": strID, "AuditAdvice": encodeURI(AuditAdvice), "Recoder":Recoder,"CustomerName":CustomerName,"ApparatusModel":ApparatusModel,"ScheduleDate":ScheduleDate}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                            $('#VisitPlanModal').modal('hide');
+                            GetVisitPlantobeAuditList() ;
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+            
+                }
+                else{
+                    alert("你已取消保存！！");
+                }
+            }
+            else{
+                alert("请输入公司意见！");
+            }
+        }
+        else{
+            alert("只有经理才有审核权限！");
+        }
+    }								
+	//去除内容中所有HTML标签
+	function getHtmlText(val){
+		if (val != null && val != "")
+		{
+			var rel = new RegExp("<.+?>|&.+?;", "g");  	//匹配HTML标签的正则表达式，"g"是搜索匹配多个符合的内容
+			var msg = val.replace(rel, "");    			//替换成空字符
+			msg = msg.replace(/\s/g, "");				//去掉所有空格（中文空格、英文空格都会被替换）
+		//	msg = msg.replace(/[\r\n]/g, "");			//去掉所有的换行符
+			return msg;
+		}
+		else{
+			return "";
+		}
+	}			
+    </script>
+</body>
+</html>

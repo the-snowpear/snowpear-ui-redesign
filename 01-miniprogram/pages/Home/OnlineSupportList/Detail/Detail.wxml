@@ -1,0 +1,298 @@
+<page-meta root-background-color="#F0F6FF" background-color="#F0F6FF" background-text-style="light"></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page online-detail-page">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content">
+    <view wx:if="{{isLoading}}" class="enter-block entered">
+      <view class="pending-skeleton-card detail-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="detail-hero-card sheet-panel detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title">{{detail.customerName}}</text>
+            <text class="detail-hero-subtitle">{{detail.ccNo}}, {{detail.apparatusModel}}</text>
+          </view>
+          <view class="detail-ref-chip">
+            <text class="detail-ref-chip-text">{{detail.ccNo || detail.refNo}}</text>
+          </view>
+        </view>
+        <text wx:if="{{detail.dispatchedText}}" class="detail-dispatch-banner">{{detail.dispatchedText}}</text>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tabs">
+          <view wx:for="{{tabs}}" wx:key="key" class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTabTap" hover-class="card-hover" hover-stay-time="80">
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text wx:if="{{item.count > 0}}" class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%);">
+            <view class="detail-tab-indicator-track" style="transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="detail-tab-indicator-item">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text wx:if="{{item.count > 0}}" class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+        <block wx:if="{{activeTab === 'detail'}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.acceptTitle}}</text>
+            </view>
+
+            <view class="detail-form-grid">
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.faultClassLabel}}</text>
+                <picker mode="selector" range="{{faultClassOptions}}" value="{{faultClassIndex}}" bindchange="onFaultClassChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{faultClassOptions[faultClassIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.faultDateLabel}}</text>
+                <picker mode="date" value="{{acceptForm.faultDate}}" bindchange="onDateChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{acceptForm.faultDate || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.faultTypeLabel}}</text>
+                <picker wx:if="{{useFaultTypePicker}}" mode="selector" range="{{faultTypeBigLabels}}" value="{{faultTypeBigIndex}}" bindchange="onFaultTypeBigChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{faultTypeBigLabels[faultTypeBigIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+                <input wx:else class="detail-input" maxlength="-1" value="{{acceptForm.faultTypeBig}}" data-field="faultTypeBig" bindinput="onInput" placeholder="请输入故障大类" />
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.faultSubTypeLabel}}</text>
+                <picker wx:if="{{useFaultTypePicker}}" mode="selector" range="{{faultTypeSmallLabels}}" value="{{faultTypeSmallIndex}}" bindchange="onFaultTypeSmallChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{faultTypeSmallLabels[faultTypeSmallIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+                <input wx:else class="detail-input" maxlength="-1" value="{{acceptForm.faultTypeSmall}}" data-field="faultTypeSmall" bindinput="onInput" placeholder="请输入故障小类" />
+              </view>
+
+              <view class="detail-form-field is-full">
+                <text class="detail-form-label">{{texts.faultDescriptionLabel}}</text>
+                <textarea class="detail-textarea" maxlength="-1" value="{{acceptForm.faultDescribe}}" data-field="faultDescribe" bindinput="onInput" placeholder="{{texts.faultDescriptionPlaceholder}}" placeholder-class="detail-placeholder"></textarea>
+              </view>
+
+              <view class="detail-form-field is-full">
+                <text class="detail-form-label">{{texts.expertAdviceLabel}}</text>
+                <textarea class="detail-textarea" maxlength="-1" value="{{acceptForm.expertAdvice}}" data-field="expertAdvice" bindinput="onInput" placeholder="{{texts.expertAdvicePlaceholder}}" placeholder-class="detail-placeholder"></textarea>
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.casePropertyLabel}}</text>
+                <picker mode="selector" range="{{casePropertyOptions}}" value="{{casePropertyIndex}}" bindchange="onCasePropertyChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{casePropertyOptions[casePropertyIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.faultPropertyLabel}}</text>
+                <picker mode="selector" range="{{faultPropertyOptions}}" value="{{faultPropertyIndex}}" bindchange="onFaultPropertyChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{faultPropertyOptions[faultPropertyIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view wx:if="{{showFaultOriRefNo}}" class="detail-form-field is-full">
+                <text class="detail-form-label">{{texts.originalRefNoLabel}}</text>
+                <picker mode="selector" range="{{faultOriRefNoLabels}}" value="{{faultOriRefNoIndex}}" bindchange="onFaultOriRefNoChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{faultOriRefNoLabels[faultOriRefNoIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.standardHoursLabel}}</text>
+                <input class="detail-input" value="{{acceptForm.standardWorkhours}}" disabled="{{true}}" />
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.expertHoursLabel}}</text>
+                <input class="detail-input" value="{{acceptForm.expertWorkhours}}" data-field="expertWorkhours" bindinput="onInput" placeholder="{{texts.expertHoursPlaceholder}}" placeholder-class="detail-placeholder" />
+              </view>
+
+              <view class="detail-form-field">
+                <text class="detail-form-label">{{texts.resultLabel}}</text>
+                <picker mode="selector" range="{{resultOptions}}" value="{{resultIndex}}" bindchange="onResultChange">
+                  <view class="detail-picker with-arrow">
+                    <text class="detail-picker-value">{{resultOptions[resultIndex] || texts.selectPlaceholder}}</text>
+                    <view class="detail-picker-arrow"></view>
+                  </view>
+                </picker>
+              </view>
+
+              <view class="detail-form-field is-full">
+                <text class="detail-form-label">{{texts.remarksLabel}}</text>
+                <textarea class="detail-textarea is-short" maxlength="-1" value="{{acceptForm.remarks}}" data-field="remarks" bindinput="onInput" placeholder="{{texts.remarksPlaceholder}}" placeholder-class="detail-placeholder"></textarea>
+              </view>
+            </view>
+
+            <view wx:if="{{detail.canSave}}" class="detail-action-row detail-action-row-dual">
+              <view wx:if="{{detail.canUseDefaultValues}}" class="sheet-secondary-btn" bindtap="useDefaultValues" hover-class="card-hover" hover-stay-time="80">
+                <text class="sheet-secondary-btn-text">{{texts.defaultAction}}</text>
+              </view>
+              <view class="sheet-primary-btn" bindtap="saveDetail" hover-class="card-hover" hover-stay-time="80">
+                <text class="sheet-primary-btn-text">{{isSaving ? texts.savingText : texts.saveAction}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.deviceTitle}}</text>
+            </view>
+            <view class="detail-info-grid detail-info-grid-fixed">
+              <view wx:for="{{detailRows}}" wx:key="label" class="detail-info-field">
+                <text class="detail-info-label">{{item.label}}</text>
+                <text class="detail-info-value {{item.multiline ? 'multiline' : ''}}">{{item.value}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{activeTab === 'online'}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.onlineHistoryTitle}}</text>
+            </view>
+            <view wx:if="{{onlineHistory.length}}" class="detail-history-list">
+              <view wx:for="{{onlineHistory}}" wx:key="id" class="detail-history-card detail-online-history-card tone-{{item.tone}}" data-ccno="{{item.ccNo}}" bindtap="openOnlineHistory" hover-class="card-hover" hover-stay-time="80">
+                <view class="detail-history-row">
+                  <text class="detail-history-label">{{item.ccNo}}----{{item.refNo}}</text>
+                </view>
+                <view class="detail-history-field">
+                  <text class="detail-history-field-label">{{texts.onlinePrefix}}</text>
+                  <text class="detail-history-field-value">{{item.workerName}}, {{item.receiveTime}}</text>
+                </view>
+                <view class="detail-history-field">
+                  <text class="detail-history-field-label">{{texts.resultPrefix}}</text>
+                  <text class="detail-history-field-value">{{item.resultText}}, {{item.solvedStatus}}</text>
+                </view>
+              </view>
+            </view>
+            <view wx:else class="detail-empty-inline">
+              <text class="detail-empty-inline-text">{{texts.historyEmpty}}</text>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{activeTab === 'dispatch'}}">
+          <view class="detail-section-card sheet-panel">
+            <view class="detail-section-head">
+              <text class="detail-section-title">{{texts.dispatchHistoryTitle}}</text>
+            </view>
+            <view class="history-filter-row">
+              <view wx:for="{{dispatchFilters}}" wx:key="key" class="history-filter-chip {{item.checked ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="toggleDispatchFilter" hover-class="card-hover" hover-stay-time="80">
+                <text class="history-filter-chip-text">{{item.label}}</text>
+              </view>
+            </view>
+            <view class="detail-history-list parts-history-motion-list">
+              <block wx:for="{{filteredDispatchHistory}}" wx:key="id" wx:for-item="item">
+                <view class="parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}}">
+                  <view class="detail-history-card-motion">
+                    <view class="detail-history-card detail-dispatch-card tone-{{item.tone}}" data-refno="{{item.refNo}}" data-raw-ref-no="{{item.rawRefNo}}" data-dispatch-type="{{item.dispatchType}}" data-visit-plan-id="{{item.visitPlanId}}" bindtap="onDispatchHistoryTap" hover-class="card-hover" hover-stay-time="80">
+                      <view class="detail-history-row">
+                        <text class="detail-history-label">{{item.requesterBy}}----{{item.refNo}}</text>
+                      </view>
+                      <view class="detail-history-field">
+                        <text class="detail-history-field-label">{{texts.timePrefix}}</text>
+                        <text class="detail-history-field-value">{{item.dispatchDate}}, {{item.solvedDate}}</text>
+                      </view>
+                      <view class="detail-history-field">
+                        <text class="detail-history-field-label">{{texts.travelPrefix}}</text>
+                        <text class="detail-history-field-value">{{item.startDate}}~{{item.endDate}}</text>
+                      </view>
+                      <view class="detail-history-field">
+                        <text class="detail-history-field-label">{{texts.resultPrefix}}</text>
+                        <text class="detail-history-field-value">{{item.resultText}}, {{item.technicalCloseDate}}</text>
+                      </view>
+                      <view class="detail-history-field">
+                        <text class="detail-history-field-label">{{texts.descriptionPrefix}}</text>
+                        <text class="detail-history-field-value">{{item.description}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+            </view>
+            <view class="detail-empty-inline parts-history-empty-state {{filteredDispatchHistory.length ? 'is-hidden' : 'is-visible'}}">
+              <text class="detail-empty-inline-text">{{texts.historyEmpty}}</text>
+            </view>
+          </view>
+        </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="enter-block entered">
+      <view class="pending-empty-card detail-empty-card">
+        <text class="pending-empty-title">{{texts.emptyTitle}}</text>
+        <text class="pending-empty-subtitle">{{texts.emptySubtitle}}</text>
+        <view class="detail-empty-action" bindtap="goBack" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{texts.backAction}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+</block>

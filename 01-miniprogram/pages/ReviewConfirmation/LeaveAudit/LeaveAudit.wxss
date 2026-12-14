@@ -1,0 +1,195 @@
+@import '../ContractAudit/ContractAudit.wxss';
+
+/* 休假审批专属：附件行 + tab 切换 + 审批流时间线 */
+.leave-attach-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 20rpx;
+  margin-top: 16rpx;
+  border-radius: 20rpx;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.leave-attach-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #1E40AF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leave-attach-action {
+  font-size: 24rpx;
+  color: #2563EB;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.leave-tab-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+.leave-tab-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 18rpx;
+  background: rgba(241, 245, 249, 0.7);
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.leave-tab-btn.is-active {
+  background: linear-gradient(180deg, #2563EB 0%, #60A5FA 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(37, 99, 235, 0.25);
+}
+
+.leave-flow-row {
+  padding: 16rpx 18rpx;
+  margin-top: 14rpx;
+  border-radius: 20rpx;
+  background: rgba(241, 245, 249, 0.7);
+}
+
+.leave-flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.leave-flow-status {
+  font-size: 22rpx;
+  color: #2563EB;
+}
+
+.leave-flow-meta {
+  font-size: 22rpx;
+  color: #475569;
+  margin-top: 8rpx;
+}
+
+.leave-flow-comment {
+  font-size: 22rpx;
+  color: #64748B;
+  margin-top: 6rpx;
+  white-space: pre-wrap;
+}
+
+.leave-status-badge {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 20rpx;
+}
+
+.leave-status-badge.is-pending {
+  background: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+}
+
+.leave-status-badge.is-done {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563EB;
+}
+
+.leave-status-badge.is-active {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16A34A;
+}
+
+.leave-status-badge.is-wait {
+  background: rgba(249, 115, 22, 0.12);
+  color: #F97316;
+}
+
+.leave-view-row {
+  padding: 16rpx 18rpx;
+  margin-top: 14rpx;
+  border-radius: 20rpx;
+  background: rgba(241, 245, 249, 0.7);
+}
+
+.leave-view-head {
+  font-size: 26rpx;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.leave-view-meta {
+  font-size: 22rpx;
+  color: #475569;
+  margin-top: 8rpx;
+}
+
+.leave-empty-inline {
+  text-align: center;
+  font-size: 24rpx;
+  color: #94A3B8;
+  padding: 24rpx 0;
+}
+
+/* 列表卡片头像（对齐旧页 PhotoFile 展示，加载失败回退姓名首字） */
+.leave-card-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.leave-card-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #2563EB;
+}
+
+/* 审批提示（对齐旧页 #memos 红色提示） */
+.leave-memos {
+  margin: 2rpx 0 16rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #DC2626;
+}
+
+/* 附件删除入口（对齐旧页删除按钮） */
+.leave-attach-delete {
+  font-size: 24rpx;
+  color: #DC2626;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 区域/年度休假卡片头像与标题行 */
+.leave-view-head {
+  display: flex;
+  align-items: center;
+}
+
+.leave-view-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.leave-view-name {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+}

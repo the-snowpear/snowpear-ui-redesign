@@ -1,0 +1,547 @@
+<page-meta
+  root-background-color="#EEF9F8"
+  background-color="#EEF9F8"
+  background-text-style="light"
+  page-style="{{pageLockStyle}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="pending-page dispatch-page charges-detail-page" style="{{pageContentLockStyle}}">
+  <view class="pending-ambient ambient-a"></view>
+  <view class="pending-ambient ambient-b"></view>
+  <view class="pending-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="pending-content charges-detail-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="enter-block entered">
+      <view class="pending-skeleton-card detail-skeleton-card charges-detail-skeleton-card">
+        <view class="pending-skeleton-line pending-skeleton-title loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-meta loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line loading-shimmer"></view>
+        <view class="pending-skeleton-line pending-skeleton-short loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+      <view class="detail-hero-card sheet-panel detail-enter-item detail-enter-item-1 {{isEntered ? 'is-entered' : ''}} charges-hero-card">
+        <view class="detail-hero-main">
+          <view class="detail-hero-copy">
+            <text class="detail-hero-title">{{header.customerName}}</text>
+            <text class="detail-hero-subtitle">{{header.apparatusModel}}</text>
+          </view>
+          <view class="detail-ref-chip charges-ref-chip">
+            <text class="detail-ref-chip-text">{{header.refNo}}</text>
+          </view>
+        </view>
+        <view class="charges-hero-summary">
+          <view class="charges-hero-amount">
+            <text class="charges-hero-amount-label">{{texts.feeSum}}</text>
+            <text class="charges-hero-amount-value">{{header.feeSumText}}</text>
+          </view>
+          <text class="charges-hero-status">{{header.feeStatus}}</text>
+        </view>
+        <text wx:if="{{heroMetaText}}" class="detail-dispatch-banner charges-hero-banner">{{heroMetaText}}</text>
+      </view>
+
+      <view wx:if="{{loadError || sectionErrors.length}}" class="charges-business-warning">
+        <view wx:if="{{loadError}}"><text>{{loadError}}</text></view>
+        <view wx:for="{{sectionErrors}}" wx:key="key"><text>{{item.message}}</text></view>
+        <view class="charges-mini-action" bindtap="retryDetailSections"><text>{{isLoading ? '正在重试…' : '重试加载'}}</text></view>
+      </view>
+
+      <view class="detail-tabs-card sheet-panel detail-enter-item detail-enter-item-2 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tabs charges-detail-tabs">
+          <view
+            wx:for="{{tabs}}"
+            wx:key="key"
+            class="detail-tab {{activeTabIndex === index ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTabTap"
+            hover-class="card-hover"
+            hover-stay-time="80"
+          >
+            <view class="detail-tab-inner">
+              <text class="detail-tab-text">{{item.label}}</text>
+              <text class="detail-tab-badge">{{item.count}}</text>
+            </view>
+          </view>
+          <view class="detail-tab-indicator" style="transform: translateX({{activeTabIndex * 100}}%); width: calc(33.3333% - 3rpx);">
+            <view class="detail-tab-indicator-track" style="width: 300%; transform: translateX(-{{activeTabIndex * 33.3333}}%);">
+              <view wx:for="{{tabs}}" wx:key="key" class="detail-tab-indicator-item" style="width: 33.3333%;">
+                <view class="detail-tab-inner">
+                  <text class="detail-tab-text is-on-indicator">{{item.label}}</text>
+                  <text class="detail-tab-badge is-on-indicator">{{item.count}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tab-content-shell detail-enter-item detail-enter-item-3 {{isEntered ? 'is-entered' : ''}}">
+        <view class="detail-tab-fade-shell {{tabContentVisible ? 'is-visible' : 'is-hidden'}}">
+          <block wx:if="{{activeTab === 'detail'}}">
+            <view class="detail-section-card sheet-panel charges-section-card charges-action-card">
+              <view class="visit-action-grid charges-action-grid">
+                <view wx:if="{{!isEditing}}" class="visit-action-item action-edit {{canEdit ? '' : 'is-disabled'}}" bindtap="beginEdit" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{texts.edit}}</text>
+                </view>
+                <view wx:if="{{isEditing}}" class="visit-action-item action-cancel" bindtap="cancelEdit" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{texts.cancel}}</text>
+                </view>
+                <view wx:if="{{isEditing}}" class="visit-action-item action-save" bindtap="saveDetail" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{texts.save}}</text>
+                </view>
+                <view wx:if="{{!isEditing}}" class="visit-action-item action-invoice {{canInvoice ? '' : 'is-disabled'}}" bindtap="openInvoice" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{texts.invoice}}</text>
+                </view>
+                <view wx:if="{{!isEditing}}" class="visit-action-item action-relation {{canRelate ? '' : 'is-disabled'}}" bindtap="openRelationSheet" hover-class="card-hover" hover-stay-time="80">
+                  <text class="visit-action-text">{{texts.relation}}</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.overviewTitle}}</text>
+                </view>
+              </view>
+              <view class="charges-info-grid">
+                <view wx:for="{{overviewRows}}" wx:for-item="row" wx:key="id" class="charges-info-row {{row.isFull ? 'is-single' : ''}}">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="charges-info-cell {{field.isFull ? 'is-full' : ''}}">
+                    <text class="manager-info-label charges-info-label">{{field.label}}</text>
+                    <text class="manager-info-value charges-info-value">{{field.value}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.costTitle}}</text>
+                </view>
+              </view>
+              <block wx:if="{{isEditing}}">
+                <view class="charges-form-grid">
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.partsFee}}</text>
+                    <view class="charges-money-readonly"><text>{{editForm.partsFee}}</text><text>{{texts.yuan}}</text></view>
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.manHourFee}}</text>
+                    <input class="detail-input" value="{{editForm.manHourFee}}" data-field="editForm.manHourFee" bindinput="onAmountInput" />
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.travelFee}}</text>
+                    <input class="detail-input" value="{{editForm.travelFee}}" data-field="editForm.travelFee" bindinput="onAmountInput" />
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.otherFee}}</text>
+                    <input class="detail-input" value="{{editForm.otherFee}}" data-field="editForm.otherFee" bindinput="onAmountInput" />
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.feeSum}}</text>
+                    <view class="charges-money-readonly is-total"><text>{{editForm.feeSum}}</text><text>{{texts.yuan}}</text></view>
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.feeStatus}}</text>
+                    <picker range="{{statusOptions}}" range-key="label" value="{{editStatusIndex < 0 ? 0 : editStatusIndex}}" bindchange="onStatusPickerChange">
+                      <view class="detail-picker with-arrow">
+                        <text class="detail-picker-value">{{editStatusIndex < 0 ? '请选择' : statusOptions[editStatusIndex].label}}</text>
+                        <view class="detail-picker-arrow"></view>
+                      </view>
+                    </picker>
+                  </view>
+                  <view class="charges-form-field is-full">
+                    <text class="detail-form-label">{{texts.amountChinese}}</text>
+                    <view class="charges-money-readonly"><text>{{editForm.feeSumChinese}}</text></view>
+                  </view>
+                </view>
+              </block>
+              <view wx:else class="charges-info-grid">
+                <view wx:for="{{costRows}}" wx:for-item="row" wx:key="id" class="charges-info-row {{row.isFull ? 'is-single' : ''}}">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="charges-info-cell {{field.isFull ? 'is-full' : ''}}">
+                    <text class="manager-info-label charges-info-label">{{field.label}}</text>
+                    <text class="manager-info-value charges-info-value">{{field.value}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.partsTitle}}</text>
+                  <view wx:if="{{isEditing && partSource === 'SFD'}}" class="charges-mini-action" bindtap="openPartSheet" hover-class="card-hover" hover-stay-time="80">
+                    <text class="charges-mini-action-text">{{texts.addPart}}</text>
+                  </view>
+                </view>
+              </view>
+              <view wx:if="{{sectionErrorMessages.partNotWrittenOff}}" class="charges-business-warning"><text>{{sectionErrorMessages.partNotWrittenOff}}</text></view>
+              <view wx:elif="{{partNotWrittenOffCount > 0}}" class="charges-business-warning">
+                <text>有未销账部品，请督促部品归还、销账！</text>
+              </view>
+              <view wx:if="{{!partsLoaded}}" class="detail-empty-inline"><text>部品明细加载失败，请重试后再编辑或开票</text></view>
+              <view wx:elif="{{partItems.length}}" class="charges-card-list">
+                <view wx:for="{{partItems}}" wx:key="id" class="charges-simple-card tone-part {{isEditing ? 'is-editable' : ''}}" data-index="{{index}}" bindtap="openPartSheet" hover-class="card-hover" hover-stay-time="80">
+                  <view class="charges-card-head">
+                    <view class="charges-card-title-wrap">
+                      <text class="charges-card-title">{{item.name}}</text>
+                      <text class="charges-card-meta">{{item.no}} / {{item.sn}}</text>
+                    </view>
+                    <text class="charges-card-amount">{{item.total}}{{texts.yuan}}</text>
+                  </view>
+                  <view class="charges-card-foot">
+                    <text class="charges-card-foot-text">{{texts.partQty}} {{item.qty}}</text>
+                    <text class="charges-card-foot-text">{{texts.partPrice}} {{item.price}}{{texts.yuan}}</text>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{texts.emptyParts}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.ownerTitle}}</text>
+                </view>
+              </view>
+              <block wx:if="{{isEditing}}">
+                <view class="charges-form-grid">
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.chargeProject}}</text>
+                    <view class="charges-money-readonly"><text>{{editForm.xiangmu || texts.emptyValue}}</text></view>
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.projectCode}}</text>
+                    <view class="charges-money-readonly"><text>{{editForm.xiangmuCode || texts.emptyValue}}</text></view>
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.personInCharge}}</text>
+                    <picker range="{{editWorkerOptions}}" value="{{editWorkerIndex}}" bindchange="onWorkerPickerChange">
+                      <view class="detail-picker with-arrow">
+                        <text class="detail-picker-value">{{editWorkerIndex > 0 ? editWorkerOptions[editWorkerIndex] : '请选择'}}</text>
+                        <view class="detail-picker-arrow"></view>
+                      </view>
+                    </picker>
+                  </view>
+                  <view class="charges-form-field">
+                    <text class="detail-form-label">{{texts.swo}}</text>
+                    <view class="charges-money-readonly"><text>{{editForm.swo || texts.emptyValue}}</text></view>
+                  </view>
+                  <view class="charges-form-field is-full">
+                    <text class="detail-form-label">{{texts.note}}</text>
+                    <textarea class="detail-textarea" maxlength="100" value="{{editForm.note}}" data-field="editForm.note" bindinput="onEditInput" placeholder-class="detail-placeholder"></textarea>
+                  </view>
+                </view>
+              </block>
+              <view wx:else class="charges-info-grid">
+                <view wx:for="{{ownerRows}}" wx:for-item="row" wx:key="id" class="charges-info-row {{row.isFull ? 'is-single' : ''}}">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="charges-info-cell {{field.isFull ? 'is-full' : ''}}">
+                    <text class="manager-info-label charges-info-label">{{field.label}}</text>
+                    <text class="manager-info-value charges-info-value">{{field.value}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.confirmTitle}}</text>
+                </view>
+              </view>
+              <view class="charges-info-grid">
+                <view wx:for="{{confirmRows}}" wx:for-item="row" wx:key="id" class="charges-info-row {{row.isFull ? 'is-single' : ''}}">
+                  <view wx:for="{{row.fields}}" wx:for-item="field" wx:key="key" class="charges-info-cell {{field.isFull ? 'is-full' : ''}}">
+                    <text class="manager-info-label charges-info-label">{{field.label}}</text>
+                    <text class="manager-info-value charges-info-value">{{field.value}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.attachTitle}}</text>
+                  <text class="detail-section-title-ref">{{sectionErrorMessages.attachments ? '--' : attachmentItems.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{sectionErrorMessages.attachments}}" class="detail-empty-inline"><text>{{sectionErrorMessages.attachments}}</text></view>
+              <view wx:elif="{{attachmentItems.length}}" class="charges-card-list">
+                <view wx:for="{{attachmentItems}}" wx:key="id" class="charges-simple-card tone-attach" data-location="{{item.location}}" data-name="{{item.title}}" bindtap="openAttachment" hover-class="card-hover" hover-stay-time="80">
+                  <view class="charges-card-head">
+                    <view class="charges-card-title-wrap">
+                      <text class="charges-card-title">{{item.title}}</text>
+                      <text class="charges-card-meta">{{texts.copyAttachment}}</text>
+                    </view>
+                    <view class="charges-link-arrow"></view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{texts.emptyAttach}}</text>
+              </view>
+            </view>
+
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.updateTitle}}</text>
+                </view>
+              </view>
+              <view class="charges-update-card">
+                <text class="charges-update-text">{{updateDetail}}</text>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'chargeHistory'}}">
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.chargeHistoryTab}}</text>
+                  <text class="detail-section-title-ref">{{sectionErrorMessages.chargesHistory ? '--' : chargeHistory.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{sectionErrorMessages.chargesHistory}}" class="detail-empty-inline"><text>{{sectionErrorMessages.chargesHistory}}</text></view>
+              <view wx:elif="{{chargeHistory.length}}" class="charges-history-list">
+                <view
+                  wx:for="{{chargeHistory}}"
+                  wx:key="id"
+                  class="charges-history-card tone-{{item.tone}}"
+                  data-id="{{item.id}}"
+                  data-refno="{{item.rawRefNo}}"
+                  data-sapparatusid="{{item.sApparatusId}}"
+                  bindtap="onChargeHistoryTap"
+                  hover-class="card-hover"
+                  hover-stay-time="80"
+                >
+                  <view class="charges-history-head">
+                    <view class="charges-history-head-main">
+                      <text class="charges-history-title">{{item.refNo}}</text>
+                    </view>
+                    <text class="charges-history-amount">{{item.feeSum}}</text>
+                  </view>
+                  <view class="charges-history-detail-list">
+                    <view wx:for="{{item.rows}}" wx:for-item="field" wx:key="id" class="charges-history-detail-field">
+                      <text class="charges-history-detail-label">{{field.label}}</text>
+                      <text class="charges-history-detail-value">{{field.value}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{texts.emptyChargeHistory}}</text>
+              </view>
+            </view>
+          </block>
+
+          <block wx:elif="{{activeTab === 'receiptHistory'}}">
+            <view class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head">
+                <view class="detail-section-title-row">
+                  <text class="detail-section-title">{{texts.receiptHistoryTab}}</text>
+                  <text class="detail-section-title-ref">{{sectionErrorMessages.receiptHistory ? '--' : receiptHistory.length}}</text>
+                </view>
+              </view>
+              <view wx:if="{{!sectionErrorMessages.receiptHistory}}" class="charges-receipt-summary-grid">
+                <view class="charges-receipt-summary-item is-total">
+                  <text class="charges-receipt-summary-label">{{texts.amountTotal}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.summary}}</text>
+                </view>
+                <view class="charges-receipt-summary-item is-paid">
+                  <text class="charges-receipt-summary-label">{{texts.amountPaid}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.income}}</text>
+                </view>
+                <view class="charges-receipt-summary-item is-unpaid">
+                  <text class="charges-receipt-summary-label">{{texts.amountUnpaid}}</text>
+                  <text class="charges-receipt-summary-value">{{receiptSummary.unpaid}}</text>
+                </view>
+              </view>
+
+              <view wx:if="{{sectionErrorMessages.receiptHistory}}" class="detail-empty-inline"><text>{{sectionErrorMessages.receiptHistory}}</text></view>
+              <view wx:elif="{{receiptHistory.length}}" class="charges-history-list">
+                <view wx:for="{{receiptHistory}}" wx:key="id" class="charges-history-card charges-receipt-card tone-{{item.tone}}">
+                  <view class="charges-history-head">
+                    <view class="charges-history-head-main">
+                      <text class="charges-history-title">{{item.title}}</text>
+                    </view>
+                    <text class="charges-receipt-status">{{item.statusText}}</text>
+                  </view>
+                  <view class="charges-history-detail-list">
+                    <view wx:for="{{item.rows}}" wx:for-item="field" wx:key="id" class="charges-history-detail-field">
+                      <text class="charges-history-detail-label">{{field.label}}</text>
+                      <text class="charges-history-detail-value">{{field.value}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+              <view wx:else class="detail-empty-inline">
+                <text class="detail-empty-inline-text">{{texts.emptyReceiptHistory}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="enter-block entered">
+      <view class="pending-empty-card detail-empty-card">
+        <text class="pending-empty-title">{{loadError || texts.emptyTitle}}</text>
+        <text class="pending-empty-subtitle">{{loadError ? '请检查网络后重试' : texts.emptySubtitle}}</text>
+        <view wx:if="{{loadError}}" class="detail-empty-action" bindtap="retryDetailSections"><text class="sheet-primary-btn-text">重试加载</text></view>
+        <view class="detail-empty-action" bindtap="goBack" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{texts.backToList}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{sheetVisible}}" class="charges-sheet-mask {{sheetEntered ? 'is-visible' : ''}}" catchtap="closeActiveSheet" catchtouchmove="noop">
+    <view class="charges-sheet-panel {{sheetEntered ? 'is-visible' : ''}}" catchtap="noop">
+      <view class="charges-sheet-top-shell" catchtouchmove="noop">
+        <view class="charges-sheet-handle"><view class="charges-sheet-handle-bar"></view></view>
+        <view class="charges-sheet-head">
+          <view class="charges-sheet-head-copy">
+            <text class="charges-sheet-title">{{sheetTitle}}</text>
+            <text class="charges-sheet-subtitle">{{sheetSubtitle}}</text>
+          </view>
+          <view class="charges-sheet-close" catchtap="closeActiveSheet" hover-class="icon-hover" hover-stay-time="80">
+            <view class="charges-sheet-close-x">
+              <view class="charges-sheet-close-line charges-sheet-close-line-a"></view>
+              <view class="charges-sheet-close-line charges-sheet-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="charges-sheet-scroll" enhanced="true" show-scrollbar="false">
+        <view wx:if="{{activeSheet === 'part'}}" class="charges-sheet-form">
+          <view class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.partName}}</text>
+            <input class="visit-sheet-input" maxlength="50" disabled="{{partSource === 'WX'}}" value="{{partDraft.name}}" data-field="partDraft.name" bindinput="onPartDraftInput" />
+          </view>
+          <view class="charges-sheet-row">
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partNo}}</text>
+              <input class="visit-sheet-input" maxlength="50" disabled="{{partSource === 'WX'}}" value="{{partDraft.no}}" data-field="partDraft.no" bindinput="onPartDraftInput" />
+            </view>
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partSN}}</text>
+              <input class="visit-sheet-input" maxlength="50" disabled="{{partSource === 'WX'}}" value="{{partDraft.sn}}" data-field="partDraft.sn" bindinput="onPartDraftInput" />
+            </view>
+          </view>
+          <view class="charges-sheet-row">
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partQty}}</text>
+              <input class="visit-sheet-input" type="number" disabled="{{partSource === 'WX'}}" value="{{partDraft.qty}}" data-field="partDraft.qty" bindinput="onPartDraftInput" />
+            </view>
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.partPrice}}</text>
+              <input class="visit-sheet-input" value="{{partDraft.price}}" data-field="partDraft.price" bindinput="onPartDraftInput" />
+            </view>
+          </view>
+          <view class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.partTotal}}</text>
+            <view class="charges-money-readonly is-total"><text>{{partDraft.total}}</text><text>{{texts.yuan}}</text></view>
+          </view>
+        </view>
+
+        <view wx:elif="{{activeSheet === 'relation'}}" class="charges-sheet-form">
+          <view wx:if="{{relationItemsDraft.length}}" class="charges-relation-current">
+            <view wx:for="{{relationItemsDraft}}" wx:key="id" class="charges-relation-chip">
+              <text class="charges-relation-chip-text">{{item.typeText}} / {{item.relationNo}}</text>
+              <text class="charges-relation-remove" data-index="{{index}}" bindtap="removeRelationDraft">解除关联</text>
+            </view>
+          </view>
+          <view class="charges-sheet-row">
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.relationType}}</text>
+              <picker range="{{relationTypeOptions}}" range-key="label" value="{{relationTypeIndex}}" bindchange="onRelationTypePickerChange">
+                <view class="visit-picker is-select">
+                  <text class="visit-picker-value">{{relationTypeOptions[relationTypeIndex].label}}</text>
+                  <view class="visit-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+            <view class="charges-sheet-field">
+              <text class="detail-form-label">{{texts.relationKeyword}}</text>
+              <input class="visit-sheet-input" value="{{relationDraft.keyword}}" data-field="relationDraft.keyword" bindinput="onRelationInput" bindconfirm="searchRelationOptions" confirm-type="search" />
+            </view>
+          </view>
+          <view wx:if="{{relationCustomers.length}}" class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.relationCustomer}}</text>
+            <picker range="{{relationCustomers}}" range-key="label" value="{{relationCustomerIndex}}" bindchange="onRelationCustomerPickerChange">
+              <view class="visit-picker is-select">
+                <text class="visit-picker-value">{{relationCustomers[relationCustomerIndex].label}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view wx:if="{{relationRefs.length}}" class="charges-sheet-field is-full">
+            <text class="detail-form-label">{{texts.relationSelect}}</text>
+            <picker range="{{relationRefs}}" range-key="label" value="{{relationRefIndex}}" bindchange="onRelationRefPickerChange">
+              <view class="visit-picker is-select">
+                <text class="visit-picker-value">{{relationRefs[relationRefIndex].label}}</text>
+                <view class="visit-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+          <view wx:if="{{optionsLoading}}" class="detail-empty-inline"><text>正在加载可关联号码…</text></view>
+        </view>
+      </scroll-view>
+
+      <view class="charges-sheet-actions">
+        <view wx:if="{{activeSheet === 'part' && partEditingIndex >= 0 && partSource === 'SFD'}}" class="visit-secondary-btn is-danger" bindtap="deletePartDraft" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{texts.delete}}</text>
+        </view>
+        <view class="visit-secondary-btn" bindtap="closeActiveSheet" hover-class="card-hover" hover-stay-time="80">
+          <text class="visit-secondary-btn-text">{{texts.cancel}}</text>
+        </view>
+        <view wx:if="{{activeSheet === 'part'}}" class="sheet-primary-btn" bindtap="savePartDraft" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{texts.confirm}}</text>
+        </view>
+        <view wx:elif="{{activeSheet === 'relation'}}" class="sheet-primary-btn" bindtap="saveRelation" hover-class="card-hover" hover-stay-time="80">
+          <text class="sheet-primary-btn-text">{{isRelationSaving ? texts.saving : texts.save}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

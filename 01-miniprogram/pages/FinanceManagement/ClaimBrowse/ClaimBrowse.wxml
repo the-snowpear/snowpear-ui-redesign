@@ -1,0 +1,184 @@
+<page-meta root-background-color="#F0F6FF" background-color="#F0F6FF" background-text-style="light" page-style="{{pageLockStyle}}"></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-finance-claim" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view>
+  <view class="travel-ambient ambient-b"></view>
+  <view class="travel-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80"><view class="nav-back-arrow"></view></view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}"><text class="top-nav-title">{{pageTitle}}</text></view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="travel-section-card claim-section-card">
+        <view class="travel-section-head">
+          <view class="travel-section-copy">
+            <text class="travel-section-title">{{filterVisible ? texts.filterTitle : resultTitle}}</text>
+            <text class="travel-section-count">{{summaryText}}</text>
+          </view>
+          <view class="online-section-actions">
+            <view class="review-section-action {{filterVisible ? 'is-active' : ''}}" bindtap="toggleSearchPanel" hover-class="icon-hover" hover-stay-time="80">
+              <view class="review-section-icon"><view class="review-section-icon-lens"></view><view class="review-section-icon-handle"></view></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 旧页超 100 条时 alert 提醒收窄条件；分页后改为标题卡片下的常驻提示气泡（对齐 OnlineSupportBrowse/PaymentBrowse） -->
+      <view wx:if="{{showManyResultTip}}" class="claim-many-tip"><text class="claim-many-tip-text">{{texts.manyResultTip}}</text></view>
+
+      <view wx:if="{{hasLoaded}}" class="receipt-filter-strip claim-filter-strip">
+        <view class="receipt-filter-chip {{statusFilters.unclaimed ? 'is-active is-unpaid' : ''}}" data-status="unclaimed" bindtap="toggleStatusFilter"><text>{{texts.unclaimedTab}}</text><text class="receipt-chip-count">{{statusCounts.unclaimed}}</text></view>
+        <view class="receipt-filter-chip {{statusFilters.part ? 'is-active is-part' : ''}}" data-status="part" bindtap="toggleStatusFilter"><text>{{texts.partTab}}</text><text class="receipt-chip-count">{{statusCounts.part}}</text></view>
+        <view class="receipt-filter-chip {{statusFilters.all ? 'is-active is-clear' : ''}}" data-status="all" bindtap="toggleStatusFilter"><text>{{texts.allTab}}</text><text class="receipt-chip-count">{{statusCounts.all}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{isLoading && !listData.length}}" class="travel-enter-block entered" style="transition-delay: 90ms;">
+      <view class="travel-list"><block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="idx"><view class="travel-skeleton-card travel-depth-{{idx % 3}} travel-card-entered" style="animation-delay: {{60 + idx * 94 + (idx % 3) * 26}}ms;"><view class="travel-skeleton-accent"></view><view class="travel-skeleton-main"><view class="travel-skeleton-line travel-skeleton-line-title"></view><view class="travel-skeleton-line"></view><view class="travel-skeleton-line"></view><view class="travel-skeleton-line"></view><view class="travel-skeleton-line travel-skeleton-line-address"></view></view></view></block></view>
+    </view>
+
+    <!-- 状态切换容器始终挂载，复用公共列表动画；业务操作按记录 id 定位。 -->
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 120ms;">
+      <view class="travel-list parts-history-motion-list">
+        <block wx:for="{{motionListData}}" wx:key="id" wx:for-item="item" wx:for-index="idx">
+          <view class="travel-card-shell parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}} {{item._motionGapClass}} travel-depth-{{idx % 3}} {{isEntered ? 'travel-card-entered' : ''}}">
+            <view class="travel-card" bindtap="onCardTap" data-id="{{item.id}}" hover-class="card-hover" hover-stay-time="80">
+              <view class="travel-card-accent-bar claim-accent-{{item.claimStatus}}"></view>
+              <view class="travel-card-main" style="background: #FFFFFF;">
+                <view class="travel-card-header">
+                  <view class="travel-card-title-row">
+                    <text class="travel-card-title">{{item.claimCustomerName}}</text>
+                    <text class="travel-card-pill receipt-ref-pill" style="{{item._refPillStyle}}">{{item.claimStatusLabel}}</text>
+                  </view>
+                </view>
+                <view class="travel-card-body">
+                  <view class="travel-field-row"><text class="travel-field-label">{{texts.amountLabel}}</text><text class="travel-field-value">{{item.amountReceived}}{{texts.currencyLabel}} / {{item.claimAmount}}{{texts.currencyLabel}}</text></view>
+                  <view class="travel-field-row"><text class="travel-field-label">{{texts.refLabel}}</text><text class="travel-field-value">{{item.refNo}} / {{item.fpNo}}</text></view>
+                  <view class="travel-field-row"><text class="travel-field-label">{{texts.claimLabel}}</text><text class="travel-field-value">{{item.recoder}} / {{item.recoderDate}}</text></view>
+                  <view class="travel-field-row" wx:if="{{item.remarks !== texts.emptyValue}}"><text class="travel-field-label">{{texts.noteLabel}}</text><text class="travel-field-value claim-note">{{item.remarks}}</text></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <list-load-state state="{{listLoadState}}" loading-text="{{texts.loadingMore}}" finished-text="{{texts.noMoreData}}" bindretry="retryClaimList" />
+    </view>
+
+    <view class="parts-history-empty-state {{hasLoaded && !isLoading && !listData.length ? 'is-visible' : 'is-hidden'}}"><view class="travel-empty-card"><text class="travel-empty-title">{{hasListError ? texts.loadFailed : texts.emptyText}}</text><text class="travel-empty-subtitle">{{hasListError ? texts.retryHint : texts.emptyHint}}</text><view wx:if="{{hasListError}}" class="claim-retry-btn {{isLoading ? 'is-disabled' : ''}}" bindtap="retryClaimList" hover-class="{{isLoading ? 'none' : 'card-hover'}}" hover-stay-time="80"><text class="claim-retry-btn-text">{{texts.retryAction}}</text></view></view></view>
+  </view>
+
+  <view wx:if="{{filterVisible}}" class="filter-mask {{filterEntered ? 'is-visible' : ''}}" style="{{filterBackdropStyle}}" bindtap="closeFilter" catchtouchmove="noop">
+    <view class="filter-panel {{filterEntered ? 'is-visible' : ''}}" style="{{filterPanelStyle}}" catchtap="noop">
+      <view
+        class="filter-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="handleDrawerTouchMove"
+        catchtouchend="finishDrawerTouch"
+        catchtouchcancel="finishDrawerTouch"
+        data-drawer="filter"
+      >
+        <view
+          class="filter-drag-bar"
+          catchtouchstart="handleDrawerTouchStart"
+          catchtouchmove="handleDrawerTouchMove"
+          catchtouchend="finishDrawerTouch"
+          catchtouchcancel="finishDrawerTouch"
+          data-drawer="filter"
+        >
+          <view class="filter-drag-indicator"></view>
+        </view>
+        <view class="filter-head">
+          <view class="filter-head-copy"><text class="filter-title">{{texts.filterTitle}}</text></view>
+          <view class="filter-close" catchtouchstart="noop" catchtouchend="closeFilter" catchtap="closeFilter" hover-class="icon-hover" hover-stay-time="80">
+            <view class="filter-close-x">
+              <view class="filter-close-line filter-close-line-a"></view>
+              <view class="filter-close-line filter-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="filter-scroll" enhanced="true" show-scrollbar="false">
+        <view class="filter-grid">
+          <view class="filter-item full filter-search-top">
+            <text class="filter-label">{{texts.keywordLabel}}</text>
+            <view class="add-search-shell">
+              <input class="add-search-input" value="{{filterKeyword}}" placeholder="{{texts.keywordPlaceholder}}" placeholder-class="add-search-placeholder" data-field="filterKeyword" bindinput="onInput" bindconfirm="onKeywordConfirm" confirm-type="search" />
+            </view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.claimRefNoLabel}}</text><view class="filter-input-wrap"><input class="filter-input" placeholder="{{texts.claimRefNoPlaceholder}}" value="{{filterClaimRefNo}}" data-field="filterClaimRefNo" bindinput="onInput" /><view wx:if="{{filterClaimRefNo}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterClaimRefNo"><view class="filter-input-clear-icon"><view class="filter-input-clear-line filter-input-clear-line-a"></view><view class="filter-input-clear-line filter-input-clear-line-b"></view></view></view></view></view></view>
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.receiptCompanyLabel}}</text><picker class="filter-picker-control" range="{{receiptCompanyOptions}}" value="{{filterReceiptCompany}}" data-field="filterReceiptCompany" bindchange="onPickerChange"><view class="filter-picker"><text class="filter-picker-text {{receiptCompanyOptions[filterReceiptCompany] === 'All' ? 'is-all' : ''}}">{{receiptCompanyOptions[filterReceiptCompany]}}</text><view class="filter-picker-arrow"></view></view></picker></view></view>
+          </view>
+
+          <view class="filter-item full"><text class="filter-label">{{texts.customerLabel}}</text><view class="filter-input-wrap"><input class="filter-input" placeholder="{{texts.customerPlaceholder}}" value="{{filterCustomerName}}" data-field="filterCustomerName" bindinput="onInput" /><view wx:if="{{filterCustomerName}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterCustomerName"><view class="filter-input-clear-icon"><view class="filter-input-clear-line filter-input-clear-line-a"></view><view class="filter-input-clear-line filter-input-clear-line-b"></view></view></view></view></view>
+          <view class="filter-item full"><text class="filter-label">{{texts.abstractLabel}}</text><view class="filter-input-wrap"><input class="filter-input" placeholder="{{texts.abstractPlaceholder}}" value="{{filterAbstract}}" data-field="filterAbstract" bindinput="onInput" /><view wx:if="{{filterAbstract}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterAbstract"><view class="filter-input-clear-icon"><view class="filter-input-clear-line filter-input-clear-line-a"></view><view class="filter-input-clear-line filter-input-clear-line-b"></view></view></view></view></view>
+
+          <view class="filter-row">
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.workerLabel}}</text><picker class="filter-picker-control" range="{{workerOptionLabels}}" value="{{filterWorker}}" data-field="filterWorker" bindchange="onPickerChange"><view class="filter-picker"><text class="filter-picker-text {{workerOptions[filterWorker] === 'All' ? 'is-all' : ''}}">{{workerOptionLabels[filterWorker]}}</text><view class="filter-picker-arrow"></view></view></picker></view></view>
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.statusLabel}}</text><picker class="filter-picker-control" range="{{statusOptions}}" value="{{filterStatus}}" data-field="filterStatus" bindchange="onPickerChange"><view class="filter-picker"><text class="filter-picker-text {{statusOptions[filterStatus] === 'All' ? 'is-all' : ''}}">{{statusOptions[filterStatus]}}</text><view class="filter-picker-arrow"></view></view></picker></view></view>
+          </view>
+
+          <view class="filter-row">
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.dateFromLabel}}</text><view class="filter-input-wrap claim-date-wrap"><picker class="filter-picker-control" mode="date" value="{{filterDateFrom}}" data-field="filterDateFrom" bindchange="onDateChange"><view class="filter-picker"><text class="filter-picker-text {{filterDateFrom ? '' : 'is-placeholder'}}">{{filterDateFrom || texts.selectDate}}</text><view wx:if="{{!filterDateFrom}}" class="filter-picker-arrow"></view></view></picker><view wx:if="{{filterDateFrom}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterDateFrom"><view class="filter-input-clear-icon"><view class="filter-input-clear-line filter-input-clear-line-a"></view><view class="filter-input-clear-line filter-input-clear-line-b"></view></view></view></view></view></view>
+            <view class="filter-cell"><view class="filter-item half"><text class="filter-label">{{texts.dateToLabel}}</text><view class="filter-input-wrap claim-date-wrap"><picker class="filter-picker-control" mode="date" value="{{filterDateTo}}" data-field="filterDateTo" bindchange="onDateChange"><view class="filter-picker"><text class="filter-picker-text {{filterDateTo ? '' : 'is-placeholder'}}">{{filterDateTo || texts.selectDate}}</text><view wx:if="{{!filterDateTo}}" class="filter-picker-arrow"></view></view></picker><view wx:if="{{filterDateTo}}" class="filter-input-clear" catchtap="clearFilterInput" data-field="filterDateTo"><view class="filter-input-clear-icon"><view class="filter-input-clear-line filter-input-clear-line-a"></view><view class="filter-input-clear-line filter-input-clear-line-b"></view></view></view></view></view></view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="filter-actions"><view class="filter-btn filter-btn-reset" bindtap="runDefaultFilterQuery" hover-class="card-hover" hover-stay-time="80"><text class="filter-btn-text">{{texts.defaultQuery}}</text></view><view class="filter-btn filter-btn-submit" bindtap="submitFilter" hover-class="card-hover" hover-stay-time="80"><text class="filter-btn-text">{{texts.submit}}</text></view></view>
+    </view>
+  </view>
+
+  <view wx:if="{{detailVisible}}" class="charges-detail-mask {{detailEntered ? 'is-visible' : ''}}" catchtap="closeDetail" catchtouchmove="noop">
+    <view class="charges-detail-panel claim-detail-panel {{detailEntered ? 'is-visible' : ''}}" catchtap="noop">
+      <view class="filter-drag-bar"><view class="filter-drag-indicator"></view></view>
+      <view class="filter-head"><view class="filter-head-copy"><text class="filter-title">{{texts.detailTitle}}</text><text class="charges-detail-subtitle">{{detailHeader.claimCustomerName}} / {{detailHeader.claimStatusLabel}}</text></view><view class="filter-close" catchtap="closeDetail" hover-class="icon-hover" hover-stay-time="80"><view class="filter-close-x"><view class="filter-close-line filter-close-line-a"></view><view class="filter-close-line filter-close-line-b"></view></view></view></view>
+
+      <view wx:if="{{detailLoading}}" class="charges-detail-loading"><text>{{texts.detailLoading}}</text></view>
+      <scroll-view wx:else scroll-y class="charges-detail-scroll" enhanced="true" show-scrollbar="false">
+        <view class="charges-detail-content">
+          <view class="charges-detail-hero claim-detail-hero">
+            <text class="charges-detail-title">{{detailHeader.claimCustomerName}}</text>
+            <text class="charges-detail-desc">{{detailHeader.refNo}} / {{detailHeader.amountReceived}}{{texts.currencyLabel}}</text>
+          </view>
+          <view class="contract-info-grid">
+            <block wx:for="{{detailRowPairs}}" wx:key="id" wx:for-item="row">
+              <view class="contract-info-row {{row.wide ? 'is-wide' : ''}} {{row.single ? 'is-single' : ''}}">
+                <view class="contract-info-cell"><text class="contract-info-label">{{row.left.label}}</text><text class="contract-info-value">{{row.left.value}}</text></view>
+                <view wx:if="{{row.right}}" class="contract-info-cell"><text class="contract-info-label">{{row.right.label}}</text><text class="contract-info-value">{{row.right.value}}</text></view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="filter-actions charges-detail-actions"><view class="filter-btn filter-btn-submit" bindtap="closeDetail" hover-class="card-hover" hover-stay-time="80"><text class="filter-btn-text">{{texts.closeText}}</text></view></view>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

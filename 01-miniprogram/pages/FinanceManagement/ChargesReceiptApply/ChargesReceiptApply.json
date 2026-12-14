@@ -1,0 +1,6 @@
+{
+  "usingComponents": { "auth-state": "/components/auth-state/auth-state" },
+  "navigationStyle": "custom",
+  "backgroundColor": "#EEF9F8",
+  "backgroundTextStyle": "dark"
+}

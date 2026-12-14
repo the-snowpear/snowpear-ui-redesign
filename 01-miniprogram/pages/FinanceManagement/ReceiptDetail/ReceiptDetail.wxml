@@ -1,0 +1,74 @@
+<template name="form-field">
+  <view class="receipt-form-field {{field.type === 'textarea' ? 'is-full' : ''}}">
+    <text class="detail-form-label">{{field.label}}</text>
+    <view wx:if="{{field.readOnly}}" class="detail-input"><text>{{field.value || '—'}}</text></view>
+    <picker wx:elif="{{field.choices}}" range="{{field.labels}}" value="{{field.index}}" data-key="{{field.key}}" bindchange="onPicker" disabled="{{disabled}}"><view class="detail-picker with-arrow"><text>{{field.value ? field.labels[field.index] : '请选择'}}</text><view class="detail-picker-arrow"></view></view></picker>
+    <picker wx:elif="{{field.type === 'date'}}" mode="date" value="{{field.value}}" data-key="{{field.key}}" bindchange="onInput" disabled="{{disabled}}"><view class="detail-picker with-arrow"><text>{{field.value || '选择日期'}}</text><view class="detail-picker-arrow"></view></view></picker>
+    <textarea wx:elif="{{field.type === 'textarea'}}" class="detail-textarea" value="{{field.value}}" maxlength="{{field.max}}" data-key="{{field.key}}" bindinput="onInput" disabled="{{disabled}}" />
+    <input wx:else class="detail-input" value="{{field.value}}" maxlength="{{field.max}}" placeholder="{{field.placeholder || '请输入'}}" data-key="{{field.key}}" bindinput="onInput" disabled="{{disabled}}" />
+  </view>
+</template>
+<page-meta root-background-color="#EEF9F8" background-color="#EEF9F8" />
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+  <view class="pending-page dispatch-page charges-detail-page receipt-page">
+    <view class="pending-ambient ambient-a"></view><view class="pending-ambient ambient-b"></view>
+    <view class="top-nav-shell" style="{{topNavShellStyle}}"><view class="top-nav-row" style="{{topNavRowStyle}}"><view class="top-nav-side" style="{{topNavSideStyle}}"><view class="nav-back-btn" bindtap="goBack"><view class="nav-back-arrow"></view></view></view><view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}"><text class="top-nav-title">发票详情</text></view><view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view></view></view>
+    <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+    <view class="pending-content charges-detail-content">
+      <view wx:if="{{loading && !detail}}" class="receipt-empty">正在读取发票资料…</view>
+      <view wx:elif="{{loadError}}" class="receipt-empty"><text>{{loadError}}</text><button class="receipt-primary" bindtap="load">重试加载</button></view>
+      <block wx:elif="{{detail}}">
+        <!-- 标题卡沿用已完成 ChargesReceiptApply 页面结构与色彩。 -->
+        <view class="detail-section-card sheet-panel charges-section-card receipt-heading">
+          <view class="detail-section-head charges-section-head"><text class="detail-section-title">{{values.fp_kehu || '发票申请'}}</text></view>
+          <view class="receipt-heading-meta"><text>申请单 #{{id}}</text><text>{{values.fp_no ? '已开票' : '待开票'}}</text></view>
+          <view class="receipt-heading-reference" bindtap="openSource"><text>{{values.fp_xiangmu || '发票项目'}}</text><text>{{values.fp_hetong || '—'}} {{values.fp_source_ID ? '↗' : ''}}</text></view>
+          <view class="receipt-ledger"><view><text class="ledger-label">申请金额</text><text class="ledger-amount">{{values.fp_sum || '0.00'}}<text class="ledger-unit">元</text></text></view><view><text class="ledger-label">开票合计</text><text class="ledger-secondary">{{values.kp_sum || '0.00'}}</text></view><view><text class="ledger-label">共计票款</text><text class="ledger-secondary">{{values.fp_weikuan || '0.00'}}</text></view></view>
+        </view>
+        <block wx:if="{{action}}">
+          <view class="detail-section-card sheet-panel charges-section-card">
+            <view class="detail-section-head charges-section-head"><text class="detail-section-title">{{actionTitle}}</text><text class="receipt-cancel" bindtap="closeAction">取消</text></view>
+            <view wx:if="{{action === 'confirmVoid'}}" class="receipt-notice">请核对原票金额、新票金额与共计票款。{{repeatedConfirmation ? '此申请已确认过，本次为重新确认。' : ''}}</view>
+            <view class="receipt-form-grid"><template wx:for="{{actionFields}}" wx:key="key" is="form-field" data="{{field:item,disabled:saving}}" /></view>
+            <button class="receipt-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="submit">确认保存</button>
+          </view>
+        </block>
+        <block wx:else>
+          <view wx:if="{{!editing}}" class="receipt-actions">
+            <button wx:if="{{detail.permissions.canEdit}}" bindtap="beginEdit">修改申请</button><button wx:if="{{detail.permissions.canAudit}}" data-action="audit" bindtap="openAction">审批</button><button wx:if="{{detail.permissions.canIssue}}" data-action="issue" bindtap="openAction">开票</button><button data-action="express" bindtap="openAction">快递</button><button data-action="sign" bindtap="openAction">签收</button>
+          </view>
+          <scroll-view wx:if="{{!editing}}" scroll-x class="receipt-tabs" show-scrollbar="{{false}}"><view class="receipt-tab-track"><view wx:for="{{tabs}}" wx:key="key" class="receipt-tab {{tab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchTab">{{item.label}}</view></view></scroll-view>
+          <block wx:if="{{tab === 'basic'}}">
+            <view class="detail-section-card sheet-panel charges-section-card"><view class="detail-section-head charges-section-head"><text class="detail-section-title">申请信息</text><text wx:if="{{editing}}" class="receipt-cancel" bindtap="cancelEdit">取消修改</text></view><view class="receipt-form-grid"><block wx:for="{{basicFields}}" wx:key="key"><template wx:if="{{editing}}" is="form-field" data="{{field:item,disabled:saving}}" /><view wx:else class="receipt-value-field"><text class="receipt-value-label">{{item.label}}</text><text class="receipt-value">{{item.value || '—'}}</text></view></block></view></view>
+            <view class="detail-section-card sheet-panel charges-section-card"><view class="detail-section-head charges-section-head"><text class="detail-section-title">开票信息</text></view><view class="receipt-form-grid"><block wx:for="{{taxFields}}" wx:key="key"><template wx:if="{{editing}}" is="form-field" data="{{field:item,disabled:saving}}" /><view wx:else class="receipt-value-field"><text class="receipt-value-label">{{item.label}}</text><text class="receipt-value">{{item.value || '—'}}</text></view></block></view><view wx:if="{{editing && customerChanged}}" class="receipt-notice"><text>开票信息已变更，保存时将同步用户开票档案。</text><checkbox-group bindchange="keepCustomer"><label><checkbox value="keep" checked="{{keepCustomerInfo}}" /><text>不更新用户开票信息</text></label></checkbox-group></view></view>
+            <view class="detail-section-card sheet-panel charges-section-card"><view class="detail-section-head charges-section-head"><text class="detail-section-title">发票明细</text><text wx:if="{{editing}}" class="receipt-cancel" bindtap="addLine">＋ 添加</text></view>
+              <view wx:for="{{items}}" wx:key="index" wx:for-item="line" wx:for-index="lineIndex" class="receipt-line"><view class="receipt-line-heading"><text class="receipt-line-index">{{lineIndex + 1}}</text><text>{{line.summary || '未命名明细'}}</text><text class="receipt-line-money">{{line.total}} 元</text></view>
+                <view wx:if="{{editing}}" class="receipt-line-form"><input class="detail-input" value="{{line.summary}}" placeholder="货物或服务名称" maxlength="50" data-index="{{lineIndex}}" data-key="summary" bindinput="onLineInput" /><input class="detail-input" value="{{line.specification}}" placeholder="规格型号" maxlength="50" data-index="{{lineIndex}}" data-key="specification" bindinput="onLineInput" /><input class="detail-input" value="{{line.unit}}" placeholder="单位" maxlength="5" data-index="{{lineIndex}}" data-key="unit" bindinput="onLineInput" /><input class="detail-input" value="{{line.amount}}" placeholder="数量（空为1）" data-index="{{lineIndex}}" data-key="amount" bindinput="onLineInput" /><input class="detail-input" value="{{line.unitPrice}}" placeholder="单价" data-index="{{lineIndex}}" data-key="unitPrice" bindinput="onLineInput" /><text class="receipt-danger" data-index="{{lineIndex}}" bindtap="removeLine">移除明细</text></view>
+                <view wx:else class="receipt-line-info"><text>规格 {{line.specification || '—'}}</text><text>{{line.amount || '—'}} {{line.unit || ''}} × {{line.unitPrice || '0'}} 元</text></view>
+              </view><view class="receipt-total"><text>金额合计</text><text>{{total}} 元</text></view>
+            </view>
+            <button wx:if="{{editing}}" class="receipt-primary" bindtap="submit" loading="{{saving}}" disabled="{{saving}}">保存申请</button>
+            <view wx:if="{{!editing}}" class="detail-section-card sheet-panel charges-section-card">
+              <view class="detail-section-head charges-section-head"><text class="detail-section-title">本单到款</text></view>
+              <view class="receipt-total"><text>到款合计</text><text>{{detail.received || '0.00'}} 元</text></view><view class="receipt-total"><text>尾款</text><text>{{detail.balance || '0.00'}} 元</text></view>
+              <view wx:for="{{detail.claims}}" wx:key="index" class="receipt-value-field"><text class="receipt-value-label">{{item.Date || '日期未填写'}} · {{item.Recoder || '认领人未填写'}}</text><text class="receipt-value">到款 {{item.Amount || '0.00'}} 元</text></view>
+              <view wx:if="{{!detail.claims.length && values.fp_daokuan_memo}}" class="receipt-value">{{values.fp_daokuan_memo}}</view>
+              <view wx:if="{{!detail.claims.length}}" class="receipt-value-field"><text class="receipt-value-label">到款确认</text><text class="receipt-value">{{values.fp_daokuan_zr || '—'}} · {{values.fp_daokuan_zrdate || '—'}}</text></view>
+            </view>
+            <view wx:if="{{!editing}}" class="detail-section-card sheet-panel charges-section-card"><view class="detail-section-head charges-section-head"><text class="detail-section-title">处理记录</text></view><view class="receipt-value-field"><text class="receipt-value-label">申请</text><text class="receipt-value">{{values.fp_worker || '—'}} · {{values.fp_date || '—'}}</text></view><view class="receipt-value-field"><text class="receipt-value-label">审批</text><text class="receipt-value">{{values.fp_shenpi || '—'}} · {{values.fp_shenpi_yj === 'Y' ? '同意' : values.fp_shenpi_yj === 'N' ? '不同意' : '待审批'}} · {{values.fp_shenpi_date || '—'}}</text></view><view class="receipt-value-field"><text class="receipt-value-label">开票</text><text class="receipt-value">{{values.fp_kaipiao || '—'}} · {{values.fp_kaipiao_date || '—'}}</text></view><view class="receipt-value-field"><text class="receipt-value-label">发票号码</text><text class="receipt-value">{{values.fp_no || '—'}} · {{values.kp_tax || '—'}}</text></view><view class="receipt-value-field"><text class="receipt-value-label">快递</text><text class="receipt-value">{{values.fp_kuaidi_no || '—'}} · {{values.fp_kuaidi_date || '—'}}</text></view><view class="receipt-value-field"><text class="receipt-value-label">签收</text><text class="receipt-value">{{values.fp_queren || '—'}} · {{values.fp_queren_date || '—'}}</text></view></view>
+          </block>
+          <block wx:else>
+            <view class="receipt-collection-heading"><text>共 {{totalCount}} 条记录</text><button wx:if="{{tab === 'tail'}}" data-action="tail" bindtap="openAction">＋ 跟踪记录</button><button wx:if="{{tab === 'void'}}" data-action="void" bindtap="openAction">＋ 作废 / 重开</button></view>
+            <view wx:if="{{tab === 'files'}}" class="receipt-upload"><text>选择文件后上传并关联当前发票</text><file-upload-picker disabled="{{uploading || saving}}" bindselect="onFileSelect" /></view>
+            <view wx:if="{{tab === 'files' && detail.legacyFiles.length}}" class="receipt-legacy-files"><text class="receipt-value-label">原申请中的历史附件</text><view wx:for="{{detail.legacyFiles}}" wx:key="id" class="receipt-record" data-id="{{item.id}}" bindtap="openCard"><view class="receipt-record-title"><text>{{item.title}}</text><text>打开 ↗</text></view></view></view>
+            <view class="parts-history-motion-list"><view wx:for="{{list}}" wx:key="id" class="receipt-record parts-history-motion-item is-{{item._motionState}} {{item._motionDelayClass}}" data-id="{{item.id}}" bindtap="openCard"><view class="receipt-record-title"><text>{{item.title || '记录'}}</text><text>#{{item.id}}</text></view><view wx:for="{{item.fields}}" wx:for-item="value" wx:key="key" class="receipt-record-field"><text>{{value.label}}</text><text>{{value.value || '—'}}</text></view>
+              <view class="receipt-record-actions" wx:if="{{tab === 'tail' || tab === 'void' || tab === 'files'}}"><button wx:if="{{tab === 'tail' || (tab === 'void' && (detail.permissions.canDeleteVoid || item.values.fp_worker === detail.permissions.actorName))}}" data-id="{{item.id}}" data-action="{{tab}}" catchtap="openAction">修改</button><button wx:if="{{tab === 'void' && detail.permissions.canConfirmVoid}}" data-id="{{item.id}}" data-action="confirmVoid" catchtap="openAction">确认</button><button wx:if="{{(tab === 'tail' && detail.permissions.canDeleteTail) || (tab === 'void' && detail.permissions.canDeleteVoid) || (tab === 'files' && detail.permissions.canDeleteFile)}}" class="receipt-danger" data-id="{{item.id}}" catchtap="deleteRecord">删除</button></view>
+            </view></view>
+            <view wx:if="{{!list.length}}" class="receipt-empty"><text>{{listLoading ? '正在加载记录…' : listError || '暂无相关记录'}}</text><button wx:if="{{listError}}" class="receipt-primary" bindtap="retryCards">重试</button></view><list-load-state state="{{listLoadState}}" bindretry="retryCards" finished-text="当前记录已全部加载" />
+          </block>
+        </block>
+      </block>
+    </view>
+  </view>
+</block>

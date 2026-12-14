@@ -1,0 +1,147 @@
+@import '../cross-package-page-styles.wxss';
+
+.travel-page-finance-charges .travel-section-card {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(59, 130, 246, 0.09) 100%);
+}
+
+.travel-page-finance-charges .review-section-action.is-active {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.32);
+}
+
+.travel-page-finance-charges .review-section-icon-lens {
+  border-color: #0F766E;
+}
+
+.travel-page-finance-charges .review-section-icon-handle {
+  background: #0F766E;
+}
+
+.travel-page-finance-charges .online-add-icon-h,
+.travel-page-finance-charges .online-add-icon-v {
+  background: #0F766E;
+}
+
+.charges-browse-accent {
+  background: linear-gradient(180deg, #94A3B8 0%, #CBD5E1 100%);
+}
+
+.charges-card-main {
+  background: transparent;
+}
+
+.charges-card-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.charges-card-ref {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #64748B;
+  word-break: break-all;
+}
+
+.charges-card.is-finance-confirmed .charges-browse-accent {
+  background: linear-gradient(180deg, #14B8A6 0%, #2DD4BF 100%);
+}
+
+.charges-card.is-finance-confirmed {
+  background: linear-gradient(145deg, rgba(248, 253, 251, 0.98) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border-color: rgba(153, 246, 228, 0.72);
+}
+
+.charges-card.is-area-confirmed .charges-browse-accent {
+  background: linear-gradient(180deg, #06B6D4 0%, #38BDF8 100%);
+}
+
+.charges-card.is-area-confirmed {
+  background: linear-gradient(145deg, rgba(248, 253, 255, 0.98) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border-color: rgba(191, 219, 254, 0.72);
+}
+
+.charges-card.is-unconfirmed .charges-browse-accent {
+  background: linear-gradient(180deg, #F59E0B 0%, #FBBF24 100%);
+}
+
+.charges-card.is-unconfirmed {
+  background: linear-gradient(145deg, rgba(255, 252, 247, 0.99) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border-color: rgba(253, 230, 138, 0.76);
+}
+
+.charges-card.is-finance-confirmed .charges-card-ref {
+  color: #0F766E;
+}
+
+.charges-card.is-area-confirmed .charges-card-ref {
+  color: #0E7490;
+}
+
+.charges-card.is-unconfirmed .charges-card-ref {
+  color: #B45309;
+}
+
+.travel-page-finance-charges .travel-field-label {
+  width: 96rpx;
+}
+
+.charges-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 旧页超 100 条 alert 的分页替代：标题卡片下的常驻提示气泡（对齐 OnlineSupportBrowse/PaymentBrowse） */
+.travel-page-finance-charges .charges-many-tip {
+  margin: 16rpx 0 0;
+  padding: 18rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.34) 0%, rgba(252, 211, 77, 0.26) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(180, 83, 9, 0.06);
+}
+
+.travel-page-finance-charges .charges-many-tip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #92400E;
+}
+
+/* 列表加载失败时的重试按钮（空态卡片内，对齐 OnlineSupportBrowse/PaymentBrowse） */
+.travel-page-finance-charges .charges-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.18);
+}
+
+.travel-page-finance-charges .charges-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-finance-charges .charges-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 复用同类台账的日期清空与独立查询入口，保留原生日期 picker。 */
+.travel-page-finance-charges .charges-label-row { display: flex; align-items: center; justify-content: space-between; }
+.travel-page-finance-charges .charges-clear-link { padding: 8rpx 4rpx; color: #0F766E; font-size: 22rpx; }
+.travel-page-finance-charges .charges-keyword-row { display: flex; align-items: center; }
+.travel-page-finance-charges .charges-keyword-row .add-search-input { flex: 1; min-width: 0; }
+.travel-page-finance-charges .charges-keyword-action { flex-shrink: 0; padding: 16rpx; color: #0F766E; font-size: 23rpx; font-weight: 700; }
+.travel-page-finance-charges .charges-filter-hint { margin-top: 8rpx; color: #64748B; font-size: 22rpx; line-height: 1.5; }
+.travel-page-finance-charges .charges-option-retry { color: #0F766E; padding: 16rpx 0; font-size: 23rpx; }

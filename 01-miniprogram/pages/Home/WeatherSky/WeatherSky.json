@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "天气背景预览",
+  "navigationBarBackgroundColor": "#0B1826",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#0B1826",
+  "usingComponents": {
+    "weather-sky": "./weather-sky/weather-sky"
+  }
+}

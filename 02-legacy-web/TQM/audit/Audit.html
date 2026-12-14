@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/ssets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div id="listcontent">
+                <h4 class="page-subtitle text-center text-info">审核确认</h4>
+                <div class="row">
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="OnlineSupportClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="areaonlinecount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_cog"></i></button>
+                                <p class="small">在线受付</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="BUManagerDispatchClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="RefNoAdultCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_group"></i></button>
+                                <p class="small">维修派工</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="NoServicetobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="NoServiceCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_piechart"></i></button>
+                                <p class="small">非维修确认</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="VisitPlantobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="VisitPlanCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_pencil-edit"></i></button>
+                                <p class="small">计划审核</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4"  onclick="PartstobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PartsCountTotal"></p></sup></div>
+                                <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PartsCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_flowchart"></i></button>
+                                <p class="small">部品审核</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="ContracttobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="ContractCountTotal"></p></sup></div>
+                                <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="ContractCount"></p></sup></div>
+                                   <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_box-checked"></i></button>
+                                <p class="small">合同审核</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="ChargestobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-left mt-2 "><sup><p class="text-success my-0" id="ChargesCountf"></p></sup></div>
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="ChargesCounta"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_check"></i></button>
+                                <p class="small">费用确认</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="NoChargestobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2"><sup><p class="text-danger my-0" id="NCCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_close_alt2"></i></button>
+                                <p class="small">无收费确认</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="PurchasetobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PurchaseCountTotal"></p></sup></div>
+                                <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PurchaseCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_printer"></i></button>
+                                <p class="small">采购审批</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-3">
+                        <a class="card border-0 shadow-light text-center mb-4" onclick="PaymenttobeAuditClick()">
+                            <div class="card-body position-relative">
+                                <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PaymentCountTotal"></p></sup></div>
+                                <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PaymentCount"></p></sup></div>
+                                <button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_wallet"></i></button>
+                                <p class="small">付款审批</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>  
+            </div>
+        </div>
+        
+
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+   
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            
+            $("#loginname").html(diliname);
+            $("#dilinamep").html(diliname);
+            $("#loginarea").html("中国." + suozaiarea);
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+                $("#loginphleft").attr("src",PhotoFile);
+                $("#loginphfoalt").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+                $("#loginphleft").attr("src","/TQM/assets/img/user3.png");
+                $("#loginphfoalt").attr("src","/TQM/assets/img/user3.png");  
+            }
+        /*    if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }*/
+            Uselog();
+            $.when(authajax).done(function(){
+                GetnoFinishCount();
+		    });
+        });
+
+        //获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+                    $("#dilinamep").html(diliname);
+			        $("#loginarea").html("中国." + suozaiarea);
+                    $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                        $("#loginphleft").attr("src",data.PhotoFile);
+                        $("#loginphfoalt").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                        $("#loginphleft").attr("src","assets/img/user3.png");
+                        $("#loginphfoalt").attr("src","assets/img/user3.png");  
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //获取未完成数量，按照负责区域来。
+        function GetnoFinishCount() {
+            var strSFDa,strSFDf
+            if (diliauthority.indexOf("GM") != -1)
+            {
+                strSFDa = " and (Manager_confirm = '' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            else if (diliauthority.indexOf("FD") != -1)
+            {
+                strSFDa = " and Area = 'FD'";       //未确认收费单
+            //    if (suozaiarea == "上海")
+            //    {
+		            strSFDf = " and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            //    }
+            //    else {
+		    //        strSFDf = " and Area <> '上海' and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            //    }
+            }
+            else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+            {
+                strSFDa = " and Area = '" + diliarea + "' and (Manager_confirm='' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and Area = '" + diliarea + "' and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            else{
+                strSFDa = " and (recoder like '%" + diliname + "%' or PersonInCharge like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%') and (Manager_confirm = '' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and (recoder like '%" + diliname + "%' or PersonInCharge like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%') and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            var pd = { "t": "GetnoFinishCount", "area": diliarea, "authority": diliauthority, "name": diliname, "strSFDa": strSFDa, "strSFDf": strSFDf}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var strCount = data.strCount;
+                    var Array = strCount.split("&");
+                    if (Array[1] == "0")
+                    {
+                        $("#areaonlinecount").html("");   
+                    }
+                    else{
+                        $("#areaonlinecount").html(Array[1]); 
+                    }
+                    if (Array[0] == "0")
+                    {
+                        $("#RefNoAdultCount").html(""); 
+                    }
+                    else{
+                        $("#RefNoAdultCount").html(Array[0]);
+                    }
+                    if (Array[1] == "0")
+                    {
+                        $("#NoserviceCount").html("");   
+                    }
+                    else{
+			            $("#NoserviceCount").html(Array[1]);
+                    }
+                //    if (Array[2] == "0")
+                //    {
+                //        $("#PartsCount").html("");    
+                //    }
+                //    else{
+                //        $("#PartsCount").html(dArray[2]);
+                //    }
+                    if (Array[2] == "0")
+                    {
+                        $("#PartsCountTotal").html("");    
+                    }
+                    else{
+                        $("#PartsCountTotal").html(Array[2]);
+                    }
+                    if (Array[3] == "0")
+                    {
+                        $("#ChargesCounta").html("");   
+                    }
+                    else{
+                        $("#ChargesCounta").html(Array[3]);
+                    }
+                    if (Array[4] == "0")
+                    {
+                        $("#ChargesCountf").html("");   
+                    }
+                    else{
+                        $("#ChargesCountf").html(Array[4]);
+                    }
+                    if (Array[5] == "0")
+                    {
+                        $("#VisitPlanCount").html("");   
+                    }
+                    else{
+                        $("#VisitPlanCount").html(Array[5]);
+                    }
+                    if (Array[6] == "0")
+                    {
+                        $("#VisitPlanFinishCount").html("");    
+                    }
+                    else{
+                        $("#VisitPlanFinishCount").html(Array[6]); 
+                    }  
+                //    if (data.ContractCount == "0")
+                //    {
+                //        $("#ContractCount").html("");    
+                //    }
+                //    else{
+                //        $("#ContractCount").html(data.ContractCount); 
+                //    }  
+                    if (Array[7] == "0")
+                    {
+                        $("#ContractCountTotal").html("");    
+                    }
+                    else{
+                        $("#ContractCountTotal").html(Array[7]); 
+                    }  
+                    if (Array[8] == "0")
+                    {
+                        $("#NCCount").html("");    
+                    }
+                    else{
+                        $("#NCCount").html(Array[8]); 
+                    }  
+                    if (Array[9] == "0")
+                    {
+                        $("#PurchaseCountTotal").html("");    
+                    }
+                    else{
+                        $("#PurchaseCountTotal").html(Array[9]); 
+                    }  
+                    if (Array[10] == "0")
+                    {
+                        $("#PaymentCountTotal").html("");    
+                    }
+                    else{
+                        $("#PaymentCountTotal").html(Array[10]); 
+                    } 
+                /*    if (Array[11] == "0")
+                    {
+                        $("#Announcement").html("公告通知：");    
+                    }
+                    else{
+                        $("#Announcement").html("未阅公告共"+Array[11]+"个。"); 
+                    } 
+                    if (Array[12] == "0")
+                    {
+                        $("#noCloseCountarea").html("");    
+                    }
+                    else{
+                        $("#noCloseCountarea").html(Array[12]); 
+                    }  */
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //审核确认
+        function OnlineSupportClick(){                                      //在线受付
+            window.location.href = "OnlineSupport.html";
+        }
+        function BUManagerDispatchClick(){                                  //维修派工
+            window.location.href = "BUManagerDispatch.html";
+        }
+        function NoServicetobeAuditClick(){                                 //非维修确认
+            window.location.href = "NoServicetobeAudit.html";
+        }
+        function VisitPlantobeAuditClick(){                                 //计划审核
+            window.location.href = "VisitPlantobeAudit.html";
+        }
+        function PartstobeAuditClick(){                                     //部品审核
+            window.location.href = "PartsApplytobeAudit.html";
+        }
+        function ContracttobeAuditClick(){                                  //合同审核
+            window.location.href = "ContracttobeAudit.html";
+        }
+        function ChargestobeAuditClick(){                                   //费用确认
+            window.location.href = "ChargestobeAudit.html";
+        }
+        function NoChargestobeAuditClick(){                                 //无收费确认
+            window.location.href = "NoChargestobeAudit.html";
+        }
+        function PurchasetobeAuditClick(){                                  //采购审批
+            window.location.href = "PurchasetobeAudit.html";
+        }
+        function PaymenttobeAuditClick(){                                   //付款审批
+            window.location.href = "PaymenttobeAudit.html";
+        }
+    </script>
+</body>
+</html>

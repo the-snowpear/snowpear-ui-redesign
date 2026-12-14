@@ -1,0 +1,99 @@
+<page-meta root-background-color="#EEF9F8" background-color="#EEF9F8" background-text-style="light" page-style="{{sheetVisible ? 'overflow:hidden;' : ''}}"></page-meta>
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+  <view class="pending-page dispatch-page charges-detail-page">
+    <view class="pending-ambient ambient-a"></view><view class="pending-ambient ambient-b"></view>
+    <view class="top-nav-shell" style="{{topNavShellStyle}}">
+      <view class="top-nav-row" style="{{topNavRowStyle}}">
+        <view class="top-nav-side" style="{{topNavSideStyle}}"><view class="nav-back-btn" bindtap="goBack"><view class="nav-back-arrow"></view></view></view>
+        <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}"><text class="top-nav-title">发票申请</text></view>
+        <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+      </view>
+    </view>
+    <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+    <view class="pending-content charges-detail-content">
+      <view wx:if="{{isLoading}}" class="detail-empty-inline"><text>正在加载开票信息…</text></view>
+      <view wx:elif="{{detail}}" class="enter-block {{isEntered ? 'entered' : ''}}">
+        <view class="detail-section-card sheet-panel charges-section-card">
+          <view class="detail-section-head charges-section-head"><text class="detail-section-title">{{detail.customerName}} [{{detail.tqCode}}]</text></view>
+          <text class="receipt-apply-note">{{sourceLabel}}：{{detail.refNo}}</text>
+          <view><text class="receipt-apply-note">{{projectLabel}}：{{detail.projectCode}}：{{detail.projectName}}</text></view>
+        </view>
+        <view class="detail-section-card sheet-panel charges-section-card">
+          <view class="detail-section-head charges-section-head"><text class="detail-section-title">申请信息</text></view>
+          <view class="charges-form-grid">
+            <view class="charges-form-field is-full">
+              <text class="detail-form-label">发票类别</text>
+              <picker range="{{invoiceTypes}}" value="{{typeIndex}}" data-kind="type" bindchange="onPickerChange"><view class="detail-picker with-arrow"><text>{{invoiceTypes[typeIndex]}}</text><view class="detail-picker-arrow"></view></view></picker>
+            </view>
+            <view class="charges-form-field">
+              <text class="detail-form-label">开票单位</text>
+              <picker range="{{invoiceCompanies}}" value="{{companyIndex}}" data-kind="company" bindchange="onPickerChange"><view class="detail-picker with-arrow"><text>{{invoiceCompanies[companyIndex]}}</text><view class="detail-picker-arrow"></view></view></picker>
+            </view>
+            <view class="charges-form-field">
+              <text class="detail-form-label">开票内容</text>
+              <picker range="{{invoiceContents}}" value="{{contentIndex}}" data-kind="content" bindchange="onPickerChange"><view class="detail-picker with-arrow"><text>{{invoiceContents[contentIndex]}}</text><view class="detail-picker-arrow"></view></view></picker>
+            </view>
+            <view wx:for="{{deliveryFields}}" wx:key="key" class="charges-form-field {{item.full ? 'is-full' : ''}}">
+              <text class="detail-form-label">{{item.label}}</text>
+              <input class="detail-input" maxlength="{{item.max}}" value="{{form[item.key]}}" data-field="{{item.key}}" bindinput="onFormInput" />
+            </view>
+            <view class="charges-form-field is-full"><text class="detail-form-label">备注</text><textarea class="detail-textarea" maxlength="500" value="{{form.memo}}" data-field="memo" bindinput="onFormInput"></textarea></view>
+          </view>
+        </view>
+        <view class="detail-section-card sheet-panel charges-section-card">
+          <view class="detail-section-head charges-section-head"><text class="detail-section-title">开票信息</text></view>
+          <view class="charges-form-grid">
+            <view wx:for="{{receiptFields}}" wx:key="key" class="charges-form-field {{item.full ? 'is-full' : ''}}">
+              <text class="detail-form-label">{{item.label}}</text>
+              <input class="detail-input" maxlength="{{item.max}}" value="{{form[item.key]}}" data-field="{{item.key}}" bindinput="onFormInput" />
+            </view>
+          </view>
+          <view wx:if="{{customerChanged}}" class="charges-business-warning">
+            <text class="receipt-apply-note">开票信息已变更，提交时将更新用户开票信息。如不希望更新，请勾选。</text>
+            <checkbox-group bindchange="onKeepCustomerChange"><label class="receipt-apply-check"><checkbox value="keep" checked="{{form.keepCustomerInfo}}" /><text>不更新用户开票信息</text></label></checkbox-group>
+          </view>
+        </view>
+        <view class="detail-section-card sheet-panel charges-section-card">
+          <view class="detail-section-head charges-section-head"><view class="detail-section-title-row">
+            <text class="detail-section-title">发票明细</text><view class="charges-mini-action" data-index="-1" bindtap="openLine"><text class="charges-mini-action-text">添加明细</text></view>
+          </view></view>
+          <view wx:for="{{items}}" wx:key="id" class="charges-simple-card tone-part is-editable" data-index="{{index}}" bindtap="openLine">
+            <view class="charges-card-head"><view class="charges-card-title-wrap"><text class="charges-card-title">{{item.summary}}</text><text class="charges-card-meta">规格：{{item.specification || '--'}}</text></view><text class="charges-card-amount">{{item.total}}元</text></view>
+            <view class="charges-card-foot"><text class="charges-card-foot-text">单位：{{item.unit || '--'}}　数量：{{item.amount || '--'}}</text><text class="charges-card-foot-text">单价：{{item.unitPrice}}元</text></view>
+          </view>
+          <view wx:if="{{!items.length}}" class="detail-empty-inline"><text>暂无发票明细</text></view>
+          <view class="charges-money-readonly is-total"><text>合计：{{total}}元</text></view>
+        </view>
+        <view class="sheet-primary-btn receipt-apply-save" bindtap="save"><text class="sheet-primary-btn-text">{{isSaving ? '保存中…' : '保存申请'}}</text></view>
+      </view>
+      <view wx:else class="detail-empty-inline"><text>未加载到开票信息</text><view class="charges-mini-action" bindtap="loadDetail"><text>重试</text></view></view>
+    </view>
+    <view wx:if="{{sheetVisible}}" class="charges-sheet-mask {{sheetEntered ? 'is-visible' : ''}}" catchtap="closeLine" catchtouchmove="noop">
+      <view class="charges-sheet-panel {{sheetEntered ? 'is-visible' : ''}}" catchtap="noop">
+        <view class="charges-sheet-top-shell" catchtouchmove="noop">
+          <view class="charges-sheet-handle"><view class="charges-sheet-handle-bar"></view></view>
+          <view class="charges-sheet-head"><view class="charges-sheet-head-copy"><text class="charges-sheet-title">{{editingIndex < 0 ? '添加发票明细' : '编辑发票明细'}}</text></view><view class="charges-sheet-close" bindtap="closeLine"><text>关闭</text></view></view>
+        </view>
+        <scroll-view scroll-y class="charges-sheet-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+          <view class="charges-sheet-form">
+            <view class="charges-sheet-field is-full"><text class="detail-form-label">货物或应税劳务、服务名称</text><input class="visit-sheet-input" maxlength="50" value="{{draft.summary}}" data-field="summary" bindinput="onLineInput" /></view>
+            <view class="charges-sheet-field is-full"><text class="detail-form-label">规格型号</text><input class="visit-sheet-input" maxlength="50" value="{{draft.specification}}" data-field="specification" bindinput="onLineInput" /></view>
+            <view class="charges-sheet-row">
+              <view class="charges-sheet-field"><text class="detail-form-label">单位</text><input class="visit-sheet-input" maxlength="5" value="{{draft.unit}}" data-field="unit" bindinput="onLineInput" /></view>
+              <view class="charges-sheet-field"><text class="detail-form-label">数量</text><input class="visit-sheet-input" value="{{draft.amount}}" data-field="amount" bindinput="onLineInput" /></view>
+            </view>
+            <view class="charges-sheet-field is-full"><text class="detail-form-label">单价（元）</text><input class="visit-sheet-input" value="{{draft.unitPrice}}" data-field="unitPrice" bindinput="onLineInput" /></view>
+            <view class="charges-money-readonly is-total"><text>{{draft.total}}元</text></view>
+          </view>
+        </scroll-view>
+        <view class="charges-sheet-actions">
+          <view wx:if="{{editingIndex >= 0}}" class="visit-secondary-btn is-danger" bindtap="removeLine"><text class="visit-secondary-btn-text">删除</text></view>
+          <view class="visit-secondary-btn" bindtap="closeLine"><text class="visit-secondary-btn-text">取消</text></view>
+          <view class="sheet-primary-btn" bindtap="saveLine"><text class="sheet-primary-btn-text">加入明细表</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <page-container show="{{backInterceptShow}}" overlay="{{false}}" duration="{{0}}" position="center" z-index="1" custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;" bind:beforeleave="onOverlayBackBeforeLeave" bind:afterleave="onOverlayBackAfterLeave" />
+</block>

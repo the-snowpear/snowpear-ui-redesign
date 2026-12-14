@@ -1,0 +1,51 @@
+<page-meta root-background-color="#EEF1F5" background-color="#EEF1F5"></page-meta>
+<auth-state state="{{authState}}" message="{{authMessage}}" bind:retry="retryAuth" />
+<view wx:if="{{authState === 'unauthenticated'}}" class="page">
+  <view class="bg-noise"></view>
+  <view class="bg-orb orb-1"></view>
+  <view class="bg-orb orb-2"></view>
+  <view class="bg-light light-1"></view>
+  <view class="bg-light light-2"></view>
+  <view class="bg-ribbon ribbon-1"></view>
+  <view class="bg-ribbon ribbon-2"></view>
+
+  <view class="content-wrap">
+    <view class="notice-bubble enter-block enter-notice {{isEntered ? 'is-entered' : ''}}">
+      <view class="brand-row">
+        <view class="brand-badge">LOGIN</view>
+        <view class="brand-text">企业账号登录</view>
+      </view>
+      <view class="title">连接你的员工账号</view>
+      <view class="subtitle">登录后可通过微信免密进入系统，并保持消息同步</view>
+    </view>
+
+    <view class="input-bubble enter-block enter-form {{isEntered ? 'is-entered' : ''}}">
+      <view class="form-item">
+        <view class="label">登录名</view>
+        <input class="input" placeholder="请输入登录名" value="{{login}}" bindinput="onLoginInput" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">密码</view>
+        <view class="password-row">
+          <input class="input password-input" password="{{!showPassword}}" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+          <view class="password-eye {{showPassword ? 'is-open' : ''}}" bindtap="onTogglePassword">
+            <view class="eye-shape"></view>
+            <view class="eye-pupil"></view>
+            <view class="eye-slash {{showPassword ? 'is-hidden' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="status-slot {{statusVisible ? 'is-visible' : ''}} {{statusAnimatingOut ? 'is-animating-out' : ''}}">
+      <view class="{{statusType === 'success' ? 'success-bubble' : 'warning-bubble'}}">{{statusMessage}}</view>
+    </view>
+
+    <button class="bind-btn enter-block enter-btn {{isEntered ? 'is-entered' : ''}}" loading="{{loading}}" disabled="{{loading}}" bindtap="onBindTap">
+      {{loading ? '登录中...' : '确认登录并进入'}}
+    </button>
+
+    <view class="tips enter-block enter-tips {{isEntered ? 'is-entered' : ''}}">* 请使用公司统一分配的账号进行登录</view>
+  </view>
+</view>

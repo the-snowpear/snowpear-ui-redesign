@@ -1,0 +1,40 @@
+.auth-state {
+  padding: 120rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28rpx;
+  text-align: center;
+  color: #647282;
+}
+.auth-state-text { font-size: 26rpx; line-height: 1.65; }
+.auth-state-spinner {
+  width: 34rpx;
+  height: 34rpx;
+  border: 3rpx solid rgba(100, 114, 130, 0.18);
+  border-top-color: #647282;
+  border-radius: 50%;
+  animation: auth-state-spin 850ms linear infinite;
+}
+.auth-state-retry {
+  margin: 0;
+  padding: 0 40rpx;
+  border-radius: 40rpx;
+  background: #18222E;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  line-height: 2.6;
+}
+.auth-state-retry::after { border: 0; }
+.auth-state-hover { opacity: 0.75; }
+@keyframes auth-state-spin { to { transform: rotate(360deg); } }
+
+/* 与首页稳定底壳一致；没有账号字段，冷启动可直接渲染。 */
+.auth-page-shell { position: fixed; inset: 0; z-index: 2147483000; background: #EEF1F5; color: #18222E; }
+.auth-page-retained { background: transparent; }
+.auth-page-nav-row { position: relative; display: flex; align-items: center; justify-content: center; }
+.auth-page-title { max-width: 50%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 32rpx; font-weight: 600; }
+.auth-page-back { position: absolute; left: 24rpx; width: 72rpx; height: 64rpx; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; }
+.auth-page-back::after { border: 0; }
+.auth-page-arrow { width: 17rpx; height: 17rpx; border-left: 4rpx solid #18222E; border-bottom: 4rpx solid #18222E; transform: rotate(45deg); }
+.auth-page-error { position: absolute; left: 32rpx; right: 32rpx; top: 30%; padding: 40rpx; display: flex; flex-direction: column; align-items: center; gap: 28rpx; border-radius: 24rpx; background: #FFFFFF; box-shadow: 0 16rpx 60rpx rgba(24, 34, 46, 0.12); text-align: center; }

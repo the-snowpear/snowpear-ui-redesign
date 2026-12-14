@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-inline m-auto">
+                    <span class="checkbox-inline  text-warning">
+                        <input type="checkbox" name="Checkbox1" id="Checkbox1" value="wei" checked>未认领<small><span class="badge badge-warning badge-pill" id="weiCount"></span></small>&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span>
+                    <span class="checkbox-inline  text-info">
+                        <input type="checkbox" name="Checkbox2" id="Checkbox2" value="part" checked>部分认领<small><span class="badge badge-info badge-pill" id="partCount"></span></small>&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span>
+                    <span class="checkbox-inline  text-success">
+                        <input type="checkbox" name="Checkbox3" id="Checkbox3" value="all" checked>已认领<small><span class="badge badge-success badge-pill" id="allCount"></span></small>
+                    </span>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+            
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">到款领用查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" id="searchcontent">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">关联号码</label>
+                                    <input type="text" class="form-control " required=""  id="ClaimRefNo" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">收款单位</label>
+                                    <select class="selectpicker form-control" id="Companyselect" >
+                                        <option>All</option>
+                                        <option>北京天勤安捷</option>
+                                        <option>上海天勤安捷</option>
+                                        <option>北京瑞祥科服</option>
+                                        <option>北京富瑞特斯</option>
+                                        <option>上海先祺工贸</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">用户名称</label>
+                                    <input type="text" class="form-control " required=""  id="CustomerName" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">到款摘要</label>
+                                    <input type="text" class="form-control " required=""  id="Abstract" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>领用日期</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="DateSignF" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="DateSignT" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">认领人员</label>
+                                    <select class="selectpicker form-control" id="workerselect" >
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">认领情况</label>
+                                    <select id="ClaimStatus" class="form-control selectpicker">
+                                        <option selected>All</option>
+                                        <option>已认领</option>
+                                        <option>部分认领</option>
+                                        <option>未认领</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>  
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords
+        var strID, strSApparatusID, workerajax,department,strTitle, SearchDataObj,checkboxval1,checkboxval2,checkboxval3
+        var CustomerName,ApparatusModel,Recoder,ScheduleDate
+        var ClickCount = 1, ajaxcount = 0;
+        var strAuthority,strInit,strDispatch,strArea
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+        //    GetAuthority();
+            strTitle = "到款领用查询";
+            $('#searchtitle').html(strTitle);
+            $.when(authajax).done(function(){
+                keywords = "";
+            //    strDispatch = strInit;
+                SearchClick();
+              //  GetOnlineSupportList();
+                Getworkerselect();
+		    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#workerselect').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#workerselect').append(html);
+                $('#workerselect').selectpicker('refresh');
+                $('#workerselect').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取区域列表，
+    function GetAreaList() {
+        var pd = { "t": "GetAreaList"}
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Areaselect"]').html("");
+                        $('#Areaselect').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#Areaselect').append('<option value="' + item.Area + '">' + item.Area + '</option>');
+                        });
+                }
+                $('#Areaselect').selectpicker('refresh');
+                ajaxcount = parseInt(ajaxcount) + 1;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取到款查询结果
+    function GetClaimList() {
+        var strSQL = "select Claim_ID,Income_ID,CustomerName,ReceiptCompany,Abstract,CONVERT(varchar(100), TransactionDate, 23) as TransactionDate1,Status,RefNo,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Remarks, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as Remarks1,CONVERT(DEC(18,2),AmountReceived) as AmountReceived1,CONVERT(DEC(18,2),ClaimAmount) as ClaimAmount1,CONVERT(DEC(18,2),ClaimAmountSpare) as ClaimAmountSpare1,CONVERT(varchar(100), RecoderDate, 23) as RecoderDate1,Recoder,ClaimType,REPLACE(Receipt_ID,' ','') as Receipt_ID1,AmountAttribute,ClaimCustomerName,TQCode,XMCode,RefNo,RefID,RefType,CustomerID,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_no, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as fp_no1 from FinanceClaimView where Income_ID > '0' ";
+        strSQL += strDispatch;
+        strSQL += " order by RecoderDate desc"
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#SearchCount').html(data.tatol);
+                if (data.tatol > 100)            
+                {
+                    alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                }
+                SearchDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                Getcheckboxs();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+        $('#SearchModal').modal('hide');
+    }
+    function DisplayDataObj(){
+        var weiCount = 0,partCount = 0,allCount = 0;
+        $("#listcontent").empty();       //清空DIV
+        $.each(SearchDataObj.root, function (i, item) {         //循环数据
+        //设置html文本
+            var html = '<div class="col-12 col-md-6">' ;
+            if (checkboxval1 == "wei")
+            {
+                if (item.Status == "未认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Claim_ID + '">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.ClaimCustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>到款: ' + item.AmountReceived1 + '元，领用: '+ item.ClaimAmount1 + '元</span></h6>' +
+                                            '<h6 class="text-mute"><span>RefNo: ' + item.RefNo + '，发票: ' + item.fp_no1 +'</span></h6>' +
+                                            '<h6 class="text-mute"><span>认领: ' + item.Recoder + "，时间: " + item.RecoderDate1 + '</span></h6>' ;
+                
+                    if (item.Remarks1 != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks1 +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ;
+                    weiCount++; 
+                }
+            }
+            if (checkboxval2 == "part")
+            {
+                if (item.Status == "部分认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Claim_ID + '">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.ClaimCustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>到款: ' + item.AmountReceived1 + '元，领用: '+ item.ClaimAmount1 + '元</span></h6>' +
+                                            '<h6 class="text-mute"><span>RefNo: ' + item.RefNo + '，发票: ' + item.fp_no1 +'</span></h6>' +
+                                            '<h6 class="text-mute"><span>认领: ' + item.Recoder + "，时间: " + item.RecoderDate1 + '</span></h6>' ;
+                
+                    if (item.Remarks1 != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks1 +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ; 
+                    partCount++;       
+                }
+            }
+            if (checkboxval3 == "all")
+            {
+                if (item.Status == "已认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Claim_ID + '">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.ClaimCustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>到款: ' + item.AmountReceived1 + '元，领用: '+ item.ClaimAmount1 + '元</span></h6>' +
+                                            '<h6 class="text-mute"><span>RefNo: ' + item.RefNo + '，发票: ' + item.fp_no1 +'</span></h6>' +
+                                            '<h6 class="text-mute"><span>认领: ' + item.Recoder + "，时间: " + item.RecoderDate1 + '</span></h6>' ;
+                
+                    if (item.Remarks1 != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks1 +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ;
+                    allCount++;   
+                }
+            }
+            html += '</div>';
+            $('#listcontent').append(html);               //向DIV中添加html
+        });
+        $('#weiCount').html(weiCount);
+        $('#partCount').html(partCount);
+        $('#allCount').html(allCount);
+    //    console.log(dkjinew);
+    //    console.log(dkjinep);
+    //    console.log(dkjinea);
+    }
+    //点击发票，获取ID，跳转详情页面
+        function ClaimClick(data){
+           // strID = data.type;
+         //   window.open('VisitPlanDetail.html?ID=' + data.type);
+        //    window.location.href = "ChargesDetail.html?ID=" + data.type;
+            alert("领用详情完善中......");
+        }
+    //由关键字查询待发票申请列表
+        function btnsearchclick() {
+            keywords = $("#searchkeywords").val();
+            strDispatch += strAuthority;
+            if (keywords != "")
+            {
+                strDispatch = " and ( CustomerName like '%"+keywords+"%' or AmountReceived like '%"+keywords+"%' or Abstract like '%"+keywords+"%' or BankStatementID like '%"+keywords+"%' or TransactionType like '%"+keywords+"%' or ClaimAmountSpare like '%"+keywords+"%' or Remarks like '%"+keywords+"%' or Recoder like '%"+keywords+"%' or ClaimAmountTatol like '%"+keywords+"%' or Status like '%"+keywords+"%' or ReceiptAccount like '%"+keywords+"%' or ReceiptCompany like '%"+keywords+"%')";
+                GetIncomeList() ;
+            }
+            else{
+                alert("请输入关键字查询！")
+            }
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+    //点击搜索按键一次，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+        //    SearchSumbit();
+        }
+//搜索确认按键
+        function SearchSumbit(){
+            strDispatch = "";
+            var SignDateF = $('#DateSignF').val();
+            if (SignDateF != "")
+            {
+                strDispatch += " and CONVERT(varchar(100), RecoderDate, 23) > '" + SignDateF + "'";
+            }
+            var SignDateT = $('#DateSignT').val();
+            if (SignDateT != "")
+            {
+                strDispatch += " and CONVERT(varchar(100), RecoderDate, 23) < '" + SignDateT + "'";
+            }
+            var Companyselect = $('#Companyselect').val();
+            var ClaimStatus = $('#ClaimStatus').val();
+            var CustomerName = $('#CustomerName').val();
+            var ClaimRefNo = $('#ClaimRefNo').val();
+            var workerselect = $('#workerselect').val();
+            var Abstract = $('#Abstract').val();
+            
+            if (Companyselect != "All")
+            {
+                strDispatch += " and ReceiptCompany like '%" + Companyselect + "%'";
+            }
+            if (ClaimStatus != "All")
+            {
+                strDispatch += " and Status like '%" + ClaimStatus + "%'";
+            }
+            if (workerselect != "All")
+            {
+                strDispatch += " and Recoder like '%" + workerselect + "%'";
+            }
+            if (CustomerName != "")
+            {
+                strDispatch += " and (CustomerName like '%" + CustomerName + "%' or ClaimCustomerName like '%" + CustomerName + "%')";
+            }
+            if (ClaimRefNo != "")
+            {
+                strDispatch += " and RefNo like '%" + ClaimRefNo + "%'";
+            }
+            if (Abstract != "")
+            {
+                strDispatch += " and Abstract like '%" + Abstract + "%'";
+            }
+            keywords = "";
+            GetClaimList();
+        }
+//获取显示选择的checkbox
+    function Getcheckboxs() {
+            checkboxval1 = $('input:checkbox[name="Checkbox1"]:checked').val(); 
+            checkboxval2 = $('input:checkbox[name="Checkbox2"]:checked').val(); 
+            checkboxval3 = $('input:checkbox[name="Checkbox3"]:checked').val();
+            DisplayDataObj();
+	    }
+    //---显示选择
+    $("input[name='Checkbox1']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+    $("input[name='Checkbox2']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+    $("input[name='Checkbox3']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+    </script>
+</body>
+</html>

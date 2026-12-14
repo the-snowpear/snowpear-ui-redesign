@@ -1,0 +1,837 @@
+@import '../cross-package-page-styles.wxss';
+
+.charges-business-warning {
+  padding: 18rpx 22rpx;
+  margin-bottom: 18rpx;
+  border-radius: 16rpx;
+  background: #fff4e5;
+  color: #9a4b08;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.charges-relation-remove {
+  flex-shrink: 0;
+  margin-left: 18rpx;
+  color: #b42318;
+  font-size: 23rpx;
+}
+
+.charges-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(168deg, #EEF9F8 0%, #F7FBFF 38%, #F2FAF8 100%);
+  overflow: visible;
+}
+
+.charges-detail-page .ambient-a {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 70%);
+}
+
+.charges-detail-page .ambient-b {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+}
+
+.charges-detail-page .ambient-c {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, transparent 70%);
+}
+
+.charges-detail-content {
+  padding: 18rpx;
+  perspective: 1600rpx;
+  transform-style: preserve-3d;
+}
+
+.charges-detail-skeleton-card {
+  min-height: 300rpx;
+}
+
+.charges-hero-card,
+.charges-section-card {
+  border-color: rgba(153, 246, 228, 0.72);
+}
+
+.charges-ref-chip {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12rpx 28rpx rgba(20, 184, 166, 0.12);
+}
+
+.charges-ref-chip .detail-ref-chip-text {
+  color: #0F766E;
+}
+
+.charges-hero-summary {
+  margin-top: 22rpx;
+  display: flex;
+  align-items: stretch;
+  gap: 14rpx;
+}
+
+.charges-hero-amount {
+  flex: 1;
+  min-width: 0;
+  padding: 18rpx 20rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(59, 130, 246, 0.10) 100%);
+  box-sizing: border-box;
+}
+
+.charges-hero-amount-label {
+  display: block;
+  font-size: 21rpx;
+  color: #0F766E;
+  line-height: 1.35;
+}
+
+.charges-hero-amount-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 34rpx;
+  line-height: 1.2;
+  font-weight: 900;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.charges-hero-status {
+  flex-shrink: 0;
+  max-width: 240rpx;
+  padding: 0 20rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(15, 118, 110, 0.10);
+  color: #0F766E;
+  font-size: 22rpx;
+  line-height: 1.35;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.charges-hero-banner {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(59, 130, 246, 0.10) 100%);
+  color: #0F766E;
+}
+
+/* 与详情页通用标签布局保持一致，覆盖共享样式中旧抽屉的四列网格。 */
+.charges-detail-tabs {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 4rpx;
+}
+
+.charges-detail-tabs .detail-tab-text {
+  white-space: nowrap;
+}
+
+.charges-detail-tabs .detail-tab-indicator {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  box-shadow: 0 12rpx 26rpx rgba(20, 184, 166, 0.22);
+}
+
+.charges-detail-tabs .detail-tab-badge {
+  color: #0F766E;
+  background: rgba(20, 184, 166, 0.10);
+}
+
+.charges-detail-tabs .detail-tab-badge.is-on-indicator {
+  color: #0F766E;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.charges-section-head {
+  margin-bottom: 18rpx;
+}
+
+.charges-action-card {
+  padding: 28rpx;
+}
+
+.charges-action-grid {
+  display: flex;
+  gap: 14rpx;
+}
+
+.visit-action-item.is-disabled {
+  opacity: 0.52;
+}
+
+.action-edit,
+.action-save {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+}
+
+.action-cancel {
+  background: linear-gradient(135deg, #64748B 0%, #94A3B8 100%);
+}
+
+.action-invoice {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+}
+
+.action-relation {
+  background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+}
+
+.charges-info-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.charges-info-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.charges-info-row + .charges-info-row {
+  margin-top: 18rpx;
+}
+
+.charges-info-cell + .charges-info-cell {
+  margin-left: 18rpx;
+}
+
+.charges-info-row.is-single {
+  display: block;
+}
+
+.charges-info-row.is-single .charges-info-cell,
+.charges-info-cell.is-full {
+  width: 100%;
+}
+
+.charges-info-cell {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18rpx 18rpx 16rpx;
+  border-radius: 18rpx;
+  background: #F2FBFA;
+  border: 1rpx solid rgba(45, 212, 191, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+}
+
+.charges-info-label {
+  font-size: 20rpx;
+  line-height: 1.35;
+  color: #0F766E;
+}
+
+.charges-info-value {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #334155;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.charges-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.charges-form-field {
+  width: calc(50% - 8rpx);
+  min-width: 0;
+}
+
+.charges-form-field.is-full {
+  width: 100%;
+}
+
+.charges-money-readonly {
+  min-height: 78rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  border-radius: 22rpx;
+  background: #F8FAFC;
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.charges-money-readonly.is-total {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%);
+  color: #0F766E;
+  font-weight: 800;
+}
+
+.charges-mini-action {
+  flex-shrink: 0;
+  min-height: 52rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 184, 166, 0.12);
+  box-shadow: inset 0 0 0 1rpx rgba(20, 184, 166, 0.18);
+}
+
+.charges-mini-action-text {
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #0F766E;
+}
+
+.charges-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.charges-simple-card {
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(226, 232, 240, 0.92);
+  box-shadow: 0 12rpx 28rpx rgba(148, 163, 184, 0.12);
+  overflow: hidden;
+}
+
+.charges-simple-card.tone-part {
+  background: linear-gradient(145deg, rgba(204, 251, 241, 0.80) 0%, rgba(219, 234, 254, 0.70) 100%);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+.charges-simple-card.tone-part.is-editable {
+  box-shadow: 0 14rpx 30rpx rgba(20, 184, 166, 0.14);
+}
+
+.charges-simple-card.tone-attach {
+  background: linear-gradient(145deg, rgba(248, 250, 252, 0.98) 0%, rgba(241, 245, 249, 0.92) 100%);
+}
+
+.charges-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.charges-card-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-card-title {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.45;
+  font-weight: 800;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.charges-card-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: #64748B;
+  word-break: break-word;
+}
+
+.charges-card-amount {
+  flex-shrink: 0;
+  max-width: 190rpx;
+  padding: 9rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0F766E;
+  font-size: 21rpx;
+  line-height: 1.25;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.charges-card-foot {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx 18rpx;
+}
+
+.charges-card-foot-text {
+  font-size: 22rpx;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.charges-link-arrow {
+  flex-shrink: 0;
+  align-self: center;
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.10);
+  position: relative;
+}
+
+.charges-link-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13rpx;
+  height: 13rpx;
+  border-right: 3rpx solid #0F766E;
+  border-bottom: 3rpx solid #0F766E;
+  transform: translate(-62%, -50%) rotate(-45deg);
+}
+
+.charges-audit-row {
+  display: flex;
+  gap: 14rpx;
+  margin-bottom: 18rpx;
+}
+
+.charges-audit-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 72rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 26rpx rgba(15, 23, 42, 0.10);
+}
+
+.charges-audit-btn.action-manager {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+}
+
+.charges-audit-btn.action-finance {
+  background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+}
+
+.charges-audit-btn-text {
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.charges-update-card {
+  padding: 20rpx 22rpx;
+  border-radius: 22rpx;
+  background: #F8FAFC;
+  border: 1rpx solid rgba(148, 163, 184, 0.18);
+}
+
+.charges-update-text {
+  display: block;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: #475569;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.charges-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.charges-history-card {
+  padding: 22rpx 20rpx;
+  border-radius: 22rpx;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1rpx solid rgba(153, 246, 228, 0.72);
+  box-shadow: 0 14rpx 28rpx rgba(148, 163, 184, 0.10);
+}
+
+.charges-history-card.tone-info {
+  background: linear-gradient(145deg, rgba(219, 234, 254, 0.92) 0%, rgba(224, 242, 254, 0.90) 100%);
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.charges-history-card.tone-done {
+  background: linear-gradient(145deg, rgba(204, 251, 241, 0.90) 0%, rgba(209, 250, 229, 0.90) 100%);
+  border-color: rgba(45, 212, 191, 0.34);
+}
+
+.charges-history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.charges-history-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-history-title {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.45;
+  font-weight: 800;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.charges-history-amount {
+  flex-shrink: 0;
+  max-width: 190rpx;
+  color: #0F766E;
+  font-size: 23rpx;
+  line-height: 1.45;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.charges-history-detail-list {
+  margin-top: 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.charges-history-detail-field {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.charges-history-detail-label {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  line-height: 1.58;
+  font-weight: 800;
+  color: #64748B;
+}
+
+.charges-history-detail-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 23rpx;
+  line-height: 1.58;
+  color: #334155;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.charges-receipt-summary-grid {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.charges-receipt-summary-item {
+  flex: 1;
+  min-width: 0;
+  padding: 18rpx 18rpx 16rpx;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  border: 1rpx solid rgba(153, 246, 228, 0.72);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.82);
+}
+
+.charges-receipt-summary-item.is-total {
+  background: linear-gradient(145deg, rgba(204, 251, 241, 0.90) 0%, rgba(219, 234, 254, 0.82) 100%);
+}
+
+.charges-receipt-summary-item.is-paid {
+  background: linear-gradient(145deg, rgba(220, 252, 231, 0.92) 0%, rgba(209, 250, 229, 0.90) 100%);
+}
+
+.charges-receipt-summary-item.is-unpaid {
+  background: linear-gradient(145deg, rgba(254, 243, 199, 0.92) 0%, rgba(254, 240, 138, 0.88) 100%);
+}
+
+.charges-receipt-summary-label {
+  display: block;
+  font-size: 20rpx;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.charges-receipt-summary-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 29rpx;
+  line-height: 1.2;
+  font-weight: 900;
+  color: #0F172A;
+  word-break: break-word;
+}
+
+.charges-receipt-card.tone-warning {
+  background: linear-gradient(145deg, rgba(254, 243, 199, 0.92) 0%, rgba(254, 240, 138, 0.88) 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.charges-receipt-card.tone-info {
+  background: linear-gradient(145deg, rgba(219, 234, 254, 0.92) 0%, rgba(224, 242, 254, 0.90) 100%);
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.charges-receipt-card.tone-done {
+  background: linear-gradient(145deg, rgba(204, 251, 241, 0.90) 0%, rgba(209, 250, 229, 0.90) 100%);
+  border-color: rgba(45, 212, 191, 0.34);
+}
+
+.charges-receipt-status {
+  flex-shrink: 0;
+  min-width: 112rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.charges-receipt-card.tone-warning .charges-receipt-status {
+  background: rgba(146, 64, 14, 0.12);
+  color: #92400E;
+}
+
+.charges-receipt-card.tone-info .charges-receipt-status {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1D4ED8;
+}
+
+.charges-receipt-card.tone-done .charges-receipt-status {
+  background: rgba(15, 118, 110, 0.12);
+  color: #0F766E;
+}
+
+.charges-sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(15, 23, 42, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 0.61, 0.36, 1), background 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.charges-sheet-mask.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+}
+
+.charges-sheet-panel {
+  width: 100%;
+  max-height: 88vh;
+  border-radius: 34rpx 34rpx 0 0;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 -28rpx 80rpx rgba(15, 23, 42, 0.18);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.charges-sheet-panel.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.charges-sheet-top-shell {
+  flex-shrink: 0;
+}
+
+.charges-sheet-handle {
+  height: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.charges-sheet-handle-bar {
+  width: 84rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #CBD5E1;
+}
+
+.charges-sheet-head {
+  padding: 2rpx 24rpx 20rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.charges-sheet-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-sheet-title {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.35;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.charges-sheet-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #64748B;
+}
+
+.charges-sheet-close {
+  flex-shrink: 0;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(241, 245, 249, 0.96);
+  box-shadow: inset 0 0 0 1rpx rgba(148, 163, 184, 0.22);
+}
+
+.charges-sheet-close-x {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.charges-sheet-close-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: #64748B;
+}
+
+.charges-sheet-close-line-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.charges-sheet-close-line-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.charges-sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  max-height: 58vh;
+  box-sizing: border-box;
+}
+
+.charges-sheet-form {
+  padding: 0 24rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  box-sizing: border-box;
+}
+
+.charges-sheet-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.charges-sheet-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-sheet-field.is-full {
+  width: 100%;
+}
+
+.charges-relation-current {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.charges-relation-chip {
+  max-width: 100%;
+  min-height: 52rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  background: rgba(20, 184, 166, 0.10);
+  box-sizing: border-box;
+}
+
+.charges-relation-chip-text {
+  font-size: 22rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #0F766E;
+  word-break: break-word;
+}
+
+.charges-sheet-actions {
+  flex-shrink: 0;
+  padding: 20rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 14rpx;
+}
+
+.charges-sheet-actions .visit-secondary-btn,
+.charges-sheet-actions .sheet-primary-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-sheet-actions .visit-secondary-btn.is-danger {
+  background: rgba(254, 226, 226, 0.96);
+  box-shadow: inset 0 0 0 1rpx rgba(248, 113, 113, 0.24);
+}
+
+.charges-sheet-actions .visit-secondary-btn.is-danger .visit-secondary-btn-text {
+  color: #B91C1C;
+}
+
+@media (max-width: 540rpx) {
+  .charges-hero-summary,
+  .charges-action-grid,
+  .charges-info-row,
+  .charges-form-grid,
+  .charges-audit-row,
+  .charges-receipt-summary-grid,
+  .charges-sheet-row {
+    flex-direction: column;
+  }
+
+  .charges-info-cell,
+  .charges-form-field {
+    width: 100%;
+  }
+
+  .charges-info-cell + .charges-info-cell {
+    margin-left: 0;
+    margin-top: 18rpx;
+  }
+
+  .charges-hero-status {
+    max-width: none;
+    min-height: 72rpx;
+  }
+}

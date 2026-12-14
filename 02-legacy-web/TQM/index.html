@@ -1,0 +1,1654 @@
+<!doctype html>
+<html lang="en">
+
+ <script src="../vendors/jquery/dist/jquery.min.js"></script>
+<script src="../tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX HTML website template by Riazul Islam. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+    <!-- Favicons -->
+
+    <!-- Elegant font icons -->
+    <link href="assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+<!--    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>   -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top">
+        <nav class="navbar">
+            <div>
+                <button class="menu-btn btn btn-link btn-44">
+                    <span class="icon material-icons">menu</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img src="" alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- sidebar -->
+    <div class="sidebar">
+        <div class="row no-gutters">
+            <div class="col-auto align-self-center">
+                <figure class="avatar avatar-50">
+                    <img src="" alt="" id="loginphleft">
+                </figure>
+            </div>
+            <div class="col pl-3 align-self-center">
+                <p class="my-0" id="loginname"></p>
+                <p class="text-mute my-0 small" id="loginarea"></p>
+            </div>
+        </div>
+        <div class="list-group main-menu my-4">
+            <a href="index.html" class="list-group-item list-group-item-action active"><i class="material-icons">home</i>Home</a>
+            <a href="apply/Application.html" class="list-group-item list-group-item-action"><i class="material-icons">build</i>受付申请</a>
+            <a href="audit/Audit.html" class="list-group-item list-group-item-action"><i class="material-icons">done_outline</i>审核确认</a>
+            <a href="dispatch/Dispatchindex.html" class="list-group-item list-group-item-action"><i class="material-icons">laptop_chromebook</i>派工管理</a>
+            <a href="crm/CRMindex.html" class="list-group-item list-group-item-action"><i class="material-icons">contact_phone</i>CRM</a>
+            <a href="finance/Accountindex.html" class="list-group-item list-group-item-action"><i class="material-icons">bookmarks</i>台账管理</a>
+            <a href="part/Partsindex.html" class="list-group-item list-group-item-action"><i class="material-icons">devices</i>部品管理</a>
+            <a href="document/Documentation.html" class="list-group-item list-group-item-action"><i class="material-icons">folder_open</i>资料文档</a>
+            <a href="other/Other.html" class="list-group-item list-group-item-action"><i class="material-icons">hourglass_empty</i>其他</a>
+        </div>
+    </div>
+    <!-- sidebar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container pb-0">
+        <!-- page content goes here -->
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+				<!-- Swiper -->
+				<div class="container-fluid vh-50 bg-dark position-relative overflow-hidden">
+					<div class="background opac">
+						<img src="assets/img/traning1.png" alt="">
+					</div>
+					<div class="row h-50">
+						<div class="container h-50">
+							<div class="row h-50">
+								<div class="col-12 align-self-start text-center">
+									<div class="container-fluid py-1 mb-3" id="alertalarm">
+										<div class="alert alert-primary" role="alert">
+											<div class="top-right mt-2">
+                                                <button class="btn btn-link text-danger p-0" id="Announcement_btn"><i class="material-icons text-danger vm">volume_up</i></button>
+                                            </div>
+											<p class="small mt-2 text-left text-danger" id="Announcement">公告通知：</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-12 align-self-center text-center px-0">
+									<div class="container-fluid py-1 mb-3">
+										<div class="row  text-center">
+											<div class="col-6">
+												<a class="card border-0 shadow-light text-center mb-3 bg-default" href="home/RealtimeEngneer.html?strS=Realtime">
+													<div class="card-body position-relative">
+														<h1 class="f-80"><span class="countertext" id="realtimeengneer"></span></h1>
+														<p class="small">维修工程师</p>
+													</div>
+												</a>
+											</div>
+											<div class="col-6">
+												<a class="card border-0 shadow-light text-center mb-3 bg-default" href="home/RealtimeBusiness.html">
+													<div class="card-body position-relative">
+														<h1 class="f-80"><span class="countertext" id="realtimebusiness"></span></h1>
+														<p class="small">巡访营运</p>
+													</div>
+												</a>
+											</div>
+										</div>
+									</div>
+                            <!-- Swiper -->
+									<div class="swiper-container introslider text-white">
+										<div class="swiper-wrapper">
+											<div class="swiper-slide px-3 py-3 ">
+												<div class="card bg-none border-0 mb-3">
+													<div class="card-body p-2">
+														<div class="row">
+															<div class="mx-auto col-12 col-sm-8 col-md-6">
+																<h4><a href="home/BlackBoardBrowse.html" >待安排事项</a></h4>
+																<p>共: <span class="badge badge-success" id="ShorttermCont"></span>件</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="swiper-slide px-3 py-3 ">
+												<div class="card bg-none border-0 mb-3">
+													<div class="card-body p-2">
+														<a class="row" href="audit/OnlineSupport.html">
+															<div class="mx-auto col-12 col-sm-8 col-md-6">
+																<h4>待在线受付</h4>
+																<p>共: <span class="badge badge-success" id="OnlineCont"></span>件</p>
+															</div>
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="swiper-slide px-3 py-3 ">
+												<div class="card bg-none border-0 mb-3">
+													<div class="card-body p-2">
+														<a class="row"  href="home/RealtimeEngneer.html?strS=noArrive">
+															<div class="mx-auto col-12 col-sm-8 col-md-6">
+																<h4>未到达派工</h4>
+																<p>共: <span class="badge badge-success" id="ArriveCont"></span>件</p>
+															</div>
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="swiper-slide px-3 py-3 ">
+												<div class="card bg-none border-0 mb-3">
+													<div class="card-body p-2">
+														<a class="row"  href="home/RealtimeEngneer.html?strS=noFinish">
+															<div class="mx-auto col-12 col-sm-8 col-md-6">
+																<h4>未完成派工</h4>
+																<p>共: <span class="badge badge-success" id="FinishCont"></span>件</p>
+															</div>
+														</a>
+													</div>
+												</div>
+											</div>
+										</div>
+                                <!-- Add Pagination -->
+										<div class="swiper-pagination bottom-10"></div>
+									</div>
+								</div>
+								<div class="col-12 py-4 align-self-end text-center">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+                <!-- Swiper -->
+                <div class="container-fluid py-2 mb-4">
+                    <div class="swiper-container swiper-categories text-center">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="#" onclick="myPendingClick()">
+                                    <i class="material-icons text-default">accessibility</i>
+                                </a>
+                                <p class="small mt-2 text-mute">本人待办</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/calander.html">
+                                    <i class="material-icons text-default">today</i>
+                                </a>
+                                <p class="small mt-2 text-mute">工作日历</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/getlocation.html">
+                                    <i class="material-icons text-default">place</i>
+                                </a>
+                                <p class="small mt-2 text-mute">我的位置</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/Directories.html">
+                                    <i class="material-icons text-default">contact_phone</i>
+                                </a>
+                                <p class="small mt-2 text-mute">通讯录</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/Help.html">
+                                    <i class="material-icons text-default">help</i>
+                                </a>
+                                <p class="small mt-2 text-mute">使用帮助</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white">
+                                    <i class="material-icons text-default">event_note</i>
+                                </a>
+                                <p class="small mt-2 text-mute">留言本</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/DiligentiaOfficeAddress.html">
+                                    <i class="material-icons text-default">business</i>
+                                </a>
+                                <p class="small mt-2 text-mute">办事处</p>
+                            </div>
+                            <div class="swiper-slide w-auto p-2">
+                                <a class="icons icon-60 shadow-sm bg-white" href="home/PersonalInfo.html">
+                                    <i class="material-icons text-default">perm_identity</i>
+                                </a>
+                                <p class="small mt-2 text-mute">个人信息</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container">
+                    <h6 class="page-subtitle">受付申请 </h6>
+                    <div class="row">
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="DispatchApplyClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><span aria-hidden="true" class="h2 icon_tools"></span></button>
+                                    <p class="small">维修受付</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="NoServiceApplyClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><span aria-hidden="true" class="h2 icon_mug"></span></button>
+                                    <p class="small">新非维修</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+                            <a  class="card border-0 shadow-light text-center mb-4" onclick="VisitPlanApplyClick()" >
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><span aria-hidden="true" class="h2 icon_paperclip"></span></button>
+                                    <p class="small">新计划</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="PartsApplyClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><p class="text-danger my-0"></p></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><span aria-hidden="true" class="h2 icon_cart_alt"></span></button>
+                                    <p class="small">申请部品</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">审核确认</h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="OnlineSupportClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="areaonlinecount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_cog"></i></button>
+                                    <p class="small">在线受付</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="BUManagerDispatchClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="RefNoAdultCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_group"></i></button>
+                                    <p class="small">维修派工</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="NoServicetobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="NoServiceCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_piechart"></i></button>
+                                    <p class="small">非维修确认</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="VisitPlantobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="VisitPlanCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_pencil-edit"></i></button>
+                                    <p class="small">计划审核</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="PartstobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PartsCountTotal"></p></sup></div>
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PartsCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_flowchart"></i></button>
+                                    <p class="small">部品审核</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ContracttobeAuditClick()">
+                                <div class="card-body position-relative">
+                                	<div class="top-right mt-2 "><sup><p class="text-danger my-0" id="ContractCountTotal"></p></sup></div>
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="ContractCount"></p></sup></div>
+                               		<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_box-checked"></i></button>
+                                    <p class="small">合同审核</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ChargestobeAuditClick()">
+                                <div class="card-body position-relative">
+                                    <div class="top-left mt-2 "><sup><p class="text-success my-0" id="ChargesCountf"></p></sup></div>
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="ChargesCounta"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_check"></i></button>
+                                    <p class="small">费用确认</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="NoChargestobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="NCCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_close_alt2"></i></button>
+                                    <p class="mb-0 mr-0 small f-sm">无收费确认</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="PurchasetobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PurchaseCountTotal"></p></sup></div>
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PurchaseCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_printer"></i></button>
+                                    <p class="small">采购审批</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="PaymenttobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2 "><sup><p class="text-danger my-0" id="PaymentCountTotal"></p></sup></div>
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="PaymentCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2  icon_wallet"></i></button>
+                                    <p class="small">付款审批</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="LeavetobeAuditClick()">
+                                <div class="card-body position-relative">
+									<div class="top-left mt-2 "><sup><p class="text-primary my-0" id="LeaveCountTotal"></p></sup></div>
+                                    <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="LeaveCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-default"><i class="h2 icon_mug"></i></button>
+                                    <p class="small">休假申请</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">派工管理</h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="OnlineSupportBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><span aria-hidden="true" class="h2  icon_cloud-download_alt"></span></button>
+                                    <p class="small">在线案件</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="DispatchBrowseClick()">
+                                <div class="card-body position-relative">
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="noCloseCount"></p></sup></div>
+                                    <div class="top-right mt-2"><sup><p class="text-danger my-0" id="noCloseCountarea"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><span aria-hidden="true" class="h2 icon_id-2"></span></button>
+                                    <p class="small">派工查询</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="MaintainBrowseClick()" >
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><span aria-hidden="true" class="h2  icon_cogs"></span></button>
+                                    <p class="small">点检项目</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="BlackBoardBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="BlackBoardCont"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="mdui-icon material-icons">&#xe055;</i></button>
+                                    <p class="small">小黑板</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ReimburseBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="ReimburseCont"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="mdui-icon material-icons">&#xe257;</i></button>
+                                    <p class="small">报销单</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ScoreBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="ScoreCont"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="mdui-icon material-icons">&#xe3fe;</i></button>
+                                    <p class="small">派工评分</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ShuKunSWOBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><sup><p class="text-danger my-0" id="SKSWOCont"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="mdui-icon material-icons">&#xe60e;</i></button>
+                                    <p class="small">数坤派单</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">CRM </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="CRMBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2 icon_globe-2"></i></button>
+                                    <p class="small">CRM</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="VisitPlanBrowseClick()">
+                                <div class="card-body position-relative">
+                                    <div class="top-left mt-2 "><sup><p class="text-primary my-0" id="brVisitPlanFinishCount"></p></sup></div>
+                                    <div class="top-right mt-2"><sup><p class="text-danger my-0" id="VisitPlanFinishCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2 icon_tags_alt"></i></button>
+                                    <p class="small">计划</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="FunnelBrowseClick()" >
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2 icon_pushpin_alt"></i></button>
+                                    <p class="small">F/P</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="UIPriceBrowseClick()" >
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2 icon_lightbulb_alt"></i></button>
+                                    <p class="small">联影价格</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="PhilipsPriceBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2 icon_search-2"></i></button>
+                                    <p class="small">Philips价格</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="SIMENSPriceBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-primary"><i class="h2  icon_puzzle"></i></button>
+                                    <p class="small">SIMENS价格</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">台账管理 </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ContractBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_book_alt"></i></button>
+                                    <p class="small">合同</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ChargesBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_currency_alt"></i></button>
+                                    <p class="small">收费单</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ReceiptBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_map_alt"></i></button>
+                                    <p class="small">发票</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="IncomeBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_currency"></i></button>
+                                    <p class="small">到款</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ClaimBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_calulator"></i></button>
+                                    <p class="small">领用</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="PurchaseBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_printer"></i></button>
+                                    <p class="small">采购</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="PaymentBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_wallet"></i></button>
+                                    <p class="small">付款</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4"  onclick="InvoiceBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-success"><i class="h2 icon_wallet"></i></button>
+                                    <p class="small">数电发票</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">部品管理 </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="PartsBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><i class="h2 social_googledrive"></i></button>
+                                    <p class="small">部品查询</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="PartStockBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><i class="h2 social_dribbble"></i></button>
+                                    <p class="small">库存查询</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="PartsDeliverBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><i class="h2 icon_gift"></i></button>
+                                    <p class="small">出库部品</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="PartsRepairBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><i class="h2 icon_clipboard"></i></button>
+                                    <p class="small">维修部品</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-info"><i class="h2 social_pinterest"></i></button>
+                                    <p class="small">DOA部品</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h6 class="page-subtitle">休假考勤 </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="CalanderClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="h2 icon_calendar"></i></button>
+                                    <p class="small">工作日历</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="LeaveBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="h2 icon_music"></i></button>
+                                    <p class="small">休假查询</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="LeaveApplyBrowseClick()">
+                                <div class="card-body position-relative">
+                                    <div class="top-right mt-2 "><sup><p class="text-danger my-0" id="LeaveApplyCount"></p></sup></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="h2 icon_mug"></i></button>
+                                    <p class="small">休假申请</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="SwapLeaveBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-warning"><i class="h2 icon_balance"></i></button>
+                                    <p class="small">换休查询</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">资料文档 </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4" onclick="CANONXCBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2 icon_cog"></i></button>
+                                    <p class="small">CANON XC</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ManualBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2 icon_documents"></i></button>
+                                    <p class="small">手册</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="FSMBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2  icon_folder-open_alt"></i></button>
+                                    <p class="small">FSM</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="ReportBrowseClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2 icon_pens"></i></button>
+                                    <p class="small">维修报告</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="Mx16BrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2  icon_folder-open_alt"></i></button>
+                                    <p class="small">MX-16</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="AccessCodeClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2  icon_folder-open_alt"></i></button>
+                                    <p class="small">AccessCT</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="HOLOGICErroeClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2  icon_folder-open_alt"></i></button>
+                                    <p class="small">HOLOGIC</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="DocumentBrowseClick()">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-secondary"><i class="h2  icon_folder-open_alt"></i></button>
+                                    <p class="small">公司文献</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <h6 class="page-subtitle">其他 </h6>
+                    <div class="row">
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<div class="top-right mt-2"><p class="text-danger my-0"></p></div>
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2 icon_comment_alt"></i></button>
+                                    <p class="small">微信认证</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2 icon_building"></i></button>
+                                    <p class="small">用户查询</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2 icon_hourglass"></i></button>
+                                    <p class="small">设备查询</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="CompanyClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2  social_myspace_circle"></i></button>
+                                    <p class="small">供应代理商</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2 icon_desktop"></i></button>
+                                    <p class="small">产品查询</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="AnnouncemmentClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2  icon_volume-high_alt"></i></button>
+                                    <p class="small">公告通知</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <a class="card border-0 shadow-light text-center mb-4" onclick="HelpClick()">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2  icon_question"></i></button>
+                                    <p class="small">使用帮助</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-4 col-md-4 col-lg-3 col-xl-2">
+                            <div class="card border-0 shadow-light text-center mb-4">
+                                <div class="card-body position-relative">
+									<button type="button" class="mb-2 mr-2 btn-rounded-circle shadow btn btn-44 btn-light"><i class="h2   icon_pencil-edit_alt"></i></button>
+                                    <p class="small">留言本</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="toast bottom-right position-fixed mb-5" role="alert" aria-live="assertive" aria-atomic="true" data-delay="3000">
+            <div class="-header">
+                <div class="avatar avatar-20 mr-2">
+                    <div class="background">
+                        <img id="loginphfoalt" class="rounded mr-2" alt="...">
+                    </div>
+                </div>
+                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <strong class="mr-auto"><p id="dilinamep"></p></strong>
+                
+            </div>
+            <div class="toast-body">
+                欢迎使用天勤e维！
+            </div>
+        </div>
+        
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-modal="true">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">本人待办</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" id="myAuditdiv">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+    </footer>
+    <!-- Footer ends -->
+
+    <!-- sticky footer tabs -->
+
+    <!-- sticky footer tabs ends -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    
+    <!--<script src="assets/js/jquery-3.3.1.min.js"></script>-->
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/vendor/bootstrap-4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    <script src="assets/vendor/swiper/dist/js/swiper.min.js"></script>
+
+    <!-- Masonry js -->
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+    <!-- 高德地图接口API  -->
+   <script type="text/javascript">
+       window._AMapSecurityConfig = {
+           securityJsCode:'4ed50a285ee180bb7c5eb1ef29ba0888',
+       }
+   </script>
+   <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
+   <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=0ac7362e90095d59713af1cda9d0d958&plugin=AMap.Geocoder"></script> 
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,TO_Name
+
+        $(document).ready(function() {
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+                    $("#loginname").html(diliname);
+                    $("#dilinamep").html(diliname);
+			        $("#loginarea").html("中国." + diliarea);
+                //    $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",PhotoFile);
+                        $("#loginphleft").attr("src",PhotoFile);
+                        $("#loginphfoalt").attr("src",PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                        $("#loginphleft").attr("src","assets/img/user3.png");
+                        $("#loginphfoalt").attr("src","assets/img/user3.png");  
+                    }
+                GetdaibanCount(); 
+                GetnoFinishCount();
+                GetTravelCount();
+		//    });
+            Uselog();
+            getMyProsition();
+            /* Swiper slider */   //
+            var swiper1 = new Swiper('.swiper-categories', {
+                slidesPerView: 'auto',
+                spaceBetween: 0,
+                pagination: false,
+            });
+ 
+
+	
+            var swiper2 = new Swiper('.introslider', {
+                autoplay: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                },
+            });
+
+            /* toast message */
+            setTimeout(function() {
+                $('.toast').toast('show')
+            }, 2000);
+
+            /* increasenumber */
+            $('.add').on('click', function() {
+                var current = parseInt($(this).closest('.increasenumber').find('input').val());
+                $(this).closest('.increasenumber').find('input').val(current + 1);
+            });
+            $('.remove').on('click', function() {
+                if ($(this).closest('.increasenumber').find('input').val() > 0) {
+                    var current = parseInt($(this).closest('.increasenumber').find('input').val());
+                    $(this).closest('.increasenumber').find('input').val(current - 1);
+                }
+            });
+        //100S定时刷新页面
+            setTimeout('GetnoFinishCount() ',100000);
+
+        });
+
+         // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('indexMVersion');
+            const newVersion = '1.260605.002'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('indexMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+    //刷新页面
+        function myrefresh(){
+            window.location.reload();
+        }
+//获取人员权限，
+ /*       function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    TO_Name = data.TO_Name;
+                    $("#loginname").html(diliname);
+                    $("#dilinamep").html(diliname);
+			        $("#loginarea").html("中国." + diliarea);
+                    $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                        $("#loginphleft").attr("src",data.PhotoFile);
+                        $("#loginphfoalt").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                        $("#loginphleft").attr("src","assets/img/user3.png");
+                        $("#loginphfoalt").attr("src","assets/img/user3.png");  
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }*/
+ //公告通知按键       
+        $("#Announcement_btn").on('click', function() {
+            window.location.href = "home/Announcement.html";
+        });
+        //获取未完成数量，按照负责区域来。
+        function GetdaibanCount() {
+            var strShortterm,strOnline,strArrive,strFinish,strbenren,strnoClose
+            if (diliauthority.indexOf("G") != -1 || diliauthority.indexOf("D") != -1 || dililogin == "lishen" || dililogin == "wangchiying")               //办公室人员查看所有的
+            {
+                strShortterm = " where (datediff(day, getdate(), StartDate) BETWEEN '-15' AND '15') and 派工时间 IS NULL";
+		        strOnline = "";                        //待在线
+		        strArrive = "";                       //没有到达的派工
+		        strFinish = "";                       //没有结束的派工
+            }
+            else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)   //区域经理一级及文员，本区域的
+            {
+                strShortterm = " where Area = '" + diliarea + "' and (datediff(day, getdate(), StartDate) BETWEEN '-15' AND '15') and 派工时间 IS NULL";
+		        strOnline = " where Area = '" + diliarea + "'";                        //待在线
+		        strArrive = " where Area = '" + diliarea + "'";                       //没有到达的派工
+		        strFinish = " where Area = '" + diliarea + "'";                       //没有结束的派工
+            }
+            else{                                                                //其它人也，小黑板、在线本区域，未到达、结束，本人
+                strShortterm = " where Area = '" + diliarea + "' and (datediff(day, getdate(), StartDate) BETWEEN '-15' AND '15') and 派工时间 IS NULL";
+		        strOnline = " where Area = '" + diliarea + "'";                        //待在线
+		        strArrive = " where RequesterBy like '%" + diliname + "%'";                       //没有到达的派工
+		        strFinish = " where RequesterBy like '%" + diliname + "%'";                       //没有结束的派工
+            }
+            strbenren = " where 审核人 like '%" + diliname + "%'";                  //本人审核
+            strnoClose = " where RequesterBy like '%" + diliname + "%' and DsipatchStatus = '0' ";      //本人未关闭派工
+            var pd = { "t": "GetdaibanCount", "strShortterm": strShortterm, "strOnline": strOnline, "strArrive": strArrive, "strFinish": strFinish, "strbenren": strbenren, "strnoClose": strnoClose, "name": diliname}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var html = "";
+                    $("#myAuditdiv").empty();       //清空DIV
+                    var strCount = data.strCount;
+                    var Array = strCount.split("&");
+					$("#ShorttermCont").html(Array[0]);
+                    $('#BlackBoardCont').html(Array[0]);
+			        $("#OnlineCont").html(Array[1]);
+                    $("#ArriveCont").html(Array[2]);
+                    $("#FinishCont").html(Array[3]);
+                    
+                    if (Array[1] == "0")
+                    {
+                        $("#areaonlinecount").html("");   
+                    }
+                    else{
+                        $("#areaonlinecount").html(Array[1]); 
+                    }
+                    if (Array[4] == "0")
+                    {
+                        $("#PartsCount").html("");    
+                    }
+                    else{
+                        $("#PartsCount").html(Array[4]);
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4" onclick="PartstobeAuditClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">有部品申请需要你审批，数量：' + Array[4] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[5] == "0")
+                    {
+                        $("#ContractCount").html("");    
+                    }
+                    else{
+                        $("#ContractCount").html(Array[5]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4" onclick="ContracttobeAuditClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">有合同需要你审批，数量：' + Array[5] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[10] == "0")
+                    {
+                        $("#LeaveCount").html("");    
+                    }
+                    else{
+                        $("#LeaveCount").html(Array[10]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4" onclick="LeavetobeAuditClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">有休假需要你审批，数量：' + Array[10] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[7] == "0")
+                    {
+                        $("#PurchaseCount").html("");    
+                    }
+                    else{
+                        $("#PurchaseCount").html(Array[7]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4"  onclick="PurchasetobeAuditClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">有采购申请需要你审批，数量：' + Array[7] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[8] == "0")
+                    {
+                        $("#PaymentCount").html("");    
+                    }
+                    else{
+                        $("#PaymentCount").html(Array[8]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4"  onclick="PaymenttobeAuditClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">有付款申请需要你审批，数量：' + Array[8] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[6] == "0")
+                    {
+                        $("#noCloseCount").html("");    
+                    }
+                    else{
+                        $("#noCloseCount").html(Array[6]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4"  onclick="DispatchBrowseClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">本人未关闭派工，数量：' + Array[6] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    if (Array[9] == "0")
+                    {
+                        $("#brVisitPlanFinishCount").html("");    
+                    }
+                    else{
+                        $("#brVisitPlanFinishCount").html(Array[9]); 
+                        html += '<div class="col-12">' +
+                                    '<a class="card  border-0 shadow-light mb-4"  onclick="VisitPlanBrowseClick()">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<h6 class="text-mute">本人未结束计划，数量：' + Array[9] + '</h6>' +
+                                        '</div>' +
+                                    '</a>' +
+                                '</div>';
+                    }
+                    $('#myAuditdiv').append(html);         //向DIV中添加html
+                    if (html != '')
+                    {
+                        $('#myModal').modal('show');       //显示弹窗
+                    }
+                    else{
+                        $('#myModal').modal('hide');       //关闭弹窗
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //本人待办
+        function myPendingClick(){                                          //本人待办
+            GetdaibanCount();
+        }
+    //受付申请
+        function DispatchApplyClick(){                                      //维修受付
+            window.location.href = "apply/DispatchApply.html";
+        }
+        function NoServiceApplyClick(){                                     //新非维修
+            window.location.href = "apply/NoServiceApply.html";
+        }
+        function VisitPlanApplyClick(){                                     //新计划
+            window.location.href = "apply/VisitPlanApply.html";
+        }
+        function PartsApplyClick(){                                         //申请部品
+            window.location.href = "apply/PartsApply.html";
+        }
+    //审核确认
+        function OnlineSupportClick(){                                      //在线受付
+            window.location.href = "audit/OnlineSupport.html";
+        }
+        function BUManagerDispatchClick(){                                  //维修派工
+            window.location.href = "audit/BUManagerDispatch.html";
+        }
+        function NoServicetobeAuditClick(){                                 //非维修确认
+            window.location.href = "audit/NoServicetobeAudit.html";
+        }
+        function VisitPlantobeAuditClick(){                                 //计划审核
+            window.location.href = "audit/VisitPlantobeAudit.html";
+        }
+        function PartstobeAuditClick(){                                     //部品审核
+            window.location.href = "audit/PartsApplytobeAudit.html";
+        }
+        function ContracttobeAuditClick(){                                  //合同审核
+            window.location.href = "audit/ContracttobeAudit.html";
+        }
+        function ChargestobeAuditClick(){                                   //费用确认
+            window.location.href = "audit/ChargestobeAudit.html";
+        }
+        function NoChargestobeAuditClick(){                                 //无收费确认
+            window.location.href = "audit/NoChargestobeAudit.html";
+        }
+        function PurchasetobeAuditClick(){                                  //采购审批
+            window.location.href = "audit/PurchasetobeAudit.html";
+        }
+        function PaymenttobeAuditClick(){                                   //付款审批
+            window.location.href = "audit/PaymenttobeAudit.html";
+        }
+        function LeavetobeAuditClick(){                                     //休假审批
+            window.location.href = "audit/LeaveApplytobeAudit.html";
+        }
+    //派工管理
+        function OnlineSupportBrowseClick(){                                //在线案件
+            window.location.href = "dispatch/OnlineSupportBrowse.html";
+        }
+        function DispatchBrowseClick(){                                     //派工查询
+            window.location.href = "dispatch/DispatchBrowse.html";
+        }
+        function MaintainBrowseClick(){                                     //点检项目
+            window.location.href = "dispatch/MaintainBrowse.html";
+        }
+        function BlackBoardBrowseClick(){                                   //小黑板
+            window.location.href = "dispatch/BlackBoardBrowse.html";
+        }
+        function ShuKunSWOBrowseClick(){                                    //数坤派单
+            window.location.href = "dispatch/ShuKunSWOBrowse.html";
+        }
+        function ReimburseBrowseClick(){                                    //报销
+            window.location.href = "dispatch/ReimburseBrowse.html";
+        }
+        function ScoreBrowseClick(){                                        //评分
+            window.location.href = "dispatch/DispatchScoreBrowse.html";
+        }
+    //CRM
+        function CRMBrowseClick(){                                          //CRM
+            window.location.href = "crm/CRMBrowse.html";
+        }
+        function VisitPlanBrowseClick(){                                    //计划
+            window.location.href = "crm/VisitPlanBrowse.html";
+        }
+        function FunnelBrowseClick(){                                       //F/P
+            window.location.href = "crm/FunnelBrowse.html";
+        }
+        function UIPriceBrowseClick(){                                      //联影价格
+            window.location.href = "crm/UIPriceBrowse.html";
+        }
+        function PhilipsPriceBrowseClick(){                                 //Philips价格
+            window.location.href = "crm/PhilipsPriceBrowse.html";
+        }
+        function SIMENSPriceBrowseClick(){                                  //SIMENS价格
+            window.location.href = "crm/SIMENSPriceBrowse.html";
+        }
+    //台账管理
+        function ContractBrowseClick(){                                     //合同查询
+            window.location.href = "finance/ContractBrowse.html";
+        }
+        function ChargesBrowseClick(){                                      //收费单查询
+            window.location.href = "finance/ChargesBrowse.html";
+        }
+        function ReceiptBrowseClick(){                                      //发票查询
+            window.location.href = "finance/ReceiptBrowse.html";
+        }
+        function IncomeBrowseClick(){                                       //到款查询
+            window.location.href = "finance/IncomeBrowse.html";
+        }
+        function ClaimBrowseClick(){                                        //领用查询
+            window.location.href = "finance/ClaimBrowse.html";
+        }
+        function PurchaseBrowseClick(){                                     //采购查询
+            window.location.href = "finance/PurchaseBrowse.html";
+        }
+        function PaymentBrowseClick(){                                      //付款查询
+            window.location.href = "finance/PaymentBrowse.html";
+        }
+        function InvoiceBrowseClick(){                                      //付款查询
+            window.location.href = "finance/InvoiceBrowse.html";
+        }
+    //库存管理
+        function PartsBrowseClick(){                                        //部品查询
+            window.location.href = "part/canonPartsBrowse.html";
+        }
+        function PartStockBrowseClick(){                                    //库存查询
+            window.location.href = "part/PartStockBrowse.html";
+        }
+        function PartsDeliverBrowseClick(){                                 //部品流转
+            window.location.href = "part/PartsDeliverBrowse.html";
+        }
+        function PartsRepairBrowseClick(){                                  //部品维修
+            window.location.href = "part/PartsRepairBrowse.html";
+        }
+    //休假考勤
+        function CalanderClick(){                                           //工作日历
+            window.location.href = "home/calander.html";
+        }
+        function LeaveBrowseClick(){                                        //休假查询
+            window.location.href = "hr/LeaveBrowse.html";
+        }
+        function LeaveApplyBrowseClick(){                                   //休假申请
+            window.location.href = "hr/LeaveApplyBrowse.html";
+        }
+        function SwapLeaveBrowseClick(){                                    //换休查询
+            window.location.href = "hr/SwapLeaveBrowse.html";
+        }
+    //其它
+        function CompanyClick(){                                            //供应代理商查询
+            window.location.href = "CompanyBrowse.html";
+        }
+        function AnnouncemmentClick(){                                      //公告通知
+            window.location.href = "home/Announcement.html";
+        }
+        function HelpClick(){                                               //使用帮助
+            window.location.href = "home/help.html";
+        }
+    //资料文档
+        function CANONXCBrowseClick(){                                       //CANON XC
+            window.location.href = "document/CANONXCBrowse.html";
+        }
+        function ManualBrowseClick(){                                       //手册
+            window.location.href = "document/ManualBrowse.html";
+        }
+        function FSMBrowseClick(){                                          //FSM
+            window.location.href = "document/FSMBrowse.html";
+        }
+        function ReportBrowseClick(){                                       //维修报告
+            window.location.href = "document/ReportBrowse.html";
+        }
+        function Mx16BrowseClick(){                                          //Mx-16错误代码
+            window.location.href = "document/Mx16Browse.html";
+        }
+        function AccessCodeClick(){                                          //AccessCode
+            window.location.href = "document/AccessCodeBrowse.html";
+        }
+        function HOLOGICErroeClick(){                                        //HOLOGIC Error
+            window.location.href = "document/HologicErrorBrowse.html";
+        }
+        function DocumentBrowseClick(){                                      //公司文献
+            window.location.href = "document/DocumentBrowse.html";
+        }
+        //获取未完成数量，按照负责区域来。
+        function GetnoFinishCount() {
+            var strSFDa,strSFDf
+            if (diliauthority.indexOf("GM") != -1)
+            {
+                strSFDa = " and (Manager_confirm = '' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            else if (diliauthority.indexOf("FD") != -1)
+            {
+                strSFDa = " and Area = 'FD'";       //未确认收费单
+            //    if (suozaiarea == "上海")
+            //    {
+		            strSFDf = " and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+           //     }
+             //   else {
+		     //       strSFDf = " and Area <> '上海' and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            //    }
+            }
+            else if (diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+            {
+                strSFDa = " and Area = '" + diliarea + "' and (Manager_confirm='' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and Area = '" + diliarea + "' and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            else{
+                strSFDa = " and (recoder like '%" + diliname + "%' or PersonInCharge like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%') and (Manager_confirm = '' or Manager_confirm is null)";       //未确认收费单
+		        strSFDf = " and (recoder like '%" + diliname + "%' or PersonInCharge like '%" + diliname + "%' or PersonInChargeSales like '%" + diliname + "%') and (Manager_confirm <> '' or Manager_confirm is not null) and (Finance_confirm = '' or Finance_confirm is null)";       //未确认收费单
+            }
+            var strAnnount = " where login = '"+ dililogin +"' and is_read = 0 "  ;
+            var pd = { "t": "GetnoFinishCount", "area": diliarea, "authority": diliauthority, "name": diliname, "strSFDa": strSFDa, "strSFDf": strSFDf, "strAnnount": strAnnount}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var strCount = data.strCount;
+                    var Array = strCount.split("&");
+                    if (Array[0] == "0")
+                    {
+                        $("#RefNoAdultCount").html(""); 
+                    }
+                    else{
+                        $("#RefNoAdultCount").html(Array[0]);
+                    }
+                    if (Array[1] == "0")
+                    {
+                        $("#NoserviceCount").html("");   
+                    }
+                    else{
+			            $("#NoServiceCount").html(Array[1]);
+                    }
+                    if (Array[2] == "0")
+                    {
+                        $("#PartsCountTotal").html("");    
+                    }
+                    else{
+                        $("#PartsCountTotal").html(Array[2]);
+                    }
+                    if (Array[3] == "0")
+                    {
+                        $("#ChargesCounta").html("");   
+                    }
+                    else{
+                        $("#ChargesCounta").html(Array[3]);
+                    }
+                    if (Array[4] == "0")
+                    {
+                        $("#ChargesCountf").html("");   
+                    }
+                    else{
+                        $("#ChargesCountf").html(Array[4]);
+                    }
+                    if (Array[5] == "0")
+                    {
+                        $("#VisitPlanCount").html("");   
+                    }
+                    else{
+                        $("#VisitPlanCount").html(Array[5]);
+                    }
+                    if (Array[6] == "0")
+                    {
+                        $("#VisitPlanFinishCount").html("");    
+                    }
+                    else{
+                        $("#VisitPlanFinishCount").html(Array[6]); 
+                    } 
+                    if (Array[7] == "0")
+                    {
+                        $("#ContractCountTotal").html("");    
+                    }
+                    else{
+                        $("#ContractCountTotal").html(Array[7]); 
+                    }  
+                    if (Array[8] == "0")
+                    {
+                        $("#NCCount").html("");    
+                    }
+                    else{
+                        $("#NCCount").html(Array[8]); 
+                    }  
+                    if (Array[9] == "0")
+                    {
+                        $("#PurchaseCountTotal").html("");    
+                    }
+                    else{
+                        $("#PurchaseCountTotal").html(Array[9]); 
+                    }  
+                    if (Array[10] == "0")
+                    {
+                        $("#PaymentCountTotal").html("");    
+                    }
+                    else{
+                        $("#PaymentCountTotal").html(Array[10]); 
+                    } 
+                    if (Array[11] == "0")
+                    {
+                        $("#Announcement").html("公告通知："); 
+			            $("#alertalarm").hide();   
+                    }
+                    else{
+                        $("#Announcement").html("未阅公告共"+Array[11]+"个。"); 
+			            $("#alertalarm").show();
+                    } 
+                    if (Array[12] == "0")
+                    {
+                        $("#noCloseCountarea").html("");    
+                    }
+                    else{
+                        $("#noCloseCountarea").html(Array[12]); 
+                    }
+                    if (Array[13] == "0")
+                    {
+                        $("#LeaveCountTotal").html("");    
+                    }
+                    else{
+                        $("#LeaveCountTotal").html(Array[13]); 
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        
+        //获取实时出差人数。
+        function GetTravelCount() {
+            
+            var pd = { "t": "GetTravelCount"}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                //    $('#realtimeengneer').html(data.realtimeengneer);
+                //    $('#realtimebusiness').html(data.realtimebusiness); 
+                //  SQL计算数量时较慢，如果使用去重复，count查询，时间在7，8秒，查询所有数据后，再统计数据个数（将数据存入数组，数组去重，数组的长度即个数）。这样只要2秒左右    
+                    var gcsarry = [];
+                    var dataobj = eval("(" + data.realtimeengneer + ")");
+                    $.each(dataobj.root, function (i, item) {
+                            gcsarry.push(item.RequesterBy); 
+                    })
+                    var gcsarryd = [...new Set(gcsarry)];       // noRepeat(gcsarry);
+                    $('#realtimeengneer').html(gcsarryd.length);
+
+                    var varry = [];
+                    var dataobj = eval("(" + data.realtimebusiness + ")");
+                    $.each(dataobj.root, function (i, item) {
+                            varry.push(item.RequesterBy); 
+                    })
+                    var varryd = [...new Set(varry)];       // noRepeat(gcsarry);
+                    $('#realtimebusiness').html(varryd.length);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+
+        function noRepeat(arr) {
+        var newArr = [];
+        for (var i = 0; i < arr.length; i++) {
+            if (arr.indexOf(arr[i]) == i) {
+              newArr.push(arr[i]);
+            }
+        }
+        return newArr;
+    } 
+
+    function getMyProsition(){
+        var LocationID = '';
+        AMap.plugin('AMap.Geolocation', function() {
+            var geolocation = new AMap.Geolocation({
+                enableHighAccuracy: true,//是否使用高精度定位，默认:true
+                timeout: 15000,          //超过15秒后停止定位，默认：5s
+                        //      buttonPosition:'RB',    //定位按钮的停靠位置
+                        //      buttonOffset: new AMap.Pixel(10, 20),//定位按钮与设置的停靠位置的偏移量，默认：Pixel(10, 20)
+                        //      zoomToAccuracy: true,   //定位成功后是否自动调整地图视野到定位点
+        
+            });
+            geolocation.getCurrentPosition(function(status,result){
+                if(status=='complete'){
+                    onComplete(result)
+                }else{
+                    onError(result)
+                }
+            });
+        });
+        
+        //解析定位结果
+        function onComplete(data) {
+            var geocoder = new AMap.Geocoder({
+                city: "010", //城市设为北京，默认：“全国”
+                radius: 1000 //范围，默认：500
+            });
+
+            var strlan = data.position;
+            strlan = String(strlan);
+            var lnglat  = strlan.split(',');
+            
+            var strurl = window.location.pathname;
+            console.log(strurl);
+            var type = data.location_type;
+            var accuracy = data.accuracy;
+            var isConverted = data.isConverted;
+            //保存经纬度信息
+            var pd = { "t": "myLocationSave", "position": strlan, "type": type, "accuracy": accuracy, "isConverted": isConverted, "str": strurl, "login": dililogin}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                async: false,
+                dataType: "Json",
+                success: function (data) {
+                    LocationID = data.status;
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                //    alert("保存当前位置经纬度失败！")
+                }
+            });
+
+            geocoder.getAddress(lnglat, function(status, result) {
+                console.log(result.regeocode.formattedAddress);
+                if (status === 'complete' && result.regeocode) {
+                    if (LocationID != ''){
+                        let strSQL = "update myLocationTable set Address = '"+ result.regeocode.formattedAddress +"' where ID = '"+ LocationID +"'";
+                        var pda = { "t": "execstrSQL", "strSQL": strSQL }
+                        $.ajax({
+                            type: "post",
+                            url: "/tools/HandlerU.ashx",
+                            data: pda,
+                            dataType: "Json",
+                            success: function (data) {
+                                console.log(data.status);
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                console.log("保存时出错！请刷新页面，重新操作。");
+                            }
+                        });
+                    }
+                }
+                else{
+                    console.log('根据经纬度查询当前位置失败！');
+                }
+            });
+
+        }
+    //解析定位错误信息
+        function onError(data) {
+            alert('获取位置失败:'+data.message + '! 请检查手机设置，打开浏览器位置权限，否则会影响你后续工作！');
+        }
+        
+    }
+    </script>
+</body>
+
+</html>

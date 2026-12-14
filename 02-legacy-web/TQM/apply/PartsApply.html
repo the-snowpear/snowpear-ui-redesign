@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+     <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datetimepicker-master/css/bootstrap-datetimepicker.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <br>
+            <div id="listcontent">
+                <div class="col-12 col-md-6">
+                    <div class="card  border-0 shadow-light mb-4">
+                        <div class="card-body position-relative">
+                            <h4>无派工申请可申请部品！</h4> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="AuditModal" tabindex="-1" role="dialog" aria-labelledby="AuditModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="AuditModalTitle">部品申请</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">部品申请</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">申请履历<small><span class="badge badge-primary badge-pill" id="ApplyHistoryCount"></span></small></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">使用履历<small><span class="badge badge-primary badge-pill" id="PartsHistoryCount"></span></small></a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                                    <div class="card border-0 shadow-light mb-2">
+                                        <div class="card-body position-relative">
+                                            <div class="row mb-2">
+                                                <span class="text-info"><b>部品信息：</b></span>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="form-group">
+                                                    <label class="text-mute small">选择部品输入方式：</label>
+                                                    <label class="radio-inline form-control"><input type="radio" value="SH" name="InputType" checked>&nbsp;&nbsp;通过关键字搜索，选择想要申请的部品</label>
+                                                    <label class="radio-inline form-control"><input type="radio" value="MA" name="InputType">&nbsp;&nbsp;通过手工输入想要申请的部品</label>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="Searchdiv">
+                                                <div class="col-12">
+                                                    <div class="input-group mb-2">
+                                                        <div class="input-group-prepend">
+                                                            <select class="form-control selectpicker" id="SearchTypeSelect">
+                                                                <option>PartsNo</option>
+                                                                <option>PartsName</option>
+                                                            </select>
+                                                        </div>
+                                                        <input type="text" class="form-control" aria-label="Text input with dropdown button" id="keywords">
+                                                        <div class="input-group-append">
+                                                            <button class="btn  btn-success" type="button" id="keywordSearch">查询</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12" id="PartsSearchList">
+                                                </div>
+                                            </div>
+                                            <div class="row" id="manualdiv">
+                                                <div class="form-group input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text text-info">PartsName</span>
+                                                    </div>
+                                                    <input type="text" class="form-control " required=""  id="PartsName">
+                                                </div>
+                                                <div class="form-group input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text text-info">&nbsp;&nbsp;&nbsp;PartsNo&nbsp;&nbsp;</span>
+                                                    </div>
+                                                    <input type="text" class="form-control " required=""  id="PartsNo" >
+                                                </div>
+                                                <div class="form-group input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text text-info">&nbsp;&nbsp;&nbsp;数&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;量&nbsp;&nbsp;</span>
+                                                    </div>
+                                                    <input type="text" class="form-control" required="" id="Qty">
+                                                    <div class="input-group-append">
+                                                        <button class="btn  btn-info" type="button" id="AddPartssumbit">添加到申请列表</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="PartsOrderList">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card  border-0 shadow-light mb-2">
+                                        <div class="card-body position-relative">
+                                            <div class="row mb-4">
+                                                <span class="text-info"><b>发货信息：</b></span>
+                                            </div>
+                                            <div class="row">
+                                                    <div class="form-group input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text">&nbsp;&nbsp;发货方式&nbsp;&nbsp;</span>
+                                                        </div>
+                                                        <select class="form-control selectpicker" id="DeliveryType">
+                                                            <option value="select">请选择</option>
+                                                            <option>自提</option>
+                                                            <option>快递</option>
+                                                            <option>航空</option>
+                                                            <option>中铁</option>
+                                                            <option>物流</option>
+                                                            <option>汽运</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text" id="ConsigneeLable">希望到货时间</span>
+                                                        </div>
+                                                        <input type="text" class="form-control " id="ConsigneeTime">
+                                                    </div>
+                                            </div>
+                                            <div class="row" id="applyinfodiv">
+                                                    <div class="form-group input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text">&nbsp;收&nbsp;&nbsp;货&nbsp;&nbsp;人&nbsp;</span>
+                                                        </div>
+                                                        <input type="text" class="form-control " required=""  id="Consignee">
+                                                    </div>
+                                                    <div class="form-group input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text">收货人电话</span>
+                                                        </div>
+                                                        <input type="text" class="form-control " required=""  id="ConsigneePhone">
+                                                    </div>
+                                                    <div class="form-group input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text">收货人地址</span>
+                                                        </div>
+                                                        <input type="text" class="form-control " required=""  id="ConsigneeAddress">
+                                                    </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">&nbsp;&nbsp;备&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注&nbsp;</span>
+                                                    </div>
+                                                    <textarea class="form-control" aria-label="With textarea" id="ConsigneeNote" placeholder=""></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="uploaddiv">
+                                                <div class="form-group">
+                                                    <form id="formupload" method="post" enctype="multipart/form-data" >
+                                                        <input type="file"  value="上传照片" id="uploadImage" name="uploadImage" onchange="fileUp()" />
+                                                    </form>
+                                                </div>
+                                                <div class="progress">
+                                                    <div id="uploadFile_progressBar" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">
+                                                        <span id="uploadFile_rate">0%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div id="container" style="float:left;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                            
+                                    <div class="form-group">
+                                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()"><span>确&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;认</span></a>
+                                        
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                                    <div class="form-group">
+                                        <div class="row" id="PartsApplycontent">
+                                            
+                                        </div>
+                                    </div>
+                                </div>   
+                                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                                    <div class="container my-4">
+                                        <div class="tab-content">
+                                            <div class="row">
+                                                <div class="form-inline">
+                                                    <span class="checkbox-inline text-primary">
+                                                        显示选择：&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline text-info">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox1" id="PartsHistoryCheckbox1" value="sell" checked>售出&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox2" id="PartsHistoryCheckbox2" value="return" checked>返回&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </span>
+                                                    <span class="checkbox-inline text-warning">
+                                                        <input type="checkbox" name="PartsHistoryCheckbox3" id="PartsHistoryCheckbox3" value="doa" checked>DOA
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row" id="Historycontent">
+                                            </div>                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+   
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datetimepicker-master/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="/js/bootstrap-datetimepicker-master/js/locales/bootstrap-datetimepicker.zh-CN.js"></script>
+    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,department,TO_Login,TO_Name,checkoutajax,checkout = 'N'
+        var strID,SApparatusID,strAuditcx,strCustomerName,strApparatusModel,strAuditor,RefNo,strSearch=''
+        var SearchDataObj,strHtml,strStatus,strRefNo,strPartsName,strPartsNo,strSeriesNo,strCAPTCHA,strEngineer,strXZDate,strReceiveDate
+        var OrderArray = new Array();
+        //储存图片路径的变量和数组
+        var imgPath = "";
+        var fileType = "";
+        var fileName = "";
+        var imgPathArray = new Array();  
+        var fileTypeArray = new Array();  
+        var fileNameArray = new Array();
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+        //    $.when(authajax).done(function(){
+                GetRefNoforPartsApplyList();
+		//    });
+            $('#Searchdiv').show();
+            $('#manualdiv').hide();
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    TO_Login = data.TO_Login;
+                    TO_Name = data.TO_Name;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //获取可申请部品派工列表
+        function GetRefNoforPartsApplyList() {            //
+            var strSQL = "select RefNo,CustomerName,ApparatusModel,DispatchDate,SApparatusID from GetRefNoForTravelTimeInput where LoginName='" + dililogin + "' and (RefNo not like 'TQV%' AND RefNo not like 'TQR%' AND RefNo not like '%/%') order by DispatchDate desc";
+            var pd = {"t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $("#listcontent").empty();       //清空DIV
+                     //设置html文本
+                    var html = '<div  class="form-group" >' +
+                                '<h4 class="text-center text-info">可申请部品派工<small><span class="badge badge-primary badge-pill">'+ data.tatol +'</span></small></h4>' +
+                            '</div>' +
+                        '<div class="row">';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-12 col-lg-6 col-xl-6 col-xxl-4">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row"  onclick="ApplyClick(this)" type="' + item.RefNo + ','+ item.SApparatusID +'">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                                    '<h6 class="text-mute">设备：<span>' + item.ApparatusModel + '</span></h6>' +
+                                                    '<h6 class="text-mute">派工：<span>' + item.RefNo + ', ' + item.DispatchDate + '</span></h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    html += '</div>';
+                    $('#listcontent').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //日期输入框初始化为可拾取日期
+        $('#ConsigneeTime').datetimepicker({
+            format:'yyyy-mm-dd hh:ii',
+            language:'zh-CN',
+            weekStart: 0,
+            autoclose: true
+	    });
+        //弹窗，
+        function ApplyClick(data){
+            strID = data.type;
+            var array = strID.split(',');
+            RefNo = array[0];
+            checkout = 'N';
+            console.log('前:'+checkout);
+            CheckApplyOut();
+            console.log("后:"+checkout);
+            if (checkout == 'N')
+            {
+                SApparatusID = array[1];
+                $('#AuditModalTitle').text(RefNo +"部品申请");
+                $('#AuditModal').modal();
+                GetPartsBorrowHistoryList();         //部品履历
+                GetPartsApplyListforSAppID();       //
+                imgPathArray = [];  
+                fileTypeArray = [];  
+                fileNameArray = [];
+            }
+	    }
+    //是否收费选择响应
+	$('input[type=radio][name=InputType]').change(function() {
+        var InputType = $('input:radio[name="InputType"]:checked').val();
+		if ( InputType == "SH")
+		{
+            $('#Searchdiv').show();
+            $('#manualdiv').hide();
+		}
+		else{
+            $('#manualdiv').show();
+            $('#Searchdiv').hide();
+		}
+	})
+    //检查该派工是否有待出库的申请单，如有则关闭该页面；
+    function CheckApplyOut(){
+        var strSQL = "select ID from PartsApplyOutStockView where RefNo = '"+ RefNo +"' and OutNo is null";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        var checkoutajax = $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            async:false,           //设置为同步方式，以便判断
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol != "0") {
+                    alert("该派工有待出库的部品申请单，请在部品申请查询页面查询操作！");
+                    checkout = 'Y';
+                }
+                else{
+                    checkout = 'N';
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //发货方式选择框改变时，如果自提，隐藏收货人信息
+	$('#DeliveryType').on('change', function () {
+		var type = $("#DeliveryType").val();
+        if (type == "自提")
+        {
+            $("#applyinfodiv").hide();
+            $("#ConsigneeLable").html("希望取货时间");
+        }
+        else{
+            $("#applyinfodiv").show();
+            $("#ConsigneeLable").html("希望到货时间");
+        }
+	});
+        //查询按键
+        $('#keywordSearch').click(function(){
+            var SearchType = $('#SearchTypeSelect').val();
+            var keywords = $('#keywords').val();
+        //    $('#PartsListModalTitle').text("部品列表");
+       //     $('#PartsListModal').modal();
+            var pd = { "t": "GetPartsApplySearchList", "SearchType": SearchType, "keywords":keywords}    //获取部品明细
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerPart.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        $("#PartsSearchList").empty();       //清空DIV
+                        if (data.tatol < 50){
+                            $("#PartsSearchList").show();
+                            var html =      '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="text-left text-info">共查询到部品：<small><span class="badge badge-primary badge-pill">'+ data.tatol +'</span></small>件</h6>' +
+                                                '</div>' +
+                                                '<div class="col-auto">' +
+                                                    '<button class="btn  btn-sm btn-dark shadow-sm ml-2" onclick="HideClick()"><i class="material-icons">visibility_off</i></button>' +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<div class="row">';
+                            var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                            $.each(dataobj.root, function (i, item) {         //循环数据
+                            //设置html文本
+                                html += '<div class="col-12">' +
+                                            '<div class="card  border-0 shadow-light mb-2">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row" >' +
+                                                        '<div class="col">' +
+                                                            '<span class="mb-1">' + item.PartsName + '</span>' +
+                                                        '</div>' +
+                                                        '<div class="col-auto">' +
+                                                            '<a class="btn btn-outline-warning btn-sm btn-rounded-circle shadow ml-2 btn-40" onclick="OrderClick(this)" type="' + item.ID + ','+ item.PartsName +',' + item.PartsNo +'"><i class="material-icons">add</i></a>' +
+                                                        '</div>' +
+                                                        
+                                                    '</div>' +
+                                                    '<div class="row" >' +
+                                                        '<div class="col">' +
+                                                            '<label class="text-mute">' + item.PartsNo + '</label>' +
+                                                        '</div>' +
+                                                        '<div class="col-auto input-group-sm">' +
+                                                            '<input type="text" class="form-control" value="1"  id="Qty'+ item.ID +'">' +
+                                                        '</div>' +
+                                                    '</div>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>';
+                            });
+                            html += '</div>';
+                        $('#PartsSearchList').append(html);               //向DIV中添加html
+                        }
+                        else{
+                            alert('查询到部品超50件，共：'+ data.tatol +'件，请缩小范围查询！');
+                            $("#PartsSearchList").hide();
+                        }
+                   //     $('#PartsListcontent').append(html);               //向DIV中添加html
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });    
+        });
+        //隐藏部品列表
+        function HideClick(){
+            $("#PartsSearchList").hide();
+        }
+        //选中部品，
+        function OrderClick(data){
+            var strpart = data.type;
+            var array = strpart.split(',');
+            strID = array[0];
+            var PartsName = array[1];
+            PartsName = PartsName.replace(/,/g,"，");               //替换，号
+            var PartsNo = array[2];
+            PartsNo = PartsNo.replace(/,/g,"，");               //替换，号
+            var strQty = "#Qty"+array[0];
+            var Qty = $(strQty).val();
+            OrderArray.push([PartsName,PartsNo,Qty]);
+            OrderArrayDisplay();
+            HideClick();
+     //       $('#PartsListModal').modal('hide');
+	    }
+        //遍历数组显示
+        function OrderArrayDisplay(){
+            $("#PartsOrderList").empty();       //清空DIV
+            for (let i = 0; i < OrderArray.length; i++) {
+                var html = '<div class="col-12">' +
+                                '<div class="card  border-0 shadow-light mb-2">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col">' +
+                                                '<span class="mb-1">' + OrderArray[i][0] + '</span>' +
+                                            '</div>' +
+                                            '<div class="col-auto">' +
+                                                '<a class="mb-2 mr-2 btn-rounded-circle shadow btn btn-sm btn-40" onclick="DeleteClick(this)" type="' + i + '"><i class="material-icons">clear</i></a>' +
+                                            '</div>' +
+                                        '</div>' +
+                                        '<div class="row" >' +
+                                            '<div class="col">' +
+                                                '<label class="text-mute">' + OrderArray[i][1] + '</label>' +
+                                            '</div>' +
+                                            '<div class="col-auto">' +
+                                                '<div class="input-group mt-2 text-center increasenumber">' +
+                                                '<div class="input-group-prepend">'+
+                                                    '<a  class="btn btn-sm btn-outline-default px-3 remove" onclick="RemoveClick(this)" type="' + i + '">-</a>'+
+                                                '</div>'+
+                                                '<input type="text" class="form-control form-control-sm text-center w-50px" placeholder="" value="' + OrderArray[i][2] + '">' +
+                                                '<div class="input-group-append">'+
+                                                    '<a  class="btn btn-sm btn-outline-default px-3 add" onclick="AddClick(this)" type="' + i + '">+</a>'+
+                                                '</div>'+
+                                                '</div>'+
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>';
+                $('#PartsOrderList').append(html);               //向DIV中添加html
+            }
+        }
+        //手输部品确认
+        $('#AddPartssumbit').click(function(){
+            var PartsName = $('#PartsName').val();
+            PartsName = PartsName.replace(/,/g,"，");               //替换，号
+            var PartsNo = $('#PartsNo').val();
+            PartsNo = PartsNo.replace(/,/g,"，");               //替换，号
+            var Qty = $('#Qty').val();
+            if (PartsName != "" && PartsNo != "" && Qty != "")
+            {
+                OrderArray.push([PartsName,PartsNo,Qty]);
+                OrderArrayDisplay();
+            }
+            else{
+                alert("PartsName,PartsNo,数量都必须填写！");
+            }
+        });
+        //删除部品，
+        function DeleteClick(data){
+            if(confirm("确实要移出该部品吗？")){
+                var i = data.type;
+                OrderArray.splice(i,1);       //数组中删除
+                OrderArrayDisplay();
+            }
+            else{
+                alert("你已取消移出该部品！！");
+            }
+        }
+        //部品数量加1，
+        function AddClick(data){
+            var i = data.type;
+            var Qty = OrderArray[i][2];
+            Qty = parseInt(Qty) + 1;
+            OrderArray[i][2] = Qty;        //给数组中某一元素赋值
+            OrderArrayDisplay();
+          //  alert(OrderArray);
+        }
+        //部品数量减1，
+        function RemoveClick(data){
+            var i = data.type;
+            var Qty = OrderArray[i][2];
+            if (Qty != '1')
+            {
+                Qty = parseInt(Qty) - 1;
+                OrderArray[i][2] = Qty;
+                OrderArrayDisplay();
+            }
+            else{
+                alert("部品数量最少1件，如不申请该部品，请点击删除按钮！");
+            }
+        }
+          /* increasenumber */
+        $('.add').on('click', function() {
+                var current = parseInt($(this).closest('.increasenumber').find('input').val());
+                $(this).closest('.increasenumber').find('input').val(current + 1);
+        });
+        $('.remove').on('click', function() {
+                if ($(this).closest('.increasenumber').find('input').val() > 0) {
+                    var current = parseInt($(this).closest('.increasenumber').find('input').val());
+                    $(this).closest('.increasenumber').find('input').val(current - 1);
+                }
+        });
+    //GetPartsHistory---显示选择
+    $("input[name='PartsHistoryCheckbox1']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='PartsHistoryCheckbox2']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    $("input[name='PartsHistoryCheckbox3']:checkbox").click(function () {
+        DisplayDataObj();
+    });
+    //获取部品借用履历列表
+    function GetPartsBorrowHistoryList(){
+        var strPartsSearch = " where SApparatusID = '"+ SApparatusID +"' ";
+        var strSQL = "select ID,RefNo,Engineer1,PartsName,PartsNo,SeriesNo,CAPTCHA,消账类型,CONVERT(varchar(100), ReceiveDate, 23) as ReceiveDate1,CONVERT(varchar(100), 消账日期, 23) as 消账日期1 from PartsDeliver_DetailUsedView ";
+	    strSQL += strPartsSearch + " order by ReceiveDate desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#PartsHistoryCount').html(data.tatol);
+                    SearchDataObj = eval("(" + data.status + ")");     
+                    DisplayDataObj();
+
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    
+        function DisplayDataObj(){
+        var strCount = 0;
+        var type1 = $('input:checkbox[name="PartsHistoryCheckbox1"]:checked').val(); 
+        var type2 = $('input:checkbox[name="PartsHistoryCheckbox2"]:checked').val(); 
+        var type3 = $('input:checkbox[name="PartsHistoryCheckbox3"]:checked').val();
+        $("#Historycontent").empty();       //清空DIV
+        $.each(SearchDataObj.root, function (i, item) { 
+            strStatus = item.消账类型;
+            strRefNo = item.RefNo;
+            strPartsName = item.PartsName;
+            strPartsNo = item.PartsNo;
+            strSeriesNo = item.SeriesNo;
+            strCAPTCHA = item.CAPTCHA;
+            strEngineer = item.Engineer1;
+            strReceiveDate = item.ReceiveDate1;
+            strXZDate = item.消账日期1;
+        //设置html文本
+            strHtml = '<div class="col-12 col-md-6">' ;
+            if (type1 == "sell")                              //维修派工
+            {
+                if (strStatus.indexOf("售") != -1)                 
+                {
+                    strHtml += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                    Sethtml();
+                    strCount++;
+                }
+            }
+            if (type3 == "doa")
+            {
+                if (strStatus.indexOf("DOA") != -1)                 //点检派工
+                {
+                    strHtml += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                    Sethtml();
+                    strCount++;      
+                }
+            }
+            if (type2 == "return")
+            {
+                if (strStatus.indexOf("原返") != -1 || strStatus.indexOf("良返") != -1)                 //安装派工
+                {
+                    strHtml +=  '<div class="card  border-0 shadow-light mb-2">';
+                    Sethtml();
+                    strCount++;      
+                }
+            }
+            strHtml += '</div>';
+            $('#Historycontent').append(strHtml);               //向DIV中添加html
+        });
+        $('#PartsHistoryCount').html(strCount);
+    }
+    //设置HTML
+    function Sethtml(){
+        strHtml += '<div class="card-body position-relative">' +
+                    '<div class="row" >' +
+                        '<div class="col">' +
+                            '<h5 class="mb-1">' + strPartsName + ', ' + strPartsNo + '</h5>' +
+                            '<h6 class="text-mute">编号：<span>' + strSeriesNo + ', ' + strCAPTCHA + '</span></h6>' +
+                            '<h6 class="text-mute">申请：<span>' + strRefNo + ', ' + strEngineer + ', ' + strReceiveDate + '</span></h6>' +
+                            '<h6 class="text-mute">销账：<span>' + strStatus + '，' + strXZDate + '</span></h6>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>' ;
+    }
+         //获取部品申请履历列表
+         function GetPartsApplyListforSAppID() {
+            var strSQL = "select ID,RefNo,申请人,PartsName,PartsNo,Qty,CONVERT(varchar(100), 申请日期, 23) as 申请日期1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(TroubleDescription, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as TroubleDescription1 from PartsApplyDetailforSAppIDView where SApparatusID = '"+ SApparatusID +"' order by 申请日期 desc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#ApplyHistoryCount').html(data.tatol);
+					$("#PartsApplycontent").empty();       //清空DIV
+			        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.PartsName + ', ' + item.PartsNo + '</h5>' +
+                                                    '<h6 class="text-mute">申请：<span>' + item.RefNo + ', ' + item.申请人 + ', ' + item.申请日期1 + '</span></h6>' +
+                                                    '<h6 class="text-mute">故障：<span>' + item.TroubleDescription1 + '</span></h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#PartsApplycontent').append(html);               //向DIV中添加html
+                   
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+        //页签点击事件
+        $('.nav-tabs a').click(function(){
+	 /*       var _id = $(this).attr('id');
+         //   alert(_id);
+	        switch(_id){
+                case "History-tab":
+                    GetPartsApplyHistoryList();
+                break;
+
+            }*/
+        });
+        //保存
+        function Sumbit() {
+            CheckApplyOut();
+            if (checkout == 'N')
+            {
+                var strOk = "OK";
+                var strMess = "";
+                var Consignee = $('#Consignee').val();
+                var ConsigneeAddress = $('#ConsigneeAddress').val();
+                var ConsigneePhone = $('#ConsigneePhone').val();
+                var ConsigneeTime = $('#ConsigneeTime').val();
+                var ConsigneeNote = $('#ConsigneeNote').val();
+                var DeliveryType = $('#DeliveryType').val();
+                var strImagePath = imgPathArray.toString();
+                var strfileType = fileTypeArray.toString();
+                var strfileName = fileNameArray.toString();
+                if (OrderArray.length < 1)
+                {
+                    strOk = "noOK";
+                    strMess += "你还未选择部品！";
+                }
+                if (DeliveryType != "select")
+                {
+                    if (DeliveryType != "自提")
+                    {
+                        if (Consignee == "" || ConsigneeAddress == "" || ConsigneePhone == "" || ConsigneeTime == "")
+                        {
+                            strOk = "noOK";
+                            strMess += "收货人姓名、地址、电话、希望收货时间等信息不完整！";
+                        }
+                    }
+                }
+                else{
+                    strOk = "noOK";
+                    strMess += "请选择发货方式！";
+                }
+                if (strOk == "OK")
+                {
+                    if(confirm("确实要保存该部品申请吗？")){
+                    var pd = { "t": "PartsApplySave", "num": OrderArray.length, "RefNo": RefNo, "diliname": diliname, "Consignee": Consignee, "ConsigneeAddress": ConsigneeAddress, "ConsigneePhone": ConsigneePhone, "ConsigneeTime": ConsigneeTime, "Note": ConsigneeNote, "DeliveryType": DeliveryType, "OrderArray": OrderArray, "SApparatusID": SApparatusID, "strImagePath": strImagePath, "strfileType": strfileType, "strfileName": strfileName}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerPart.ashx",
+                            data: pd,
+                            dataType: "Json",
+                            traditional:"true",
+                            success: function (data) {
+                                alert(data.status);
+                                $('#AuditModal').modal('hide');
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                alert("保存时出错，请刷新页面重试！");
+                            }
+                        });
+                    }
+                    else{
+                        alert("你已取消保存！！");
+                    }
+                }
+                else{
+                    alert(strMess);
+                }
+            }
+        }  
+//文件上传   
+    function fileUp() {
+		var path = $("#uploadImage").val();
+        if (path.length == 0) {
+            alert("请选择文件!");
+        }
+		else {
+            var extStart = path.lastIndexOf('.');
+            var ext = path.substring(extStart, path.length).toUpperCase();
+        //    if (ext !== '.PNG' && ext !== '.JPG' && ext !== '.JPEG' && ext !== '.GIF' ) {
+        //        alert("请选择图片上传!");
+ //               $("#uploadImage").val("");
+        //    }
+            var pd = { "path": "~/Upload/DeliverFile/" };     //设置文件保存路径
+
+            $("#formupload").ajaxSubmit({
+                url: '/tools/FilesUpload.ashx',
+                type: "post",
+                data: pd,
+                processData: false, //需设置为false,因为data值是FormData对象，不需要对数据做处理
+                contentType: false, //需设置为false,因为是FormData对象，且已经声明了属性enctype="multipart/form-data"
+                resetForm: true, //成功提交后，是否重置所有表单元素的值
+                uploadProgress: function (event, position, total, percentComplete) {
+                    if(percentComplete > 100){
+                        percentComplete = 100;
+                    }
+                    var percentVal = percentComplete + '%'; 
+                    $("#uploadFile_rate").html(percentVal); // 文件上传进度显示值
+                    $("#uploadFile_progressBar").width(percentVal); // 进度条状态
+
+                },
+                success: function (data) {
+                    alert("上传文件成功！");
+                    $("#uploadFile_progressBar").width("0px"); // 进度条状态
+                    $("#uploadFile_rate").html("0%");
+                    //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                    //进行动画显示
+                    if (data != "上传失败") {
+                        var strfile = data;
+                        var Sarray = strfile.split(",")
+                        imgPath = Sarray[0];   //data;//.fileSave;
+                        imgPath = "../../Upload/DeliverFile/" + imgPath ;
+                        fileType = Sarray[2];  //data.fileType;
+                        fileName = Sarray[1];    //data.fileName;
+                        addImgDiv();
+        //             $("#previewImage").attr("src", "../../Upload/Payment/" + data).hide().fadeIn(2000);
+                    }
+                    else {
+                        alert("上传失败");
+                    }
+                },
+                error:function(){ 
+                    alert("上传文件失败，请重试！");
+                }
+            });
+//			}
+        }
+    }
+    //增加图片缩略图
+    function addImgDiv(){  
+        var container =document.getElementById('container');
+        var newchild = document.createElement("div");
+        newchild.setAttribute("style", "float:left");
+//				imgPath = "../../Upload/Finance/Receipt/" + imgPath ;
+        var newdivid = imgPath +";"+ fileName;                       //将上传路径和文件名称同时作为div的ID，以便选择框选择时显示或者不显示
+        newchild.setAttribute("id", newdivid);   //imgPath);
+        imgPathArray.push(imgPath);              ////增加缩略图时默认把路径加入图片数组
+        fileTypeArray.push(fileType);
+        fileNameArray.push(fileName);
+        newchild.innerHTML = "<img width='105' height='85' src='"+imgPath+"' onclick='openImage(this)' /></img><input type='checkbox' checked='checked' onchange='checkboxClicked(this)' />";
+        container.appendChild(newchild);
+    }
+	//处理缩略图CheckBox点击事件
+    function checkboxClicked(checkboxItem)
+    {
+        var newdivid = checkboxItem.parentNode.id;
+        var fileArray = newdivid.split(";");
+        if(imgPathArray.indexOf(fileArray[0]) < 0)
+        {
+            imgPathArray.push(fileArray[0]);
+            fileNameArray.push(fileArray[1]);
+        } else{
+            var index = imgPathArray.indexOf(fileArray[0]);
+            imgPathArray.splice(index, 1);
+            var indexfile = fileNameArray.indexOf(fileArray[1]);
+            fileNameArray.splice(indexfile, 1);
+        }
+    }    	
+    </script>
+</body>
+</html>

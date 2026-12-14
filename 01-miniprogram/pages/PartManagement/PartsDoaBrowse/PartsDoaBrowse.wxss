@@ -1,0 +1,7 @@
+@import '../PartsRepairBrowse/PartsRepairBrowse.wxss';
+.doa-search { display:flex; flex-wrap:wrap; gap:16rpx; margin:24rpx 0 34rpx; }
+.doa-search input { flex:1; min-width:180rpx; padding:22rpx; border:1rpx solid #DCE4D5; background:#FFFEFA; border-radius:18rpx; font-size:25rpx; }
+.doa-search button { width:100%; }
+.doa-part { display:flex; align-items:center; justify-content:space-between; gap:20rpx; border-top:1rpx solid #E5EADD; padding:26rpx 0; }
+.doa-part .part-name { font-size:28rpx; margin-bottom:8rpx; }
+.doa-link { flex-shrink:0; font-size:23rpx; color:#28634A; font-weight:600; }

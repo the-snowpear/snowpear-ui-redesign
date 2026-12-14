@@ -1,0 +1,15 @@
+# 以下页面的样式已成熟
+pages/Home/TravelList/TravelList
+pages/Home/DispatchDetail/DispatchDetail
+pages/Home/BlackboardPending/VisitPlanDetail/VisitPlanDetail
+pages/Home/OnlineSupportList/Detail/Detail
+pages/Home/BlackboardPending/Detail/Detail
+pages/Home/BlackboardPending/ReportDetail/ReportDetail
+pages/Home/OnlineSupportList/OnlineSupportList
+pages/Home/NoArrivalDispatch/NoArrivalDispatch
+pages/Home/NoFinishDispatch/NoFinishDispatch
+pages/Dispatch/DispatchBrowse/DispatchBrowse
+pages/Home/MyLocation/MyLocation
+pages/Apply/quickapply/Directories/Directories
+pages/Profile/PersonalInfo/PersonalInfo
+pages/QuickAccess/OfficeLocations/OfficeLocations

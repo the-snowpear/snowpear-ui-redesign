@@ -1,0 +1,642 @@
+@import '../cross-package-page-styles.wxss';
+
+/* ========== 页面壳：恢复第一版青系（树以外区域） ========== */
+.travel-page-manual .travel-section-card {
+  background: rgba(207, 250, 254, 0.88);
+  border-color: rgba(34, 211, 238, 0.28);
+  margin-bottom: 0;
+}
+
+.travel-page-manual .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(6, 182, 212, 0.13);
+  white-space: nowrap;
+}
+
+.manual-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.manual-hero-card {
+  margin-bottom: 0;
+}
+
+/* 标题栏搜索按钮：文档青系（对齐 CANONXC / VisitPlanAudit 结构） */
+.travel-page-manual .review-section-action {
+  border-color: rgba(6, 182, 212, 0.22);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(6, 182, 212, 0.1);
+}
+
+.travel-page-manual .review-section-action.is-active {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.34);
+}
+
+.travel-page-manual .review-section-icon-lens {
+  border-color: #0891b2;
+}
+
+.travel-page-manual .review-section-icon-handle {
+  background: #0891b2;
+}
+
+/* VisitPlanAudit 同款展开搜索面板（青系配色） */
+.review-search-shell-wrap {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  transition: height 220ms ease;
+}
+
+.review-search-shell-wrap.is-expanded {
+  height: 246rpx;
+}
+
+.review-search-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18rpx;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12rpx);
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 5;
+}
+
+.review-search-shell.is-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.review-search-inline {
+  padding: 24rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1rpx solid rgba(34, 211, 238, 0.22);
+  box-shadow:
+    0 16rpx 32rpx rgba(6, 182, 212, 0.1),
+    0 4rpx 12rpx rgba(15, 23, 42, 0.04),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+}
+
+.review-search-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.review-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 86rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1rpx solid rgba(165, 243, 252, 0.95);
+  color: #0f172a;
+  font-size: 24rpx;
+}
+
+.review-search-actions {
+  margin-top: 14rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.review-search-button {
+  height: 80rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.review-search-button.is-primary {
+  min-width: 116rpx;
+  background: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+  color: #ffffff;
+  box-shadow: 0 14rpx 28rpx rgba(6, 182, 212, 0.2);
+}
+
+.review-search-button.is-ghost {
+  min-width: 116rpx;
+  background: rgba(226, 232, 240, 0.84);
+  color: #334155;
+}
+
+.review-search-button.is-disabled {
+  opacity: 0.64;
+}
+
+/* 品牌芯片 */
+.manual-chip-row {
+  margin-top: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.manual-chip-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.manual-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-right: 14rpx;
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 8rpx 18rpx rgba(15, 23, 42, 0.05);
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.manual-brand-chip-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.manual-brand-chip-label {
+  font-size: 24rpx;
+  font-weight: 650;
+  color: #334155;
+}
+
+.manual-brand-chip-count {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #0e7490;
+  background: rgba(6, 182, 212, 0.12);
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+}
+
+.manual-brand-chip.tone-canon .manual-brand-chip-dot {
+  background: #ef4444;
+}
+
+.manual-brand-chip.tone-ui .manual-brand-chip-dot {
+  background: #3b82f6;
+}
+
+.manual-brand-chip.tone-hologic .manual-brand-chip-dot {
+  background: #a855f7;
+}
+
+.manual-brand-chip.tone-mute {
+  background: rgba(241, 245, 249, 0.96);
+}
+
+.manual-brand-chip.is-active {
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(207, 250, 254, 0.55);
+  box-shadow: 0 10rpx 22rpx rgba(6, 182, 212, 0.14);
+}
+
+.manual-brand-chip.tone-canon.is-active {
+  background: rgba(254, 226, 226, 0.72);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.manual-brand-chip.tone-ui.is-active {
+  background: rgba(219, 234, 254, 0.75);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.manual-brand-chip.tone-hologic.is-active {
+  background: rgba(243, 232, 255, 0.78);
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+/* 树外卡片：第一版白底青边 */
+.manual-tree-card {
+  margin-top: 16rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1rpx solid rgba(34, 211, 238, 0.18);
+  box-shadow: 0 14rpx 34rpx rgba(6, 182, 212, 0.08);
+  overflow: hidden;
+  min-height: 54vh;
+}
+
+.manual-tree-scroll {
+  max-height: calc(100vh - 400rpx);
+  min-height: 54vh;
+  box-sizing: border-box;
+}
+
+.manual-tree-bottom-space {
+  height: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* ========== 结构树：资源管理器连线（保留） ========== */
+.fs-tree {
+  position: relative;
+  /* 整体略右移，给树线留边 */
+  padding: 12rpx 12rpx 8rpx 22rpx;
+  box-sizing: border-box;
+}
+
+.fs-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 64rpx;
+  padding: 0 16rpx 0 8rpx;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  background: transparent;
+}
+
+.fs-row.is-loading {
+  background: rgba(241, 245, 249, 0.72);
+}
+
+/* 子节点内容显隐：不改变外层高度，避免下方跳动 */
+.fs-row.content-stable {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fs-row.content-enter-prep {
+  opacity: 0;
+  transform: translateY(-12rpx);
+}
+
+/* keyframes both：挂上即从透明播起（原速 260ms） */
+.fs-row.content-enter {
+  animation: fsContentEnter 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* leave 也用 keyframes both：包进展开块后首帧从可见播到透明，避免 transition 在新建节点上不触发导致闪没 */
+.fs-row.content-leave {
+  animation: fsContentLeave 260ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  pointer-events: none;
+}
+
+@keyframes fsContentEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-12rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fsContentLeave {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10rpx);
+  }
+}
+
+/**
+ * 展开块：用 height 过渡推动下方内容上下移动。
+ */
+.fs-expand-block {
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.fs-expand-block.is-animating {
+  transition: height 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fs-expand-block-inner {
+  width: 100%;
+}
+
+.fs-guides {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.fs-guide-col {
+  position: relative;
+  width: 28rpx;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.fs-vline {
+  position: absolute;
+  left: 13rpx;
+  top: 0;
+  bottom: 0;
+  width: 2rpx;
+  background: #c5ced9;
+  border-radius: 1rpx;
+}
+
+.fs-elbow-col {
+  width: 28rpx;
+}
+
+.fs-elbow-v-top {
+  position: absolute;
+  left: 13rpx;
+  top: 0;
+  height: 50%;
+  width: 2rpx;
+  background: #c5ced9;
+  border-radius: 1rpx;
+}
+
+.fs-elbow-v-bot {
+  position: absolute;
+  left: 13rpx;
+  top: 50%;
+  bottom: 0;
+  width: 2rpx;
+  background: #c5ced9;
+  border-radius: 1rpx;
+}
+
+.fs-elbow-h {
+  position: absolute;
+  left: 13rpx;
+  top: 50%;
+  width: 14rpx;
+  height: 2rpx;
+  margin-top: -1rpx;
+  background: #c5ced9;
+  border-radius: 1rpx;
+}
+
+.fs-icon-slot {
+  width: 42rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 10rpx;
+}
+
+/* —— 未展开：闭合文件夹 —— */
+.fs-folder-closed {
+  position: relative;
+  width: 34rpx;
+  height: 28rpx;
+}
+
+.fs-folder-closed-tab {
+  position: absolute;
+  left: 1rpx;
+  top: 0;
+  width: 14rpx;
+  height: 8rpx;
+  border-radius: 4rpx 5rpx 0 0;
+  border: 2rpx solid #5b9bd5;
+  border-bottom: none;
+  background: #eaf3fb;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.fs-folder-closed-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6rpx;
+  bottom: 0;
+  border-radius: 5rpx;
+  border: 2rpx solid #5b9bd5;
+  background: linear-gradient(180deg, #f4f9fd 0%, #e3eef9 100%);
+  box-sizing: border-box;
+}
+
+/* —— 已展开：打开文件夹（后墙 + 纸张 + 前盖，外形与闭合明显不同） —— */
+.fs-folder-open {
+  position: relative;
+  width: 36rpx;
+  height: 30rpx;
+}
+
+.fs-folder-open-back {
+  position: absolute;
+  left: 1rpx;
+  right: 1rpx;
+  top: 4rpx;
+  bottom: 2rpx;
+  border-radius: 4rpx 4rpx 5rpx 5rpx;
+  border: 2rpx solid #3b82c4;
+  background: #d6e8f8;
+  box-sizing: border-box;
+}
+
+.fs-folder-open-paper {
+  position: absolute;
+  left: 8rpx;
+  right: 6rpx;
+  top: 0;
+  height: 16rpx;
+  border-radius: 2rpx 2rpx 0 0;
+  border: 2rpx solid #94a3b8;
+  border-bottom: none;
+  background: #ffffff;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.fs-folder-open-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14rpx;
+  bottom: 0;
+  border-radius: 2rpx 8rpx 6rpx 6rpx;
+  border: 2rpx solid #2f6fad;
+  background: linear-gradient(165deg, #8ec0ec 0%, #4f95d4 100%);
+  box-sizing: border-box;
+  z-index: 2;
+  /* 用倾斜上沿表现“打开”口，避免依赖 clip-path */
+  transform: skewY(-8deg);
+  transform-origin: left bottom;
+}
+
+/* 文件折角图标 */
+.fs-file-icon {
+  position: relative;
+  width: 28rpx;
+  height: 34rpx;
+}
+
+.fs-file-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 3rpx 6rpx 3rpx 3rpx;
+  border: 2rpx solid #9aa8b8;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.fs-file-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10rpx;
+  height: 10rpx;
+  border-left: 2rpx solid #9aa8b8;
+  border-bottom: 2rpx solid #9aa8b8;
+  background: linear-gradient(135deg, #eef2f6 50%, #ffffff 50%);
+  border-radius: 0 4rpx 0 0;
+  box-sizing: border-box;
+}
+
+.fs-file-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3rpx;
+  text-align: center;
+  font-size: 10rpx;
+  font-weight: 800;
+  color: #64748b;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fs-file-icon.kind-pdf .fs-file-sheet {
+  border-color: #e11d48;
+}
+
+.fs-file-icon.kind-pdf .fs-file-fold {
+  border-color: #e11d48;
+}
+
+.fs-file-icon.kind-pdf .fs-file-tag {
+  color: #e11d48;
+}
+
+.fs-file-icon.kind-doc .fs-file-sheet {
+  border-color: #2563eb;
+}
+
+.fs-file-icon.kind-doc .fs-file-fold {
+  border-color: #2563eb;
+}
+
+.fs-file-icon.kind-doc .fs-file-tag {
+  color: #2563eb;
+}
+
+.fs-file-icon.kind-ppt .fs-file-sheet {
+  border-color: #ea580c;
+}
+
+.fs-file-icon.kind-ppt .fs-file-fold {
+  border-color: #ea580c;
+}
+
+.fs-file-icon.kind-ppt .fs-file-tag {
+  color: #ea580c;
+}
+
+.fs-file-icon.kind-xls .fs-file-sheet {
+  border-color: #16a34a;
+}
+
+.fs-file-icon.kind-xls .fs-file-fold {
+  border-color: #16a34a;
+}
+
+.fs-file-icon.kind-xls .fs-file-tag {
+  color: #16a34a;
+}
+
+.fs-label-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12rpx;
+  padding: 10rpx 0;
+  box-sizing: border-box;
+}
+
+.fs-name {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.fs-row.is-folder .fs-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.fs-count {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #94a3b8;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fs-count.is-loading-text {
+  color: #0891b2;
+}
+
+/* 空态 */
+.manual-empty {
+  padding: 80rpx 40rpx 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.manual-empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: rgba(207, 250, 254, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.manual-empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.manual-empty-hint {
+  font-size: 24rpx;
+  color: #64748b;
+}

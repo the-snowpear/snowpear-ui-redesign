@@ -1,0 +1,133 @@
+<page-meta
+  page-style="{{pageStyle}}"
+  root-background-color="#d6e9ff"
+  background-color="#d6e9ff"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="page" bindscrolltoupper="noop">
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="content-shell {{showProfileLoader ? 'is-loading-profile' : ''}} {{profileLoaderLeaving ? 'is-loading-profile-leaving' : ''}}">
+    <view class="hero-card">
+      <view class="hero-pattern hero-pattern-a"></view>
+      <view class="hero-pattern hero-pattern-b"></view>
+      <view class="hero-pattern hero-pattern-c"></view>
+    </view>
+
+    <view class="avatar-section enter-block enter-avatar {{isEntered ? 'is-entered' : ''}}">
+      <view class="avatar-ring avatar-ring-large enter-block enter-avatar-core {{isEntered ? 'is-entered' : ''}}">
+        <view class="avatar-wrap avatar-wrap-large avatar-wrap-static">
+          <image class="avatar avatar-large directory-avatar-image" src="{{avatarUrl}}" mode="aspectFill"></image>
+        </view>
+      </view>
+      <view class="title-text title-center">{{displayName}}</view>
+      <view class="subtitle-text subtitle-center">{{displayDepartment}}</view>
+      <view wx:if="{{displayArea}}" class="subtitle-chip">{{displayArea}}</view>
+    </view>
+
+    <view class="tab-wrap glass enter-block enter-tabs {{isEntered ? 'is-entered' : ''}} {{isSwiping ? 'is-swiping' : ''}}" style="--tab-progress: {{slideProgress}}; --snap-duration: {{snapDuration}}ms;">
+      <view class="tab-indicator"></view>
+      <view class="tab {{activeTab === 'account' ? 'active' : ''}}" data-tab="account" bindtap="switchTab">{{texts.accountTab}}</view>
+      <view class="tab {{activeTab === 'personal' ? 'active' : ''}}" data-tab="personal" bindtap="switchTab">{{texts.personalTab}}</view>
+    </view>
+
+    <view
+      class="panel-shell glass enter-block enter-panel {{isEntered ? 'is-entered' : ''}} {{isSwiping ? 'is-swiping' : ''}}"
+      bindtouchstart="onSwipeStart"
+      bindtouchmove="onSwipeMove"
+      bindtouchend="onSwipeEnd"
+      bindtouchcancel="onSwipeCancel"
+    >
+      <view class="panel-track {{activeTab === 'personal' ? 'is-personal' : 'is-account'}} {{isSwiping ? 'is-swiping' : ''}}" style="--panel-progress: {{slideProgress}}; --snap-duration: {{snapDuration}}ms;">
+        <view class="panel-page account-page">
+          <view class="panel">
+            <view class="panel-head">{{texts.accountPanelTitle}}</view>
+            <block wx:for="{{accountItems}}" wx:key="label">
+              <view class="info-row">
+                <text class="label">{{item.label}}</text>
+                <view class="value-wrap">
+                  <text class="value">{{item.value}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+
+        <view class="panel-page personal-page">
+          <view class="panel">
+            <view class="panel-head">{{texts.personalPanelTitle}}</view>
+            <block wx:for="{{personalItems}}" wx:key="label">
+              <view class="info-row">
+                <text class="label">{{item.label}}</text>
+                <view class="value-wrap">
+                  <text class="value">{{item.value}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="back-top back-top-icon-button {{showBackTop ? 'show' : ''}}" bindtap="backToTop">
+      <view class="back-top-icon-shell">
+        <view class="back-top-icon-head"></view>
+        <view class="back-top-icon-stem"></view>
+      </view>
+    </button>
+  </view>
+
+  <view wx:if="{{showProfileLoader}}" class="profile-loader {{profileLoaderLeaving ? 'is-leaving' : ''}}" catchtouchmove="noop">
+    <view class="profile-loader-orb profile-loader-orb-a"></view>
+    <view class="profile-loader-orb profile-loader-orb-b"></view>
+    <view class="profile-loader-orb profile-loader-orb-c"></view>
+
+    <view class="profile-loader-hero glass">
+      <view class="profile-loader-avatar loading-shimmer"></view>
+      <view class="profile-loader-title loading-shimmer"></view>
+      <view class="profile-loader-subtitle loading-shimmer"></view>
+
+      <view class="profile-loader-tabs">
+        <view class="profile-loader-tab is-active loading-shimmer"></view>
+        <view class="profile-loader-tab loading-shimmer"></view>
+      </view>
+    </view>
+
+    <view class="profile-loader-sheet glass">
+      <view class="profile-loader-head">
+        <view class="profile-loader-kicker">{{texts.loadingKicker}}</view>
+        <view class="profile-loader-dots">
+          <view class="profile-loader-dot"></view>
+          <view class="profile-loader-dot"></view>
+          <view class="profile-loader-dot"></view>
+        </view>
+      </view>
+
+      <block wx:for="{{loaderRows}}" wx:key="*this">
+        <view class="profile-loader-row">
+          <view class="profile-loader-line profile-loader-line-label loading-shimmer"></view>
+          <view class="profile-loader-line profile-loader-line-value loading-shimmer"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+
+</block>

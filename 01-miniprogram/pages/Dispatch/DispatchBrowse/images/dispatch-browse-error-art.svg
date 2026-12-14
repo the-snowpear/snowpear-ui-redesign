@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="140" viewBox="0 0 150 140" fill="none" aria-hidden="true">
+  <!-- 造型对齐设计稿 dispatch-browse-glassblue-20260914 加载失败态插画：纸笺加感叹圆。 -->
+  <ellipse cx="75" cy="127" rx="42" ry="7" fill="#edf1fa"/>
+  <circle cx="75" cy="63" r="53" fill="#f7f9fe"/>
+  <rect x="36" y="30" width="70" height="86" rx="18" transform="rotate(-8 36 30)" fill="#e6ebf9"/>
+  <rect x="44" y="22" width="70" height="90" rx="17" fill="#fff" stroke="#d6def2" stroke-width="1.4"/>
+  <path d="M59 48h36M59 62h27" stroke="#e4e9f7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 104h18M92 104h18" stroke="#d6def1" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="75" cy="97" r="21" fill="#e6ebf9" stroke="#fff" stroke-width="4"/>
+  <path d="M75 89v9m0 5.4v.2" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M23 78v7m-3.5-3.5h7M132 40v7m-3.5-3.5h7" stroke="#c4cee9" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

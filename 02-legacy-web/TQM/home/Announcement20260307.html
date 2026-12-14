@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <!-- Swiper datepicker -->
+    
+    <style>
+       .dual-list-selector {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .list-container {
+            width: 45%;
+        }
+
+        .list-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        .list-box {
+            height: 320px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: auto;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .list-box li {
+            padding: 8px;
+            cursor: pointer;
+            list-style-type: none;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+
+        .list-box li:hover {
+            background-color: #f9f9f9;
+        }
+
+        .list-box li.selected {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 10%;
+            align-items: center;
+        }
+
+        button {
+            margin: 15px 0;
+            padding: 10px 15px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span><small><br><p id="logotech"></p></small></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-primary btn-sm text-white" id="btn_Add" onclick="AddClick()">Add</a>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="searchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle  text-right">
+                    <a type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="SearchClick()">搜索</a>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="SearchModalLabel">搜索公告通知</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">信息类别:</span>
+                                    <select class="form-control selectpicker" id="searchType">
+                                        <option value="All">All</option>
+                                        <option >公告</option>
+                                        <option >提醒</option>
+                                        <option >私信</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">阅读状态:</span>
+                                    <select class="form-control selectpicker" id="Status">
+                                        <option value="All">All</option>
+                                        <option>已阅</option>
+                                        <option>未阅</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">标题:</span>
+                                    <input type="text" class="form-control " required=""  id="Title" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">收信人:</span>
+                                    <select class="form-control selectpicker" id="Worker">
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">内容:</span>
+                                    <input type="text" class="form-control " required=""  id="Detail" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small"><b>发布日期fm:</b></span>
+                                    <input type="date" class="form-control" required="" id="DateF">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line">
+                                    <span class="text-mute small">to:</span>
+                                    <input type="date" class="form-control" required="" id="DateT"> 
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="AddModal" tabindex="-1" role="dialog" aria-labelledby="AddModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="AddModalLabel">发布信息</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">信息类别:</span>
+                                    <select class="form-control selectpicker" id="Type">
+                                        <option value="select">请选择</option>
+                                        <option >公告</option>
+                                        <option >提醒</option>
+                                        <option >私信</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">是否发送通知</span>
+                                    <select class="form-control selectpicker" id="Notice">
+                                        <option value="No">不发送</option>
+                                        <option value="WX">微信通知</option>
+                                        <option value="Mail">邮件通知</option>
+                                        <option value="WXMail">微信+邮件通知</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">信息标题:</span>
+                                    <input type="text" class="form-control " required="" id="addTitle" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">信息内容: </span>
+									<textarea class="form-control" id="addDetail" rows="5" ></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 dual-list-selector" id="selected_div">
+                                <!-- 左侧待选择列表 -->
+                                <div class="col-5 list-container">
+                                    <div class="list-header">待选人员&nbsp;&nbsp;<span id="selectCount" class="text-danger">0</span></div>
+                                    <ul id="left-list" class="list-box">
+                                        <!-- 左侧列表项将通过JS动态生成 -->
+                                    </ul>
+                                </div>
+                                
+                                <!-- 中间按钮区域 -->
+                                <div class="col-2 button-container">
+                                    <button id="add-btn" disabled>→</button>
+                                    <button id="remove-btn" disabled>←</button>
+                                </div>
+                                
+                                <!-- 右侧已选列表 -->
+                                <div class="col-5 list-container">
+                                    <div class="list-header">已选人员&nbsp;&nbsp;<span id="selectedCount" class="text-danger">0</span></div>
+                                    <ul id="right-list" class="list-box">
+                                        <!-- 右侧列表项将通过JS动态生成 -->
+                                    </ul>
+                                </div>
+                            </div>
+						    <div class="col-12" id="upload_div">
+							    <div class="form-group">
+								    <form id="formupload" method="post" enctype="multipart/form-data" >
+                                        <input type="file"  value="上传照片" id="uploadImage" name="uploadImage" onchange="fileUp()" />
+                                    </form>
+                                </div>
+						        <div class="form-group">
+								    <div id="container" style="float:left;"></div>
+						        </div>
+						        <div class="form-group">
+								    <label id="uploadfilename"></label>
+						        </div>
+                            </div>
+                            <div class="col-6" id="sender_name_div">
+                                <div class="form-group">
+                                    <span class="text-mute small">发布人员</span>
+                                    <input type="text" class="form-control " required="" id="sender_name" >
+                                </div>
+                            </div>
+                            <div class="col-6" id="created_atdiv">
+                                <div class="form-group">
+                                    <span class="text-mute small">发布时间</span>
+                                    <input type="text" class="form-control " required="" id="created_at" >
+                                </div>
+                            </div>
+                            <div class="col-12" id="notifi_user_div">
+                                <div class="form-group">
+                                    <span class="text-mute small">接收人员（如未阅，请在本人姓名上点击一下。）</span>
+                                    <div id="notifi_user" ></div>
+                                </div>
+                            </div>
+                            <div class="col-12" id="attach_div">
+                                <div class="form-group">
+                                    <span class="text-mute small">附件</span>
+                                    <div id="AttachFilediv"></div>
+                                </div>
+                            </div>
+                            <div class="col-12" id="sumbit_div">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="AddSumbit()"><span>保存</span></a>
+                            </div>
+                            <div class="col-12" id="deletebtn_div">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="DeleteSumbit()"><span>删除</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <!-- Customized datepicker file  -->
+	<script src="/js/jquery.form.js" type="text/javascript"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, suozaiarea,keywords
+        var strID, strSApparatusID, workerajax,department,strTitle,strSearch
+        var CustomerName,ApparatusModel,Recoder,ScheduleDate
+        var ClickCount = 1, ajaxcount = 0;
+        var strAuthority,strInit,strVisitPlan,strArea
+        //储存图片路径的变量和数组
+        var imagePath = "";
+        var fileType = "";
+        var fileName = "";
+        var imgPathArray = new Array();  
+        var fileTypeArray = new Array();  
+        var fileNameArray = new Array();
+        var path = "";
+        var strData = [], strSelect = [], leftItems = [], rightItems = [], selectedLeftItems = [], selectedRightItems = [];
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM//assets/img/user3.png");
+            }
+            if (dililogin == "tianxiuwan")
+            {
+                $('#deletebtndiv').show();
+            }
+            else{
+                $('#deletebtndiv').hide();
+            }
+            if(diliauthority.indexOf('M') != -1)
+            {
+                $('#btn_Add').show();
+            }
+            else{
+                $('#btn_Add').hide();
+            }
+            Uselog();
+            Getworker();
+            Getworkerselect();
+            strTitle = "最新信息";
+            $('#searchtitle').html(strTitle);
+            keywords = "";
+            strSearch = " where login = '"+ dililogin +"' and is_read = 0 ";
+            GetList(); 
+            
+            $('#selected_div').show();
+            $('#upload_div').show();
+            $('#sumbit_div').show();
+            $('#sender_name_div').hide();
+            $('#created_atdiv').hide();
+            $('#notifi_user_div').hide();
+            $('#attach_div').hide();
+            $('#deletebtn_div').hide();
+            
+        });
+//获取在职人员列表，如果是普通员工，下拉列表不供选择
+	function Getworker() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Worker").html("");
+                var str = data.status;
+                str = str.toString();
+                var html = "";
+                var htmlall = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $("#Worker").append(htmlall + html);
+                $("#Worker").selectpicker('refresh');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "Getworkerselect" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                let str = '';
+                strData = [];
+                var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                $.each(dataobj.root, function (i, item) {         //循环数据
+                    if (i === 0){
+                        str += "{login: '" + item.login + "', name: '" + item.name +"'}";
+                    }
+                    else{
+                        str += ",{login: '" + item.login + "', name: '" + item.name +"'}";
+                    }
+                    strData.push({"login": item.login, "name": item.name });
+                })
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    
+   
+    //获取公告
+        function GetList() {
+            var strSQL="select id,title,contents,type,notice_type,sender_login,sender_name,created_at,is_read from notificationView";
+            strSQL += strSearch;
+            strSQL += " order by created_at desc";
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#searchCount').html(data.tatol);
+                    $("#listcontent").empty();       //清空DIV
+                    if (data.tatol > 100)            
+                    {
+                        alert("查询到记录数超100个，请选择合适条件查询！");
+                    }
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' ;
+                        var strReader = item.is_read;
+                        if (item.is_read == "False")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';   //未读
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2">';   //已读
+                        }
+                        html += '<a class="card-body position-relative" onclick="DetailClick(this)" type="' + item.id +'&'+ item.title +'&'+ item.contents +'&'+ item.type +'&'+ item.notice_type +'&'+ item.sender_login +'&'+ item.sender_name +'&'+ item.created_at + '">' +
+                                    '<div class="row">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.title + '</h5>' +
+                                            '<h6 class="text-mute">内容：<span >' + item.contents + '</span></h6>' +
+                                            '<h6 class="text-mute">发布：<span >' + item.sender_name + "，" + item.created_at + '</span></h6>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>';
+                        $('#listcontent').append(html);               //向DIV中添加html
+                        if (item.sender_login == dililogin)
+                        {
+                            $('#editbtndiv').show();
+                        }
+                        else{
+                            $('#editbtndiv').hide();
+                        }
+                    });
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //点击公告，获取ID，跳转详情页面
+        function DetailClick(data){
+            $('#AddModal').modal();
+            var str = data.type;
+            var Array = str.split('&');
+            strID = Array[0];
+            $('#addTitle').val(Array[1]);
+            $('#addDetail').val(Array[2]);
+            $('#sender_name').val(Array[6]);
+            $('#created_at').val(Array[7]);
+            $('#Type').selectpicker('val', Array[3]).trigger("change");         //默认勾选
+            $('#Notice').selectpicker('val', Array[4]).trigger("change");       //默认勾选
+            $('#Type').selectpicker('refresh');
+            $('#Notice').selectpicker('refresh');
+            $('#selected_div').hide();
+            $('#upload_div').hide();
+            $('#sumbit_div').hide();
+            $('#sender_name_div').show();
+            $('#created_atdiv').show();
+            $('#notifi_user_div').show();
+            $('#attach_div').show();
+            $('#deletebtn_div').show();
+
+            var pd = { "t": "getNotificationDetail", "id": strID }
+            $.ajax({
+                type: "post",
+                url: "/tools/Temp.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var html = '<div class="row">' ;
+                    var dataobj = eval("(" + data.user + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        html += '<div class="col-6 col-md-4">' ;
+                        var strReader = item.is_read;
+                        if (item.is_read == "False")                                                    //未读
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">'+
+                                        '<a class="card-body position-relative" onclick="userClick(this)" type="' + item.id + '&'+ item.login +'">' +
+                                            '<div class="row">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.name + '</h5>' +
+                                                    '<h6 class="text-mute">未阅读</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' ;   
+                        }
+                        else {                                                                          //已读
+                            html += '<div class="card  border-0 shadow-light mb-2">'+
+                                        '<div class="card-body position-relative" >' +
+                                            '<div class="row">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.name + '</h5>' +
+                                                    '<h6 class="text-mute">阅读时间：<span >' + item.read_time + '</span></h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' ;
+                        }
+                        html += '</div>'
+                    })
+                    html += '</div>';
+                    $('#notifi_user').append(html);               //向DIV中添加html
+                    html = '<div class="row">' ;
+                    dataobj = eval("(" + data.attach + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                        html += '<div class="col-12 col-md-6">'+
+                                    '<div class="card  border-0 shadow-light mb-2 ">'+
+                                        '<a class="card-body position-relative" onclick="attachClick(this)" type="' + item.Location + '">' +
+                                            '<div class="row">' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.FileName + '</h5>' +
+                                                    '<h6 class="text-mute">上传：'+ item.Uploader +'，'+ item.UploadTime +'</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +
+                                '</div>';
+                    })
+                    html += '</div>';
+                    console.log(html);
+                    $('#AttachFilediv').append(html);               //向DIV中添加html
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+        }
+    //点击姓名，获取ID，完成阅读
+        function userClick(data){
+            var str = data.type;
+            var Array = str.split('&');
+            if (Array[1] === dililogin)
+            {
+                var pd = { "t": "readNotification", "id": Array[0] }
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Temp.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        GetList();
+                        $('#AddModal').modal(hide);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+            else{
+                alert("请点击本人姓名完成阅读！")
+            }
+        }
+    //由关键字查询公告列表
+        function btnsearchclick() {
+            keywords = $("#searchkeywords").val();
+            strVisitPlan = strAuthority;
+            GetVisitPlanList() ;
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+            strTitle = "公告查询";
+            $('#searchtitle').html(strTitle);
+        }
+    //点击Add按键
+        function AddClick(){
+            $('#AddModal').modal();
+            initialselect();
+        }
+        //渲染双列选择框
+        function initialselect(){
+           
+                leftItems = strData;
+                rightItems = strSelect;
+            selectedLeftItems = [];
+            selectedRightItems = [];
+            init();
+        }
+        // 渲染列表
+        function renderLists() {
+        //    console.log(initialData.leftItems);
+            const leftList = document.getElementById('left-list');
+            const rightList = document.getElementById('right-list');
+            // 渲染左侧列表
+            leftList.innerHTML = '';
+            leftItems.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.name;
+                li.dataset.login = item.login;
+                li.addEventListener('click', () => toggleSelect(li, 'left'));
+                leftList.appendChild(li);
+            });
+
+            // 渲染右侧列表
+            rightList.innerHTML = '';
+            rightItems.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.name;
+                li.dataset.login = item.login;
+                li.addEventListener('click', () => toggleSelect(li, 'right'));
+                rightList.appendChild(li);
+            });
+            console.log(rightItems);
+
+            // 更新按钮状态
+            updateButtonStates();
+            updateCount();
+        }
+        
+        // 切换选中状态
+        function toggleSelect(listItem, side) {
+            const itemId = listItem.dataset.login;
+            const isSelected = listItem.classList.contains('selected');
+            
+            if (side === 'left') {
+                if (isSelected) {
+                    // 取消选中
+                    listItem.classList.remove('selected');
+                    selectedLeftItems = selectedLeftItems.filter(login => login !== itemId);
+                } else {
+                    // 选中
+                    listItem.classList.add('selected');
+                    selectedLeftItems.push(itemId);
+                }
+            } else if (side === 'right') {
+                if (isSelected) {
+                    // 取消选中
+                    listItem.classList.remove('selected');
+                    selectedRightItems = selectedRightItems.filter(login => login !== itemId);
+                } else {
+                    // 选中
+                    listItem.classList.add('selected');
+                    selectedRightItems.push(itemId);
+                }
+            }
+            updateButtonStates();
+        }
+
+        // 更新按钮状态
+        function updateButtonStates() {
+            const addBtn = document.getElementById('add-btn');
+            const removeBtn = document.getElementById('remove-btn');
+            addBtn.disabled = selectedLeftItems.length === 0;
+            removeBtn.disabled = selectedRightItems.length === 0;
+        }
+
+        // 添加选中项到右侧
+        function addSelectedItems() {
+            if (selectedLeftItems.length === 0) return;
+           
+            // 将选中的左侧项移动到右侧
+            const itemsToAdd = leftItems.filter(item => 
+                selectedLeftItems.includes(item.login)
+            );
+            
+            // 从左侧数据中移除
+            leftItems = leftItems.filter(item => 
+                !selectedLeftItems.includes(item.login)
+            );
+            // 添加到右侧数据
+            rightItems = [...rightItems, ...itemsToAdd];
+            
+            // 重置选中状态
+            selectedLeftItems = [];
+            
+            // 重新渲染列表
+            renderLists();
+        }
+
+        // 从右侧移除选中项
+        function removeSelectedItems() {
+            if (selectedRightItems.length === 0) return;
+            
+            // 将选中的右侧项移动到左侧
+            const itemsToRemove = rightItems.filter(item => 
+                selectedRightItems.includes(item.login)
+            );
+            
+            // 从右侧数据中移除
+            rightItems = rightItems.filter(item => 
+                !selectedRightItems.includes(item.login)
+            );
+            
+            // 添加到左侧数据
+            leftItems = [...leftItems, ...itemsToRemove];
+            
+            // 重置选中状态
+            selectedRightItems = [];
+            
+            // 重新渲染列表
+            renderLists();
+        }
+
+        function updateCount(){
+            $("#selectedCount").html(rightItems.length);
+            $("#selectCount").html(leftItems.length);
+        }
+
+        // 初始化
+        function init() {
+            // 渲染初始列表
+            renderLists();
+            
+            // 添加事件监听器
+            const addBtn = document.getElementById('add-btn');
+            const removeBtn = document.getElementById('remove-btn');
+            addBtn.addEventListener('click', addSelectedItems);
+            removeBtn.addEventListener('click', removeSelectedItems);
+        }
+
+        // 页面加载完成后初始化
+    //    window.addEventListener('DOMContentLoaded', init);
+    //Add确认按键
+        function AddSumbit(){
+            var Title = $('#addTitle').val();
+            var Detail = $('#addDetail').val().toString();
+            var Type = $('#Type').val();
+            var Notice = $('#Notice').val();
+            Detail = btoa(unescape(encodeURIComponent(Detail)));  // base64编码
+            var num = rightItems.length;
+            let values = rightItems.flatMap(item => Object.values(item));
+            console.log(values);
+            
+            if (Title != "" && Detail != "" && Type !== "select" && rightItems.length !== 0)
+            {
+                if(confirm("确实要保存公告通知吗？")){
+                    var pd = { "t": "AnnouncementSave", "Title": Title, "Detail": Detail, "Type": Type, "Notice": Notice, 
+                                "strImagePath": imagePath, "strfileType": fileType, "strfileName": fileName, "login": dililogin,
+                                "name": diliname, "num": num, "rightItems": values}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/Temp.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        traditional:"true",
+                        success: function (data) {
+                            alert(data.status);
+                            $('#AddModal').modal('hide');
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+                }
+                else{
+                    alert("你已取消保存！！");
+                }
+            }
+            else{
+                alert("有必填项未填！");
+            }
+        }
+    //点击搜索按键
+        function SearchClick(){
+            $('#SearchModal').modal();
+
+        }
+    //搜索确认按键
+        function SearchSumbit(){
+            strSearch = " where (Area = '"+ diliarea +"' or Area = 'All') ";
+            var Status = $('#Status').val();
+            var Title = $('#Title').val();
+            var Detail = $('#Detail').val();
+            var DateF = $('#DateF').val();
+            var DateT = $('#DateT').val();
+            
+            if (Status != "All")
+            {
+                if (Status == "已阅")
+                {
+                    strSearch += " and Reader like '%" + diliname +"%'";
+                }
+                if (Status == "未阅")
+                {
+                    strSearch += " and (Reader is null or Reader not like '%" + diliname +"%')";
+                }
+            }
+            if (Title != "")
+            {
+                strSearch += " and Title like '%" + Title + "%'";
+            }
+            if (Detail != "")
+            {
+                strSearch += " and Detail like '%" + Detail + "%'";
+            }
+            if (DateF != "")
+            {
+                strSearch += " and Recodedate > '" + DateF + "'";
+            }
+            if (DateT != "")
+            {
+                strSearch += " and Recodedate < '" + DateT + "'";
+            }
+            keywords = "";
+            GetList();
+            strTitle = "公告查询";
+            $('#searchtitle').html(strTitle);
+            $('#SearchModal').modal('hide');
+        }
+    //文件上传   
+    function fileUp() {
+		var path = $("#uploadImage").val();
+        if (path.length == 0) {
+            alert("请选择文件!");
+        }
+		else {
+            var extStart = path.lastIndexOf('.');
+            var ext = path.substring(extStart, path.length).toUpperCase();
+			//提交id为form1的表单，提交到UploadImage.ashx，提交方式为post
+				var pd = { "path": "~/Upload/Help/" };     //设置文件保存路径
+
+				$("#formupload").ajaxSubmit({
+					url: '/tools/FilesUpload.ashx',
+					type: "post",
+					data: pd,
+					success: function (data) {
+                    //如果从后台返回的不是"上传失败"，则设置图片的路径，之后隐藏，之后在2000毫秒的时间
+                    //进行动画显示
+						if (data != "上传失败") {
+							var strfile = data;
+							var Sarray = strfile.split(",")
+							imagePath = Sarray[0];   //data;//.fileSave;
+							imagePath = "../../Upload/Help/" + imagePath ;
+							fileType = Sarray[2];  //data.fileType;
+							fileName = Sarray[1];    //data.fileName;
+							addImgDiv();
+           //             $("#previewImage").attr("src", "../../Upload/Payment/" + data).hide().fadeIn(2000);
+						}
+						else {
+							alert("上传失败");
+						}
+					}
+				});
+//			}
+        }
+    }
+    //增加图片缩略图
+    function addImgDiv(){  
+        var container =document.getElementById('container');
+        var newchild = document.createElement("div");
+        newchild.setAttribute("style", "float:left");
+//				imgPath = "../../Upload/Finance/Receipt/" + imgPath ;
+        var newdivid = imagePath +";"+ fileName;                       //将上传路径和文件名称同时作为div的ID，以便选择框选择时显示或者不显示
+        newchild.setAttribute("id", newdivid);   //imgPath);
+        imgPathArray.push(imagePath);              ////增加缩略图时默认把路径加入图片数组
+        fileTypeArray.push(fileType);
+        fileNameArray.push(fileName);
+        newchild.innerHTML = "<img width='105' height='85' src='"+imagePath+"' onclick='openImage(this)' /></img><input type='checkbox' checked='checked' onchange='txcheckboxClicked(this)' />";
+        container.appendChild(newchild);
+        var labelfile=document.getElementById("uploadfilename");        //显示所选文件名称
+        labelfile.innerText=fileNameArray;
+        $("#uploadfilename").html(fileNameArray);
+    }
+	//处理缩略图CheckBox点击事件
+    function checkboxClicked(checkboxItem)
+    {
+        var newdivid = checkboxItem.parentNode.id;
+        var fileArray = newdivid.split(";");
+        if(imgPathArray.indexOf(fileArray[0]) < 0)
+        {
+            imgPathArray.push(fileArray[0]);
+            fileNameArray.push(fileArray[1]);
+        } else{
+            var index = imgPathArray.indexOf(fileArray[0]);
+            imgPathArray.splice(index, 1);
+            var indexfile = fileNameArray.indexOf(fileArray[1]);
+            fileNameArray.splice(indexfile, 1);
+        }
+        var labelfile=document.getElementById("uploadfilename");
+        labelfile.innerText=fileNameArray;
+        $("#uploadfilename").html(fileNameArray);
+    }				
+    </script>
+</body>
+</html>

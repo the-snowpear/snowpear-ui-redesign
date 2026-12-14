@@ -1,0 +1,297 @@
+<page-meta
+  root-background-color="#F7F9FC"
+  background-color="#F7F9FC"
+  background-text-style="light"
+  page-style="{{pageLockStyle || (optionDrawerVisible ? 'overflow:hidden;height:100vh;' : '')}}"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="page" bindtap="onPageTap" style="{{pageContentLockStyle}}">
+  <!-- Ambient Lighting -->
+  <view class="ambient ambient-a"></view>
+  <view class="ambient ambient-b"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <!-- Header -->
+  <view class="enter-block enter-depth-far {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 0ms;">
+    <view class="page-header">
+      <view class="page-title">非维修派工申请</view>
+      <view class="page-subtitle">NON-SERVICE DISPATCH APPLICATION</view>
+    </view>
+  </view>
+
+  <!-- Form Card -->
+  <view class="enter-block enter-depth-mid {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 100ms;">
+    <view class="form-card">
+
+      <!-- Service Type Picker -->
+      <view class="form-section">
+        <view class="form-label">服务类型 <text class="required">*</text></view>
+        <picker
+          mode="selector"
+          range="{{serviceTypeList}}"
+          value="{{serviceTypeIndex}}"
+          bindchange="onServiceTypeChange"
+          data-field="serviceType"
+          bindcancel="onPickerCancel"
+          disabled="{{formLocked}}"
+        >
+          <view class="picker-display {{serviceTypeIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'serviceType' ? 'is-focused' : ''}}" data-field="serviceType" bindtap="onPickerFieldTap">
+            {{serviceTypeIndex >= 0 ? serviceTypeList[serviceTypeIndex] : '请选择服务类型'}}
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- Warehouse Picker (shown when type is 库房) -->
+      <view class="form-section" wx:if="{{showWarehouse}}">
+        <view class="form-label">选择库房 <text class="required">*</text></view>
+        <picker
+          mode="selector"
+          range="{{warehouseList}}"
+          value="{{warehouseIndex}}"
+          bindchange="onWarehouseChange"
+          data-field="warehouse"
+          bindcancel="onPickerCancel"
+        >
+          <view class="picker-display {{warehouseIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'warehouse' ? 'is-focused' : ''}}" data-field="warehouse" bindtap="onPickerFieldTap">
+            {{warehouseIndex >= 0 ? warehouseList[warehouseIndex] : '请选择库房'}}
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- User Type Radio (shown when type is 非特定出差) -->
+      <view class="form-section" wx:if="{{showUserType}}">
+        <view class="form-label">用户类型 <text class="required">*</text></view>
+        <radio-group bindchange="onUserTypeChange" class="radio-group">
+          <label class="radio-item {{userType === 'TM' ? 'radio-active' : ''}}">
+            <radio value="TM" checked="{{userType === 'TM'}}" color="#0891B2" />
+            <text>特定用户、特定设备</text>
+          </label>
+          <label class="radio-item {{userType === 'TC' ? 'radio-active' : ''}}">
+            <radio value="TC" checked="{{userType === 'TC'}}" color="#0891B2" />
+            <text>特定用户、未知设备</text>
+          </label>
+          <label class="radio-item {{userType === 'FT' ? 'radio-active' : ''}}">
+            <radio value="FT" checked="{{userType === 'FT'}}" color="#0891B2" />
+            <text>非特定用户</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <!-- Customer Search (shown conditionally)：点击进入分页选项抽屉 -->
+      <view class="form-section" wx:if="{{showCustomer}}">
+        <view class="form-label">客户名称 <text class="required">*</text></view>
+        <view class="picker-display {{selectedCustomerName ? '' : 'placeholder'}} {{activeFieldKey === 'customer' ? 'is-focused' : ''}}" data-field="customer" bindtap="onCustomerFieldTap">
+          {{selectedCustomerName || '请选择客户'}}
+          <text class="picker-arrow">›</text>
+        </view>
+        <view class="selected-info" wx:if="{{selectedCustomerName}}">
+          <text class="selected-label">已选客户：</text>
+          <text class="selected-value">{{selectedCustomerName}}</text>
+        </view>
+      </view>
+
+      <!-- Device Picker (shown conditionally)：点击进入分页选项抽屉 -->
+      <view class="form-section" wx:if="{{showDevice}}">
+        <view class="form-label">设备型号 <text class="required">*</text></view>
+        <view class="picker-display {{selectedDeviceModel ? '' : 'placeholder'}} {{activeFieldKey === 'device' ? 'is-focused' : ''}}" data-field="device" bindtap="onDeviceFieldTap">
+          {{selectedDeviceModel || '请选择设备'}}
+          <text class="picker-arrow">›</text>
+        </view>
+        <view class="hint-text" wx:if="{{!selectedCustomerName}}">
+          请先选择客户
+        </view>
+      </view>
+
+      <!-- OriRefNo Picker (shown when type is 协同工作 and device selected) -->
+      <view class="form-section" wx:if="{{showOriRefNo}}">
+        <view class="form-label">原始工单号 <text class="required">*</text></view>
+        <picker
+          wx:if="{{oriRefNoList.length > 0}}"
+          mode="selector"
+          range="{{oriRefNoDisplayList}}"
+          value="{{oriRefNoIndex}}"
+          bindchange="onOriRefNoChange"
+          data-field="oriRefNo"
+          bindcancel="onPickerCancel"
+        >
+          <view class="picker-display {{oriRefNoIndex >= 0 ? '' : 'placeholder'}} {{activeFieldKey === 'oriRefNo' ? 'is-focused' : ''}}" data-field="oriRefNo" bindtap="onPickerFieldTap">
+            {{oriRefNoIndex >= 0 ? oriRefNoDisplayList[oriRefNoIndex] : '请选择原始工单号'}}
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+        <view class="hint-text" wx:if="{{oriRefNoList.length === 0}}">
+          暂无可用工单号
+        </view>
+      </view>
+
+      <!-- Target Address (shown when type is 培训学习 or 非特定用户) -->
+      <view class="form-section" wx:if="{{showTargetAddress}}">
+        <view class="form-label">目标地址 <text class="required">*</text></view>
+        <input
+          class="form-input {{activeFieldKey === 'targetAddress' ? 'is-focused' : ''}}"
+          placeholder="请输入目标地址"
+          value="{{targetAddress}}"
+          bindinput="onTargetAddressInput"
+          data-field="targetAddress"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- Work Content -->
+      <view class="form-section">
+        <view class="form-label">工作内容 <text class="required">*</text></view>
+        <textarea
+          class="form-textarea {{activeFieldKey === 'workContent' ? 'is-focused' : ''}}"
+          placeholder="请输入工作内容"
+          value="{{workContent}}"
+          bindinput="onWorkContentInput"
+          maxlength="-1"
+          auto-height
+          disabled="{{formLocked}}"
+          data-field="workContent"
+          bindtap="onPickerFieldTap"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          adjust-position="{{false}}"
+        />
+      </view>
+
+      <!-- Submit Button -->
+      <view class="form-section" wx:if="{{showSubmit}}">
+        <button
+          class="submit-btn {{submitting ? 'submitting' : ''}}"
+          bindtap="onSubmit"
+          disabled="{{submitting}}"
+        >
+          {{submitting ? '提交中...' : '提交申请'}}
+        </button>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- Unclosed Dispatch Warning -->
+  <view class="enter-block enter-depth-near {{isEntered ? 'entered' : ''}} {{enterMotionDone ? 'is-motion-done' : ''}}" style="transition-delay: 200ms;" wx:if="{{unclosedCount > 0}}">
+    <view class="warning-card">
+      <view class="warning-icon">!</view>
+      <view class="warning-text">
+        您当前有 <text class="warning-count">{{unclosedCount}}</text> 条未关闭的派工单，请注意及时处理。
+      </view>
+    </view>
+  </view>
+
+  <!-- 客户/设备选项抽屉：分页加载，触底追加（沿用 BlackboardPending 搜索抽屉模式） -->
+  <view wx:if="{{optionDrawerVisible}}" class="option-mask {{optionDrawerEntered ? 'is-visible' : ''}}" style="{{optionBackdropStyle}}" bindtap="closeOptionDrawer" catchtouchmove="noop">
+    <view
+      class="option-panel {{optionDrawerEntered ? 'is-visible' : ''}}"
+      style="{{optionPanelStyle}}"
+      catchtap="noop"
+    >
+      <view
+        class="option-top-shell"
+        catchtouchstart="noop"
+        catchtouchmove="handleOptionTouchMove"
+        catchtouchend="handleOptionTouchEnd"
+        catchtouchcancel="handleOptionTouchCancel"
+      >
+        <view
+          class="option-drag-bar"
+          catchtouchstart="handleOptionTouchStart"
+          catchtouchmove="handleOptionTouchMove"
+          catchtouchend="handleOptionTouchEnd"
+          catchtouchcancel="handleOptionTouchCancel"
+        >
+          <view class="option-drag-indicator"></view>
+        </view>
+        <view class="option-head">
+          <view class="option-head-copy">
+            <text class="option-title">{{optionDrawerTitle}}</text>
+            <text class="option-subtitle" wx:if="{{optionTotalCount > 0}}">共 {{optionTotalCount}} 条</text>
+          </view>
+          <view
+            class="option-close"
+            catchtouchstart="noop"
+            catchtouchend="closeOptionDrawer"
+            catchtap="closeOptionDrawer"
+            hover-class="icon-hover"
+            hover-stay-time="80"
+          >
+            <view class="option-close-x">
+              <view class="option-close-line option-close-line-a"></view>
+              <view class="option-close-line option-close-line-b"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 客户模式搜索行：固定在滚动区外 -->
+      <view class="option-search-row" wx:if="{{optionDrawerMode === 'customer'}}">
+        <input
+          class="option-search-input"
+          placeholder="输入关键字搜索客户"
+          value="{{optionKeyword}}"
+          bindinput="onOptionKeywordInput"
+          bindconfirm="onOptionSearchConfirm"
+          confirm-type="search"
+          adjust-position="{{false}}"
+        />
+        <view class="option-search-btn" bindtap="onOptionSearchConfirm">搜索</view>
+      </view>
+
+      <scroll-view scroll-y class="option-scroll" enhanced="true" show-scrollbar="false" bindscrolltolower="onOptionScrollLower">
+        <view
+          class="option-item"
+          wx:for="{{optionList}}"
+          wx:key="key"
+          data-index="{{index}}"
+          bindtap="onOptionSelect"
+          hover-class="card-hover"
+          hover-stay-time="80"
+        >
+          <text class="option-item-text">{{item.displayText}}</text>
+        </view>
+        <view class="option-loading" wx:if="{{optionLoading}}">加载中...</view>
+        <view class="option-empty {{optionEmptyRetry ? 'is-retry' : ''}}" wx:if="{{optionEmptyVisible}}" bindtap="onOptionEmptyTap">
+          <text>{{optionEmptyText}}</text>
+        </view>
+        <list-load-state state="{{optionListLoadState}}" bindretry="retryOptionList" />
+      </scroll-view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关抽屉，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

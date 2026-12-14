@@ -1,0 +1,347 @@
+@import '../ChargesAudit/ChargesAudit.wxss';
+
+.travel-page-no-service .travel-section-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(99, 102, 241, 0.10) 100%);
+}
+
+.travel-page-no-service .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(37, 99, 235, 0.10);
+}
+
+.travel-page-no-service .travel-card-title-row {
+  align-items: center;
+  gap: 14rpx;
+}
+
+.travel-page-no-service .travel-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.travel-page-no-service .travel-card-pill {
+  flex-shrink: 0;
+  max-width: 260rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.travel-page-no-service .manager-popup-close.charges-popup-close {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(241, 245, 249, 0.9);
+  box-shadow: none;
+}
+
+.no-service-popup-mask {
+  padding: 0;
+}
+
+.no-service-popup-panel {
+  height: 86vh;
+  max-height: 86vh;
+}
+
+.no-service-popup-top-shell {
+  flex-shrink: 0;
+}
+
+.no-service-popup-title-group {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8rpx;
+  padding-right: 12rpx;
+}
+
+.no-service-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.no-service-popup-title {
+  flex-shrink: 0;
+  font-size: 31rpx;
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: 1.1rpx;
+  color: #0F172A;
+}
+
+.no-service-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 260rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-service-hospital-line {
+  display: block;
+  margin-top: 0;
+  font-size: 21rpx;
+  line-height: 1.35;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.no-service-popup-scroll .charges-popup-scroll-inner {
+  padding-bottom: 18rpx;
+}
+
+.no-service-popup-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  min-height: 86rpx;
+  box-sizing: border-box;
+}
+
+.no-service-popup-picker-value {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-service-popup-picker-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-right: 3rpx solid #64748B;
+  border-bottom: 3rpx solid #64748B;
+  transform: rotate(45deg) translateY(-3rpx);
+  flex-shrink: 0;
+}
+
+.no-service-finance-label {
+  color: #DC2626;
+}
+
+.manager-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.manager-history-card {
+  padding: 22rpx 20rpx;
+  border-radius: 22rpx;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1rpx solid rgba(191, 219, 254, 0.72);
+}
+
+.manager-history-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.no-service-history-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 14rpx;
+}
+
+.no-service-history-section-head .manager-block-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.no-service-history-legend {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.no-service-history-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.no-service-history-legend-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.no-service-history-legend-dot.is-agree {
+  background: #22C55E;
+}
+
+.no-service-history-legend-dot.is-reject {
+  background: #F59E0B;
+}
+
+.no-service-history-legend-dot.is-pending {
+  background: #0F172A;
+}
+
+.no-service-history-legend-text {
+  font-size: 20rpx;
+  color: #64748B;
+  line-height: 1.2;
+}
+
+.no-service-history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.no-service-history-card .manager-history-title {
+  margin-bottom: 4rpx;
+}
+
+.no-service-history-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+
+.no-service-history-label {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1E293B;
+}
+
+.no-service-history-value {
+  flex: 1;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #475569;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+
+.no-service-history-card.is-agree {
+  background: linear-gradient(145deg, #22C55E 0%, #16A34A 100%);
+  border-color: rgba(22, 163, 74, 0.96);
+  box-shadow: 0 18rpx 36rpx rgba(34, 197, 94, 0.18);
+}
+
+.no-service-history-card.is-reject {
+  background: linear-gradient(145deg, #FBBF24 0%, #F59E0B 100%);
+  border-color: rgba(217, 119, 6, 0.9);
+  box-shadow: 0 18rpx 36rpx rgba(245, 158, 11, 0.18);
+}
+
+.no-service-history-card.is-pending {
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+  border-color: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 18rpx 36rpx rgba(15, 23, 42, 0.22);
+}
+
+.no-service-history-card.is-agree .manager-history-title,
+.no-service-history-card.is-agree .no-service-history-label,
+.no-service-history-card.is-agree .no-service-history-value,
+.no-service-history-card.is-reject .manager-history-title,
+.no-service-history-card.is-reject .no-service-history-label,
+.no-service-history-card.is-reject .no-service-history-value,
+.no-service-history-card.is-pending .manager-history-title,
+.no-service-history-card.is-pending .no-service-history-label,
+.no-service-history-card.is-pending .no-service-history-value {
+  color: #FFFFFF;
+}
+
+
+/* 空列表加载失败时的重试入口 */
+.no-service-empty-btn {
+  margin-top: 20rpx;
+  min-height: 80rpx;
+  padding: 0 30rpx;
+  border-radius: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563EB;
+  border: 1rpx solid #2563EB;
+}
+
+.no-service-empty-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.no-service-empty-btn-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* 财务项目说明（对齐旧页 popover） */
+.no-service-finance-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.no-service-finance-desc-toggle {
+  padding: 4rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.no-service-finance-desc-toggle-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #2563EB;
+}
+
+.no-service-finance-desc {
+  margin: 12rpx 0;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1rpx solid rgba(37, 99, 235, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.no-service-finance-desc-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1E3A8A;
+}
+
+.no-service-finance-desc-line {
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #475569;
+}

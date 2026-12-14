@@ -1,0 +1,12 @@
+@import '../PartsRepairBrowse/PartsRepairBrowse.wxss';
+.doa-section { margin-top:28rpx; }
+.doa-section .section-caption { border-bottom:1rpx solid #E5EADD; padding-bottom:24rpx; }
+.doa-field { margin-bottom:26rpx; }
+.doa-field .field-label { font-size:24rpx; margin-bottom:12rpx; color:#576B5B; }
+.doa-field input,.doa-field textarea,.doa-date { width:100%; min-height:76rpx; padding:20rpx 22rpx; background:#F4F6EF; border:1rpx solid #DFE6D7; border-radius:16rpx; box-sizing:border-box; font-size:27rpx; color:#253C2F; }
+.doa-field textarea { min-height:160rpx; line-height:1.7; }
+.doa-date { display:flex; align-items:center; justify-content:space-between; }
+.doa-date picker { flex:1; }.doa-date text { font-size:23rpx; color:#63816A; padding-left:24rpx; }
+.doa-value { display:block; font-size:27rpx; line-height:1.7; padding:10rpx 0; }
+.doa-attachment { display:flex; justify-content:space-between; gap:20rpx; padding:26rpx 0; font-size:25rpx; border-bottom:1rpx solid #E5EADD; }
+.doa-attachment text:first-child { word-break:break-all;flex:1; }.doa-attachment text:last-child { color:#28634A;flex-shrink:0; }

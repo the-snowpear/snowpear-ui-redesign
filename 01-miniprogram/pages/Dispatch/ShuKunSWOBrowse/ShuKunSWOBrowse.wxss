@@ -1,0 +1,885 @@
+@import '../DispatchBrowse/DispatchBrowse.wxss';
+
+/* ============================================================
+ * 数坤派单
+ * - 标题卡片 / 按钮图标继承 .travel-page-dispatch 的蓝色（DispatchScoreBrowse 同款）
+ * - 搜索抽屉、详情抽屉、新增抽屉、派工抽屉视觉对齐
+ *   pages/ReviewConfirmation/ChargesAudit + VisitPlanAudit
+ * - 抽屉自带本页 shukun-popup-* class，避免污染其它分包样式
+ * ============================================================ */
+
+/* ---------- 卡片字段 label 加宽（中文 4~6 字） ---------- */
+.shukun-page .travel-field-label {
+  width: 108rpx;
+}
+
+/* ---------- 卡片右上"派工" chip ---------- */
+.shukun-page .travel-card-header {
+  align-items: flex-start;
+  gap: 18rpx;
+}
+
+.shukun-card-action {
+  flex-shrink: 0;
+  min-width: 108rpx;
+  height: 52rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1rpx solid rgba(37, 99, 235, 0.32);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.88), 0 10rpx 18rpx rgba(37, 99, 235, 0.16);
+}
+
+.shukun-card-action-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #1D4ED8;
+  letter-spacing: 1rpx;
+}
+
+/* ============================================================
+ * 抽屉公共：progress-driven backdrop + drag-to-close
+ * ============================================================ */
+.shukun-popup-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.shukun-popup-panel {
+  position: relative;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 36rpx 36rpx 0 0;
+  background: #FFFFFF;
+  box-shadow: 0 -24rpx 60rpx rgba(15, 23, 42, 0.12);
+  will-change: transform;
+}
+
+.shukun-search-panel {
+  height: 82vh;
+  max-height: 82vh;
+}
+
+.shukun-detail-panel {
+  height: 88vh;
+  max-height: 88vh;
+}
+
+/* 顶部 guard：drag-bar + head */
+.shukun-popup-top-shell {
+  flex-shrink: 0;
+  padding: 0 24rpx 6rpx;
+  background: #FFFFFF;
+  box-shadow: 0 16rpx 34rpx rgba(15, 23, 42, 0.04);
+}
+
+.shukun-popup-drag-bar {
+  height: 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shukun-popup-drag-handle {
+  width: 92rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: rgba(148, 163, 184, 0.7);
+}
+
+.shukun-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 8rpx 12rpx 20rpx 18rpx;
+  border-bottom: 1rpx solid rgba(148, 163, 184, 0.16);
+}
+
+.shukun-popup-title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10rpx;
+  padding-right: 12rpx;
+}
+
+.shukun-popup-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shukun-popup-title {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 31rpx;
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: 1.1rpx;
+  color: #0F172A;
+}
+
+.shukun-popup-subtitle {
+  display: inline-block;
+  margin-bottom: 4rpx;
+  font-size: 21rpx;
+  line-height: 1.18;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shukun-popup-ref-pill {
+  flex-shrink: 1;
+  max-width: 260rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shukun-popup-close {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(241, 245, 249, 0.9);
+  align-self: center;
+}
+
+.shukun-popup-close-x {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.shukun-popup-close-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: #64748B;
+}
+
+.shukun-popup-close-line-a {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.shukun-popup-close-line-b {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* ============================================================
+ * 详情抽屉 - tabs（参考 charges-detail-tabs 滑块指示器）
+ * ============================================================ */
+.shukun-popup-tabs-shell {
+  flex-shrink: 0;
+  padding: 0 24rpx 16rpx;
+}
+
+.shukun-detail-tabs {
+  position: relative;
+  display: flex;
+  padding: 4rpx;
+  border-radius: 26rpx;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 14rpx 28rpx rgba(14, 165, 233, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1rpx rgba(191, 219, 254, 0.5);
+}
+
+.shukun-detail-tab {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.shukun-detail-tab-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #475569;
+}
+
+.shukun-detail-tab-text.is-on-indicator {
+  color: #FFFFFF;
+}
+
+.shukun-detail-indicator {
+  position: absolute;
+  top: 4rpx;
+  bottom: 4rpx;
+  left: 4rpx;
+  z-index: 2;
+  width: calc(33.333333% - 3rpx);
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  box-shadow: 0 12rpx 26rpx rgba(37, 99, 235, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+
+.shukun-detail-indicator-track {
+  width: 300%;
+  height: 100%;
+  display: flex;
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+
+.shukun-detail-indicator-item {
+  width: 33.333333%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+ * 详情抽屉 - scroll & content shell（参考 charges-popup-scroll）
+ * ============================================================ */
+.shukun-popup-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  padding: 0 0 24rpx;
+  box-sizing: border-box;
+}
+
+.shukun-popup-scroll-inner {
+  padding: 12rpx 24rpx 8rpx;
+}
+
+.shukun-popup-content-shell {
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.shukun-popup-content-shell.is-hidden {
+  opacity: 0;
+}
+
+.shukun-popup-content-shell.is-visible {
+  opacity: 1;
+}
+
+/* ============================================================
+ * Section 卡片（参考 manager-block-card + charges-popup-card）
+ * ============================================================ */
+.shukun-block-card {
+  margin-top: 20rpx;
+  padding: 28rpx 24rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12rpx 28rpx rgba(59, 130, 246, 0.08);
+  opacity: 0;
+  transform: translateY(44rpx) scale(0.972);
+  transform-origin: 50% 100%;
+  filter: blur(4rpx);
+  transition:
+    opacity 440ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 360ms ease;
+  will-change: opacity, transform, filter;
+}
+
+.shukun-block-card.is-entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.shukun-block-card.travel-depth-0 { transition-delay: 40ms; }
+.shukun-block-card.travel-depth-1 { transition-delay: 110ms; }
+.shukun-block-card.travel-depth-2 { transition-delay: 180ms; }
+
+.shukun-block-card:first-child {
+  margin-top: 4rpx;
+}
+
+.shukun-block-title {
+  display: block;
+  margin-bottom: 18rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: 0.5rpx;
+}
+
+/* ============================================================
+ * Hero 卡（顶部基础信息）- 参考 charges-summary-hero
+ * ============================================================ */
+.shukun-hero-card {
+  margin-top: 4rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(239, 246, 255, 0.84) 52%, rgba(219, 234, 254, 0.78) 100%);
+  border: 1rpx solid rgba(125, 211, 252, 0.42);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.92),
+    0 16rpx 32rpx rgba(96, 165, 250, 0.12);
+  opacity: 0;
+  transform: translateY(44rpx) scale(0.972);
+  filter: blur(4rpx);
+  transition:
+    opacity 440ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 360ms ease;
+  will-change: opacity, transform, filter;
+}
+
+.shukun-hero-card.is-entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.shukun-hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.shukun-hero-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shukun-hero-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.shukun-hero-pill {
+  flex-shrink: 0;
+  max-width: 240rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1rpx solid rgba(96, 165, 250, 0.42);
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #1D4ED8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+ * 表单字段（参考 charges-form-grid + manager-form-*）
+ * ============================================================ */
+.shukun-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.shukun-form-field {
+  width: calc(50% - 8rpx);
+  min-width: 0;
+}
+
+.shukun-form-field.is-full {
+  width: 100%;
+}
+
+.shukun-form-label {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #1E40AF;
+}
+
+.shukun-form-input,
+.shukun-form-picker,
+.shukun-form-readonly {
+  margin-top: 12rpx;
+  min-height: 86rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1rpx solid rgba(191, 219, 254, 0.9);
+  color: #0F172A;
+  font-size: 24rpx;
+}
+
+.shukun-form-input {
+  display: block;
+  width: 100%;
+  height: 86rpx;
+}
+
+.shukun-form-picker,
+.shukun-form-readonly {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.shukun-form-readonly {
+  background: #FFFFFF;
+  color: #475569;
+}
+
+.shukun-form-picker-value,
+.shukun-form-readonly-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: #64748B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shukun-form-picker.is-filled .shukun-form-picker-value,
+.shukun-form-readonly-value {
+  color: #0F172A;
+}
+
+.shukun-form-picker-value.is-placeholder {
+  color: #94A3B8;
+}
+
+.shukun-form-picker-arrow {
+  width: 12rpx;
+  height: 12rpx;
+  flex-shrink: 0;
+  border-right: 3rpx solid #94A3B8;
+  border-bottom: 3rpx solid #94A3B8;
+  transform: rotate(45deg) translateY(-2rpx);
+  transform-origin: center;
+}
+
+.shukun-form-textarea {
+  width: 100%;
+  margin-top: 12rpx;
+  min-height: 160rpx;
+  padding: 18rpx 22rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: rgba(248, 250, 252, 0.98);
+  border: 1rpx solid rgba(191, 219, 254, 0.9);
+  color: #0F172A;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+/* ============================================================
+ * 状态切换 chip（参考 charges-status-row + charges-status-chip）
+ * ============================================================ */
+.shukun-status-row {
+  margin-top: 14rpx;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10rpx;
+}
+
+.shukun-status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 14rpx 6rpx;
+  min-height: 60rpx;
+  border-radius: 999rpx;
+  background: rgba(241, 245, 249, 0.96);
+  border: 1rpx solid rgba(148, 163, 184, 0.18);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 240ms ease, transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.shukun-status-chip.is-active {
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  box-shadow: 0 12rpx 24rpx rgba(37, 99, 235, 0.18);
+  transform: translateY(-2rpx) scale(1.02);
+}
+
+.shukun-status-chip.is-active.tone-warn {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+  box-shadow: 0 12rpx 24rpx rgba(245, 158, 11, 0.18);
+}
+
+.shukun-status-chip.is-active.tone-danger {
+  background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+  box-shadow: 0 12rpx 24rpx rgba(239, 68, 68, 0.18);
+}
+
+.shukun-status-chip-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shukun-status-chip.is-active .shukun-status-chip-text {
+  color: #FFFFFF;
+}
+
+/* ============================================================
+ * 工单处理切换动画
+ *   外层 .shukun-status-detail: 用 keyframes 控制 max-height + opacity + margin-top
+ *     是因为小程序原生 input/picker/textarea 嵌入时, transition + max-height 在 native
+ *     组件存在的子树上经常不响应（只能看到内容直接闪现）。改用 keyframes（animation:
+ *     ... both）让浏览器把每帧值"烧"进合成层, 才能看到平滑展开/收起。
+ *   内层 .shukun-status-detail-body: 单独做 opacity + transform 淡入淡出
+ *     用于 Accept ↔ Refuse 切换时, 内容字段保留 DOM (hidden 切换), 透明度过渡。
+ * ============================================================ */
+.shukun-status-detail {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.shukun-status-detail.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.shukun-status-detail.is-open {
+  max-height: 880rpx;
+  opacity: 1;
+  margin-top: 16rpx;
+}
+
+.shukun-status-detail.is-opening {
+  animation: shukunStatusDetailOpen 540ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.shukun-status-detail.is-closing {
+  animation: shukunStatusDetailClose 420ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+@keyframes shukunStatusDetailOpen {
+  0% {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    max-height: 880rpx;
+    opacity: 1;
+    margin-top: 16rpx;
+  }
+}
+
+@keyframes shukunStatusDetailClose {
+  0% {
+    max-height: 880rpx;
+    opacity: 1;
+    margin-top: 16rpx;
+  }
+  40% {
+    opacity: 0;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+}
+
+.shukun-status-detail-body {
+  opacity: 0;
+  transform: translateY(-6rpx);
+}
+
+.shukun-status-detail-body.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.shukun-status-detail-body.is-fading-in {
+  animation: shukunStatusBodyFadeIn 320ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.shukun-status-detail-body.is-fading-out {
+  animation: shukunStatusBodyFadeOut 200ms ease both;
+}
+
+@keyframes shukunStatusBodyFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shukunStatusBodyFadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6rpx);
+  }
+}
+
+/* ============================================================
+ * 关联信息表格（参考 contract-info-grid）
+ * ============================================================ */
+.shukun-info-grid {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18rpx;
+}
+
+.shukun-info-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.shukun-info-row + .shukun-info-row {
+  margin-top: 18rpx;
+}
+
+.shukun-info-cell + .shukun-info-cell {
+  margin-left: 18rpx;
+}
+
+.shukun-info-row.is-wide,
+.shukun-info-row.is-single {
+  display: block;
+}
+
+.shukun-info-row.is-wide .shukun-info-cell,
+.shukun-info-row.is-single .shukun-info-cell {
+  width: 100%;
+}
+
+.shukun-info-cell {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18rpx 18rpx 16rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(145deg, rgba(248, 251, 255, 0.96) 0%, rgba(239, 246, 255, 0.82) 100%);
+  border: 1rpx solid rgba(96, 165, 250, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.78);
+}
+
+.shukun-info-label {
+  display: block;
+  font-size: 20rpx;
+  line-height: 1.35;
+  color: #1E40AF;
+}
+
+.shukun-info-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* ============================================================
+ * 配置 tab 占位
+ * ============================================================ */
+.shukun-empty-card {
+  padding: 56rpx 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx dashed rgba(96, 165, 250, 0.42);
+  box-shadow: 0 12rpx 28rpx rgba(59, 130, 246, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.shukun-empty-icon {
+  font-size: 56rpx;
+}
+
+.shukun-empty-title {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.shukun-empty-sub {
+  font-size: 22rpx;
+  color: #64748B;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ============================================================
+ * 系统日志
+ * ============================================================ */
+.shukun-log-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(148, 163, 184, 0.18);
+}
+
+.shukun-log-row:last-child {
+  border-bottom: none;
+}
+
+.shukun-log-content {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.55;
+}
+
+.shukun-log-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.shukun-log-empty {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+/* ============================================================
+ * 底部操作（参考 charges-popup-actions）
+ * ============================================================ */
+.shukun-popup-actions {
+  flex-shrink: 0;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom, 0px));
+  border-top: 1rpx solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  background: #FFFFFF;
+}
+
+.shukun-popup-action {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shukun-popup-action.is-primary {
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.22);
+}
+
+.shukun-popup-action.is-ghost {
+  background: rgba(226, 232, 240, 0.84);
+}
+
+.shukun-popup-action.is-warn {
+  background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+  box-shadow: 0 14rpx 28rpx rgba(245, 158, 11, 0.18);
+}
+
+.shukun-popup-action-text {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 1rpx;
+}
+
+.shukun-popup-action.is-ghost .shukun-popup-action-text {
+  color: #334155;
+}
+
+/* ============================================================
+ * 搜索抽屉内部 - filter-grid 沿用 DispatchBrowse 但白色 panel
+ * ============================================================ */
+.shukun-search-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+ * 详情加载占位
+ * ============================================================ */
+.shukun-detail-loading {
+  padding: 80rpx 32rpx;
+  text-align: center;
+}
+
+.shukun-detail-loading-text {
+  font-size: 24rpx;
+  color: #64748B;
+}

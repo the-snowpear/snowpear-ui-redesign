@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    <script>
+    /*    var _hmt = _hmt || [];
+        (function() {
+        var hm = document.createElement("script");
+        hm.src = "//hm.baidu.com/hm.js?b25bf95dd99f58452db28b1e99a1a46f";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+        })();*/
+    </script>
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle"></span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-inline m-auto">
+                    <span class="checkbox-inline  text-warning">
+                        <input type="checkbox" name="Checkbox1" id="Checkbox1" value="wei" checked>未认领<small><span class="badge badge-warning badge-pill" id="weiCount"></span></small>&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span>
+                    <span class="checkbox-inline  text-info">
+                        <input type="checkbox" name="Checkbox2" id="Checkbox2" value="part" checked>部分认领<small><span class="badge badge-info badge-pill" id="partCount"></span></small>&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span>
+                    <span class="checkbox-inline  text-success">
+                        <input type="checkbox" name="Checkbox3" id="Checkbox3" value="all" checked>已认领<small><span class="badge badge-success badge-pill" id="allCount"></span></small>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <small>总额:<span id="fpjine"></span>元</small>
+                </div>
+                <div class="col-4">
+                    <small>已领:<span id="yfjine"></span>元</small>
+                </div>
+                <div class="col-4">
+                    <small>未领:<span id="wfjine"></span>元</small>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+            </div>
+            
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="ClaimModal" tabindex="-1" role="dialog" aria-labelledby="ClaimModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="ClaimModalTitle">到款认领</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" >
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">到款用户名称</span>
+                                    <p  id="ClaimCustomerName" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">到款金额（元）</span>
+                                    <p  id="ClaimJine"></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">未领金额（元）</span>
+                                    <p id="ClaimSpare"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">到款属性</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label class="radio-inline"><input type="radio" value="票据" name="paymenttype" checked>票据</label>&nbsp;&nbsp;&nbsp;&nbsp;
+						            <label class="radio-inline"><input type="radio" value="现金" name="paymenttype">现金</label>&nbsp;&nbsp;&nbsp;&nbsp;
+						            <label class="radio-inline"><input type="radio" value="预付款" name="paymenttype">预付款</label>&nbsp;&nbsp;&nbsp;&nbsp;
+						            <label class="radio-inline"><input type="radio" value="保证金" name="paymenttype">保证金</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">领用类别</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label class="radio-inline"><input type="radio" value="FP" name="claimtype" checked>发票</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label class="radio-inline"><input type="radio" value="SF" name="claimtype">收费单</label>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label class="radio-inline"><input type="radio" value="HT" name="claimtype">合同</label>
+                                </div>
+                            </div>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">关键字: </span>
+                                </div>
+                                <input type="text" class="form-control" id="ClaimKeyWord" placeholder="请输入用户关键字">
+                                <div class="input-group-append">
+                                    <button id="claimsearch" type="button" class="btn btn-info" onclick="ClaimSearch_Click()">查询</button>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">用户名称: </span>
+                                    <select class="selectpicker form-control" id="ClaimUserSelect">
+                                        <option value="select" >请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">关联号码: </span>
+                                    <select class="selectpicker form-control" id="ClaimRefNo">
+                                        <option value="select" >请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">发票号码: </span>
+                                    <select class="selectpicker form-control" id="ClaimReceipt">
+                                        <option value="select" >请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">认领金额（元）</span>
+                                    <input type="text" class="form-control" id="ClaimAmount" placeholder="请输入认领金额">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">未领金额（元） </span>
+                                    <input type="text" class="form-control" id="ClaimAmountSpare" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">认领备注: </span>
+                                    <textarea class="form-control" id="ClaimRemarks" rows="3" placeholder="请输入认领备注"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="ClaimSumbit()"><span>认领保存</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="SearchModal" tabindex="-1" role="dialog" aria-labelledby="SearchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="SearchModalTitle">到款查询</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row" id="searchcontent">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">收款单位</label>
+                                    <select class="selectpicker form-control" id="Companyselect" >
+                                        <option>All</option>
+                                        <option>北京天勤安捷</option>
+                                        <option>上海天勤安捷</option>
+                                        <option>北京瑞祥科服</option>
+                                        <option>北京富瑞特斯</option>
+                                        <option>上海先祺工贸</option>
+                                    <option>上海楚祺工贸</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">认领情况</label>
+                                    <select id="ClaimStatus" class="form-control selectpicker">
+                                        <option selected>All</option>
+                                        <option>已认领</option>
+                                        <option>部分认领</option>
+                                        <option>未认领</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">到款用户名称</label>
+                                    <input type="text" class="form-control " required=""  id="CustomerName" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">到款摘要</label>
+                                    <input type="text" class="form-control " required=""  id="Abstract" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group" >
+                                    <label class="text-mute small"><b>交易日期</b></label>
+                                    <label class="text-mute small">from</label>
+                                    <input type="text" class="form-control " required=""  id="DateSignF" >
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-item item-line" >
+                                    <label class="text-mute small">to</label>
+                                    <input type="text" class="form-control " required=""  id="DateSignT" >
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>    
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,keywords
+        var strID, strSApparatusID, workerajax,department,strTitle, SearchDataObj,checkboxval1,checkboxval2,checkboxval3
+        var CustomerName,ApparatusModel,Recoder,AmountSpare
+        var ClickCount = 1, ajaxcount = 0;
+        var strAuthority,strInit,strDispatch,strArea
+
+        $(document).ready(function() {
+         //   GetAreaList();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            strTitle = "到款查询";
+            $('#searchtitle').html(strTitle);
+            $.when(authajax).done(function(){
+                keywords = "";
+            //    strDispatch = strInit;
+                SearchClick();
+              //  GetOnlineSupportList();
+            //    Getworkerselect();
+		    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+//日期输入框初始化为可拾取日期
+    $("[id^='Date']").datepicker({
+        format: "yyyy-mm-dd",
+        todayBtn: "linked",
+        autoclose:true,
+        language: "zh-CN"
+    });
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#workerselect').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="All" >All</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#workerselect').append(html);
+                $('#workerselect').selectpicker('refresh');
+                $('#workerselect').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取区域列表，
+    function GetAreaList() {
+        var pd = { "t": "GetAreaList"}
+        $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('select[id="Areaselect"]').html("");
+                        $('#Areaselect').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#Areaselect').append('<option value="' + item.AreaName + '">' + item.AreaName + '</option>');
+                        });
+                }
+                $('#Areaselect').selectpicker('refresh');
+                ajaxcount = parseInt(ajaxcount) + 1;
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取到款查询结果
+    function GetIncomeList() {
+        var strSQL = "select Income_ID,CustomerName,Abstract,BankStatementID,TransactionType,CONVERT(varchar(100), TransactionDate, 23) as TransactionDate1,Status,Remarks,CONVERT(DEC(18,2),AmountReceived) as AmountReceived1,CONVERT(DEC(18,2),ClaimAmountTatol) as ClaimAmountTatol1,CONVERT(DEC(18,2),ClaimAmountSpare) as ClaimAmountSpare1,CONVERT(varchar(100), RecoderDate, 23) as RecoderDate1,AttachFile,ReceiptAccount,ReceiptCompany from FinanceIncomeView where Income_ID > '0'";
+        strSQL += strDispatch;
+        strSQL += " order by TransactionDate desc"
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#SearchCount').html(data.tatol);
+                if (data.tatol > 100)            
+                {
+                    alert("查询结果超过100个，为便于浏览，请选择条件，缩小查询范围！");
+                }
+                SearchDataObj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                Getcheckboxs();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+        $('#SearchModal').modal('hide');                   //关闭搜索弹窗
+    }
+    function DisplayDataObj(){
+        var weiCount = 0,partCount = 0,allCount = 0;
+        var dkjinew = 0, yljinew = 0, wljinew = 0;
+        var dkjinep = 0, yljinep = 0, wljinep = 0;
+        var dkjinea = 0, yljinea = 0, wljinea = 0;
+        var dkjine = 0, yljine =0, wljine = 0;
+        $("#listcontent").empty();       //清空DIV
+        $.each(SearchDataObj.root, function (i, item) {         //循环数据
+        //设置html文本
+            var html = '<div class="col-12 col-md-6">' ;
+            var AmountReceived = item.AmountReceived1;
+            var ClaimAmountTatol = item.ClaimAmountTatol1;
+            var ClaimAmountSpare = item.ClaimAmountSpare1;
+            AmountReceived = Number(AmountReceived);
+            ClaimAmountTatol = Number(ClaimAmountTatol);
+            ClaimAmountSpare = Number(ClaimAmountSpare);
+            if (checkboxval1 == "wei")
+            {
+                if (item.Status == "未认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-warning text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Income_ID +  '&'+ item.CustomerName +'&'+ item.AmountReceived1 +'&'+ item.Abstract +'&'+ item.ClaimAmountSpare1 +'">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>交易: ' + item.TransactionType + '，日期: '+ item.TransactionDate1 + '</span></h6>' +
+                                            '<h6 class="text-mute"><span>收款: ' + item.ReceiptCompany + '，金额: ' + item.AmountReceived1 +'元</span></h6>' +
+                                            '<h6 class="text-mute"><span>已领: ' + item.ClaimAmountTatol1 + "元，未领: " + item.ClaimAmountSpare1 + '元</span></h6>' ;
+                
+                    if (item.Remarks != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ;
+                    weiCount++; 
+                    dkjinew += AmountReceived;
+                    yljinew += ClaimAmountTatol; 
+                    wljinew += ClaimAmountSpare;   
+                }
+            }
+            if (checkboxval2 == "part")
+            {
+                if (item.Status == "部分认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-info text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Income_ID +  '&'+ item.CustomerName +'&'+ item.AmountReceived1 +'&'+ item.Abstract +'&'+ item.ClaimAmountSpare1 +'">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>交易: ' + item.TransactionType + '，日期: '+ item.TransactionDate1 + '</span></h6>' +
+                                            '<h6 class="text-mute"><span>收款: ' + item.ReceiptCompany + '，金额: ' + item.AmountReceived1 +'元</span></h6>' +
+                                            '<h6 class="text-mute"><span>已领: ' + item.ClaimAmountTatol1 + "元，未领: " + item.ClaimAmountSpare1 + '元</span></h6>' ;
+                
+                    if (item.Remarks != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ; 
+                    partCount++; 
+                    dkjinep += AmountReceived;
+                    yljinep += ClaimAmountTatol; 
+                    wljinep += ClaimAmountSpare;        
+                }
+            }
+            if (checkboxval3 == "all")
+            {
+                if (item.Status == "已认领")                 //财务未确认，区域已确认， 蓝色
+                {
+                    html += '<div class="card  border-0 shadow-light mb-4 bg-success text-white">' +
+                                '<div class="card-body position-relative">' +
+                                    '<a class="row" onclick="ClaimClick(this)" type="' + item.Income_ID + '&'+ item.CustomerName +'&'+ item.AmountReceived1 +'&'+ item.Abstract +'&'+ item.ClaimAmountSpare1 +'">' +
+                                        '<div class="col">' +
+                                            '<h5 class="mb-1">' + item.CustomerName + '</h5>' +
+                                            '<h6 class="text-mute"><span>交易: ' + item.TransactionType + '，日期: '+ item.TransactionDate1 + '</span></h6>' +
+                                            '<h6 class="text-mute"><span>收款: ' + item.ReceiptCompany + '，金额: ' + item.AmountReceived1 +'元</span></h6>' +
+                                            '<h6 class="text-mute"><span>已领: ' + item.ClaimAmountTatol1 + "元，未领: " + item.ClaimAmountSpare1 + '元</span></h6>' ;
+                
+                    if (item.Remarks != "")
+                    {
+                        html += '<h6 class="text-mute"><B>备注：</B><span>' + item.Remarks +'</span></h6>';
+                    } 
+                    html += '</div>' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' ;
+                    allCount++; 
+                    dkjinea += AmountReceived;
+                    yljinea += ClaimAmountTatol; 
+                    wljinea += ClaimAmountSpare;       
+                }
+            }
+            html += '</div>';
+            $('#listcontent').append(html);               //向DIV中添加html
+        });
+        $('#weiCount').html(weiCount);
+        $('#partCount').html(partCount);
+        $('#allCount').html(allCount);
+        console.log(dkjinew);
+        console.log(dkjinep);
+        console.log(dkjinea);
+        if (checkboxval1 == "wei")
+        {
+            dkjine += dkjinew;
+            yljine += yljinew;
+            wljine += wljinew;
+        }
+        if (checkboxval2 == "part")
+        {
+            dkjine += dkjinep;
+            yljine += yljinep;
+            wljine += wljinep;
+        }
+        if (checkboxval3 == "all")
+        {
+            dkjine += dkjinea;
+            yljine += yljinea;
+            wljine += wljinea;
+        }
+        $('#fpjine').html(dkjine);
+        $('#yfjine').html(yljine);
+        $('#wfjine').html(wljine);
+    }
+    //点击到款，获取ID及相应信息，跳转领用页面
+        function ClaimClick(data){
+            var str = data.type;
+            var array = str.split('&');
+            strID = array[0];
+            $('#ClaimModal').modal();
+            $('#ClaimCustomerName').html(array[1]);
+            $('#ClaimJine').html(array[2]);
+            $('#ClaimSpare').html(array[4]);
+            AmountSpare = array[4];
+        }
+    //由关键字查询到款列表
+        function btnsearchclick() {
+            keywords = $("#searchkeywords").val();
+            strDispatch += strAuthority;
+            if (keywords != "")
+            {
+                strDispatch = " and ( CustomerName like '%"+keywords+"%' or AmountReceived like '%"+keywords+"%' or Abstract like '%"+keywords+"%' or BankStatementID like '%"+keywords+"%' or TransactionType like '%"+keywords+"%' or ClaimAmountSpare like '%"+keywords+"%' or Remarks like '%"+keywords+"%' or Recoder like '%"+keywords+"%' or ClaimAmountTatol like '%"+keywords+"%' or Status like '%"+keywords+"%' or ReceiptAccount like '%"+keywords+"%' or ReceiptCompany like '%"+keywords+"%')";
+                GetIncomeList() ;
+            }
+            else{
+                alert("请输入关键字查询！")
+            }
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+    //点击搜索按键，显示搜索弹窗，
+        function SearchClick(){
+            $('#SearchModal').modal();
+        //    SearchSumbit();
+        }
+//搜索确认按键
+        function SearchSumbit(){
+            strDispatch = "";
+            var SignDateF = $('#DateSignF').val();
+            if (SignDateF != "")
+            {
+                strDispatch += " and CONVERT(varchar(100), TransactionDate, 23) > '" + SignDateF + "'";
+            }
+            var SignDateT = $('#DateSignT').val();
+            if (SignDateT != "")
+            {
+                strDispatch += " and CONVERT(varchar(100), TransactionDate, 23) < '" + SignDateT + "'";
+            }
+            var Companyselect = $('#Companyselect').val();
+            var ClaimStatus = $('#ClaimStatus').val();
+            var CustomerName = $('#CustomerName').val();
+            var Abstract = $('#Abstract').val();
+            
+            if (Companyselect != "All")
+            {
+                strDispatch += " and ReceiptCompany like '%" + Companyselect + "%'";
+            }
+            if (ClaimStatus != "All")
+            {
+                strDispatch += " and Status like '%" + ClaimStatus + "%'";
+            }
+            if (CustomerName != "")
+            {
+                strDispatch += " and CustomerName like '%" + CustomerName + "%'";
+            }
+            if (Abstract != "")
+            {
+                strDispatch += " and Abstract like '%" + Abstract + "%'";
+            }
+            keywords = "";
+            GetIncomeList();
+        }
+//获取显示选择的checkbox
+    function Getcheckboxs() {
+            checkboxval1 = $('input:checkbox[name="Checkbox1"]:checked').val(); 
+            checkboxval2 = $('input:checkbox[name="Checkbox2"]:checked').val(); 
+            checkboxval3 = $('input:checkbox[name="Checkbox3"]:checked').val();
+            DisplayDataObj();
+	    }
+    //---显示选择
+    $("input[name='Checkbox1']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+    $("input[name='Checkbox2']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+    $("input[name='Checkbox3']:checkbox").click(function () {
+        Getcheckboxs();
+    });
+//点击领用弹窗，关键字查询按键，获取AJAX值
+    function ClaimSearch_Click() {
+		var KeyWord = $('#ClaimKeyWord').val();
+		if (KeyWord.length != 0){
+			$('select[id="ClaimUserSelect"]').html("");
+			$('select[id="ClaimRefNo"]').html("");
+			$('#ClaimRefNo').selectpicker('refresh');
+			var LeiBie = $('input:radio[name="claimtype"]:checked').val();
+//			alert(Month);
+            var pd = { "t": "GetAddAccountCustomerSearch", "KeyWord": KeyWord, "LeiBie": LeiBie }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                       $('#ClaimUserSelect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.CustomerName;
+                            var value = item.CustomerID;
+                            $('#ClaimUserSelect').append('<option value="' + value + '">' + title + '</option>');
+                        }
+                        );
+						$('#ClaimUserSelect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+		else{
+			alert("请输入关键字查询");
+		}
+	}
+//领用弹窗, 用户选择框改变时，获取AJAX值，列出关联号码
+	$('#ClaimUserSelect').on('change', function () {
+		GetClaimRefNo();
+	})
+//领用类别切换，radio事件
+	$('input[type=radio][name=claimtype]').change(function() {
+	/*	var userselected = $('#ClaimUserSelect').val();
+		if (userselected != "select")
+		{
+			GetClaimRefNo();
+		}*/
+        ClaimSearch_Click();
+	});
+//获取AJAX值，列出关联号码
+	function GetClaimRefNo(){  
+		var userselected = $('#ClaimUserSelect').val();
+		var LeiBie = $('input:radio[name="claimtype"]:checked').val();
+		$('select[id="ClaimRefNo"]').html("");
+		$("#ClaimRefNo").val("").trigger("change");    //清空
+			var pd = { "t": "GetAddAccountRefNo", "userselected": userselected, "LeiBie": LeiBie }
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#ClaimRefNo').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#ClaimRefNo').append('<option value="' + item.ID + '">' + item.RefNo + '___' + item.StarDate + '___'  + item.Tatol +  '</option>');
+                        }
+                        );
+						$('#ClaimRefNo').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	}
+//领用弹窗, 关联号码选择框改变时，获取AJAX值，列出发票号码
+	$('#ClaimRefNo').on('change', function () {
+		var RefNo = $('#ClaimRefNo').val();
+        var Rquantity;
+			var LeiBie = $('input:radio[name="claimtype"]:checked').val();
+			$('select[id="ClaimReceipt"]').html("");
+			$("#ClaimReceipt").val("").trigger("change");    //清空
+			var pd = { "t": "GetClaimReceiptNo", "RefNo": RefNo, "LeiBie": LeiBie }
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerT.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+						Rquantity = data.tatol;
+		//				alert(Rquantity);
+						if (Rquantity == 0)
+						{
+							$('#ClaimReceipt').append('<option value="0" >未开发票</option>');
+						}
+						else{
+							if (Rquantity > 1)
+							{
+								$('#ClaimReceipt').append('<option value="0" >多张发票，请选择！</option>');
+							}
+							var dataobj = eval("(" + data.status + ")");
+							$.each(dataobj.root, function (i, item) {
+								$('#ClaimReceipt').append('<option value="' + item.ID + '">' + item.RefNo + '___' + item.StarDate + '___'  + item.Tatol +  '</option>');
+							}
+							);
+						}
+						$('#ClaimReceipt').selectpicker('refresh');
+                        listClaimAmount();
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	});
+//领用弹窗, 发票号码选择框改变时，获取AJAX值，列出领用金额
+	$('#ClaimReceipt').on('change', function () {
+		listClaimAmount();
+	});
+//列出领用金额
+    function listClaimAmount(){
+        var options=$("#ClaimReceipt option:selected");      //获取当前选中项
+		var sArray=options.text().split('___');              //获取当前选择项的文本，并按符号（___）截取到数组sArray.
+		var str1 = Number(sArray[2]);                    //数组第三个值为金额
+		var str2 = Number(AmountSpare);
+		var str3 = AmountSpare;
+		if (sArray != '')
+		{
+			if (str1 > str2)
+			{
+				$('#ClaimAmount').val(str3);                    
+				$('#ClaimAmountSpare').val("0.00");                    
+			}
+			else{
+				$('#ClaimAmount').val(sArray[2]);
+				$('#ClaimAmountSpare').val(str2-str1);                    
+			}
+		}
+    }
+//领用弹窗, 认领金额改变时，计算未领金额
+	$('#ClaimAmount').on('change', function () {
+		var str1 = Number($('#ClaimAmount').val());                   
+		var str2 = Number(AmountSpare);
+		if (str1 != '')
+		{
+			var str3 = str2-str1;
+			$('#ClaimAmountSpare').val(str3);                    
+			if (str3 < '0')
+			{
+				alert("错误：认领金额大于未领金额！请确认认领金额！");
+			}
+		}
+	});
+//领用弹窗, 认领金额输入框只能输入数字
+	$("#ClaimAmount").keyup(function(){
+    	var c=$(this);
+    	if(/[^\d.]/.test(c.val())){
+   // 		var temp=c.val().replace(/[^\d]/g,'');
+    //		$(this).val(temp);
+			alert("错误：认领金额输入框只能输入数字！");
+    	}
+    	var temp=c.val().replace(/[^\d.]/g,'');    //清除数字和小数点以外的字符
+    	temp = temp.replace(/\.{2,}/g,'.');    //只保留第一个小数点，清除多余的
+ //   	temp = temp.replace(".","$#$"),replace(/\./g,""),replace("$#$",".");    
+    	temp = temp.replace(/^(\-)*(\d+)\.(\d\d).*$/,"$1$2.$3");    //只能输入两个小数
+		if (temp.indexOf(".") < 0 && temp != "")      //如果没有小数点，首位不能为0
+		{
+			temp = parseFloat(temp);
+		}
+    	$(this).val(temp);
+    });
+//领用弹窗, 保存
+	function ClaimSumbit() {
+		var userselected = $('#ClaimUserSelect').val();
+		var ClaimRefNo = $('#ClaimRefNo').val();
+		var ClaimReceipt = $('#ClaimReceipt').val();
+		var ClaimAmount = $('#ClaimAmount').val();
+		var ClaimRemarks = $('#ClaimRemarks').val();
+		var ClaimAmountSpare = $('#ClaimAmountSpare').val();
+		var str = Number(ClaimAmountSpare);
+		var EditorNew = "New";
+		var ID_str = "";
+	//	var ID_Temp = $('#ID_Temp').val();
+		var DateTemp = "";
+		var AmountAttribute = $('input:radio[name="paymenttype"]:checked').val();
+		var ClaimType = $('input:radio[name="claimtype"]:checked').val();
+		var strTEMP = "";
+		if (ClaimAmount.length==0 || ClaimAmount =="0" || ClaimAmount == "0.0" || ClaimAmount == "0.00")
+		{
+			strTEMP = strTEMP + "错误：认领金额不能为空或为0！";
+		}
+		if (ClaimType == '发票' && ClaimReceipt =='0')
+		{
+			strTEMP = strTEMP + "错误：领用类别为发票，必须选择发票号码！";
+		}
+		if (ClaimRefNo == "select" || ClaimRefNo == null)
+		{
+			strTEMP = strTEMP + "错误：请选择关联号码！";
+		}
+		if (strTEMP == "")
+		{
+	//		alert(ClaimRefNo);
+			if(confirm("确实要保存吗？")){
+				var pd = { "t": "IncomeClaimSave", "ClaimRefNo": ClaimRefNo, "ClaimReceipt": ClaimReceipt, "ClaimAmount": ClaimAmount, "ClaimRemarks": ClaimRemarks, "AmountAttribute": AmountAttribute, "ClaimType": ClaimType, "ID_Temp": strID, "ClaimAmountSpare": ClaimAmountSpare, "EditorNew": EditorNew, "ID_str": ID_str, "DateTemp": DateTemp, "userselected": userselected}
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerF.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+						alert(data.status);
+                        $('#ClaimModal').modal('hide');
+						SearchSumbit();
+					},
+					error: function (XMLHttpRequest, textStatus, errorThrown) {
+						alert("保存时出错！请刷新页面，重新操作。");
+					}
+				});
+			}
+			else {
+				alert("已经取消了保存操作");
+			}
+		}
+		else{
+			alert(strTEMP);
+		}
+	}
+
+    </script>
+</body>
+</html>

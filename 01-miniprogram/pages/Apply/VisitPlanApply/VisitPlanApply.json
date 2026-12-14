@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "工作计划申请",
+  "navigationBarBackgroundColor": "#F7F9FC",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state"
+  }
+}

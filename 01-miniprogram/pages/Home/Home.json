@@ -1,0 +1,16 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "\u670d\u52a1\u5de5\u4f5c\u53f0",
+  "navigationBarBackgroundColor": "#EEF1F5",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#EEF1F5",
+  "backgroundColorTop": "#EEF1F5",
+  "backgroundColorBottom": "#EEF1F5",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "weather-sky": "/pages/Home/WeatherSky/weather-sky/weather-sky"
+  },
+  "componentPlaceholder": {
+    "weather-sky": "view"
+  }
+}

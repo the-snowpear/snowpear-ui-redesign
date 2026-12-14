@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "数电发票",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 80,
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker"
+  }
+}

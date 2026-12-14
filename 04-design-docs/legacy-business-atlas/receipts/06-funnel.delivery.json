@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\06-funnel.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\06-funnel.html",
+  "specification": {
+    "sha256": "1d4fbf444f1ad52afa2b7ae79486045b0ed97080732b34450e7161bb5a63185a",
+    "bytes": 3111
+  },
+  "artifact": {
+    "sha256": "4c63947d10d30e40c6c3164af024a634ed8964089673934621443f586e317630",
+    "bytes": 707655
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

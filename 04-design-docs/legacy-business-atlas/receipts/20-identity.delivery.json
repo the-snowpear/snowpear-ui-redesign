@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\20-identity.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\20-identity.html",
+  "specification": {
+    "sha256": "818b836911d0dfb252985259eab2bf47a38c72bd70c2eaa75a16785a0238adc3",
+    "bytes": 3453
+  },
+  "artifact": {
+    "sha256": "1d539ccb6fd021c9269717ed0d2a50a2e4407d1feb2d02273204539fe965ea54",
+    "bytes": 709005
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

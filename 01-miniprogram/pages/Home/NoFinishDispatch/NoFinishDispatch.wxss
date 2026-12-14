@@ -1,0 +1,456 @@
+@import "/pages/Home/DispatchTaskList/shared.wxss";
+
+/* 未完成派工卡片样式：结构与未到达派工一致（分包之间不能互引 wxss，故按 nf- 前缀本地复制），
+   配色换成通透玻璃红：卡面为半透明红白玻璃，强调色与图标统一红色体系。 */
+
+/* 页面底色覆盖共享的蓝白渐变，与首页 Home 保持同一个底色（#EEF1F5）；氛围光斑已在主题里置为透明。 */
+.dispatch-page {
+  background: #EEF1F5;
+}
+
+.nf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-top: 26rpx;
+  perspective: 1600rpx;
+  transform-style: preserve-3d;
+}
+
+/* 卡片入场动画与未到达派工/TravelList 同款：按深度分三档 3D 浮入。 */
+.nf-card-shell {
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.nf-card-entered.nf-depth-0 {
+  animation: nfCardFloatNear 760ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.nf-card-entered.nf-depth-1 {
+  animation: nfCardFloatMid 820ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+.nf-card-entered.nf-depth-2 {
+  animation: nfCardFloatFar 880ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+
+@keyframes nfCardFloatNear {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 84rpx, -240rpx) rotateX(16deg) scale(0.92);
+    filter: blur(5rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes nfCardFloatMid {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108rpx, -320rpx) rotateX(20deg) scale(0.9);
+    filter: blur(6rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes nfCardFloatFar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 132rpx, -420rpx) rotateX(24deg) scale(0.88);
+    filter: blur(7rpx);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* 通透玻璃红卡面：半透明红白渐变 + 背景模糊，透出页面底色。 */
+.nf-card {
+  position: relative;
+  overflow: hidden;
+  padding: 34rpx 32rpx 0;
+  border-radius: 48rpx;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28rpx 64rpx rgba(15, 23, 42, 0.06),
+    0 4rpx 12rpx rgba(15, 23, 42, 0.03);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+  transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+}
+
+.nf-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.nf-person {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-width: 0;
+}
+
+.nf-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  flex: 0 0 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  color: #B91C1C;
+  background: #FEE2E2;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.nf-person-name {
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf-card-top-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nf-ref {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56rpx;
+  padding: 0 18rpx;
+  border-radius: 18rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.8rpx;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1rpx rgba(220, 38, 38, 0.10);
+}
+
+.nf-chevron {
+  width: 32rpx;
+  height: 32rpx;
+  flex: 0 0 auto;
+  /* 与未到达派工/TravelList 的箭头同款处理：单独把箭头往右带一点，更贴近卡片右缘。 */
+  transform: translateX(8rpx);
+}
+
+.nf-customer {
+  display: block;
+  /* 竖向节奏与其他两页一致：头像行→分割线 14rpx、分割线→名字 18rpx、名字→机型行 16rpx。 */
+  margin: 14rpx 0 16rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #FECACA;
+  font-size: 34rpx;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.nf-model {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.nf-model-icon {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+}
+
+.nf-model-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  /* 型号文字对齐设计稿设备字段与 TravelList 设备行：比描述稍大、加粗、深色，引导视线先落在设备上。 */
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #334155;
+}
+
+.nf-model-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.nf-model-type {
+  flex-shrink: 0;
+  padding: 6rpx 14rpx;
+  border: 1rpx solid #F5B5B5;
+  border-radius: 999rpx;
+  color: #B91C1C;
+  background: #FEF2F2;
+  font-size: 20rpx;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1.6rpx;
+}
+
+.nf-issue {
+  /* 机型行→故障框 20rpx，与其他两页的行距一致。 */
+  margin-top: 20rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 26rpx;
+  background: #FEF2F2;
+  border: 1rpx solid #FBD5D5;
+}
+
+.nf-issue-label {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  /* 与未到达派工的故障标签一样保留强调色，不跟着正文转灰。 */
+  color: #B91C1C;
+  font-size: 20rpx;
+  font-weight: 800;
+  letter-spacing: 1.6rpx;
+  line-height: 1.5;
+}
+
+/* 标题左侧的 note 图标：比标签文字稍大、浅一档，对齐设计稿描述标签的引导关系。 */
+.nf-issue-label-icon {
+  display: block;
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+}
+
+.nf-issue-text {
+  display: block;
+  margin-top: 8rpx;
+  color: #475569;
+  font-size: 24rpx;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.nf-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 故障框→日期区 28rpx、日期区→卡底 28rpx，与其他两页一致。 */
+  gap: 20rpx;
+  margin-top: 28rpx;
+  padding-bottom: 28rpx;
+}
+
+.nf-meta-item {
+  display: grid;
+  grid-template-columns: 28rpx minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  column-gap: 16rpx;
+  row-gap: 4rpx;
+  min-width: 0;
+}
+
+/* 右列左边框贯穿标题与内容，与其他两页的日期分隔一致。 */
+.nf-meta-item + .nf-meta-item {
+  padding-left: 34rpx;
+  border-left: 1rpx solid #FECACA;
+}
+
+.nf-meta-icon {
+  grid-row: 1 / span 2;
+  width: 28rpx;
+  height: 28rpx;
+  margin-top: 4rpx;
+}
+
+.nf-meta-label {
+  display: block;
+  color: #94A3B8;
+  font-size: 20rpx;
+  line-height: 1.5;
+  letter-spacing: 1.2rpx;
+}
+
+.nf-meta-value {
+  display: block;
+  grid-column: 2;
+  color: #334155;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.nf-meta-value.is-accent {
+  color: #B91C1C;
+}
+
+.nf-skeleton-card {
+  padding: 34rpx 32rpx;
+  border-radius: 48rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #FBD5D5;
+  box-shadow:
+    0 28rpx 64rpx rgba(15, 23, 42, 0.06),
+    0 4rpx 12rpx rgba(15, 23, 42, 0.03);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.nf-skeleton-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.nf-skeleton-bar {
+  height: 24rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(90deg, #FEE2E2 20%, #FFF5F5 50%, #FEE2E2 80%);
+  background-size: 220% 100%;
+  animation: nfShimmer 1.45s ease-in-out infinite;
+}
+
+.nf-skeleton-bar.is-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 24rpx;
+  flex: 0 0 68rpx;
+}
+
+.nf-skeleton-bar.is-title {
+  width: 184rpx;
+  height: 28rpx;
+}
+
+.nf-skeleton-bar.is-ref {
+  width: 168rpx;
+}
+
+.nf-skeleton-bar.is-customer {
+  width: 72%;
+  height: 36rpx;
+  margin: 32rpx 0 26rpx;
+}
+
+.nf-skeleton-bar.is-model {
+  width: 54%;
+}
+
+.nf-skeleton-bar.is-issue {
+  width: 100%;
+  height: 88rpx;
+  margin: 26rpx 0;
+  border-radius: 24rpx;
+}
+
+.nf-skeleton-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+}
+
+@keyframes nfShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nf-empty-card {
+  margin-top: 24rpx;
+  padding: 68rpx 40rpx;
+  border-radius: 48rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.95);
+  background: #FFFFFF;
+  box-shadow:
+    0 28rpx 64rpx rgba(15, 23, 42, 0.06),
+    0 4rpx 12rpx rgba(15, 23, 42, 0.03);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nf-empty-art {
+  display: block;
+  width: 246rpx;
+  height: 230rpx;
+  margin: 0 auto 12rpx;
+}
+
+.nf-empty-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.nf-empty-subtitle {
+  display: block;
+  margin: 14rpx 0 30rpx;
+  color: #64748B;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.nf-empty-btn {
+  min-height: 72rpx;
+  padding: 0 34rpx;
+  border-radius: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #DC2626;
+  box-shadow: 0 16rpx 36rpx rgba(220, 38, 38, 0.25);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.nf-empty-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.nf-empty-btn-text {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}

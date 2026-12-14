@@ -1,0 +1,437 @@
+<page-meta root-background-color="#F0F6FF" background-color="#F0F6FF" background-text-style="light" page-style="{{pageLockStyle}}"></page-meta>
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="travel-page travel-page-online-support leave-browse-page leave-apply-page" style="{{pageContentLockStyle}}">
+  <view class="travel-ambient ambient-a"></view><view class="travel-ambient ambient-b"></view><view class="travel-ambient ambient-c"></view>
+  <view class="top-nav-shell" style="{{topNavShellStyle}}"><view class="top-nav-row" style="{{topNavRowStyle}}">
+    <view class="top-nav-side" style="{{topNavSideStyle}}"><view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80"><view class="nav-back-arrow"></view></view></view>
+    <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}"><text class="top-nav-title">{{texts.pageTitle}}</text></view><view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+  </view></view>
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+  <view class="travel-content">
+    <view class="travel-enter-block {{isEntered ? 'entered' : ''}}"><view class="travel-section-card"><view class="travel-section-head">
+      <view class="travel-section-copy"><text class="travel-section-title">{{texts.sectionTitle}}</text><text class="travel-section-count">{{texts.countPrefix}}{{totalCount}}{{texts.countSuffix}}</text></view>
+      <view class="online-section-actions"><view class="online-add-btn" bindtap="onAddTap" hover-class="icon-hover"><view class="online-add-icon-h"></view><view class="online-add-icon-v"></view></view>
+        <view class="review-section-action {{searchVisible ? 'is-active' : ''}}" bindtap="openSearchDialog" hover-class="icon-hover"><view class="review-section-icon"><view class="review-section-icon-lens"></view><view class="review-section-icon-handle"></view></view></view>
+      </view>
+    </view></view></view>
+    <view wx:if="{{isLoading && !hasLoaded}}" class="travel-enter-block entered"><view class="travel-list"><block wx:for="{{skeletonRows}}" wx:key="*this" wx:for-index="index"><view class="travel-skeleton-card travel-depth-{{index % 3}} travel-card-entered"><view class="travel-skeleton-accent"></view><view class="travel-skeleton-main"><view class="travel-skeleton-line travel-skeleton-line-title"></view><view class="travel-skeleton-line"></view><view class="travel-skeleton-line"></view><view class="travel-skeleton-line travel-skeleton-line-address"></view></view></view></block></view></view>
+    <view wx:elif="{{listData.length}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}"><view class="travel-list"><block wx:for="{{listData}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+      <view class="travel-card leave-balance-card leave-apply-card travel-depth-{{index % 3}} {{isEntered ? 'travel-card-entered' : ''}}" data-index="{{index}}" bindtap="onCardTap" hover-class="icon-hover">
+        <view class="travel-card-accent-bar leave-card-accent" style="{{item.accentStyle}}"></view>
+        <view class="travel-card-main leave-card-main" style="{{item.cardSurfaceStyle}}">
+          <view class="leave-card-header">
+            <image class="leave-card-avatar" src="{{item.avatarUrl}}" mode="aspectFill" data-index="{{index}}" catchtap="previewAvatar" binderror="onAvatarError"></image>
+            <view class="leave-card-identity">
+              <view class="leave-card-name-row">
+                <text class="leave-card-name">{{item.nameText}}</text>
+              </view>
+              <view class="leave-apply-status-row">
+                <text class="travel-card-pill leave-apply-status-pill" style="{{item.pillStyle}}">{{item.displayStatusText}}</text>
+              </view>
+            </view>
+            <!-- 右上：审批胶囊（天数/事假左侧，放大更易点）+ 大号天数 + 假期类型 -->
+            <view class="leave-apply-header-right">
+              <view wx:if="{{item.canAudit}}" class="leave-apply-audit-btn" data-index="{{index}}" catchtap="onCardAuditTap" hover-class="icon-hover">
+                <text class="leave-apply-audit-text">审批</text>
+              </view>
+              <view class="leave-card-balance leave-apply-days-meta">
+                <view class="leave-apply-days-row">
+                  <text class="leave-card-balance-value">{{item.daysText}}</text>
+                  <text class="leave-card-balance-unit">天</text>
+                </view>
+                <text class="leave-apply-class-text">{{item.classText}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="leave-card-divider"></view>
+          <view class="leave-apply-fields">
+            <view class="leave-apply-field"><text class="leave-apply-k">开始</text><text class="leave-apply-v">{{item.starDateText}}</text></view>
+            <view class="leave-apply-field"><text class="leave-apply-k">结束</text><text class="leave-apply-v">{{item.endDateText}}</text></view>
+            <view class="leave-apply-field"><text class="leave-apply-k">状态</text><text class="leave-apply-v">{{item.displayStatusText}}</text></view>
+            <view class="leave-apply-field"><text class="leave-apply-k">审批</text><text class="leave-apply-v">{{item.auditStatusText}}</text></view>
+            <view class="leave-apply-field"><text class="leave-apply-k">年度</text><text class="leave-apply-v">{{item.annualText}}</text></view>
+            <view class="leave-apply-field"><text class="leave-apply-k">申请</text><text class="leave-apply-v">{{item.applyDateText}}</text></view>
+            <view wx:if="{{item.remarksText}}" class="leave-apply-field is-full"><text class="leave-apply-k">备注</text><text class="leave-apply-v">{{item.remarksText}}</text></view>
+          </view>
+        </view>
+      </view>
+    </block><list-load-state state="{{listLoadState}}" loading-text="正在加载…" finished-text="已显示全部记录" bindretry="retryList" /></view></view>
+    <view wx:elif="{{hasLoaded}}" class="travel-enter-block {{isEntered ? 'entered' : ''}}"><view class="travel-empty-card"><text class="travel-empty-title">{{hasListError ? '加载休假申请失败' : texts.emptyTitle}}</text><text class="travel-empty-subtitle">{{hasListError ? '请检查网络后重试' : texts.emptySubtitle}}</text><view wx:if="{{hasListError}}" class="filter-btn filter-btn-submit {{isLoading ? 'is-disabled' : ''}}" bindtap="retryList"><text class="filter-btn-text">重试刷新</text></view></view></view>
+  </view>
+</view>
+
+<!-- 搜索抽屉 -->
+<view wx:if="{{searchVisible}}" class="filter-mask {{searchEntered ? 'is-visible' : ''}}" style="{{searchBackdropStyle}}" bindtap="closeSearchDialog" catchtouchmove="noop"><view class="filter-panel leave-search-panel {{searchEntered ? 'is-visible' : ''}}" style="{{searchPanelStyle}}" catchtap="noop">
+  <view class="filter-top-shell" data-panel="search" catchtouchmove="handlePanelTouchMove" catchtouchend="handlePanelTouchEnd"><view class="filter-drag-bar" data-panel="search" catchtouchstart="handlePanelTouchStart" catchtouchmove="handlePanelTouchMove" catchtouchend="handlePanelTouchEnd"><view class="filter-drag-indicator"></view></view><view class="filter-head"><view class="filter-head-copy"><text class="filter-title">{{texts.searchTitle}}</text></view><view class="filter-close" bindtap="closeSearchDialog"><view class="filter-close-x"><view class="filter-close-line filter-close-line-a"></view><view class="filter-close-line filter-close-line-b"></view></view></view></view></view>
+  <view class="leave-drawer-divider"></view>
+  <scroll-view scroll-y class="filter-scroll" enhanced="true" show-scrollbar="false">
+    <view class="filter-grid">
+      <!-- 关键字置顶；区域/姓名各一行；年度+类别 / 申请+审批 两两一行；休假时间一行 -->
+      <view class="filter-item full filter-search-top">
+        <text class="filter-label">{{texts.keywordLabel}}</text>
+        <view class="add-search-shell">
+          <input class="add-search-input" value="{{searchForm.keyword}}" placeholder="{{texts.keywordPlaceholder}}" placeholder-class="add-search-placeholder" data-field="keyword" bindinput="onSearchFieldInput" bindconfirm="submitSearchDialog" confirm-type="search" />
+        </view>
+      </view>
+
+      <view class="filter-item full">
+        <text class="filter-label">区域 / 部门</text>
+        <view class="leave-addon-shell">
+          <view class="leave-addon-prefix {{scopePrefixWide ? 'is-wide' : 'is-narrow'}} {{scopePrefixBump ? 'is-bump' : ''}}" bindtap="onScopeModeToggle" hover-class="leave-addon-prefix-hover" hover-stay-time="80">
+            <view class="leave-flip-stage">
+              <text class="leave-flip-face leave-flip-face-a {{scopeFaceAClass}}">{{scopeFaceAText}}</text>
+              <text class="leave-flip-face leave-flip-face-b {{scopeFaceBClass}}">{{scopeFaceBText}}</text>
+            </view>
+            <text class="leave-addon-swap {{searchForm.scopeMode === 'department' ? 'is-flipped' : ''}}">⇄</text>
+          </view>
+          <view class="leave-addon-divider"></view>
+          <picker class="leave-addon-field" mode="selector" range="{{scopeValueOptions}}" value="{{scopeValueIndex}}" bindchange="onSearchPickerChange" data-field="scopeValue">
+            <view class="leave-addon-value">
+              <text class="leave-addon-value-text {{searchForm.scopeValue ? '' : 'is-all'}}">{{searchForm.scopeValue || 'All'}}</text>
+              <view class="filter-picker-arrow"></view>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="filter-item full">
+        <text class="filter-label">姓名 / 登录名</text>
+        <view class="leave-addon-shell">
+          <view class="leave-addon-prefix {{personPrefixWide ? 'is-wide' : 'is-narrow'}} {{personPrefixBump ? 'is-bump' : ''}}" bindtap="onPersonModeToggle" hover-class="leave-addon-prefix-hover" hover-stay-time="80">
+            <view class="leave-flip-stage {{personPrefixWide ? 'is-wide-stage' : ''}}">
+              <text class="leave-flip-face leave-flip-face-a {{personFaceAClass}}">{{personFaceAText}}</text>
+              <text class="leave-flip-face leave-flip-face-b {{personFaceBClass}}">{{personFaceBText}}</text>
+            </view>
+            <text class="leave-addon-swap {{searchForm.personMode === 'login' ? 'is-flipped' : ''}}">⇄</text>
+          </view>
+          <view class="leave-addon-divider"></view>
+          <input class="leave-addon-input" value="{{searchForm.personValue}}" placeholder="{{searchForm.personMode === 'login' ? '请输入登录名' : '请输入姓名'}}" placeholder-class="filter-input-ph" data-field="personValue" bindinput="onSearchFieldInput" bindconfirm="submitSearchDialog" confirm-type="search" />
+        </view>
+      </view>
+
+      <view class="filter-row">
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">年度</text>
+            <picker class="filter-picker-control" mode="selector" range="{{annualOptions}}" value="{{annualIndex}}" bindchange="onSearchPickerChange" data-field="annual">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{searchForm.annual ? '' : 'is-all'}}">{{searchForm.annual || 'All'}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">休假类别</text>
+            <picker class="filter-picker-control" mode="selector" range="{{classOptions}}" range-key="label" value="{{classIndex}}" bindchange="onSearchPickerChange" data-field="leaveClass">
+              <view class="filter-picker">
+                <text class="filter-picker-text">{{classOptions[classIndex].label}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-row">
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">申请状态</text>
+            <picker class="filter-picker-control" mode="selector" range="{{displayStatusOptions}}" value="{{displayStatusIndex}}" bindchange="onSearchPickerChange" data-field="applyDisplayStatus">
+              <view class="filter-picker">
+                <text class="filter-picker-text">{{displayStatusOptions[displayStatusIndex]}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">审批状态</text>
+            <picker class="filter-picker-control" mode="selector" range="{{auditStatusOptions}}" value="{{auditStatusIndex}}" bindchange="onSearchPickerChange" data-field="auditStatus">
+              <view class="filter-picker">
+                <text class="filter-picker-text">{{auditStatusOptions[auditStatusIndex]}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-row">
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">休假时间 from</text>
+            <picker mode="date" value="{{searchForm.dateFrom}}" bindchange="onSearchDateChange" data-field="dateFrom">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{searchForm.dateFrom ? '' : 'is-all'}}">{{searchForm.dateFrom || '不限'}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="filter-cell">
+          <view class="filter-item half">
+            <text class="filter-label">to</text>
+            <picker mode="date" value="{{searchForm.dateTo}}" bindchange="onSearchDateChange" data-field="dateTo">
+              <view class="filter-picker">
+                <text class="filter-picker-text {{searchForm.dateTo ? '' : 'is-all'}}">{{searchForm.dateTo || '不限'}}</text>
+                <view class="filter-picker-arrow"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="filter-actions">
+    <view class="filter-btn filter-btn-reset" bindtap="resetSearchDialog"><text class="filter-btn-text">{{texts.resetBtn}}</text></view>
+    <view class="filter-btn filter-btn-submit" bindtap="submitSearchDialog"><text class="filter-btn-text">{{texts.submitBtn}}</text></view>
+  </view>
+</view></view>
+
+<!-- 详情 / 新增 / 审批 抽屉 -->
+<view wx:if="{{detailVisible}}" class="filter-mask {{detailEntered ? 'is-visible' : ''}}" style="{{detailBackdropStyle}}" bindtap="closeDetail" catchtouchmove="noop">
+  <view class="filter-panel leave-detail-panel {{detailEntered ? 'is-visible' : ''}} {{detailMode !== 'view' ? 'is-edit-mode' : ''}}" style="{{detailPanelStyle}}" catchtap="noop">
+    <view class="filter-top-shell" data-panel="detail" catchtouchmove="handlePanelTouchMove" catchtouchend="handlePanelTouchEnd">
+      <view class="filter-drag-bar" data-panel="detail" catchtouchstart="handlePanelTouchStart" catchtouchmove="handlePanelTouchMove" catchtouchend="handlePanelTouchEnd">
+        <view class="filter-drag-indicator"></view>
+      </view>
+      <view class="filter-head">
+        <view class="filter-head-copy">
+          <text class="filter-title">{{detailTitle}}</text>
+          <text wx:if="{{detailSubtitle}}" class="leave-panel-subtitle">{{detailSubtitle}}</text>
+        </view>
+        <view class="filter-close" bindtap="closeDetail">
+          <view class="filter-close-x">
+            <view class="filter-close-line filter-close-line-a"></view>
+            <view class="filter-close-line filter-close-line-b"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="leave-drawer-divider"></view>
+
+    <scroll-view scroll-y class="filter-scroll leave-detail-scroll" scroll-top="{{detailScrollTop}}" scroll-with-animation="{{false}}">
+      <!-- 不再用 isDetailLoading 整块替换内容，避免展开时“刷新一下” -->
+      <view class="leave-detail-motion {{isPopupContentEntered ? 'is-entered' : ''}}">
+        <!-- 新增 / 编辑 表单 -->
+        <block wx:if="{{detailMode === 'add' || detailMode === 'edit'}}">
+          <view class="filter-grid leave-edit-grid">
+            <!-- 警告提示：橙黄色警示卡 -->
+            <view class="leave-form-note is-inline is-warning">{{memo}}</view>
+            <!-- 一行：休假类别 + 休假天数 -->
+            <view class="filter-row">
+              <view class="filter-cell">
+                <view class="filter-item half">
+                  <text class="filter-label">休假类别</text>
+                  <picker class="filter-picker-control" mode="selector" range="{{classFormOptions}}" range-key="label" value="{{formClassIndex}}" bindchange="onFormPickerChange" data-field="leaveClass" disabled="{{canEndOnly}}">
+                    <view class="filter-picker {{canEndOnly ? 'is-readonly' : ''}}">
+                      <text class="filter-picker-text {{form.leaveClass ? '' : 'is-placeholder'}}">{{classFormOptions[formClassIndex].label}}</text>
+                      <view class="filter-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+              <view class="filter-cell">
+                <view class="filter-item half">
+                  <text class="filter-label">休假天数</text>
+                  <input class="filter-input" type="digit" value="{{form.leaveDays}}" data-field="leaveDays" bindinput="onFormInput" placeholder="请输入" placeholder-class="leave-input-ph" />
+                </view>
+              </view>
+            </view>
+            <!-- 一行：开始日期 + 结束日期 -->
+            <view class="filter-row">
+              <view class="filter-cell">
+                <view class="filter-item half">
+                  <text class="filter-label">开始日期</text>
+                  <picker mode="date" value="{{form.dateLeaveFm}}" bindchange="onFormDateChange" data-field="dateLeaveFm" disabled="{{canEndOnly}}">
+                    <view class="filter-picker {{canEndOnly ? 'is-readonly' : ''}}">
+                      <text class="filter-picker-text {{form.dateLeaveFm ? '' : 'is-placeholder'}}">{{form.dateLeaveFm || '请选择'}}</text>
+                      <view class="filter-picker-arrow"></view>
+                    </view>
+                  </picker>
+                </view>
+              </view>
+              <view class="filter-cell">
+                <view class="filter-item half">
+                  <text class="filter-label">结束日期</text>
+                  <view class="leave-readonly">{{form.dateLeaveTo || '根据天数自动计算'}}</view>
+                </view>
+              </view>
+            </view>
+            <view wx:if="{{detailMode === 'edit'}}" class="filter-item full">
+              <text class="filter-label">申请状态</text>
+              <picker class="filter-picker-control" mode="selector" range="{{applyStatusOptions}}" range-key="label" value="{{formApplyStatusIndex}}" bindchange="onFormPickerChange" data-field="applyStatus">
+                <view class="filter-picker">
+                  <text class="filter-picker-text">{{applyStatusOptions[formApplyStatusIndex].label}}</text>
+                  <view class="filter-picker-arrow"></view>
+                </view>
+              </picker>
+            </view>
+            <view wx:if="{{detailMode === 'edit'}}" class="leave-detail-card leave-edit-context-card">
+              <view class="leave-detail-row"><text>申请时间</text><text>{{selected.applyDateText || '—'}}</text></view>
+            </view>
+            <view class="filter-item full">
+              <text class="filter-label">{{canEndOnly ? '结束休假事由' : '休假事由'}}</text>
+              <textarea class="leave-textarea" value="{{form.reason}}" data-field="reason" bindinput="onFormInput" bindblur="onReasonBlur" placeholder="请输入" placeholder-class="leave-input-ph" maxlength="-1" auto-height="{{false}}" show-confirm-bar="{{false}}" adjust-position="{{true}}"></textarea>
+            </view>
+            <view wx:if="{{detailMode === 'edit' && auditFlow.length}}" class="leave-detail-card leave-edit-context-card">
+              <text class="leave-detail-title">审批流程</text>
+              <block wx:for="{{auditFlow}}" wx:key="id" wx:for-item="node">
+                <view class="leave-apply-audit-node">
+                  <view class="leave-detail-row"><text>{{node.sequence}}</text><text>{{node.status}}</text></view>
+                  <view class="leave-detail-row"><text>审核人</text><text>{{node.auditor}}{{node.auditDate ? ' · ' + node.auditDate : ''}}</text></view>
+                  <view class="leave-detail-row"><text>结果</text><text>{{node.resultText}}</text></view>
+                  <view class="leave-detail-row" wx:if="{{node.comments}}"><text>意见</text><text>{{node.comments}}</text></view>
+                </view>
+              </block>
+            </view>
+            <view wx:if="{{detailMode === 'edit'}}" class="leave-detail-card leave-edit-context-card">
+              <text class="leave-detail-title">附件</text>
+              <block wx:if="{{attachments.length}}">
+                <view class="leave-attach-row" wx:for="{{attachments}}" wx:key="id" wx:for-item="att">
+                  <text class="leave-attach-name" data-url="{{att.url}}" data-name="{{att.fileName}}" bindtap="onAttachmentTap">{{att.fileName}}</text>
+                  <text class="leave-attach-del" data-id="{{att.id}}" data-name="{{att.fileName}}" catchtap="onDeleteAttach">删除</text>
+                </view>
+              </block>
+              <view wx:else class="leave-apply-empty-inline"><text>暂无附件</text></view>
+              <view wx:if="{{showUploadAction}}" class="leave-apply-upload-wrap"><file-upload-picker bindselect="onAttachSelect"></file-upload-picker></view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 查看 / 审批 -->
+        <block wx:else>
+          <view class="leave-detail-content">
+            <view class="leave-balance-hero leave-apply-hero">
+              <view class="leave-balance-hero-main">
+                <text class="leave-balance-hero-name">{{selected.nameText}}</text>
+                <text class="leave-balance-hero-year">{{selected.classText}} · {{selected.daysText}}天</text>
+              </view>
+              <view class="leave-balance-hero-remain">
+                <text class="leave-balance-hero-remain-label">状态</text>
+                <text class="leave-apply-hero-status" style="{{selected.pillStyle}}">{{selected.displayStatusText}}</text>
+              </view>
+            </view>
+            <view class="leave-form-note is-inline is-warning">{{memo}}</view>
+            <view wx:if="{{detailMode === 'audit'}}" class="filter-grid leave-edit-grid leave-audit-edit-grid">
+              <!-- 旧页审批弹窗允许审批人在提交前调整申请字段；这些值仅作为审批/日历参数提交。 -->
+              <view class="filter-row">
+                <view class="filter-cell">
+                  <view class="filter-item half">
+                    <text class="filter-label">休假类别</text>
+                    <picker class="filter-picker-control" mode="selector" range="{{classFormOptions}}" range-key="label" value="{{formClassIndex}}" bindchange="onFormPickerChange" data-field="leaveClass">
+                      <view class="filter-picker"><text class="filter-picker-text">{{classFormOptions[formClassIndex].label}}</text><view class="filter-picker-arrow"></view></view>
+                    </picker>
+                  </view>
+                </view>
+                <view class="filter-cell">
+                  <view class="filter-item half">
+                    <text class="filter-label">休假天数</text>
+                    <input class="filter-input" type="digit" value="{{form.leaveDays}}" data-field="leaveDays" bindinput="onFormInput" placeholder="请输入" placeholder-class="leave-input-ph" />
+                  </view>
+                </view>
+              </view>
+              <view class="filter-row">
+                <view class="filter-cell">
+                  <view class="filter-item half">
+                    <text class="filter-label">开始日期</text>
+                    <picker mode="date" value="{{form.dateLeaveFm}}" bindchange="onFormDateChange" data-field="dateLeaveFm">
+                      <view class="filter-picker"><text class="filter-picker-text">{{form.dateLeaveFm || '请选择'}}</text><view class="filter-picker-arrow"></view></view>
+                    </picker>
+                  </view>
+                </view>
+                <view class="filter-cell">
+                  <view class="filter-item half"><text class="filter-label">结束日期</text><view class="leave-readonly">{{form.dateLeaveTo || '根据天数自动计算'}}</view></view>
+                </view>
+              </view>
+              <view class="filter-item full">
+                <text class="filter-label">休假事由</text>
+                <textarea class="leave-textarea" value="{{form.reason}}" data-field="reason" bindinput="onFormInput" bindblur="onReasonBlur" placeholder="请输入" placeholder-class="leave-input-ph" maxlength="-1" auto-height="{{false}}" show-confirm-bar="{{false}}" adjust-position="{{true}}"></textarea>
+              </view>
+            </view>
+            <view class="leave-detail-card">
+              <text class="leave-detail-title">申请信息</text>
+              <view class="leave-detail-row"><text>开始</text><text>{{selected.starDateText}}</text></view>
+              <view class="leave-detail-row"><text>结束</text><text>{{selected.endDateText}}</text></view>
+              <view class="leave-detail-row"><text>审批</text><text>{{selected.auditStatusText}}</text></view>
+              <view class="leave-detail-row"><text>年度</text><text>{{selected.annualText}}</text></view>
+              <view class="leave-detail-row"><text>申请时间</text><text>{{selected.applyDateText}}</text></view>
+              <view class="leave-detail-row"><text>事由</text><text>{{selected.remarksText || '—'}}</text></view>
+            </view>
+
+            <view class="leave-detail-card" wx:if="{{auditFlow.length}}">
+              <text class="leave-detail-title">审批流程</text>
+              <block wx:for="{{auditFlow}}" wx:key="id" wx:for-item="node">
+                <view class="leave-apply-audit-node">
+                  <view class="leave-detail-row"><text>{{node.sequence}}</text><text>{{node.status}}</text></view>
+                  <view class="leave-detail-row"><text>审核人</text><text>{{node.auditor}}{{node.auditDate ? ' · ' + node.auditDate : ''}}</text></view>
+                  <view class="leave-detail-row"><text>结果</text><text>{{node.resultText}}</text></view>
+                  <view class="leave-detail-row" wx:if="{{node.comments}}"><text>意见</text><text>{{node.comments}}</text></view>
+                </view>
+              </block>
+              <view wx:if="{{detailMode === 'audit' || (selected.canAudit)}}" class="leave-apply-audit-form">
+                <text class="filter-label">审核结果</text>
+                <picker mode="selector" range="{{resultOptions}}" value="{{auditResultIndex}}" bindchange="onAuditResultChange">
+                  <view class="filter-picker">
+                    <text class="filter-picker-text {{auditResultIndex ? '' : 'is-placeholder'}}">{{resultOptions[auditResultIndex]}}</text>
+                    <view class="filter-picker-arrow"></view>
+                  </view>
+                </picker>
+                <text class="filter-label">审核意见</text>
+                <textarea class="leave-textarea" value="{{auditOpinion}}" bindinput="onAuditOpinionInput" placeholder="请输入审核意见" placeholder-class="leave-input-ph" maxlength="-1" auto-height="{{false}}" show-confirm-bar="{{false}}"></textarea>
+              </view>
+            </view>
+
+            <view class="leave-detail-card">
+              <text class="leave-detail-title">附件</text>
+              <block wx:if="{{attachments.length}}">
+                <view class="leave-attach-row" wx:for="{{attachments}}" wx:key="id" wx:for-item="att">
+                  <text class="leave-attach-name" data-url="{{att.url}}" data-name="{{att.fileName}}" bindtap="onAttachmentTap">{{att.fileName}}</text>
+                  <text class="leave-attach-del" data-id="{{att.id}}" data-name="{{att.fileName}}" catchtap="onDeleteAttach">删除</text>
+                </view>
+              </block>
+              <view wx:else class="leave-apply-empty-inline"><text>暂无附件</text></view>
+              <view wx:if="{{showUploadAction}}" class="leave-apply-upload-wrap">
+                <file-upload-picker bindselect="onAttachSelect"></file-upload-picker>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+
+    <view class="filter-actions leave-detail-actions">
+      <block wx:if="{{detailMode === 'add' || detailMode === 'edit'}}">
+        <view class="filter-btn filter-btn-reset" bindtap="closeDetail"><text class="filter-btn-text">取消</text></view>
+        <view class="filter-btn filter-btn-submit {{isSaving ? 'is-disabled' : ''}}" bindtap="saveForm"><text class="filter-btn-text">{{isSaving ? '保存中…' : (detailMode === 'add' ? '新增保存' : '修改保存')}}</text></view>
+      </block>
+      <block wx:elif="{{detailMode === 'audit'}}">
+        <view class="filter-btn filter-btn-reset" bindtap="closeDetail"><text class="filter-btn-text">关闭</text></view>
+        <view class="filter-btn filter-btn-submit {{isSaving ? 'is-disabled' : ''}}" bindtap="submitAudit"><text class="filter-btn-text">{{isSaving ? '提交中…' : '提交审批'}}</text></view>
+      </block>
+      <block wx:else>
+        <view class="filter-btn filter-btn-reset" bindtap="closeDetail"><text class="filter-btn-text">关闭</text></view>
+        <view wx:if="{{canEdit || canEndOnly}}" class="filter-btn filter-btn-submit" bindtap="enterEditMode"><text class="filter-btn-text">编辑</text></view>
+        <view wx:elif="{{selected.canAudit}}" class="filter-btn filter-btn-submit" bindtap="submitAudit"><text class="filter-btn-text">提交审批</text></view>
+      </block>
+    </view>
+  </view>
+</view>
+
+<!-- 系统侧滑/返回拦截：抽屉打开时先关遮罩，不离开页面 -->
+<page-container
+  show="{{backInterceptShow}}"
+  overlay="{{false}}"
+  duration="{{0}}"
+  position="center"
+  z-index="1"
+  custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;"
+  bind:beforeleave="onOverlayBackBeforeLeave"
+  bind:afterleave="onOverlayBackAfterLeave"
+/>
+
+</block>

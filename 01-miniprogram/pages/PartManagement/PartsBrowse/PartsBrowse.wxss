@@ -1,0 +1,116 @@
+@import '../cross-package-page-styles.wxss';
+
+.travel-page-parts-browse .travel-section-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(132, 204, 22, 0.1) 100%);
+}
+
+.travel-page-parts-browse .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(16, 185, 129, 0.16);
+}
+
+.travel-page-parts-browse .review-section-action.is-active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.34);
+}
+
+.travel-page-parts-browse .review-section-icon-lens {
+  border-color: #047857;
+}
+
+.travel-page-parts-browse .review-section-icon-handle {
+  background: #047857;
+}
+
+.parts-accent {
+  background: #10B981;
+}
+
+.parts-ref-pill {
+  flex-shrink: 0;
+  max-width: 230rpx;
+}
+
+.travel-page-parts-browse .travel-field-label {
+  width: 132rpx;
+}
+
+.parts-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.parts-price-value {
+  color: #047857;
+  font-weight: 800;
+}
+
+.parts-detail-tabs {
+  margin: 0 24rpx 18rpx;
+  padding: 6rpx;
+  border-radius: 22rpx;
+  background: rgba(226, 232, 240, 0.72);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6rpx;
+}
+
+.parts-detail-tab {
+  min-height: 58rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  font-size: 22rpx;
+}
+
+.parts-detail-tab.is-active {
+  background: #FFFFFF;
+  color: #047857;
+  font-weight: 800;
+  box-shadow: 0 8rpx 18rpx rgba(4, 120, 87, 0.12);
+}
+
+.parts-mini-card {
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 12rpx 28rpx rgba(15, 23, 42, 0.06);
+}
+
+.parts-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.parts-mini-title {
+  display: block;
+  min-width: 0;
+  color: #0F172A;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.parts-mini-pill {
+  flex-shrink: 0;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.parts-mini-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #64748B;
+  font-size: 22rpx;
+  line-height: 1.45;
+}

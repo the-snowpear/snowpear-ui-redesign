@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+   
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+   
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <link rel="stylesheet" href="/js/jquery-editable-select-master/dist/jquery-editable-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link rel="stylesheet" href="/js/iosselect-master/src/iosSelect.css">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span>SIMENS价格</span><small><span class="badge badge-primary badge-pill" id="SearchCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="SearchClick()">搜索</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+                <h5 class="page-subtitle text-center"><span>点击搜索按键，输入条件查询。</span></h5>
+            </div>
+        </div>
+    <!-- Modal -->
+        <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="searchModalTitle">查询条件</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <div class="tab-content">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label class="radio-inline"><input type="radio" value="Service" name="Category" checked>合同 + 服务</label>&nbsp;&nbsp;
+                                            <label class="radio-inline"><input type="radio" value="Maintenance" name="Category">工时</label>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">产品类别BL</span>
+                                                <select class="form-control selectpicker" id="BLselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <span class="text-mute small">产品型号描述Equipment</span>
+                                                <select class="form-control selectpicker" id="Equipmentselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12" id="ServiceTypeDiv">
+                                            <div class="form-group">
+                                                <span class="text-mute small">服务类型Service_Type</span>
+                                                <select class="form-control selectpicker" id="Typeselect">
+                                                    <option value="All">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="SearchSumbit()"><span>查询</span></a>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>    
+    <script src="/js/jquery-editable-select-master/dist/jquery-editable-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+
+    <script src="/js/iosselect-master/demo/datepicker/zepto.js"></script>
+    <script src="/js/iosselect-master/src/iosSelect.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea
+        var strSearch, strSApparatusID, workerajax,department,strTitle,strID
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+            GetBLselect();
+            Uselog();
+            
+        //    $.when(authajax).done(function(){
+                GetEquipmentselect();
+                $.when(workerajax).done(function(){
+                    GetServiceTypeselect();
+		        });
+		//    });
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //查询项目切换，radio事件
+        $('input[type=radio][name=Category]').change(function() {
+            GetBLselect();
+            $.when(authajax).done(function(){
+                GetEquipmentselect();
+		    });
+            if (this.value == 'Service') {
+                $('#ServiceTypeDiv').show();
+		        $.when(workerajax).done(function(){
+                    GetServiceTypeselect();
+		        });
+            }
+            else if (this.value == 'Maintenance') {
+                $('#ServiceTypeDiv').hide();
+            }
+        });
+    //BU选择框改变时，获取AJAX值，列出Model
+        $('#BLselect').on('change', function () {
+            var buselected = $(this).val();
+    		$('select[id="Equipmentselect"]').html("");
+            if (buselected  && buselected  != '') {
+                GetEquipmentselect();
+                $.when(workerajax).done(function(){
+                    GetServiceTypeselect();
+		        });
+            }
+        })
+        //获取服务类型
+	    function GetServiceTypeselect() {
+		    $('select[id="Typeselect"]').html("");
+		    var chaxun = $('input:radio[name="Category"]:checked').val();
+            var BL = $('#BLselect').val();
+            var Equipment = $('#Equipmentselect').val();
+            strSearch = "";
+            if (chaxun == "Service")
+	        {
+		        strSearch = "select distinct Service from SIMENSHetongJG where id is not null";
+                if (BL != "All")
+                {
+                    strSearch += " and BL = '" + BL + "'";
+                }
+                if (Equipment != "All")
+                {
+                    strSearch += " and Equipment = '" + Equipment + "'";
+                }
+                strSearch += " order by Service asc"
+	        }
+            if (strSearch != "")
+            {
+                var pd = { "t": "GetUIPriceCondition","strSQL": strSearch };
+                $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#Typeselect').append('<option value="All" >All</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.Service;
+                                $('#Typeselect').append('<option value="' + title + '">' + title + '</option>');
+                            }
+                            );
+                            $('#Typeselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+        }
+    //获取产品类别BU
+	    function GetBLselect() {
+		    $('select[id="BLselect"]').html("");
+		    var chaxun = $('input:radio[name="Category"]:checked').val();
+            strSearch = "";
+            if (chaxun == "Service")
+	        {
+		        strSearch = "select distinct BL from SIMENSHetongJG order by BL asc";
+	        }
+            if (chaxun == "Maintenance")
+	        {
+		        strSearch = "select distinct BL from SIMENSRengongJG order by BL asc";
+	        }
+            if (strSearch != "")
+            {
+                var pd = { "t": "GetUIPriceCondition","strSQL": strSearch };
+                authajax = $.ajax({
+                    type: "post",
+                    url: "/tools/HandlerU.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                            $('#BLselect').append('<option value="All" >All</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.BL;
+                                $('#BLselect').append('<option value="' + title + '">' + title + '</option>');
+                            }
+                            );
+                            $('#BLselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+        }
+    //获取产品型号描述
+	    function GetEquipmentselect() {
+		    $('select[id="Equipmentselect"]').html("");
+		    var chaxun = $('input:radio[name="Category"]:checked').val();
+            var BL = $('#BLselect').val();
+            strSearch = "select distinct Equipment from";
+            if (chaxun == "Service")
+	        {
+		        strSearch += " SIMENSHetongJG";
+	        }
+	        if (chaxun == "Maintenance")
+	        {
+		        strSearch += " SIMENSRengongJG";
+	        }
+            if (BL != "All")
+            {
+                strSearch += " where BL = '" + BL + "'";
+            }
+            strSearch += " order by Equipment";
+            
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSearch };
+            workerajax = $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#Equipmentselect').append('<option value="All" >All</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Equipment;
+                            $('#Equipmentselect').append('<option value="' + title + '">' + title + '</option>');
+                        }
+                        );
+                        $('#Equipmentselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            
+        }
+    //点击搜索按键一次，显示搜索视图，并将时间选择器置初始化。再按一次，隐藏搜索视图
+        function SearchClick(){
+            $('#searchModal').modal();
+        }
+    
+    //搜索确认按键
+        function SearchSumbit(){
+            var BL = $('#BLselect').val();
+            var Equipment = $('#Equipmentselect').val();
+            var Type = $('#Typeselect').val();
+            var chaxun = $('input:radio[name="Category"]:checked').val();
+            strSearch = "";
+            if (chaxun == "Service")
+	        {
+		        strSearch = "select id, BL, Equipment, Service, Service_Type, CONVERT(DEC(18,2),FY20_BP_Price) as Price from SIMENSHetongJG where id is not null";
+                if (Type != "All")
+                {
+                    strSearch += " and Service like '%" + Type + "%'";
+                }
+	        }
+	        if (chaxun == "Maintenance")
+	        {
+                strSearch = "select BL, Equipment, FY20_MP, BP_TP, two_times_labor_MC_BP_TP from SIMENSRengongJG where BL is not null";
+	        }
+            if (BL != "All")
+            {
+                strSearch += " and BL like '%" + BL + "%'";
+            }
+            if (Equipment != "All")
+            {
+                strSearch += " and Equipment like '%" + Equipment + "%'";
+            }
+            GetPriceList();
+        }
+        //获Price列表
+        function GetPriceList() {  
+            var chaxun = $('input:radio[name="Category"]:checked').val();  
+            var pd = { "t": "GetUIPriceCondition","strSQL": strSearch };
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    $('#SearchCount').html(data.tatol);
+                    $("#listcontent").empty();       //清空DIV
+                    if (data.tatol < 100)            
+                    {
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            var html = '<div class="col-12 col-md-6">' ;
+                            html += '<div class="card  border-0 shadow-light mb-4">';
+                            if (chaxun == "Service")
+                            {
+                                html += '<div class="card-body position-relative">' +
+                                        '<a class="row" >' +
+                                            '<div class="col-12">' +
+                                                '<h5 class="mb-1">' + item.Service +'</h5>' +
+                                                '<h6 class="text-mute"><span>' + item.Service_Type+ '</span></h6>' +
+                                                '<h6 class="text-mute">设备：<span>' + item.BL + '__' + item.Equipment +'</span></h6>' +
+                                                '<h6 class="text-mute">价格：<span>' + item.Price + '元</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>';
+                            }
+                            if (chaxun == "Maintenance")
+                            {
+                                html += '<div class="card-body position-relative">' +
+                                        '<a class="row" >' +
+                                            '<div class="col-12">' +
+                                                '<h5 class="mb-1">' + item.BL + '__' + item.Equipment +'</h5>' +
+                                                '<h6 class="text-mute">【FY20 MP】:<span>' + item.FY20_MP +'元</span></h6>' +
+                                                '<h6 class="text-mute">【BP TP】:<span>' + item.BP_TP+ '元</span></h6>' +
+                                                '<h6 class="text-mute">【2 times labor MC BP TP】：<span>' + item.two_times_labor_MC_BP_TP + '元</span></h6>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>';
+                            }
+                            html += '</div>' +
+                            '</div>';
+                            $('#listcontent').append(html);               //向DIV中添加html
+                        });
+                    }
+                    else{
+                        alert("查询到记录数超100个，请选择合适条件查询！");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+            $('#searchModal').modal('hide');
+        }
+    </script>
+</body>
+</html>

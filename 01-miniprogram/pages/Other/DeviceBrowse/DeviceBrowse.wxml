@@ -1,0 +1,3 @@
+<page-meta page-style="{{sheetVisible ? 'overflow:hidden;' : ''}}" />
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{false}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}"><include src="../directory-list.wxml" /><page-container show="{{backInterceptShow}}" overlay="{{false}}" duration="{{0}}" position="center" z-index="1" custom-style="position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;" bind:beforeleave="onOverlayBackBeforeLeave" bind:afterleave="onOverlayBackAfterLeave" /></block>

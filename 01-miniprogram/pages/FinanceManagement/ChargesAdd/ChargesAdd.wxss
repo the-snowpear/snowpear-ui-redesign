@@ -1,0 +1,66 @@
+@import '../ChargesDetail/ChargesDetail.wxss';
+
+/* 收费单新增页：整体复用 ChargesDetail 的分区卡片/表单/底部弹层样式，本文件只补本页特有样式 */
+
+.charges-add-content {
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+/* 用户关键字搜索行：输入框 + 搜索按钮 */
+.charges-add-search-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.charges-add-search-row .detail-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.charges-add-search-btn {
+  flex-shrink: 0;
+  min-width: 132rpx;
+  min-height: 78rpx;
+  padding: 0 26rpx;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  box-shadow: 0 12rpx 26rpx rgba(20, 184, 166, 0.22);
+}
+
+.charges-add-search-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.charges-add-search-btn-text {
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* 部品价格小字（对齐旧页「部品价格：X元」） */
+.charges-add-parts-fee {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #0F766E;
+}
+
+/* 保存按钮：块级主按钮（sheet-primary-btn 默认 inline-flex，这里撑满一行） */
+.charges-add-save-btn {
+  display: flex;
+  margin: 24rpx 18rpx 0;
+}
+
+.charges-add-save-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.charges-add-customer-count { display: block; margin-top: 12rpx; color: #64748B; font-size: 22rpx; }
+.charges-add-more-customers { padding: 18rpx 0; color: #0F766E; font-size: 24rpx; font-weight: 700; }

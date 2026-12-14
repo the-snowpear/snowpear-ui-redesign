@@ -1,0 +1,7673 @@
+{
+  "chapters": [
+    {
+      "id": "00-overview",
+      "title": "旧 TQM 业务总览",
+      "domain": "总览",
+      "pages": [
+        "index.html",
+        "apply/Application.html",
+        "audit/Audit.html",
+        "dispatch/Dispatchindex.html",
+        "crm/CRMindex.html",
+        "finance/Accountindex.html",
+        "part/Partsindex.html",
+        "document/Documentation.html",
+        "other/Other.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "客户与设备",
+            "sublabel": "CRM、联系人、目标",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "业务发起",
+            "sublabel": "维修、非维修、计划",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "审批与安排",
+            "sublabel": "按业务分支校验权限",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "正式任务",
+            "sublabel": "派工单及关联业务",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "执行与结算",
+            "sublabel": "报告、部品、费用",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "业务追踪",
+            "sublabel": "台账、资料、履历",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "提供业务对象",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "提交处理",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "同意并派工",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "按任务执行",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "形成后续记录",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "本图表达核心业务关联，不代表每条业务都必须先建计划或合同。维修受付、非维修、点检安排、CRM计划、数坤派单各有发起路径，最终部分汇入正式派工。",
+        "旧首页除核心业务外，还独立提供公告、通讯录、工作日历、位置、办事处、人事、报价和技术资料入口。模块目录页与首页真实点击事件并非完全相同。",
+        "审核包含维修安排、非维修、计划、部品、合同、采购、付款、休假以及收费和无收费确认；它们使用不同的资格、范围、状态和写入规则，不能用一个通用审核状态替代。",
+        "Part/Documentation 模块索引的部分卡片没有有效点击处理；实际可用部品流转、维修和资料入口来自主首页。CompanyBrowse.html 等被引用但未提供的页面仅列入缺失目标，不补画猜测的流程。"
+      ],
+      "keys": [
+        "SApparatusID：设备",
+        "RefNo：业务派工",
+        "ID：各表独立主键"
+      ],
+      "links": [
+        "01-service",
+        "02-nonservice",
+        "03-maintain",
+        "04-crm",
+        "11-parts-apply",
+        "14-leave",
+        "17-documents",
+        "19-collaboration"
+      ],
+      "evidence": [
+        "待移植/TQM/index.html:1204",
+        "docs/小程序与旧系统逐页业务差异审查-2026-09-06.md:819"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "客户与设备",
+          "sublabel": "CRM、联系人、目标",
+          "width": 156,
+          "meaning": "CRM、联系人、目标",
+          "surface": {
+            "display": [
+              "crm/CRMBrowse.html",
+              "crm/CRMDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "业务发起",
+          "sublabel": "维修、非维修、计划",
+          "width": 156,
+          "meaning": "维修、非维修、计划",
+          "surface": {
+            "display": [
+              "apply/DispatchApply.html",
+              "apply/NoServiceApply.html",
+              "apply/VisitPlanApply.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "审批与安排",
+          "sublabel": "按业务分支校验权限",
+          "width": 156,
+          "meaning": "按业务分支校验权限",
+          "surface": {
+            "display": [
+              "audit/BUManagerDispatch.html",
+              "audit/NoServicetobeAudit.html",
+              "audit/VisitPlantobeAudit.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "正式任务",
+          "sublabel": "派工单及关联业务",
+          "width": 156,
+          "meaning": "派工单及关联业务",
+          "surface": {
+            "display": [],
+            "after": [
+              "dispatch/DispatchBrowse.html",
+              "home/RealtimeEngneer.html"
+            ],
+            "note": "正式任务是后台数据，结果进入派工和实时出差列表"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "执行与结算",
+          "sublabel": "报告、部品、费用",
+          "width": 156,
+          "meaning": "报告、部品、费用",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html",
+              "finance/ChargesDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "业务追踪",
+          "sublabel": "台账、资料、履历",
+          "width": 156,
+          "meaning": "台账、资料、履历",
+          "surface": {
+            "display": [
+              "finance/ContractBrowse.html",
+              "finance/ReceiptBrowse.html",
+              "document/ReportBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "提供业务对象",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "提交处理",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "同意并派工",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "按任务执行",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "形成后续记录",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/00-overview.html",
+      "spec": "specs/00-overview.pages.workflow.json"
+    },
+    {
+      "id": "01-service",
+      "title": "维修受付与正式派工",
+      "domain": "服务派工",
+      "pages": [
+        "apply/DispatchApply.html",
+        "audit/OnlineSupport.html",
+        "dispatch/OnlineSupportBrowse.html",
+        "dispatch/OnlineSupportDetail.html",
+        "audit/BUManagerDispatch.html"
+      ],
+      "existing": true,
+      "rules": [
+        "维修申请先选客户与使用中的设备，再填写来源、联系人、职务、故障与备注。厂家派单或 PHILIPS 分支带 SWO 和派单日期；残件分支选择旧故障母号并检查重复。",
+        "申请保存 CallCenterReceiptTable，并创建 OnlineSupport_ServiceTable 的 CCNo 关联；这一申请步骤旧代码本身不发送经理通知。在线详情补齐处理结果、分类、母号和附件后，才按处理结果通知后续负责人。",
+        "经理派工列表接收提交区域处理、800派工、购买部品、用户要求点检等处理结果。M 或 TP 可派工；工程师未关闭派工超过10单的规则需检查。延迟或不派工仅更新在线记录及履历，不创建正式任务。",
+        "正常派工同时写区域派工履历、在线支持、ServiceTable、STD_Table，设置工程师、日期、工时建议与财务项目。工程师、业务员、设备区域相关人员和客户的通知属于派工副作用。"
+      ],
+      "keys": [
+        "CCNo：受付关联",
+        "OriRefNo：旧故障母号",
+        "RefNo：正式派工"
+      ],
+      "links": [
+        "07-execution",
+        "08-charges",
+        "11-parts-apply"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerU.ashx:1878",
+        "待移植/tools/HandlerU.ashx:1049",
+        "待移植/TQM/audit/BUManagerDispatch.html:643"
+      ],
+      "steps": [
+        {
+          "id": "request",
+          "lane": "intake",
+          "col": 0,
+          "type": "frontend",
+          "label": "维修受付申请",
+          "sublabel": "客户、设备、故障、联系人",
+          "width": 140,
+          "meaning": "客户、设备、故障、联系人",
+          "surface": {
+            "display": [
+              "apply/DispatchApply.html"
+            ],
+            "after": [
+              "audit/OnlineSupport.html"
+            ],
+            "note": "提交后显示在待在线受付"
+          }
+        },
+        {
+          "id": "online",
+          "lane": "intake",
+          "col": 1,
+          "type": "backend",
+          "label": "在线支持处理",
+          "sublabel": "故障母号、处理结果、附件",
+          "width": 140,
+          "meaning": "故障母号、处理结果、附件",
+          "surface": {
+            "display": [
+              "dispatch/OnlineSupportDetail.html"
+            ],
+            "after": [
+              "audit/BUManagerDispatch.html"
+            ],
+            "note": "由待在线或在线查询点进详情"
+          }
+        },
+        {
+          "id": "manager",
+          "lane": "dispatch",
+          "col": 1,
+          "type": "security",
+          "label": "经理分配工程师",
+          "sublabel": "经理或技术专家操作",
+          "meaning": "经理或技术专家操作",
+          "surface": {
+            "display": [
+              "audit/BUManagerDispatch.html"
+            ],
+            "after": [
+              "home/RealtimeEngneer.html",
+              "dispatch/DispatchBrowse.html"
+            ],
+            "note": "本页派工操作区；延迟/不派工不进入正式任务"
+          }
+        },
+        {
+          "id": "task",
+          "lane": "dispatch",
+          "col": 2,
+          "type": "database",
+          "label": "正式派工记录",
+          "sublabel": "ServiceTable / STD_Table",
+          "width": 140,
+          "meaning": "ServiceTable / STD_Table",
+          "surface": {
+            "display": [],
+            "after": [
+              "home/RealtimeEngneer.html",
+              "dispatch/DispatchBrowse.html"
+            ],
+            "note": "多表后台写入，无独立保存结果页"
+          }
+        },
+        {
+          "id": "execution",
+          "lane": "dispatch",
+          "col": 3,
+          "type": "frontend",
+          "label": "工程师执行",
+          "sublabel": "旅途、到达、工时、报告",
+          "meaning": "旅途、到达、工时、报告",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [
+              "dispatch/DispatchBrowse.html"
+            ],
+            "note": "从未到达、未完成和派工查询打开"
+          }
+        },
+        {
+          "id": "notice",
+          "lane": "followup",
+          "col": 2,
+          "type": "messagebus",
+          "label": "派工通知",
+          "sublabel": "工程师、业务员、区域、客户",
+          "width": 140,
+          "meaning": "工程师、业务员、区域、客户",
+          "surface": {
+            "display": [],
+            "after": [],
+            "note": "通知队列，无独立旧业务页面；实际消息接收端在仓库外"
+          }
+        },
+        {
+          "id": "online_end",
+          "lane": "followup",
+          "col": 0,
+          "type": "backend",
+          "label": "在线处理结果",
+          "sublabel": "是否进入派工依记录条件",
+          "meaning": "是否进入派工依记录条件",
+          "surface": {
+            "display": [
+              "dispatch/OnlineSupportDetail.html"
+            ],
+            "after": [
+              "dispatch/OnlineSupportBrowse.html"
+            ],
+            "note": "在线处理结果保留于原详情和查询"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "request",
+          "to": "online",
+          "label": "关联CCNo"
+        },
+        {
+          "from": "online",
+          "to": "manager",
+          "label": "待派工"
+        },
+        {
+          "from": "manager",
+          "to": "task",
+          "label": "保存派工"
+        },
+        {
+          "from": "task",
+          "to": "execution",
+          "label": "RefNo"
+        },
+        {
+          "from": "task",
+          "to": "notice",
+          "label": "入通知队列",
+          "role": "async"
+        },
+        {
+          "from": "online",
+          "to": "online_end",
+          "label": "保存处理",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/01-service.html",
+      "spec": "specs/01-service.pages.workflow.json"
+    },
+    {
+      "id": "02-nonservice",
+      "title": "非维修申请与审核",
+      "domain": "服务派工",
+      "pages": [
+        "apply/NoServiceApply.html",
+        "audit/NoServicetobeAudit.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "选择服务类型",
+            "sublabel": "协同、培训、库房等",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "补齐对象和内容",
+            "sublabel": "母号、客户或目的地",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "经理审核",
+            "sublabel": "同意或不同意",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "生成非维修派工",
+            "sublabel": "NonService 与 STD",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "执行非维修任务",
+            "sublabel": "旅途、工时、业务完成",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "messagebus",
+            "label": "申请人收到结果",
+            "sublabel": "通知与查询履历",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "按类型填写",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "提交申请",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "同意",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "RefNo",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "状态可追踪",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            2,
+            "审核不通过",
+            "记录意见并通知申请人",
+            "security",
+            "不同意"
+          ]
+        ]
+      },
+      "rules": [
+        "五类入口为协同工作、培训学习、库房、第三方、非特定出差。非特定出差还区分 TM 特定客户设备、TC 特定客户未知设备、FT 非特定客户；第三方客户筛 AccountIF=Y。",
+        "协同工作按设备选择已有派工母号，新增 /两位序号；TQW、TQR 等类型采用各自编号契约。第三方分支区域取客户区域，不能统一用申请人部门覆盖。",
+        "申请检查本人 DsipatchStatus=0 未关闭数量，超过10单禁提交。申请只写 NonServiceTable 并通知区域经理，尚不创建 STD_Table。",
+        "审核写经理意见、日期、审核人与备注；同意后生成正式 STD 派工，拒绝不生成，两种结果都通知申请人。旧列表范围与动作资格分开，旧动作允许本人或 M；不能因看得到记录就认为有经理审核资格。",
+        "培训目的地在旧页面隐藏的 TM/FT 取值中有疑点；这是旧代码待确认事项，不在图中替旧系统补造新的数据契约。"
+      ],
+      "keys": [
+        "NonServiceTable.RefNo",
+        "STD_Table.RefNo",
+        "STD_Table.SystemStatus"
+      ],
+      "links": [
+        "07-execution",
+        "08-charges",
+        "20-identity"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerU.ashx:4467",
+        "待移植/TQM/audit/NoServicetobeAudit.html"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "选择服务类型",
+          "sublabel": "协同、培训、库房等",
+          "width": 156,
+          "meaning": "协同、培训、库房等",
+          "surface": {
+            "display": [
+              "apply/NoServiceApply.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "补齐对象和内容",
+          "sublabel": "母号、客户或目的地",
+          "width": 156,
+          "meaning": "母号、客户或目的地",
+          "surface": {
+            "display": [
+              "apply/NoServiceApply.html"
+            ],
+            "after": [
+              "audit/NoServicetobeAudit.html"
+            ],
+            "note": "同页按类型切换字段"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "经理审核",
+          "sublabel": "同意或不同意",
+          "width": 156,
+          "meaning": "同意或不同意",
+          "surface": {
+            "display": [
+              "audit/NoServicetobeAudit.html"
+            ],
+            "after": [
+              "audit/NoServicetobeAudit.html"
+            ],
+            "note": "列表内详情及审核弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "生成非维修派工",
+          "sublabel": "NonService 与 STD",
+          "width": 156,
+          "meaning": "NonService 与 STD",
+          "surface": {
+            "display": [],
+            "after": [
+              "home/RealtimeEngneer.html",
+              "dispatch/DispatchBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "执行非维修任务",
+          "sublabel": "旅途、工时、业务完成",
+          "width": 156,
+          "meaning": "旅途、工时、业务完成",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "messagebus",
+          "label": "申请人收到结果",
+          "sublabel": "通知与查询履历",
+          "width": 156,
+          "meaning": "通知与查询履历",
+          "surface": {
+            "display": [
+              "apply/NoServiceApply.html",
+              "audit/NoServicetobeAudit.html"
+            ],
+            "after": [],
+            "note": "通知不是独立详情页"
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "work",
+          "col": 0,
+          "type": "security",
+          "label": "审核不通过",
+          "sublabel": "记录意见并通知申请人",
+          "width": 172,
+          "meaning": "记录意见并通知申请人",
+          "surface": {
+            "display": [
+              "audit/NoServicetobeAudit.html"
+            ],
+            "after": [
+              "audit/NoServicetobeAudit.html"
+            ],
+            "note": "不同意保留审核结果，不生成STD"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "按类型填写",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "提交申请",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "同意",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "RefNo",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "b0",
+          "label": "不同意",
+          "role": "branch"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "保存后通知",
+          "role": "async"
+        }
+      ],
+      "html": "diagrams/02-nonservice.html",
+      "spec": "specs/02-nonservice.pages.workflow.json"
+    },
+    {
+      "id": "03-maintain",
+      "title": "小黑板与点检安排",
+      "domain": "服务派工",
+      "pages": [
+        "home/BlackBoardBrowse.html",
+        "dispatch/BlackBoardBrowse.html",
+        "dispatch/MaintainBrowse.html",
+        "dispatch/MaintainDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "待安排或点检查询",
+            "sublabel": "日期、区域、设备",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "按事项分流",
+            "sublabel": "TQD点检与其他安排",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "点检详情与资格",
+            "sublabel": "历史、计划、标准工时",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "安排工程师",
+            "sublabel": "派工日期、项目、备注",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "派工执行与报告",
+            "sublabel": "接入正式任务",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "点检履历更新",
+            "sublabel": "业务完成可追溯",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "RefNo类型",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "打开TQD",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "保存安排",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "关联RefNo",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "查询结果",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "首页小黑板与 dispatch 小黑板不是同一范围：所在区域、负责区域、人员及日期分支必须按各自入口保留；统计查询也不一定与列表过滤完全相同。",
+        "按 RefNo 类型路由。TQD 进入 MaintainDetail；其他安排打开相应计划详情或操作内容。点检查询是历史与条件检索入口，不等于仅列未安排事项。",
+        "详情读取设备、周期、点检类型、历史派工、计划、报告及标准工时，按角色和派工状态决定操作。派工提交带工程师、日期、工时、财务项目与备注。",
+        "点检详情可联查计划与报告，并进入正式派工执行链。共享报告要以原 RefNo 读取内容与附件；不能把不同页面自己的 ID 当作报告键。"
+      ],
+      "keys": [
+        "RefNo：TQD 等事项类型",
+        "SApparatusID：设备履历",
+        "派工时间 NULL：待安排"
+      ],
+      "links": [
+        "05-plan",
+        "07-execution",
+        "17-documents"
+      ],
+      "evidence": [
+        "待移植/TQM/home/BlackBoardBrowse.html:639",
+        "待移植/TQM/dispatch/MaintainDetail.html:659"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "待安排或点检查询",
+          "sublabel": "日期、区域、设备",
+          "width": 156,
+          "meaning": "日期、区域、设备",
+          "surface": {
+            "display": [
+              "home/BlackBoardBrowse.html",
+              "dispatch/BlackBoardBrowse.html",
+              "dispatch/MaintainBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "按事项分流",
+          "sublabel": "TQD点检与其他安排",
+          "width": 156,
+          "meaning": "TQD点检与其他安排",
+          "surface": {
+            "display": [
+              "home/BlackBoardBrowse.html",
+              "dispatch/BlackBoardBrowse.html"
+            ],
+            "after": [],
+            "note": "按RefNo类型跳详情或原页弹窗"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "点检详情与资格",
+          "sublabel": "历史、计划、标准工时",
+          "width": 156,
+          "meaning": "历史、计划、标准工时",
+          "surface": {
+            "display": [
+              "dispatch/MaintainDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "安排工程师",
+          "sublabel": "派工日期、项目、备注",
+          "width": 156,
+          "meaning": "派工日期、项目、备注",
+          "surface": {
+            "display": [
+              "dispatch/MaintainDetail.html"
+            ],
+            "after": [
+              "dispatch/DispatchBrowse.html"
+            ],
+            "note": "同详情内安排工程师"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "派工执行与报告",
+          "sublabel": "接入正式任务",
+          "width": 156,
+          "meaning": "接入正式任务",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "点检履历更新",
+          "sublabel": "业务完成可追溯",
+          "width": 156,
+          "meaning": "业务完成可追溯",
+          "surface": {
+            "display": [
+              "dispatch/MaintainBrowse.html",
+              "dispatch/MaintainDetail.html"
+            ],
+            "after": [],
+            "note": "历史与报告内容分别展示"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "RefNo类型",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "打开TQD",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "保存安排",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "关联RefNo",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "查询结果",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/03-maintain.html",
+      "spec": "specs/03-maintain.pages.workflow.json"
+    },
+    {
+      "id": "04-crm",
+      "title": "CRM 客户设备与资源维护",
+      "domain": "CRM",
+      "pages": [
+        "crm/CRMBrowse.html",
+        "crm/CRMDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "查找客户设备",
+            "sublabel": "区域、负责人、关键词",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "设备与同院资源",
+            "sublabel": "医院、人员、采购、科室",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "backend",
+            "label": "编辑资源或目标",
+            "sublabel": "按对象检查输入",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "保存对应业务表",
+            "sublabel": "设备、资源、目标记录",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "写客户变更履历",
+            "sublabel": "记录变更内容与人员",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "计划和商机跟进",
+            "sublabel": "电话、碰单、新计划",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "设备标识",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "选择业务动作",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "分别落库",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "保存副作用",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "接续客户工作",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "CRM 以设备为主要入口，设备号前八位用于若干同院关联。医院、第三方、人员、科室、采购和设备分别是不同对象，不能用一个设备更新接口覆盖全部内容。",
+        "总目标与阶段目标有独立历史表，未完成目标按 CompleteDate IS NULL 查询；计划申请取对应设备最新目标。目标变更、完成与取消影响后续目标和计划展示。",
+        "设备详情可从曝光记录、厂家安装及有效合同补齐部分空值；旧代码中也存在别名不一致的分支，不能把所有显示空值均认作有效业务设计。",
+        "电话记录和碰单写 CustomerVisitTable，PlanStatus=结束，RefNo 为类别文字，不是全库唯一号。新增阶段目标时写 TargetPeriodicalTable，并记客户更新履历。",
+        "人员的 H4A/H5A/H20A 是旧 SELECT 显示别名，物理列为 H4/H5/H20。页面到保存的映射需要保留；资源更新日志与原录入信息也属于业务追溯内容。"
+      ],
+      "keys": [
+        "SApparatusID：设备",
+        "设备号前8位：部分同院关联",
+        "CustomerVisitTable.ID：唯一计划记录"
+      ],
+      "links": [
+        "05-plan",
+        "06-funnel",
+        "18-pricing"
+      ],
+      "evidence": [
+        "待移植/TQM/crm/CRMDetail.html",
+        "待移植/tools/HandlerT.ashx"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "查找客户设备",
+          "sublabel": "区域、负责人、关键词",
+          "width": 156,
+          "meaning": "区域、负责人、关键词",
+          "surface": {
+            "display": [
+              "crm/CRMBrowse.html"
+            ],
+            "after": [
+              "crm/CRMDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "设备与同院资源",
+          "sublabel": "医院、人员、采购、科室",
+          "width": 156,
+          "meaning": "医院、人员、采购、科室",
+          "surface": {
+            "display": [
+              "crm/CRMDetail.html"
+            ],
+            "after": [],
+            "note": "详情页签及资源弹窗"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "backend",
+          "label": "编辑资源或目标",
+          "sublabel": "按对象检查输入",
+          "width": 156,
+          "meaning": "按对象检查输入",
+          "surface": {
+            "display": [
+              "crm/CRMDetail.html"
+            ],
+            "after": [],
+            "note": "医院、人员、采购、科室、目标分别编辑"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "保存对应业务表",
+          "sublabel": "设备、资源、目标记录",
+          "width": 156,
+          "meaning": "设备、资源、目标记录",
+          "surface": {
+            "display": [],
+            "after": [
+              "crm/CRMDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "写客户变更履历",
+          "sublabel": "记录变更内容与人员",
+          "width": 156,
+          "meaning": "记录变更内容与人员",
+          "surface": {
+            "display": [],
+            "after": [
+              "crm/CRMDetail.html"
+            ],
+            "note": "客户变更履历在详情读取"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "计划和商机跟进",
+          "sublabel": "电话、碰单、新计划",
+          "width": 156,
+          "meaning": "电话、碰单、新计划",
+          "surface": {
+            "display": [
+              "crm/CRMDetail.html",
+              "apply/VisitPlanApply.html"
+            ],
+            "after": [
+              "crm/VisitPlanBrowse.html"
+            ],
+            "note": "电话/碰单为CRM弹窗；新计划跳申请页"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "设备标识",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "选择业务动作",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "分别落库",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "保存副作用",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "接续客户工作",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/04-crm.html",
+      "spec": "specs/04-crm.pages.workflow.json"
+    },
+    {
+      "id": "05-plan",
+      "title": "计划申请、审批与业务跟进",
+      "domain": "CRM",
+      "pages": [
+        "apply/VisitPlanApply.html",
+        "audit/VisitPlantobeAudit.html",
+        "crm/VisitPlanBrowse.html",
+        "crm/VisitPlanDetail.html",
+        "dispatch/VisitPlanDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "创建设备计划",
+            "sublabel": "目标、计划日、阻碍、措施",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "唯一性检查",
+            "sublabel": "本人同日与进行中计划",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "经理审批",
+            "sublabel": "公司意见与审核日期",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "frontend",
+            "label": "计划详情跟进",
+            "sublabel": "派工、小结、目标、F/P",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "派工或客户记录",
+            "sublabel": "按来源保存关联字段",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "计划结束与履历",
+            "sublabel": "结果、状态、关联任务",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "提交前检查",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "进入待审",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "审核后处理",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "选择跟进动作",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "完成跟进",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "计划读取 TargetGeneralTable 和 TargetPeriodicalTable 最新目标。显示“现状执行 / 未来执行”对应数据库“进行中 / 未来”；状态文案不是可任意替换的数据值。",
+        "同日查重按录入人姓名、设备、计划日；进行中检查按本人和精确进行中状态。保存 CustomerVisitTable、阶段目标与 SaledApparatusMessageUpdateTable；旧最终保存中的部分查重代码已注释，不把前端检查描述为数据库唯一约束。",
+        "待审需要 CloseDate、AuditDate、RefNo 未填写，排除结束/取消。GM、M/AS及普通录入人列表范围不同；经理动作资格单独判断。审核后写意见/审核人/时间并通知申请人。",
+        "dispatch 与 crm 两个 VisitPlanDetail 的派工副作用并不相同：dispatch 来源公司意见会写“同意”并通知经理；CRM 来源含财务项目选择。图中保留来源差别，不假定共享页面自动等价。",
+        "详情还可写小结、目标与 F/P，创建正式派工后接入 STD 执行链。电话/碰单等重复 RefNo 必须用计划 ID 区分；同院历史的计划ID与设备ID要共同保持原记录上下文。"
+      ],
+      "keys": [
+        "CustomerVisitTable.ID",
+        "PlanStatus：进行中/未来/结束/取消",
+        "RefNo 与 SApparatusID"
+      ],
+      "links": [
+        "04-crm",
+        "06-funnel",
+        "07-execution"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerT.ashx:1795",
+        "待移植/tools/HandlerU.ashx:1250",
+        "待移植/TQM/dispatch/VisitPlanDetail.html"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "创建设备计划",
+          "sublabel": "目标、计划日、阻碍、措施",
+          "width": 156,
+          "meaning": "目标、计划日、阻碍、措施",
+          "surface": {
+            "display": [
+              "apply/VisitPlanApply.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "唯一性检查",
+          "sublabel": "本人同日与进行中计划",
+          "width": 156,
+          "meaning": "本人同日与进行中计划",
+          "surface": {
+            "display": [
+              "apply/VisitPlanApply.html"
+            ],
+            "after": [
+              "audit/VisitPlantobeAudit.html"
+            ],
+            "note": "校验结果显示在当前申请页"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "经理审批",
+          "sublabel": "公司意见与审核日期",
+          "width": 156,
+          "meaning": "公司意见与审核日期",
+          "surface": {
+            "display": [
+              "audit/VisitPlantobeAudit.html"
+            ],
+            "after": [
+              "crm/VisitPlanBrowse.html"
+            ],
+            "note": "同页详情与公司意见"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "frontend",
+          "label": "计划详情跟进",
+          "sublabel": "派工、小结、目标、F/P",
+          "width": 156,
+          "meaning": "派工、小结、目标、F/P",
+          "surface": {
+            "display": [
+              "crm/VisitPlanDetail.html",
+              "dispatch/VisitPlanDetail.html"
+            ],
+            "after": [],
+            "note": "两个实际旧页面，不能丢来源差异"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "派工或客户记录",
+          "sublabel": "按来源保存关联字段",
+          "width": 156,
+          "meaning": "按来源保存关联字段",
+          "surface": {
+            "display": [],
+            "after": [
+              "dispatch/DispatchBrowse.html",
+              "crm/CRMDetail.html"
+            ],
+            "note": "派工写STD；电话/小结等保留计划记录"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "计划结束与履历",
+          "sublabel": "结果、状态、关联任务",
+          "width": 156,
+          "meaning": "结果、状态、关联任务",
+          "surface": {
+            "display": [
+              "crm/VisitPlanBrowse.html",
+              "crm/CRMDetail.html",
+              "crm/VisitPlanDetail.html"
+            ],
+            "after": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "note": "列表/CRM履历以计划ID打开；正式RefNo再查派工"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "提交前检查",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "进入待审",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "审核后处理",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "选择跟进动作",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "完成跟进",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/05-plan.html",
+      "spec": "specs/05-plan.pages.workflow.json"
+    },
+    {
+      "id": "06-funnel",
+      "title": "Funnel 商机与计划闭环",
+      "domain": "CRM",
+      "pages": [
+        "crm/FunnelBrowse.html",
+        "crm/FunnelDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "计划详情新增 F/P",
+            "sublabel": "服务需求与销售机会",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "Funnel 查询",
+            "sublabel": "目标月、状态、设备、业务员",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "编辑资格与必填",
+            "sublabel": "录入人或 M/AS",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "保存商机状态",
+            "sublabel": "概率、金额、方案、合同",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "登记客户更新日志",
+            "sublabel": "状态原因和修改记录",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "同院商机历史",
+            "sublabel": "保留目标ID和设备ID",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "形成商机",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "打开目标记录",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "提交修改",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "同步追溯",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "继续跟进",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "新增 F/P 来自计划详情；独立 FunnelDetail 以编辑已有商机为主。FunnelPipelineView 查询，SIMENSPipelineTable 保存；不能据独立详情没有新增按钮认定全系统无新增。",
+        "旧编辑资格为录入人或 M/AS，列表范围另按全国/负责区域/业务员分支处理。九项必填涵盖业务选项、目标与合同信息；延迟/取消要求原因，恢复正常清空不适用原因。",
+        "保存内容包括服务类型、级别、概率、进单月、金额、完成方式、合同起止与金额、客户需求、方案、状态、原因和备注，并写客户更新履历。",
+        "同院历史根据设备前八位查询，点开记录必须携带该历史自己的 PipelineId 与 SApparatusId。目标月是日期语义，不能依赖 SQL 默认日期文本格式进行模糊匹配。"
+      ],
+      "keys": [
+        "PipelineId",
+        "SApparatusId",
+        "SIMENSPipelineTable",
+        "SaledApparatusMessageUpdateTable"
+      ],
+      "links": [
+        "04-crm",
+        "05-plan",
+        "09-contract"
+      ],
+      "evidence": [
+        "待移植/TQM/crm/FunnelDetail.html:599",
+        "待移植/tools/HandlerT.ashx:3125"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "计划详情新增 F/P",
+          "sublabel": "服务需求与销售机会",
+          "width": 156,
+          "meaning": "服务需求与销售机会",
+          "surface": {
+            "display": [
+              "crm/VisitPlanDetail.html",
+              "dispatch/VisitPlanDetail.html"
+            ],
+            "after": [],
+            "note": "原计划详情内F/P新增"
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "Funnel 查询",
+          "sublabel": "目标月、状态、设备、业务员",
+          "width": 156,
+          "meaning": "目标月、状态、设备、业务员",
+          "surface": {
+            "display": [
+              "crm/FunnelBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "编辑资格与必填",
+          "sublabel": "录入人或 M/AS",
+          "width": 156,
+          "meaning": "录入人或 M/AS",
+          "surface": {
+            "display": [
+              "crm/FunnelDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "保存商机状态",
+          "sublabel": "概率、金额、方案、合同",
+          "width": 156,
+          "meaning": "概率、金额、方案、合同",
+          "surface": {
+            "display": [],
+            "after": [
+              "crm/FunnelDetail.html",
+              "crm/FunnelBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "登记客户更新日志",
+          "sublabel": "状态原因和修改记录",
+          "width": 156,
+          "meaning": "状态原因和修改记录",
+          "surface": {
+            "display": [],
+            "after": [
+              "crm/CRMDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "同院商机历史",
+          "sublabel": "保留目标ID和设备ID",
+          "width": 156,
+          "meaning": "保留目标ID和设备ID",
+          "surface": {
+            "display": [
+              "crm/FunnelDetail.html"
+            ],
+            "after": [],
+            "note": "同院历史点击打开目标F/P及目标设备"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "形成商机",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "打开目标记录",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "提交修改",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "同步追溯",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "继续跟进",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/06-funnel.html",
+      "spec": "specs/06-funnel.pages.workflow.json"
+    },
+    {
+      "id": "07-execution",
+      "title": "派工执行、报告与关闭",
+      "domain": "服务派工",
+      "pages": [
+        "dispatch/DispatchBrowse.html",
+        "dispatch/DispatchDetail.html",
+        "home/RealtimeEngneer.html",
+        "home/RealtimeBusiness.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "未到达或未完成",
+            "sublabel": "正式派工与人员范围",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "旅途和到达登记",
+            "sublabel": "出发、到达、工时联动",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "frontend",
+            "label": "工作与报告填写",
+            "sublabel": "分类、解决方案、附件",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "技术关闭",
+            "sublabel": "故障解决、业务完成日期",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "收费或不收费提交",
+            "sublabel": "费用、原因、部品处置",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "关闭与台账查询",
+            "sublabel": "确认状态、历史任务",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "进入任务",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "现场处理",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "保存技术结果",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "后续结算",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "按条件关闭",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "STD_Table 的 DsipatchStatus、CloseDate、到达记录、工时记录和技术关闭不是同一状态。列表包含未到达、未完成和按条件查历史，工程师与商务实时出差也各有范围。",
+        "旅途出发复用同日未到达记录，旅途完成找最新未到达记录，并写工作日历和相关通知。到达联动工时使用同 RefNo 的旧去重条件；工时包括开始结束、安装工作内容及相关通知。",
+        "报告使用 service_report、报告分类字典和 ServiceReport_AttachFileTable。标准工时与经理建议工时不同；报告的故障、解决方案、备注、状态与附件都要可追溯。",
+        "技术关闭除 STD 外，还涉及 ServiceTable/NonServiceTable 完成日期、安装表和设备到期信息以及安装验收履历。旧修改存在距 SolvedDate 小于24小时的窗口。",
+        "旅途、到达、工时、技术关闭和收费有各自通知。工程师部品签收、使用、返回走部品链；费用确认和普通关闭依赖各自状态，不应画成技术关闭后自动全部结清。"
+      ],
+      "keys": [
+        "STD_Table.RefNo",
+        "DsipatchStatus / CloseDate",
+        "ServiceTable / NonServiceTable",
+        "service_report"
+      ],
+      "links": [
+        "08-charges",
+        "12-parts-stock",
+        "15-reimburse",
+        "17-documents"
+      ],
+      "evidence": [
+        "待移植/TQM/dispatch/DispatchDetail.html",
+        "待移植/tools/HandlerU.ashx:2902"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "未到达或未完成",
+          "sublabel": "正式派工与人员范围",
+          "width": 156,
+          "meaning": "正式派工与人员范围",
+          "surface": {
+            "display": [
+              "home/RealtimeEngneer.html",
+              "home/RealtimeBusiness.html",
+              "dispatch/DispatchBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "旅途和到达登记",
+          "sublabel": "出发、到达、工时联动",
+          "width": 156,
+          "meaning": "出发、到达、工时联动",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [
+              "home/calander.html"
+            ],
+            "note": "旅途/到达弹窗；后续日历显示关联事件"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "frontend",
+          "label": "工作与报告填写",
+          "sublabel": "分类、解决方案、附件",
+          "width": 156,
+          "meaning": "分类、解决方案、附件",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [],
+            "note": "工时、报告、附件为详情内区域/弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "技术关闭",
+          "sublabel": "故障解决、业务完成日期",
+          "width": 156,
+          "meaning": "故障解决、业务完成日期",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [
+              "dispatch/DispatchBrowse.html",
+              "crm/CRMDetail.html"
+            ],
+            "note": "技术关闭弹窗写多个业务对象"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "收费或不收费提交",
+          "sublabel": "费用、原因、部品处置",
+          "width": 156,
+          "meaning": "费用、原因、部品处置",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [
+              "audit/ChargestobeAudit.html",
+              "audit/NoChargestobeAudit.html"
+            ],
+            "note": "收费与不收费进入不同确认列表"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "关闭与台账查询",
+          "sublabel": "确认状态、历史任务",
+          "width": 156,
+          "meaning": "确认状态、历史任务",
+          "surface": {
+            "display": [
+              "dispatch/DispatchBrowse.html",
+              "home/RealtimeEngneer.html",
+              "finance/ChargesBrowse.html"
+            ],
+            "after": [],
+            "note": "各列表各自按状态读取，不等于自动全部结清"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "进入任务",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "现场处理",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "保存技术结果",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "后续结算",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "按条件关闭",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/07-execution.html",
+      "spec": "specs/07-execution.pages.workflow.json"
+    },
+    {
+      "id": "08-charges",
+      "title": "收费提交与区域财务确认",
+      "domain": "财务",
+      "pages": [
+        "audit/ChargestobeAudit.html",
+        "audit/NoChargestobeAudit.html",
+        "finance/ChargesBrowse.html",
+        "finance/ChargesDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "派工费用或新增 SFD",
+            "sublabel": "人工、差旅、部品等金额",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "收费状态与明细",
+            "sublabel": "SF / DD / JS / WS",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "区域确认",
+            "sublabel": "权限、金额、待定、销账",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "security",
+            "label": "财务确认",
+            "sublabel": "先核对区域确认",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "收费台账",
+            "sublabel": "责任人、设备、关联、履历",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "开票与款项跟踪",
+            "sublabel": "由收费来源进入开票",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "填写金额与备注",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "收费审核",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "满足前置条件",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "保存确认结果",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "SF来源",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            1,
+            "无收费确认",
+            "STD原因和确认信息",
+            "security",
+            "不收费"
+          ]
+        ]
+      },
+      "rules": [
+        "收费可由派工费用提交，也可在收费台账独立新建 SFD。记录设备、财务项目、责任人、四类费用、部品售价和更新履历；单号和收费表 ID 是不同键。",
+        "不收费走 STD 的无收费原因、提交人和确认人分支，不应无条件创建收费单。无收费审核写 STD 确认人和日期，旧此确认本来没有结果通知。",
+        "修改已提交金额时，旧流程清理经理、财务及 STD 确认字段，使新金额重新进入审批。收费审核可能只保存更改而没有完成审核，页面要区分这两种结果。",
+        "DD 待定、尚未销账部品、财务缺少区域确认等条件会阻止真正审核。区域与财务使用不同角色范围；详情快捷确认的行为需与专门审核页分别核对，不能假定两个入口约束相同。",
+        "收费明细关联的提交/发票履历以设备查找；部分旧履历仅展示内容，没有详情导航。收费 ID、合同 ID 与附件 Contract_ID 不可互换。"
+      ],
+      "keys": [
+        "ShouFeiDanTable.ID",
+        "RefNo / SFD单号",
+        "Manager_confirm / Finance_confirm",
+        "STD_Table.确认人"
+      ],
+      "links": [
+        "10-invoice",
+        "12-parts-stock",
+        "09-contract"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerU.ashx:1504",
+        "待移植/tools/HandlerU.ashx:1600",
+        "待移植/TQM/finance/ChargesBrowse.html"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "派工费用或新增 SFD",
+          "sublabel": "人工、差旅、部品等金额",
+          "width": 156,
+          "meaning": "人工、差旅、部品等金额",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html",
+              "finance/ChargesBrowse.html"
+            ],
+            "after": [],
+            "note": "派工费用弹窗或独立新增收费"
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "收费状态与明细",
+          "sublabel": "SF / DD / JS / WS",
+          "width": 156,
+          "meaning": "SF / DD / JS / WS",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html",
+              "finance/ChargesDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "区域确认",
+          "sublabel": "权限、金额、待定、销账",
+          "width": 156,
+          "meaning": "权限、金额、待定、销账",
+          "surface": {
+            "display": [
+              "audit/ChargestobeAudit.html"
+            ],
+            "after": [],
+            "note": "区域确认列表及审核弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "security",
+          "label": "财务确认",
+          "sublabel": "先核对区域确认",
+          "width": 156,
+          "meaning": "先核对区域确认",
+          "surface": {
+            "display": [
+              "audit/ChargestobeAudit.html"
+            ],
+            "after": [],
+            "note": "同页财务确认列表"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "收费台账",
+          "sublabel": "责任人、设备、关联、履历",
+          "width": 156,
+          "meaning": "责任人、设备、关联、履历",
+          "surface": {
+            "display": [
+              "finance/ChargesBrowse.html",
+              "finance/ChargesDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "开票与款项跟踪",
+          "sublabel": "由收费来源进入开票",
+          "width": 156,
+          "meaning": "由收费来源进入开票",
+          "surface": {
+            "display": [
+              "finance/ReceiptApply.html"
+            ],
+            "after": [
+              "finance/ReceiptBrowse.html"
+            ],
+            "note": "以SF来源进入开票申请"
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "start",
+          "col": 2,
+          "type": "security",
+          "label": "无收费确认",
+          "sublabel": "STD原因和确认信息",
+          "width": 172,
+          "meaning": "STD原因和确认信息",
+          "surface": {
+            "display": [
+              "audit/NoChargestobeAudit.html"
+            ],
+            "after": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "note": "不收费走独立无收费审核页"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "填写金额与备注",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "收费审核",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "满足前置条件",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "保存确认结果",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "SF来源",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "b0",
+          "label": "不收费",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/08-charges.html",
+      "spec": "specs/08-charges.pages.workflow.json"
+    },
+    {
+      "id": "09-contract",
+      "title": "合同、采购与付款",
+      "domain": "财务",
+      "pages": [
+        "finance/ContractBrowse.html",
+        "finance/ContractDetail.html",
+        "audit/ContracttobeAudit.html",
+        "finance/PurchaseBrowse.html",
+        "audit/PurchasetobeAudit.html",
+        "finance/PaymentBrowse.html",
+        "audit/PaymenttobeAudit.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "合同查询与待审核",
+            "sublabel": "客户、设备、金额、项目",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "security",
+            "label": "合同审批流转",
+            "sublabel": "当前审核人与特例资格",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "frontend",
+            "label": "已审合同详情",
+            "sublabel": "合同、附件、发票、关系",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "付款申请",
+            "sublabel": "收款户名、账户、金额、期限",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "security",
+            "label": "付款审核与记录",
+            "sublabel": "当前审核人处理并通知",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "付款台账",
+            "sublabel": "申请及付款信息查询",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "选择待审合同",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "审批完成",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "合同发起",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "提交审核",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "保存结果",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            2,
+            "采购审批与台账",
+            "独立采购记录及审核",
+            "security",
+            "采购分支"
+          ]
+        ]
+      },
+      "rules": [
+        "合同待审来自 ContracttobeAuditView，审核写 ContractAuditTable 并推进下一审核人。正式审核检查指定审核人或旧特例账号；财务项目修改也有自己的动作限制。",
+        "合同详情的开票入口要求合同审批完成。付款申请实际调用 HandlerF.PaymentSave，保存金额、付款类型、截止日、收款信息、关联号与备注，随后进入付款审核和查询。",
+        "合同关联由 ContractRalationTable 维护双向关系，支持新增和解除；它不是只在收费侧选择合同。合同附件按 Contract_ID 与 Source 关联，不能用收费ID碰巧相等来读取。",
+        "采购审核是独立分支，读取当前审核人与采购信息，审核结果进入采购台账；采购与付款不能因为同在合同后续就被强行画成每单必经的串行流程。",
+        "旧采购查询和付款查询中的部分新增/详情按钮原为“完善中”；旧合同 Sumbit 和部分复核 handler 也不完整。图仅把已找到实际保存方法的合同付款、关联与审核画成有效动作。"
+      ],
+      "keys": [
+        "保修合同.ID",
+        "ContractAuditTable",
+        "ContractRalationTable",
+        "付款关联 RefNo_ID"
+      ],
+      "links": [
+        "10-invoice",
+        "08-charges",
+        "20-identity"
+      ],
+      "evidence": [
+        "待移植/TQM/finance/ContractDetail.html:831",
+        "待移植/TQM/finance/ContractDetail.html:940",
+        "待移植/tools/HandlerH.ashx:784"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "合同查询与待审核",
+          "sublabel": "客户、设备、金额、项目",
+          "width": 156,
+          "meaning": "客户、设备、金额、项目",
+          "surface": {
+            "display": [
+              "finance/ContractBrowse.html",
+              "audit/ContracttobeAudit.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "security",
+          "label": "合同审批流转",
+          "sublabel": "当前审核人与特例资格",
+          "width": 156,
+          "meaning": "当前审核人与特例资格",
+          "surface": {
+            "display": [
+              "audit/ContracttobeAudit.html"
+            ],
+            "after": [
+              "finance/ContractBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "frontend",
+          "label": "已审合同详情",
+          "sublabel": "合同、附件、发票、关系",
+          "width": 156,
+          "meaning": "合同、附件、发票、关系",
+          "surface": {
+            "display": [
+              "finance/ContractDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "付款申请",
+          "sublabel": "收款户名、账户、金额、期限",
+          "width": 156,
+          "meaning": "收款户名、账户、金额、期限",
+          "surface": {
+            "display": [
+              "finance/ContractDetail.html"
+            ],
+            "after": [
+              "audit/PaymenttobeAudit.html",
+              "finance/PaymentBrowse.html"
+            ],
+            "note": "付款申请是合同详情弹窗，不是新独立页面"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "security",
+          "label": "付款审核与记录",
+          "sublabel": "当前审核人处理并通知",
+          "width": 156,
+          "meaning": "当前审核人处理并通知",
+          "surface": {
+            "display": [
+              "audit/PaymenttobeAudit.html"
+            ],
+            "after": [
+              "finance/PaymentBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "付款台账",
+          "sublabel": "申请及付款信息查询",
+          "width": 156,
+          "meaning": "申请及付款信息查询",
+          "surface": {
+            "display": [
+              "finance/PaymentBrowse.html"
+            ],
+            "after": [],
+            "note": "旧详情/新增部分占位见规则"
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "work",
+          "col": 0,
+          "type": "security",
+          "label": "采购审批与台账",
+          "sublabel": "独立采购记录及审核",
+          "width": 172,
+          "meaning": "独立采购记录及审核",
+          "surface": {
+            "display": [
+              "audit/PurchasetobeAudit.html"
+            ],
+            "after": [
+              "finance/PurchaseBrowse.html"
+            ],
+            "note": "采购独立分支；非合同必经动作"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "选择待审合同",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "审批完成",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "合同发起",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "提交审核",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "保存结果",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/09-contract.html",
+      "spec": "specs/09-contract.pages.workflow.json"
+    },
+    {
+      "id": "10-invoice",
+      "title": "开票、到款与认领",
+      "domain": "财务",
+      "pages": [
+        "finance/ReceiptApply.html",
+        "finance/ReceiptBrowse.html",
+        "finance/IncomeBrowse.html",
+        "finance/ClaimBrowse.html",
+        "finance/InvoiceBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "收费或已审合同",
+            "sublabel": "SF / HT 来源及原记录ID",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "开票申请",
+            "sublabel": "单位、内容、项目与金额",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "database",
+            "label": "发票与尾款查询",
+            "sublabel": "申请、开票、已收、未收",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "frontend",
+            "label": "到款选择与认领",
+            "sublabel": "选择 HT / SF / FP",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "保存认领明细",
+            "sublabel": "FP解析回原收费或合同",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "认领查询和汇总",
+            "sublabel": "金额、来源、认领人",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "来源键",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "保存申请",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "关联款项",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "校验与认领",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "形成台账",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "ReceiptApply 以 HT+合同ID 或 SF+收费来源标记进入，保存 Receipt_ApplyTable；ReceiptApplyBrowView 展示申请及开票履历。来源前缀、来源记录ID和发票自己的ID都需保留。",
+        "到款查询来自 FinanceIncomeTable/View，认领保存 FinanceIncomeClaimTable。可按合同 HT、收费 SF 或发票 FP 选择；FP 分支先读取 fp_source/source_ID 转回原业务对象。",
+        "未收金额在不同旧分支存在 SUMMARY、WEIKUAN、fp_weikuan 与 IncomeAmount 口径。认领候选原条件含 WEIKUAN-IncomeAmount>0 和开票日期门槛，不能把任一视图字段一律当尾款。",
+        "认领查询旧详情按钮本来是占位，不补画领用编辑删除。并发余额、汇总视图和金额精度要依生产数据库定义再验证，静态图不代表已检查实际财务账。",
+        "数电发票 InvoiceBrowse 是独立 eInvoiceTable 票据录入与管理：新增、附件上传、票面预览、内容和状态维护。它与由合同/收费发起的开票申请是不同业务对象。"
+      ],
+      "keys": [
+        "Receipt_ApplyTable.ID 与 source_ID",
+        "FinanceIncomeTable.ID",
+        "FinanceIncomeClaimTable",
+        "eInvoiceTable"
+      ],
+      "links": [
+        "08-charges",
+        "09-contract"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerF.ashx:442",
+        "待移植/TQM/finance/ReceiptApply.html",
+        "待移植/TQM/finance/InvoiceBrowse.html"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "收费或已审合同",
+          "sublabel": "SF / HT 来源及原记录ID",
+          "width": 156,
+          "meaning": "SF / HT 来源及原记录ID",
+          "surface": {
+            "display": [
+              "finance/ChargesDetail.html",
+              "finance/ContractDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "开票申请",
+          "sublabel": "单位、内容、项目与金额",
+          "width": 156,
+          "meaning": "单位、内容、项目与金额",
+          "surface": {
+            "display": [
+              "finance/ReceiptApply.html"
+            ],
+            "after": [
+              "finance/ReceiptBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "database",
+          "label": "发票与尾款查询",
+          "sublabel": "申请、开票、已收、未收",
+          "width": 156,
+          "meaning": "申请、开票、已收、未收",
+          "surface": {
+            "display": [
+              "finance/ReceiptBrowse.html",
+              "finance/ContractDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "frontend",
+          "label": "到款选择与认领",
+          "sublabel": "选择 HT / SF / FP",
+          "width": 156,
+          "meaning": "选择 HT / SF / FP",
+          "surface": {
+            "display": [
+              "finance/IncomeBrowse.html"
+            ],
+            "after": [],
+            "note": "到款列表内认领弹窗"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "保存认领明细",
+          "sublabel": "FP解析回原收费或合同",
+          "width": 156,
+          "meaning": "FP解析回原收费或合同",
+          "surface": {
+            "display": [],
+            "after": [
+              "finance/IncomeBrowse.html",
+              "finance/ClaimBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "认领查询和汇总",
+          "sublabel": "金额、来源、认领人",
+          "width": 156,
+          "meaning": "金额、来源、认领人",
+          "surface": {
+            "display": [
+              "finance/ClaimBrowse.html"
+            ],
+            "after": [],
+            "note": "旧领用详情按钮占位；数电票据另见InvoiceBrowse"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "来源键",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "保存申请",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "关联款项",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "校验与认领",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "形成台账",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/10-invoice.html",
+      "spec": "specs/10-invoice.pages.workflow.json"
+    },
+    {
+      "id": "11-parts-apply",
+      "title": "部品申请与多级审批",
+      "domain": "部品",
+      "pages": [
+        "apply/PartsApply.html",
+        "audit/PartsApplytobeAudit.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "选择本人有效派工",
+            "sublabel": "排除不适用类型及待出库",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "部品与收货信息",
+            "sublabel": "申请篮、数量、附件、方式",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "首级审批",
+            "sublabel": "区域经理与业务资格",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "security",
+            "label": "后续审批节点",
+            "sublabel": "按类型、保修范围选择",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "申请审批结果",
+            "sublabel": "主单状态与审核履历",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "messagebus",
+            "label": "库房出库接续",
+            "sublabel": "申请人及库房通知",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "添加部品",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "提交审核",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "同意后推进",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "结束或拒绝",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "同意完成",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            2,
+            "拒绝并通知",
+            "终止本次审批接续",
+            "security",
+            "不同意"
+          ]
+        ]
+      },
+      "rules": [
+        "部品申请从本人派工列表选择，排除 TQV、TQR 和含斜杠协同单，并检查同 RefNo 尚未出库申请。支持检索或手工录入部品号、名称、数量、收货人地址电话、希望日期和自提。",
+        "主单 PartsApply_MainTable、明细 PartsApply_DetailTable 以 AppID 关联；申请附件需上传文件并建立附件记录，前端本机路径不是可共享文件。",
+        "旧当前分支：非 TQW 首审找区域 PartAudit=1 经理，次审为指定部品负责人，部分全保/标准保/金牌保/白金保存在第四审核人。M 或 TP 有处理资格，第三节点另要求 M。",
+        "审核写当前序次的结果、意见、审核人和日期，并更新主单状态；推进时更新下一节点提交时间并通知下一审核人。终审通知申请人和库房相关人；拒绝通知申请人。",
+        "旧2026-03-24创建规则省去第三节点，而旧推进仍按第二找第三、无第三即结束，可能令第四节点悬置。此处在图上属于待确认的旧矛盾，不绘制一个不存在的自动跳转作为既有事实。"
+      ],
+      "keys": [
+        "AppID：申请主明细",
+        "RefNo：派工",
+        "审核序次 / 已审核 / 提交时间"
+      ],
+      "links": [
+        "12-parts-stock",
+        "07-execution"
+      ],
+      "evidence": [
+        "待移植/tools/HandlerPart.ashx:1120",
+        "待移植/tools/HandlerU.ashx:1328"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "选择本人有效派工",
+          "sublabel": "排除不适用类型及待出库",
+          "width": 156,
+          "meaning": "排除不适用类型及待出库",
+          "surface": {
+            "display": [
+              "apply/PartsApply.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "部品与收货信息",
+          "sublabel": "申请篮、数量、附件、方式",
+          "width": 156,
+          "meaning": "申请篮、数量、附件、方式",
+          "surface": {
+            "display": [
+              "apply/PartsApply.html"
+            ],
+            "after": [
+              "audit/PartsApplytobeAudit.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "首级审批",
+          "sublabel": "区域经理与业务资格",
+          "width": 156,
+          "meaning": "区域经理与业务资格",
+          "surface": {
+            "display": [
+              "audit/PartsApplytobeAudit.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "security",
+          "label": "后续审批节点",
+          "sublabel": "按类型、保修范围选择",
+          "width": 156,
+          "meaning": "按类型、保修范围选择",
+          "surface": {
+            "display": [
+              "audit/PartsApplytobeAudit.html"
+            ],
+            "after": [],
+            "note": "同页不同审核序次；旧跳号问题待确认"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "申请审批结果",
+          "sublabel": "主单状态与审核履历",
+          "width": 156,
+          "meaning": "主单状态与审核履历",
+          "surface": {
+            "display": [],
+            "after": [
+              "audit/PartsApplytobeAudit.html",
+              "part/PartDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "messagebus",
+          "label": "库房出库接续",
+          "sublabel": "申请人及库房通知",
+          "width": 156,
+          "meaning": "申请人及库房通知",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartStockBrowse.html",
+              "part/PartsDeliverBrowse.html"
+            ],
+            "note": "消息无独立页，出库与流转在部品页面办理"
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "work",
+          "col": 0,
+          "type": "security",
+          "label": "拒绝并通知",
+          "sublabel": "终止本次审批接续",
+          "width": 172,
+          "meaning": "终止本次审批接续",
+          "surface": {
+            "display": [
+              "audit/PartsApplytobeAudit.html"
+            ],
+            "after": [
+              "apply/PartsApply.html"
+            ],
+            "note": "拒绝结果与通知"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "添加部品",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "提交审核",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "同意后推进",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "结束或拒绝",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "同意完成",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "b0",
+          "label": "不同意",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/11-parts-apply.html",
+      "spec": "specs/11-parts-apply.pages.workflow.json"
+    },
+    {
+      "id": "12-parts-stock",
+      "title": "库存、发货、使用与返库",
+      "domain": "部品",
+      "pages": [
+        "part/PartStockBrowse.html",
+        "part/PartDetail.html",
+        "part/PartsDeliverBrowse.html",
+        "part/PartsDeliverDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "库存或已批申请",
+            "sublabel": "库存部品、申请明细",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "出入库与发货",
+            "sublabel": "库房、数量、物流、流转单",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "frontend",
+            "label": "工程师签收和使用",
+            "sublabel": "签收、售出、返回类型",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "backend",
+            "label": "返回库房",
+            "sublabel": "填写返回信息和物流",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "仓库收货与销账",
+            "sublabel": "原返、良返、DOA等分支",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "库存和流转闭环",
+            "sublabel": "库存数量、阶段和履历",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "办理库存动作",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "实物流转",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "需返回部品",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "实物收货",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "同步结果",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "库存查询可按七类条件组合与关键字检索；详情含部品基本信息、价格、数量、履历、附件、主图。佳能部品价格和技术 FRU 资料不等于库存。",
+        "旧有 PL/PS/PR/PM 等出入库类型，对 PartsStockTable、PartsStock_DetailTable 写数量与来源。申请明细、库存名称/批次和流转明细使用不同主键，不能只保留显示的部品号。",
+        "PartsDeliver_MainTable/DetailTable 记录发货、签收、使用、返回和收货阶段。工程师在派工页的签收/使用/返回只是中间一段，不能代替库房发货和最终收货。",
+        "原返、良返、DOA等类型影响销账和库存回补；未返库部品View支撑按阶段追踪。相关未销账状态又会影响收费审核，物流链与财务链在此交叉。",
+        "附件以旧 TID/Type 等契约关联，编辑、删除和设主图有独立资格；旧某些财务按钮依赖外部脚本，未确认实现的部分不画成已验证动作。"
+      ],
+      "keys": [
+        "AppDetailID / NameID",
+        "PDDID：流转明细",
+        "PartsStock_DetailTable",
+        "PartsDeliver_DetailTable"
+      ],
+      "links": [
+        "11-parts-apply",
+        "13-parts-repair",
+        "08-charges"
+      ],
+      "evidence": [
+        "待移植/TQM/part/PartDetail.html",
+        "待移植/TQM/part/PartsDeliverDetail.html",
+        "docs/小程序与旧系统逐页业务差异审查-2026-09-06.md:853"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "库存或已批申请",
+          "sublabel": "库存部品、申请明细",
+          "width": 156,
+          "meaning": "库存部品、申请明细",
+          "surface": {
+            "display": [
+              "part/PartStockBrowse.html",
+              "part/PartDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "出入库与发货",
+          "sublabel": "库房、数量、物流、流转单",
+          "width": 156,
+          "meaning": "库房、数量、物流、流转单",
+          "surface": {
+            "display": [
+              "part/PartDetail.html",
+              "part/PartsDeliverDetail.html"
+            ],
+            "after": [
+              "part/PartsDeliverBrowse.html"
+            ],
+            "note": "库存操作弹窗及流转详情的物流区域"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "frontend",
+          "label": "工程师签收和使用",
+          "sublabel": "签收、售出、返回类型",
+          "width": 156,
+          "meaning": "签收、售出、返回类型",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html",
+              "part/PartsDeliverDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "backend",
+          "label": "返回库房",
+          "sublabel": "填写返回信息和物流",
+          "width": 156,
+          "meaning": "填写返回信息和物流",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html",
+              "part/PartsDeliverDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "仓库收货与销账",
+          "sublabel": "原返、良返、DOA等分支",
+          "width": 156,
+          "meaning": "原返、良返、DOA等分支",
+          "surface": {
+            "display": [
+              "part/PartsDeliverDetail.html"
+            ],
+            "after": [
+              "part/PartStockBrowse.html"
+            ],
+            "note": "库房收货和销账在流转详情，非工程师返回即完成"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "库存和流转闭环",
+          "sublabel": "库存数量、阶段和履历",
+          "width": 156,
+          "meaning": "库存数量、阶段和履历",
+          "surface": {
+            "display": [
+              "part/PartStockBrowse.html",
+              "part/PartsDeliverBrowse.html",
+              "part/PartDetail.html"
+            ],
+            "after": [],
+            "note": "原返/良返/DOA等结果进入库存和流转履历"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "办理库存动作",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "实物流转",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "需返回部品",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "实物收货",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "同步结果",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/12-parts-stock.html",
+      "spec": "specs/12-parts-stock.pages.workflow.json"
+    },
+    {
+      "id": "13-parts-repair",
+      "title": "部品维修与过程追溯",
+      "domain": "部品",
+      "pages": [
+        "part/PartsRepairBrowse.html",
+        "part/PartsRepairDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "部品维修查询",
+            "sublabel": "部品号、序号、状态、日期",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "维修基础档案",
+            "sublabel": "外观、故障、检测、分析",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "backend",
+            "label": "填写维修过程",
+            "sublabel": "维修日期、内容与结果",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "保存基础和过程表",
+            "sublabel": "独立PRID与过程记录",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "frontend",
+            "label": "查看过程与日志",
+            "sublabel": "修复结果、起止日期、修改",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "关联流转对象",
+            "sublabel": "PDDID追到原流转部品",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "打开维修记录",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "新增或编辑",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "保存",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "重读履历",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "保持原对象",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "查询来自 PartsRepairInfoView，详情基础数据来自 PartsRepairBaseInfo_Table，过程列表来自 PartsRepairProcess_Table。不能只显示库存卡片代替整个维修档案。",
+        "基础记录包含部品名、部品号、序列号、验证码、备注、关联 PDDID、故障、外观、检测、分析、结果及维修起止日期。",
+        "RepairInfoSave 按编辑类型更新基础信息；RepairProcessSave 单独新增或修改维修过程、日期和结果。过程详情按本过程主键读取，维修日志与地理记录是另一路关联信息。",
+        "该流程追踪部品维修，不等于直接改变客户派工技术关闭。是否由维修结果自动触发具体入库状态，必须以 handler 的实际分支和数据库定义核对，不能凭“修复”文案推断自动回补库存。"
+      ],
+      "keys": [
+        "PRID / PPID",
+        "PDDID",
+        "PartsRepairBaseInfo_Table",
+        "PartsRepairProcess_Table"
+      ],
+      "links": [
+        "12-parts-stock"
+      ],
+      "evidence": [
+        "待移植/TQM/part/PartsRepairDetail.html:592",
+        "待移植/TQM/part/PartsRepairDetail.html:686",
+        "待移植/TQM/part/PartsRepairDetail.html:708"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "部品维修查询",
+          "sublabel": "部品号、序号、状态、日期",
+          "width": 156,
+          "meaning": "部品号、序号、状态、日期",
+          "surface": {
+            "display": [
+              "part/PartsRepairBrowse.html"
+            ],
+            "after": [
+              "part/PartsRepairDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "维修基础档案",
+          "sublabel": "外观、故障、检测、分析",
+          "width": 156,
+          "meaning": "外观、故障、检测、分析",
+          "surface": {
+            "display": [
+              "part/PartsRepairDetail.html"
+            ],
+            "after": [],
+            "note": "外观/故障/测试/分析各编辑区域"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "backend",
+          "label": "填写维修过程",
+          "sublabel": "维修日期、内容与结果",
+          "width": 156,
+          "meaning": "维修日期、内容与结果",
+          "surface": {
+            "display": [
+              "part/PartsRepairDetail.html"
+            ],
+            "after": [],
+            "note": "过程编辑弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "保存基础和过程表",
+          "sublabel": "独立PRID与过程记录",
+          "width": 156,
+          "meaning": "独立PRID与过程记录",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartsRepairDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "frontend",
+          "label": "查看过程与日志",
+          "sublabel": "修复结果、起止日期、修改",
+          "width": 156,
+          "meaning": "修复结果、起止日期、修改",
+          "surface": {
+            "display": [
+              "part/PartsRepairDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "关联流转对象",
+          "sublabel": "PDDID追到原流转部品",
+          "width": 156,
+          "meaning": "PDDID追到原流转部品",
+          "surface": {
+            "display": [
+              "part/PartsRepairDetail.html"
+            ],
+            "after": [],
+            "note": "PDDID数据关联；不据字段存在推定可点击跳转"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "打开维修记录",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "新增或编辑",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "保存",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "重读履历",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "保持原对象",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/13-parts-repair.html",
+      "spec": "specs/13-parts-repair.pages.workflow.json"
+    },
+    {
+      "id": "14-leave",
+      "title": "休假申请、审核与日历",
+      "domain": "人事",
+      "pages": [
+        "hr/LeaveApplyBrowse.html",
+        "audit/LeaveApplytobeAudit.html",
+        "hr/LeaveBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "休假额度和申请",
+            "sublabel": "年度、假别、天数、开始日",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "按岗位选审核链",
+            "sublabel": "首审中、后续未审批",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "指定审核人处理",
+            "sublabel": "意见、假别、日期、天数",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "终审同意",
+            "sublabel": "申请状态与审核履历",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "生成工作日历",
+            "sublabel": "按休假日期写入日历",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "余额与休假查询",
+            "sublabel": "已休、待休、取消、结束",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "提交申请",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "审核",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "逐级完成",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "同意副作用",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "查询汇总",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            2,
+            "拒绝与结果通知",
+            "申请不进入同意日历链",
+            "security",
+            "不同意"
+          ]
+        ]
+      },
+      "rules": [
+        "HRLeaveApplyTable 保存申请，AuditTable.source=leaveApply 记录审批节点，附件通过 BasicAttachFileTable 的 TID+Type 关联。额度维护来自 HRLeaveTable，与申请主表不同。",
+        "岗位选择审核链：TE到TM/AM、SR到SM、AS到AM、PD到PM/指定负责人、FD到FM/指定负责人，其他管理岗位有特定上报分支，首审缺失还存在旧指定兜底人；实际人员以旧匹配结果为准。",
+        "审批限定当前指定审核人；旧审核可以调整假别、天数与开始日期，终审同意写申请结果并生成 SC_CalendarTable 休假日历，通知申请人。",
+        "本人待休且审批中的修改、休假中的提前结束、取消和已休状态有不同动作限制。旧修改主表和提前结束脚本有历史缺陷，不能把新版本的“修改后重审”画为旧有效流程。",
+        "余额公式沿旧业务为年假+放射假+换休-已休事假，并非所有假别都扣这一个余额。已休年度字段与跨年归属需核真实表/视图，提前结束是否清理已有日历不能凭申请状态变化推定。"
+      ],
+      "keys": [
+        "HRLeaveTable：额度",
+        "HRLeaveApplyTable：申请",
+        "AuditTable source=leaveApply",
+        "SC_CalendarTable"
+      ],
+      "links": [
+        "15-reimburse",
+        "19-collaboration",
+        "20-identity"
+      ],
+      "evidence": [
+        "待移植/TQM/hr/LeaveApplyBrowse.html",
+        "待移植/TQM/audit/LeaveApplytobeAudit.html",
+        "待移植/tools/tqaj.ashx:1364"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "休假额度和申请",
+          "sublabel": "年度、假别、天数、开始日",
+          "width": 156,
+          "meaning": "年度、假别、天数、开始日",
+          "surface": {
+            "display": [
+              "hr/LeaveBrowse.html",
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "after": [],
+            "note": "额度查询与申请弹窗分属两页"
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "按岗位选审核链",
+          "sublabel": "首审中、后续未审批",
+          "width": 156,
+          "meaning": "首审中、后续未审批",
+          "surface": {
+            "display": [],
+            "after": [
+              "audit/LeaveApplytobeAudit.html",
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "指定审核人处理",
+          "sublabel": "意见、假别、日期、天数",
+          "width": 156,
+          "meaning": "意见、假别、日期、天数",
+          "surface": {
+            "display": [
+              "audit/LeaveApplytobeAudit.html",
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "after": [],
+            "note": "当前审核人的审核区域/弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "终审同意",
+          "sublabel": "申请状态与审核履历",
+          "width": 156,
+          "meaning": "申请状态与审核履历",
+          "surface": {
+            "display": [],
+            "after": [
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "生成工作日历",
+          "sublabel": "按休假日期写入日历",
+          "width": 156,
+          "meaning": "按休假日期写入日历",
+          "surface": {
+            "display": [],
+            "after": [
+              "home/calander.html"
+            ],
+            "note": "终审同意生成的休假事件显示在日历"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "余额与休假查询",
+          "sublabel": "已休、待休、取消、结束",
+          "width": 156,
+          "meaning": "已休、待休、取消、结束",
+          "surface": {
+            "display": [
+              "hr/LeaveBrowse.html",
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "work",
+          "col": 0,
+          "type": "security",
+          "label": "拒绝与结果通知",
+          "sublabel": "申请不进入同意日历链",
+          "width": 172,
+          "meaning": "申请不进入同意日历链",
+          "surface": {
+            "display": [
+              "audit/LeaveApplytobeAudit.html"
+            ],
+            "after": [
+              "hr/LeaveApplyBrowse.html"
+            ],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "提交申请",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "审核",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "逐级完成",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "同意副作用",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "查询汇总",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "b0",
+          "label": "不同意",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/14-leave.html",
+      "spec": "specs/14-leave.pages.workflow.json"
+    },
+    {
+      "id": "15-reimburse",
+      "title": "报销、换休与休假额度",
+      "domain": "人事",
+      "pages": [
+        "dispatch/ReimburseBrowse.html",
+        "dispatch/ReimburseDetail.html",
+        "hr/SwapLeaveBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "报销查询和填写",
+            "sublabel": "派工、费用、补贴、借款",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "报销金额计算",
+            "sublabel": "半天天数与预借旅费",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "报销确认",
+            "sublabel": "按记录及角色操作",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "换休记录接续",
+            "sublabel": "姓名转login、日期、天数",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "换休维护与撤销",
+            "sublabel": "节假日、理由、关联派工",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "休假余额汇总",
+            "sublabel": "正常换休进入额度视图",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "填写明细",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "核对提交",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "换休联动",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "按规则更新",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "年度统计",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "报销查询按角色范围、人员、日期和派工等条件读取明细与统计。GM/GS/FD全国，M/AS区域等旧分支不能统一扩大为经理全国。",
+        "各类补贴天数允许小数，需保留半天；费用合计应扣预借旅费。报销与派工、人员和换休关联，天数精度不是纯显示问题。",
+        "换休按节假日日历依次判断：法定节假日3天、adjusted调休1天、changed已调休须理由、周末1天、普通工作日须理由。",
+        "批量维护按 login+日期+normal 状态找已有换休记录，存在则改、不存在则新增；编辑/撤销保存状态和修改痕迹。M/S/FD维护资格与普通查询资格不同。",
+        "HRLeaveView.sDays 等汇总是否排除已撤销换休依赖视图定义。旧报销打印目标文件未在基准提供，图不宣称已经可以打印。"
+      ],
+      "keys": [
+        "baoxiao",
+        "HRSwapLeaveTable：login+swapDate",
+        "HolidaysTable",
+        "HRLeaveView.sDays"
+      ],
+      "links": [
+        "14-leave",
+        "07-execution"
+      ],
+      "evidence": [
+        "待移植/TQM/dispatch/ReimburseDetail.html",
+        "待移植/tools/tqaj.ashx:1437"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "报销查询和填写",
+          "sublabel": "派工、费用、补贴、借款",
+          "width": 156,
+          "meaning": "派工、费用、补贴、借款",
+          "surface": {
+            "display": [
+              "dispatch/ReimburseBrowse.html",
+              "dispatch/ReimburseDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "报销金额计算",
+          "sublabel": "半天天数与预借旅费",
+          "width": 156,
+          "meaning": "半天天数与预借旅费",
+          "surface": {
+            "display": [
+              "dispatch/ReimburseDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "报销确认",
+          "sublabel": "按记录及角色操作",
+          "width": 156,
+          "meaning": "按记录及角色操作",
+          "surface": {
+            "display": [
+              "dispatch/ReimburseDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "换休记录接续",
+          "sublabel": "姓名转login、日期、天数",
+          "width": 156,
+          "meaning": "姓名转login、日期、天数",
+          "surface": {
+            "display": [],
+            "after": [
+              "hr/SwapLeaveBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "换休维护与撤销",
+          "sublabel": "节假日、理由、关联派工",
+          "width": 156,
+          "meaning": "节假日、理由、关联派工",
+          "surface": {
+            "display": [
+              "hr/SwapLeaveBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "休假余额汇总",
+          "sublabel": "正常换休进入额度视图",
+          "width": 156,
+          "meaning": "正常换休进入额度视图",
+          "surface": {
+            "display": [
+              "hr/LeaveBrowse.html"
+            ],
+            "after": [],
+            "note": "汇总依赖视图，不是页面直接同步余额表"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "填写明细",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "核对提交",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "换休联动",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "按规则更新",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "年度统计",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/15-reimburse.html",
+      "spec": "specs/15-reimburse.pages.workflow.json"
+    },
+    {
+      "id": "16-technical",
+      "title": "错误码、FRU 与技术查询",
+      "domain": "资料",
+      "pages": [
+        "document/CANONXCBrowse.html",
+        "document/Mx16Browse.html",
+        "document/AccessCodeBrowse.html",
+        "document/HologicErrorBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "选择设备资料类别",
+            "sublabel": "XC、MX16、Access、Hologic",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "输入代码或筛选项",
+            "sublabel": "位置、型号、关键词、类别",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "backend",
+            "label": "按对应规则解析",
+            "sublabel": "关键字优先或位置解码",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "读取专用码表",
+            "sublabel": "错误码、FRU、停产替代",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "frontend",
+            "label": "完整技术说明",
+            "sublabel": "原因、措施、描述、标志",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "关联流程图或部品资料",
+            "sublabel": "读取文档、指导排障",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "按设备分型",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "执行查询",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "匹配字段",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "展示结果",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "按有无文件分支",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "佳能42KW：位置9到18对应页面1到10，按错误码字符匹配；3F为正常。72KW：记录码取前13位，跳过F，其余按位置和HexCode匹配，过滤无效码；关键字有优先分支。",
+        "MX16包含错误码双语原因与措施、EOL停产替代、FRU技术数据三套查询。Access包含错误码和 FRU 两类；关键字非空时按原多字段OR搜索。",
+        "Hologic 按组、Lookup、显示String和关键字查 HOLOGICErrorTable，展示曝光中止/阻止、内外清除、重发、服务、故障、SN等标志与推荐措施。",
+        "技术页面是资料查询，不执行设备控制，不办理库存出入库。flowchart等资源地址可能是相对URL；真正打开要保留完整路径及资源部署条件。"
+      ],
+      "keys": [
+        "xcerror_Table / XcErroeLogSpellman72Table",
+        "Mx16ErrorListTable / MX16_FRU_LIST",
+        "AccessErrorCodeTable / AccessCT_FRU_List_v08",
+        "HOLOGICErrorTable"
+      ],
+      "links": [
+        "17-documents",
+        "12-parts-stock"
+      ],
+      "evidence": [
+        "待移植/TQM/document/CANONXCBrowse.html:347",
+        "待移植/TQM/document/Mx16Browse.html:609",
+        "待移植/TQM/document/HologicErrorBrowse.html:308"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "选择设备资料类别",
+          "sublabel": "XC、MX16、Access、Hologic",
+          "width": 156,
+          "meaning": "XC、MX16、Access、Hologic",
+          "surface": {
+            "display": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html",
+              "document/AccessCodeBrowse.html",
+              "document/HologicErrorBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "输入代码或筛选项",
+          "sublabel": "位置、型号、关键词、类别",
+          "width": 156,
+          "meaning": "位置、型号、关键词、类别",
+          "surface": {
+            "display": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html",
+              "document/AccessCodeBrowse.html",
+              "document/HologicErrorBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "backend",
+          "label": "按对应规则解析",
+          "sublabel": "关键字优先或位置解码",
+          "width": 156,
+          "meaning": "关键字优先或位置解码",
+          "surface": {
+            "display": [],
+            "after": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html",
+              "document/AccessCodeBrowse.html",
+              "document/HologicErrorBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "读取专用码表",
+          "sublabel": "错误码、FRU、停产替代",
+          "width": 156,
+          "meaning": "错误码、FRU、停产替代",
+          "surface": {
+            "display": [],
+            "after": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html",
+              "document/AccessCodeBrowse.html",
+              "document/HologicErrorBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "frontend",
+          "label": "完整技术说明",
+          "sublabel": "原因、措施、描述、标志",
+          "width": 156,
+          "meaning": "原因、措施、描述、标志",
+          "surface": {
+            "display": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html",
+              "document/AccessCodeBrowse.html",
+              "document/HologicErrorBrowse.html"
+            ],
+            "after": [],
+            "note": "同页列表/详情区域显示"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "关联流程图或部品资料",
+          "sublabel": "读取文档、指导排障",
+          "width": 156,
+          "meaning": "读取文档、指导排障",
+          "surface": {
+            "display": [
+              "document/CANONXCBrowse.html",
+              "document/Mx16Browse.html"
+            ],
+            "after": [],
+            "note": "流程图转文档查看器；FRU多为当前页资料"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "按设备分型",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "执行查询",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "匹配字段",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "展示结果",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "按有无文件分支",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/16-technical.html",
+      "spec": "specs/16-technical.pages.workflow.json"
+    },
+    {
+      "id": "17-documents",
+      "title": "手册、FSM、报告与公司文档",
+      "domain": "资料",
+      "pages": [
+        "document/ManualBrowse.html",
+        "document/FSMBrowse.html",
+        "document/ReportBrowse.html",
+        "document/DocumentBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "选择资料入口",
+            "sublabel": "手册、FSM、报告、公司文档",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "目录或条件检索",
+            "sublabel": "品牌、型号、日期、关键词",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "database",
+            "label": "读取目录或业务源",
+            "sublabel": "静态文件及不同资料视图",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "frontend",
+            "label": "资料详情与附件",
+            "sublabel": "按完整文件目标及记录键",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "记录报告阅读",
+            "sublabel": "仅报告库的阅读动作",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "打开资料文件",
+            "sublabel": "PDF查看与关联文档",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "进入资料类别",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "查询",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "打开结果",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "报告附件分支",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "文件目标",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "维修手册为静态目录，共330个文件目标，按品牌、模态、设备和分类展开；完整文件名可能含 &、空格和版本号，目录条数一致不等于目标一致。",
+        "FSM 读取 FSMCT_Table，含编号、主题、型号、类别、位置、发布日期和部品号；旧默认最近20条。公司文档来自 DocumentView，默认最近10条，正常/作废Cancel/失效Lose及生效失效日期有专门过滤。",
+        "报告资料库读取 ServiceReportView、service_report、ServiceReport_AttachFileTable，按 RefNo 关联内容和附件，阅读写 ServiceReport_ReadTable。旧默认最近10条，资料库无额外派工区域限制。",
+        "报告阅读记录是报告库的分支，不是手册/FSM/公司文档都要新增阅读记录。资料库的全国阅读与业务派工详情权限不能混为一谈。",
+        "下载依赖实际Upload文件、PDF查看器和URL编码，静态源码只能证明目标地址与调用；没有访问文件服务器验收部署。旧公司文档本页不提供上传删除，不补造文档管理能力。"
+      ],
+      "keys": [
+        "ServiceReportView → RefNo",
+        "ServiceReport_ReadTable.ArticleID",
+        "FSMCT_Table.location",
+        "DocumentView.FileID"
+      ],
+      "links": [
+        "07-execution",
+        "16-technical"
+      ],
+      "evidence": [
+        "待移植/TQM/document/ManualBrowse.html",
+        "待移植/TQM/document/ReportBrowse.html:673",
+        "待移植/TQM/document/DocumentBrowse.html:245"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "选择资料入口",
+          "sublabel": "手册、FSM、报告、公司文档",
+          "width": 156,
+          "meaning": "手册、FSM、报告、公司文档",
+          "surface": {
+            "display": [
+              "document/ManualBrowse.html",
+              "document/FSMBrowse.html",
+              "document/ReportBrowse.html",
+              "document/DocumentBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "目录或条件检索",
+          "sublabel": "品牌、型号、日期、关键词",
+          "width": 156,
+          "meaning": "品牌、型号、日期、关键词",
+          "surface": {
+            "display": [
+              "document/ManualBrowse.html",
+              "document/FSMBrowse.html",
+              "document/ReportBrowse.html",
+              "document/DocumentBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "database",
+          "label": "读取目录或业务源",
+          "sublabel": "静态文件及不同资料视图",
+          "width": 156,
+          "meaning": "静态文件及不同资料视图",
+          "surface": {
+            "display": [],
+            "after": [
+              "document/ManualBrowse.html",
+              "document/FSMBrowse.html",
+              "document/ReportBrowse.html",
+              "document/DocumentBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "frontend",
+          "label": "资料详情与附件",
+          "sublabel": "按完整文件目标及记录键",
+          "width": 156,
+          "meaning": "按完整文件目标及记录键",
+          "surface": {
+            "display": [
+              "document/ManualBrowse.html",
+              "document/FSMBrowse.html",
+              "document/ReportBrowse.html",
+              "document/DocumentBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "记录报告阅读",
+          "sublabel": "仅报告库的阅读动作",
+          "width": 156,
+          "meaning": "仅报告库的阅读动作",
+          "surface": {
+            "display": [],
+            "after": [
+              "document/ReportBrowse.html"
+            ],
+            "note": "仅报告库记录阅读，其他资料直接打开文件"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "打开资料文件",
+          "sublabel": "PDF查看与关联文档",
+          "width": 156,
+          "meaning": "PDF查看与关联文档",
+          "surface": {
+            "display": [],
+            "after": [],
+            "note": "旧PDF查看器/资源文件，无独立TQM业务HTML"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "进入资料类别",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "查询",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "打开结果",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "报告附件分支",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "文件目标",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "其他资料",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/17-documents.html",
+      "spec": "specs/17-documents.pages.workflow.json"
+    },
+    {
+      "id": "18-pricing",
+      "title": "保修、人工与部品报价",
+      "domain": "资料",
+      "pages": [
+        "crm/UIPriceBrowse.html",
+        "crm/PhilipsPriceBrowse.html",
+        "crm/SIMENSPriceBrowse.html",
+        "part/canonPartsBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "选择报价体系",
+            "sublabel": "联影、飞利浦、西门子、佳能",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "型号和服务筛选",
+            "sublabel": "BU、类别、合同或人工",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "database",
+            "label": "读取对应价表",
+            "sublabel": "年份、价格类型分别取源",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "backend",
+            "label": "按旧公式折算",
+            "sublabel": "折扣、服务方式与明细",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "frontend",
+            "label": "比较完整价格条件",
+            "sublabel": "币种、次数、保养、部品",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "客户方案参考",
+            "sublabel": "支持目标与商机判断",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "按品牌",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "查询价格",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "有计算的分支",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "查看报价",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "人工参考",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "联影2022用 UI_PriceTable，2024用 UIPrice2024s；BU、型号、类别、服务类型和两年版矩阵不能混用。DR按次人工2次起、单次人工加保养等表头是报价条件的一部分。",
+        "飞利浦包含 CSA 与战略部品价格，按旧页面实际 CutOff 字段计算折后价；西门子区分合同价格与不同人工价格映射。",
+        "佳能 canonPartsBrowse 查询价格和描述；库存数量及库存详情属于另一条链。报价结果可供业务判断，但未确认自动生成合同或订单的动作，因此末端为人工参考。",
+        "不同版本金额、币种、单位、服务覆盖、是否含人工/部品都应随结果保存展示语义，不只搬迁一个最终价格数字。"
+      ],
+      "keys": [
+        "UI_PriceTable / UIPrice2024s",
+        "CutOff：旧页面折扣字段",
+        "品牌价表与库存源分离"
+      ],
+      "links": [
+        "06-funnel",
+        "09-contract",
+        "12-parts-stock"
+      ],
+      "evidence": [
+        "待移植/TQM/crm/UIPriceBrowse.html:613",
+        "待移植/TQM/crm/PhilipsPriceBrowse.html",
+        "待移植/TQM/crm/SIMENSPriceBrowse.html"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "选择报价体系",
+          "sublabel": "联影、飞利浦、西门子、佳能",
+          "width": 156,
+          "meaning": "联影、飞利浦、西门子、佳能",
+          "surface": {
+            "display": [
+              "crm/UIPriceBrowse.html",
+              "crm/PhilipsPriceBrowse.html",
+              "crm/SIMENSPriceBrowse.html",
+              "part/canonPartsBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "型号和服务筛选",
+          "sublabel": "BU、类别、合同或人工",
+          "width": 156,
+          "meaning": "BU、类别、合同或人工",
+          "surface": {
+            "display": [
+              "crm/UIPriceBrowse.html",
+              "crm/PhilipsPriceBrowse.html",
+              "crm/SIMENSPriceBrowse.html",
+              "part/canonPartsBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "database",
+          "label": "读取对应价表",
+          "sublabel": "年份、价格类型分别取源",
+          "width": 156,
+          "meaning": "年份、价格类型分别取源",
+          "surface": {
+            "display": [],
+            "after": [
+              "crm/UIPriceBrowse.html",
+              "crm/PhilipsPriceBrowse.html",
+              "crm/SIMENSPriceBrowse.html",
+              "part/canonPartsBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "backend",
+          "label": "按旧公式折算",
+          "sublabel": "折扣、服务方式与明细",
+          "width": 156,
+          "meaning": "折扣、服务方式与明细",
+          "surface": {
+            "display": [
+              "crm/UIPriceBrowse.html",
+              "crm/PhilipsPriceBrowse.html",
+              "crm/SIMENSPriceBrowse.html"
+            ],
+            "after": [],
+            "note": "部分分支为直接字段展示"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "frontend",
+          "label": "比较完整价格条件",
+          "sublabel": "币种、次数、保养、部品",
+          "width": 156,
+          "meaning": "币种、次数、保养、部品",
+          "surface": {
+            "display": [
+              "crm/UIPriceBrowse.html",
+              "crm/PhilipsPriceBrowse.html",
+              "crm/SIMENSPriceBrowse.html",
+              "part/canonPartsBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "客户方案参考",
+          "sublabel": "支持目标与商机判断",
+          "width": 156,
+          "meaning": "支持目标与商机判断",
+          "surface": {
+            "display": [],
+            "after": [],
+            "note": "人工参考，不假定存在自动跳转合同的按钮"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "按品牌",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "查询价格",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "有计算的分支",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "查看报价",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "人工参考",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/18-pricing.html",
+      "spec": "specs/18-pricing.pages.workflow.json"
+    },
+    {
+      "id": "19-collaboration",
+      "title": "公告、人员、位置与工作日历",
+      "domain": "协同",
+      "pages": [
+        "home/Announcement.html",
+        "home/Announcement20260307.html",
+        "home/Directories.html",
+        "home/PersonalInfo.html",
+        "home/calander.html",
+        "home/getlocation.html",
+        "home/DiligentiaOfficeAddress.html",
+        "home/Help.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "员工工作入口",
+            "sublabel": "公告、通讯录、日历、位置",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "选择对象和动作",
+            "sublabel": "收件人、员工、日期、位置",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "backend",
+            "label": "对应内容读写",
+            "sublabel": "公告附件、头像、日历事件",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "业务记录与关联",
+            "sublabel": "已读、地点、人员、事件",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "messagebus",
+            "label": "消息与邮件队列",
+            "sublabel": "公告等需通知的动作",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "协同记录查询",
+            "sublabel": "公告详情、日历、办事处",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "进入分支",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "各自保存",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "记录结果",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "通知分支",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "内容可追溯",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "公告支持列表、详情、已读、附件、发布与收件范围。默认本人收件，高级检索另有区域/All分支；发布可不抄送自己。旧邮件队列写 SendType=定时，写入不等于已经送达。",
+        "通讯录可按姓名、部门、职务及电话等字段找人，再打开 PersonalInfo?login。本人档案、其他员工档案及头像更新资格须区分；不在图中暴露真实个人数据。",
+        "工作日历可查询并维护事件，页面主动定位、保存经纬度并反查地址。独立我的位置、工程师/商务实时出差和日历定位有不同业务用途。",
+        "日历还接受旅途、工作和休假等其他业务写入，因此从日历删除/变更的语义不能代替原业务单变更。办事处为地址/联系人信息，帮助页为静态栏目和资源链接。",
+        "Announcement20260307.html 是目录内日期版本，主首页实际指向 Announcement.html；本图将它登记为历史文件，未把其行为与当前入口叠加成双重通知流程。"
+      ],
+      "keys": [
+        "SC_CalendarTable",
+        "LocationTable",
+        "SendMessageTable / SendMailTable",
+        "login：员工档案对象"
+      ],
+      "links": [
+        "14-leave",
+        "07-execution",
+        "20-identity"
+      ],
+      "evidence": [
+        "待移植/TQM/home/Announcement.html",
+        "待移植/TQM/home/calander.html:396",
+        "待移植/TQM/home/Directories.html:166"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "员工工作入口",
+          "sublabel": "公告、通讯录、日历、位置",
+          "width": 156,
+          "meaning": "公告、通讯录、日历、位置",
+          "surface": {
+            "display": [
+              "home/Announcement.html",
+              "home/Directories.html",
+              "home/calander.html",
+              "home/getlocation.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "选择对象和动作",
+          "sublabel": "收件人、员工、日期、位置",
+          "width": 156,
+          "meaning": "收件人、员工、日期、位置",
+          "surface": {
+            "display": [
+              "home/Announcement.html",
+              "home/PersonalInfo.html",
+              "home/calander.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "backend",
+          "label": "对应内容读写",
+          "sublabel": "公告附件、头像、日历事件",
+          "width": 156,
+          "meaning": "公告附件、头像、日历事件",
+          "surface": {
+            "display": [
+              "home/Announcement.html",
+              "home/PersonalInfo.html",
+              "home/calander.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "业务记录与关联",
+          "sublabel": "已读、地点、人员、事件",
+          "width": 156,
+          "meaning": "已读、地点、人员、事件",
+          "surface": {
+            "display": [],
+            "after": [
+              "home/Announcement.html",
+              "home/calander.html",
+              "home/PersonalInfo.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "messagebus",
+          "label": "消息与邮件队列",
+          "sublabel": "公告等需通知的动作",
+          "width": 156,
+          "meaning": "公告等需通知的动作",
+          "surface": {
+            "display": [],
+            "after": [],
+            "note": "SendMessageTable/SendMailTable 无独立旧业务页"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "协同记录查询",
+          "sublabel": "公告详情、日历、办事处",
+          "width": 156,
+          "meaning": "公告详情、日历、办事处",
+          "surface": {
+            "display": [
+              "home/Announcement.html",
+              "home/calander.html",
+              "home/DiligentiaOfficeAddress.html",
+              "home/Help.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "进入分支",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "各自保存",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "记录结果",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "通知分支",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "内容可追溯",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "无需通知",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/19-collaboration.html",
+      "spec": "specs/19-collaboration.pages.workflow.json"
+    },
+    {
+      "id": "20-identity",
+      "title": "登录、数据范围与操作权限",
+      "domain": "协同",
+      "pages": [
+        "page-login.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "登录或业务深链",
+            "sublabel": "login、密码、原页面地址",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "security",
+            "label": "员工账号校验",
+            "sublabel": "正式/试用、密码摘要",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "database",
+            "label": "保存身份字段",
+            "sublabel": "角色、区域、部门、姓名",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "backend",
+            "label": "页面列表范围",
+            "sublabel": "全国、所在区、负责区、本人",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "security",
+            "label": "动作资格判断",
+            "sublabel": "经理、财务、指定审核人等",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "保存与续期返回",
+            "sublabel": "业务结果、原目标、超时",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "LoginCheck",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "登录成功",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "进入业务页",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "执行命令",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "按当前分支",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": [
+          [
+            1,
+            "拒绝或重新登录",
+            "无效账号、状态或会话",
+            "security",
+            "校验失败"
+          ]
+        ]
+      },
+      "rules": [
+        "LoginCheck 读取 HRPersonalInfoTable，仅正式或试用员工通过密码校验后登录。旧前端保存 login/name/Authority/area/myarea/department 等字段，登录守卫以240分钟为闲置阈值并在访问时续期。",
+        "未登录深链保存 currentUrl，成功可恢复；已有登录但过期分支会删除原地址，不能把所有过期场景都描述为支持恢复。",
+        "Authority 为旧页面实际字符串规则，GM、M、AS、FD、TP、PM等在不同页面承担不同含义；很多 indexOf(M) 是子串匹配，不能自行解释成正式角色继承树。",
+        "入口可见、列表数据范围、详情读取、写命令资格四层分别判断。指定审核人可跨区的场景不能再被通用区域条件挡住；某页全国查询也不表示该页任何人都能保存。",
+        "旧系统部分SQL条件由客户端拼接，写接口的二次校验分散。图描述实际条件来源，不把旧系统画成已具备集中RBAC或全面服务端鉴权。"
+      ],
+      "keys": [
+        "Authority / area / myarea / department",
+        "login 与 name 不可混用",
+        "currentUrl / loginDate"
+      ],
+      "links": [
+        "00-overview",
+        "01-service",
+        "09-contract",
+        "14-leave"
+      ],
+      "evidence": [
+        "待移植/tools/tqaj.ashx:124",
+        "待移植/tools/checkLogin.js:19",
+        "待移植/TQM/page-login.html:126"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "登录或业务深链",
+          "sublabel": "login、密码、原页面地址",
+          "width": 156,
+          "meaning": "login、密码、原页面地址",
+          "surface": {
+            "display": [
+              "page-login.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "security",
+          "label": "员工账号校验",
+          "sublabel": "正式/试用、密码摘要",
+          "width": 156,
+          "meaning": "正式/试用、密码摘要",
+          "surface": {
+            "display": [
+              "page-login.html"
+            ],
+            "after": [],
+            "note": "校验错误显示在登录页"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "database",
+          "label": "保存身份字段",
+          "sublabel": "角色、区域、部门、姓名",
+          "width": 156,
+          "meaning": "角色、区域、部门、姓名",
+          "surface": {
+            "display": [],
+            "after": [
+              "index.html"
+            ],
+            "note": "身份存入localStorage，进入首页或原深链"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "backend",
+          "label": "页面列表范围",
+          "sublabel": "全国、所在区、负责区、本人",
+          "width": 156,
+          "meaning": "全国、所在区、负责区、本人",
+          "surface": {
+            "display": [
+              "dispatch/DispatchBrowse.html",
+              "crm/CRMBrowse.html",
+              "finance/ContractBrowse.html"
+            ],
+            "after": [],
+            "note": "分别进入各业务列表；范围由具体页面决定"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "security",
+          "label": "动作资格判断",
+          "sublabel": "经理、财务、指定审核人等",
+          "width": 156,
+          "meaning": "经理、财务、指定审核人等",
+          "surface": {
+            "display": [
+              "audit/BUManagerDispatch.html",
+              "audit/ChargestobeAudit.html",
+              "audit/ContracttobeAudit.html",
+              "audit/LeaveApplytobeAudit.html"
+            ],
+            "after": [],
+            "note": "各实际业务页判断动作资格；不存在统一审核目录鉴权"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "保存与续期返回",
+          "sublabel": "业务结果、原目标、超时",
+          "width": 156,
+          "meaning": "业务结果、原目标、超时",
+          "surface": {
+            "display": [
+              "page-login.html",
+              "index.html"
+            ],
+            "after": [],
+            "note": "成功可回原业务地址；过期分支另行处理"
+          }
+        },
+        {
+          "id": "b0",
+          "lane": "start",
+          "col": 2,
+          "type": "security",
+          "label": "拒绝或重新登录",
+          "sublabel": "无效账号、状态或会话",
+          "width": 172,
+          "meaning": "无效账号、状态或会话",
+          "surface": {
+            "display": [
+              "page-login.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "LoginCheck",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "登录成功",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "进入业务页",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "执行命令",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "按当前分支",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "b0",
+          "label": "校验失败",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/20-identity.html",
+      "spec": "specs/20-identity.pages.workflow.json"
+    },
+    {
+      "id": "21-shukun",
+      "title": "数坤工单接单与派工",
+      "domain": "服务派工",
+      "pages": [
+        "dispatch/ShuKunSWOBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "数坤工单查询",
+            "sublabel": "SWO、计划日期、状态、附件",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "接单或拒单",
+            "sublabel": "互斥字段与处理意见",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "选择工程师派工",
+            "sublabel": "派工日期、备注、编号",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "创建正式业务记录",
+            "sublabel": "受付、在线、Service、STD",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "frontend",
+            "label": "派工执行",
+            "sublabel": "旅途、工时、报告、费用",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "messagebus",
+            "label": "数坤状态与通知",
+            "sublabel": "工单记录和任务双向追踪",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "接收工单",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "接单后安排",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "正式派工",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "TQS等RefNo",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "保存后查询",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "旧默认列表为全国、计划日前4天至后7天等条件；接单与拒单分别维护字段，切换时清理互斥状态并通知后续相关人员。",
+        "数坤派工不是只改 ShuKunSWOTable。旧正式派工同时创建 CallCenterReceiptTable、OnlineSupport_ServiceTable、ServiceTable、STD_Table，并保留对应工单与正式 RefNo 关联。",
+        "备注、工程师、计划/派工日期、接拒单信息与附件都属于工单内容；用户选择的工单ID不能被当作正式派工 RefNo。",
+        "正式任务接入与普通维修相同的执行、报告、收费及部品链。第三方系统的回调、实际消息发送和仓库外服务未提供完整源码，图不补画自动同步成功。"
+      ],
+      "keys": [
+        "ShuKunSWOTable.ID",
+        "SWO / TQS RefNo",
+        "CCNo / Service / STD"
+      ],
+      "links": [
+        "01-service",
+        "07-execution",
+        "08-charges"
+      ],
+      "evidence": [
+        "待移植/TQM/dispatch/ShuKunSWOBrowse.html",
+        "docs/小程序与旧系统逐页业务差异审查-2026-09-06.md:1517"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "数坤工单查询",
+          "sublabel": "SWO、计划日期、状态、附件",
+          "width": 156,
+          "meaning": "SWO、计划日期、状态、附件",
+          "surface": {
+            "display": [
+              "dispatch/ShuKunSWOBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "接单或拒单",
+          "sublabel": "互斥字段与处理意见",
+          "width": 156,
+          "meaning": "互斥字段与处理意见",
+          "surface": {
+            "display": [
+              "dispatch/ShuKunSWOBrowse.html"
+            ],
+            "after": [],
+            "note": "接单/拒单操作区域"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "选择工程师派工",
+          "sublabel": "派工日期、备注、编号",
+          "width": 156,
+          "meaning": "派工日期、备注、编号",
+          "surface": {
+            "display": [
+              "dispatch/ShuKunSWOBrowse.html"
+            ],
+            "after": [],
+            "note": "原页派工弹窗"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "创建正式业务记录",
+          "sublabel": "受付、在线、Service、STD",
+          "width": 156,
+          "meaning": "受付、在线、Service、STD",
+          "surface": {
+            "display": [],
+            "after": [
+              "dispatch/DispatchBrowse.html",
+              "home/RealtimeEngneer.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "frontend",
+          "label": "派工执行",
+          "sublabel": "旅途、工时、报告、费用",
+          "width": 156,
+          "meaning": "旅途、工时、报告、费用",
+          "surface": {
+            "display": [
+              "dispatch/DispatchDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "messagebus",
+          "label": "数坤状态与通知",
+          "sublabel": "工单记录和任务双向追踪",
+          "width": 156,
+          "meaning": "工单记录和任务双向追踪",
+          "surface": {
+            "display": [
+              "dispatch/ShuKunSWOBrowse.html"
+            ],
+            "after": [],
+            "note": "原页展示工单状态，消息发送由外部消费者完成"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "接收工单",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "接单后安排",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "正式派工",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "TQS等RefNo",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "保存后通知",
+          "role": "async"
+        }
+      ],
+      "html": "diagrams/21-shukun.html",
+      "spec": "specs/21-shukun.pages.workflow.json"
+    },
+    {
+      "id": "22-scoring",
+      "title": "报告提交与派工评分",
+      "domain": "服务派工",
+      "pages": [
+        "dispatch/DispatchScoreBrowse.html",
+        "dispatch/DispatchScoreDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "派工评分查询",
+            "sublabel": "报告状态、评分状态、BU",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "打开派工与报告",
+            "sublabel": "工程师、故障、报告内容",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "security",
+            "label": "选择评分分支",
+            "sublabel": "技术、经理等原评分项",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "填写分项与评价",
+            "sublabel": "原评分表及报告字段",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "backend",
+            "label": "按原口径统计",
+            "sublabel": "工程师、tech、ZHF等",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "评分履历与结果",
+            "sublabel": "已评、未评、报告跟进",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "RefNo",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "按角色",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "保存评分",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "汇总",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "查询与复核",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "评分查询区分是否提交报告、技术评分、经理评分及 BU 等条件；“有评分日期”不能代替“报告已提交”。",
+        "旧评分详情有不同评分分支，保存 service_report 和评分表分项、评分人及评价，不是只向 DispatchScoreView 写一个总分。",
+        "统计按原工程师 RequesterBy 及 tech/ZHF 等字段计算；区域 Area 或 Worker 的任意分组不等价。权限、分项可编辑条件要按旧详情实际事件分支执行。",
+        "评分来源于任务和报告，但不自动代表技术关闭、费用确认或财务结清；这些状态在不同业务链上分别维护。"
+      ],
+      "keys": [
+        "RefNo",
+        "service_report",
+        "DispatchScoreView",
+        "RequesterBy / tech / ZHF"
+      ],
+      "links": [
+        "07-execution",
+        "17-documents"
+      ],
+      "evidence": [
+        "待移植/TQM/dispatch/DispatchScoreDetail.html",
+        "docs/小程序与旧系统逐页业务差异审查-2026-09-06.md:1488"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "派工评分查询",
+          "sublabel": "报告状态、评分状态、BU",
+          "width": 156,
+          "meaning": "报告状态、评分状态、BU",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreBrowse.html"
+            ],
+            "after": [
+              "dispatch/DispatchScoreDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "打开派工与报告",
+          "sublabel": "工程师、故障、报告内容",
+          "width": 156,
+          "meaning": "工程师、故障、报告内容",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "security",
+          "label": "选择评分分支",
+          "sublabel": "技术、经理等原评分项",
+          "width": 156,
+          "meaning": "技术、经理等原评分项",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "填写分项与评价",
+          "sublabel": "原评分表及报告字段",
+          "width": 156,
+          "meaning": "原评分表及报告字段",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreDetail.html"
+            ],
+            "after": [
+              "dispatch/DispatchScoreBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "backend",
+          "label": "按原口径统计",
+          "sublabel": "工程师、tech、ZHF等",
+          "width": 156,
+          "meaning": "工程师、tech、ZHF等",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreBrowse.html"
+            ],
+            "after": [],
+            "note": "原页统计区域"
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "评分履历与结果",
+          "sublabel": "已评、未评、报告跟进",
+          "width": 156,
+          "meaning": "已评、未评、报告跟进",
+          "surface": {
+            "display": [
+              "dispatch/DispatchScoreBrowse.html",
+              "dispatch/DispatchScoreDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "RefNo",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "按角色",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "保存评分",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "汇总",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "查询与复核",
+          "role": "main"
+        }
+      ],
+      "html": "diagrams/22-scoring.html",
+      "spec": "specs/22-scoring.pages.workflow.json"
+    },
+    {
+      "id": "23-einvoice",
+      "title": "数电票据上传与维护",
+      "domain": "财务",
+      "pages": [
+        "finance/InvoiceBrowse.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "数电票据查询",
+            "sublabel": "本人、票号、状态、日期",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "frontend",
+            "label": "新增或打开票据",
+            "sublabel": "同页详情弹窗",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "backend",
+            "label": "上传文件与识别",
+            "sublabel": "图像二维码及人工补录",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "database",
+            "label": "保存票据信息",
+            "sublabel": "票号、金额、归属、状态",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "frontend",
+            "label": "维护和预览",
+            "sublabel": "修改状态、说明与票面",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "external",
+            "label": "列表重新展示",
+            "sublabel": "票据内容与附件路径",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "选择操作",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "选择票据文件",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "SaveInvoice",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "读取原ID",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "保存结果",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "InvoiceBrowse 同页提供查询、新增、详情、上传和编辑；默认查询本人最近10条，并按票号查重。",
+        "上传返回文件路径，图像分支尝试识别二维码并回填票号、代码、金额和开票日期，随后由表单提交实际票据信息；不能把上传成功等同于票据记录已保存。",
+        "SaveInvoice保存InvoiceType、InvoiceNo、InvoiceCode、InvoiceAmount、InvoiceDate、InvoiceOwner、Prints、Status、Purchaser、Remarks、R_Remarks、FilePath及旧状态。",
+        "这是数电票据资产的管理；不自动创建收费来源的Receipt_ApplyTable，也不自动产生到款认领。"
+      ],
+      "keys": [
+        "eInvoiceTable.ID",
+        "FilePath / FileName",
+        "R_Status / R_ID"
+      ],
+      "links": [
+        "10-invoice",
+        "15-reimburse"
+      ],
+      "evidence": [
+        "待移植/TQM/finance/InvoiceBrowse.html:719",
+        "待移植/TQM/finance/InvoiceBrowse.html:890"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "数电票据查询",
+          "sublabel": "本人、票号、状态、日期",
+          "width": 156,
+          "meaning": "本人、票号、状态、日期",
+          "surface": {
+            "display": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "frontend",
+          "label": "新增或打开票据",
+          "sublabel": "同页详情弹窗",
+          "width": 156,
+          "meaning": "同页详情弹窗",
+          "surface": {
+            "display": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "after": [],
+            "note": "同页新增/详情弹窗"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "backend",
+          "label": "上传文件与识别",
+          "sublabel": "图像二维码及人工补录",
+          "width": 156,
+          "meaning": "图像二维码及人工补录",
+          "surface": {
+            "display": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "after": [],
+            "note": "上传区域与二维码识别回填"
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "database",
+          "label": "保存票据信息",
+          "sublabel": "票号、金额、归属、状态",
+          "width": 156,
+          "meaning": "票号、金额、归属、状态",
+          "surface": {
+            "display": [],
+            "after": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "frontend",
+          "label": "维护和预览",
+          "sublabel": "修改状态、说明与票面",
+          "width": 156,
+          "meaning": "修改状态、说明与票面",
+          "surface": {
+            "display": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "external",
+          "label": "列表重新展示",
+          "sublabel": "票据内容与附件路径",
+          "width": 156,
+          "meaning": "票据内容与附件路径",
+          "surface": {
+            "display": [
+              "finance/InvoiceBrowse.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "选择操作",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "选择票据文件",
+          "role": "main"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "SaveInvoice",
+          "role": "main"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "读取原ID",
+          "role": "main"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "保存结果",
+          "role": "main"
+        },
+        {
+          "from": "n1",
+          "to": "n3",
+          "label": "沿用原文件",
+          "role": "branch"
+        }
+      ],
+      "html": "diagrams/23-einvoice.html",
+      "spec": "specs/23-einvoice.pages.workflow.json"
+    },
+    {
+      "id": "24-parts-finance",
+      "title": "部品成本核销与财务确认",
+      "domain": "部品",
+      "pages": [
+        "part/PartsDeliverDetail.html"
+      ],
+      "flow": {
+        "nodes": [
+          {
+            "id": "n0",
+            "lane": "start",
+            "col": 0,
+            "type": "frontend",
+            "label": "流转详情财务区域",
+            "sublabel": "成本、核销说明、人员",
+            "width": 156
+          },
+          {
+            "id": "n1",
+            "lane": "start",
+            "col": 1,
+            "type": "backend",
+            "label": "库房核销方法",
+            "sublabel": "界面事件接线待确认",
+            "width": 156
+          },
+          {
+            "id": "n2",
+            "lane": "work",
+            "col": 1,
+            "type": "database",
+            "label": "写核销记录",
+            "sublabel": "新增或更新VerifyTable",
+            "width": 156
+          },
+          {
+            "id": "n3",
+            "lane": "work",
+            "col": 2,
+            "type": "backend",
+            "label": "财务确认方法",
+            "sublabel": "界面按钮接线待确认",
+            "width": 156
+          },
+          {
+            "id": "n4",
+            "lane": "end",
+            "col": 2,
+            "type": "database",
+            "label": "写确认和操作日志",
+            "sublabel": "财务人员、日期、成本履历",
+            "width": 156
+          },
+          {
+            "id": "n5",
+            "lane": "end",
+            "col": 3,
+            "type": "frontend",
+            "label": "流转和库存履历",
+            "sublabel": "详情展示核销与确认信息",
+            "width": 156
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "接口能力",
+            "role": "main"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "保存核算成本",
+            "role": "main"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "接口能力",
+            "role": "main"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "更新原核销ID",
+            "role": "main"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "重新读取",
+            "role": "main"
+          }
+        ],
+        "mainPath": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "branches": []
+      },
+      "rules": [
+        "PartsDeliverDetail存在财务核销区域和财务确认按钮；本基准未确认所有按钮与外部脚本接线。图中的方法间箭头表示后台能力及数据依赖，不代表已经证明用户可完整点击走通。",
+        "UpdateStockForFinanceOff按ID新增或更新PartsDeliver_VerifyTable的成本、备注、核销人和时间，同时追加PartsStock_DetailTable的核销记录和Parts_UpdateTable日志。",
+        "UpdateStockForFinanceComfire更新已有核销ID的finance_worker/finance_date及相关字段，并追加财务确认库存履历和修改日志。两个方法都包含事务，但不能据此认定页面会按严格次序调用。",
+        "流转页还有DOA使用类型；HandlerPart路由声明故障描述、鉴定、原因、到货、换货和维修图片等方法。本次未在对应文件找到这些DOA方法的完整实现及独立TQM页面，因此登记为源码依赖缺口，不虚构一条已可用DOA审批链。"
+      ],
+      "keys": [
+        "PartsDeliver_VerifyTable.ID",
+        "PDDID / PDMID / NameID",
+        "verify_worker / finance_worker"
+      ],
+      "links": [
+        "12-parts-stock",
+        "13-parts-repair",
+        "08-charges"
+      ],
+      "evidence": [
+        "待移植/TQM/part/PartsDeliverDetail.html:205",
+        "待移植/tools/HandlerPart.ashx:2055",
+        "待移植/tools/HandlerPart.ashx:2113"
+      ],
+      "steps": [
+        {
+          "id": "n0",
+          "lane": "start",
+          "col": 0,
+          "type": "frontend",
+          "label": "流转详情财务区域",
+          "sublabel": "成本、核销说明、人员",
+          "width": 156,
+          "meaning": "成本、核销说明、人员",
+          "surface": {
+            "display": [
+              "part/PartsDeliverDetail.html"
+            ],
+            "after": [],
+            "note": "财务核销区域"
+          }
+        },
+        {
+          "id": "n1",
+          "lane": "start",
+          "col": 1,
+          "type": "backend",
+          "label": "库房核销方法",
+          "sublabel": "界面事件接线待确认",
+          "width": 156,
+          "meaning": "界面事件接线待确认",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartsDeliverDetail.html"
+            ],
+            "note": "后台方法已提供；按钮接线待确认"
+          }
+        },
+        {
+          "id": "n2",
+          "lane": "work",
+          "col": 1,
+          "type": "database",
+          "label": "写核销记录",
+          "sublabel": "新增或更新VerifyTable",
+          "width": 156,
+          "meaning": "新增或更新VerifyTable",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartsDeliverDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n3",
+          "lane": "work",
+          "col": 2,
+          "type": "backend",
+          "label": "财务确认方法",
+          "sublabel": "界面按钮接线待确认",
+          "width": 156,
+          "meaning": "界面按钮接线待确认",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartsDeliverDetail.html"
+            ],
+            "note": "后台方法已提供；财务确认按钮接线待确认"
+          }
+        },
+        {
+          "id": "n4",
+          "lane": "end",
+          "col": 2,
+          "type": "database",
+          "label": "写确认和操作日志",
+          "sublabel": "财务人员、日期、成本履历",
+          "width": 156,
+          "meaning": "财务人员、日期、成本履历",
+          "surface": {
+            "display": [],
+            "after": [
+              "part/PartsDeliverDetail.html",
+              "part/PartDetail.html"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "n5",
+          "lane": "end",
+          "col": 3,
+          "type": "frontend",
+          "label": "流转和库存履历",
+          "sublabel": "详情展示核销与确认信息",
+          "width": 156,
+          "meaning": "详情展示核销与确认信息",
+          "surface": {
+            "display": [
+              "part/PartsDeliverDetail.html",
+              "part/PartDetail.html"
+            ],
+            "after": [],
+            "note": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "n0",
+          "to": "n1",
+          "label": "接口能力",
+          "role": "main",
+          "variant": "dashed"
+        },
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "保存核算成本",
+          "role": "main",
+          "variant": "dashed"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "接口能力",
+          "role": "main",
+          "variant": "dashed"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "更新原核销ID",
+          "role": "main",
+          "variant": "dashed"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "重新读取",
+          "role": "main",
+          "variant": "dashed"
+        }
+      ],
+      "html": "diagrams/24-parts-finance.html",
+      "spec": "specs/24-parts-finance.pages.workflow.json"
+    }
+  ],
+  "boundaries": [
+    "基准：待移植/TQM 与 待移植/tools；绘制日期：2026-09-07。按当前旧页面和有效处理方法归纳，审查报告只作为可追溯的辅助证据。",
+    "箭头表示标注的导航、数据关联、条件流转或副作用。章节中的跨模块链接表示关联业务，不意味着每条业务单都必须经过全部章节。",
+    "覆盖旧业务HTML页面清单；第三方库、模板、图标伪HTML、SDK演示不属于旧业务。被引用却未提供的页面、打印目标和外部帮助类明确列为待确认。",
+    "没有连接生产数据库，也未执行真实审批、财务、库存或通知写入。视图定义、触发器、默认值、唯一键、文件部署、消息发送消费者仍需运行环境复核。",
+    "保留旧系统自身的占位、权限分散和审批跳号等事实；图不是一份新业务设计，也不能用作“迁移已还原”的证明。"
+  ],
+  "inventory": [
+    {
+      "path": "apply/Application.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "apply/DispatchApply.html",
+      "chapters": [
+        "01-service"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "apply/NoServiceApply.html",
+      "chapters": [
+        "02-nonservice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "apply/PartsApply.html",
+      "chapters": [
+        "11-parts-apply"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "apply/VisitPlanApply.html",
+      "chapters": [
+        "05-plan"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/Audit.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/BUManagerDispatch.html",
+      "chapters": [
+        "01-service"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/ChargestobeAudit.html",
+      "chapters": [
+        "08-charges"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/ContracttobeAudit.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/LeaveApplytobeAudit.html",
+      "chapters": [
+        "14-leave"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/NoChargestobeAudit.html",
+      "chapters": [
+        "08-charges"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/NoServicetobeAudit.html",
+      "chapters": [
+        "02-nonservice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/OnlineSupport.html",
+      "chapters": [
+        "01-service"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/PartsApplytobeAudit.html",
+      "chapters": [
+        "11-parts-apply"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/PaymenttobeAudit.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/PurchasetobeAudit.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "audit/VisitPlantobeAudit.html",
+      "chapters": [
+        "05-plan"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/CRMBrowse.html",
+      "chapters": [
+        "04-crm"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/CRMDetail.html",
+      "chapters": [
+        "04-crm"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/CRMindex.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/FunnelBrowse.html",
+      "chapters": [
+        "06-funnel"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/FunnelDetail.html",
+      "chapters": [
+        "06-funnel"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/PhilipsPriceBrowse.html",
+      "chapters": [
+        "18-pricing"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/SIMENSPriceBrowse.html",
+      "chapters": [
+        "18-pricing"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/UIPriceBrowse.html",
+      "chapters": [
+        "18-pricing"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/VisitPlanBrowse.html",
+      "chapters": [
+        "05-plan"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "crm/VisitPlanDetail.html",
+      "chapters": [
+        "05-plan"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/BlackBoardBrowse.html",
+      "chapters": [
+        "03-maintain"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/DispatchBrowse.html",
+      "chapters": [
+        "07-execution"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/DispatchDetail.html",
+      "chapters": [
+        "07-execution"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/Dispatchindex.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/DispatchScoreBrowse.html",
+      "chapters": [
+        "22-scoring"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/DispatchScoreDetail.html",
+      "chapters": [
+        "22-scoring"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/MaintainBrowse.html",
+      "chapters": [
+        "03-maintain"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/MaintainDetail.html",
+      "chapters": [
+        "03-maintain"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/OnlineSupportBrowse.html",
+      "chapters": [
+        "01-service"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/OnlineSupportDetail.html",
+      "chapters": [
+        "01-service"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/ReimburseBrowse.html",
+      "chapters": [
+        "15-reimburse"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/ReimburseDetail.html",
+      "chapters": [
+        "15-reimburse"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/ShuKunSWOBrowse.html",
+      "chapters": [
+        "21-shukun"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "dispatch/VisitPlanDetail.html",
+      "chapters": [
+        "05-plan"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/AccessCodeBrowse.html",
+      "chapters": [
+        "16-technical"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/CANONXCBrowse.html",
+      "chapters": [
+        "16-technical"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/Documentation.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/DocumentBrowse.html",
+      "chapters": [
+        "17-documents"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/FSMBrowse.html",
+      "chapters": [
+        "17-documents"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/HologicErrorBrowse.html",
+      "chapters": [
+        "16-technical"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/ManualBrowse.html",
+      "chapters": [
+        "17-documents"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/Mx16Browse.html",
+      "chapters": [
+        "16-technical"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "document/ReportBrowse.html",
+      "chapters": [
+        "17-documents"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/Accountindex.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ChargesBrowse.html",
+      "chapters": [
+        "08-charges"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ChargesDetail.html",
+      "chapters": [
+        "08-charges"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ClaimBrowse.html",
+      "chapters": [
+        "10-invoice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ContractBrowse.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ContractDetail.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/IncomeBrowse.html",
+      "chapters": [
+        "10-invoice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/InvoiceBrowse.html",
+      "chapters": [
+        "10-invoice",
+        "23-einvoice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/PaymentBrowse.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/PurchaseBrowse.html",
+      "chapters": [
+        "09-contract"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ReceiptApply.html",
+      "chapters": [
+        "10-invoice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "finance/ReceiptBrowse.html",
+      "chapters": [
+        "10-invoice"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/Announcement.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/Announcement20260307.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "历史日期版本"
+    },
+    {
+      "path": "home/BlackBoardBrowse.html",
+      "chapters": [
+        "03-maintain"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/calander.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/DiligentiaOfficeAddress.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/Directories.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/getlocation.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/Help.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/PersonalInfo.html",
+      "chapters": [
+        "19-collaboration"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/RealtimeBusiness.html",
+      "chapters": [
+        "07-execution"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "home/RealtimeEngneer.html",
+      "chapters": [
+        "07-execution"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "hr/LeaveApplyBrowse.html",
+      "chapters": [
+        "14-leave"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "hr/LeaveBrowse.html",
+      "chapters": [
+        "14-leave"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "hr/SwapLeaveBrowse.html",
+      "chapters": [
+        "15-reimburse"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "index.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "other/Other.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "page-login.html",
+      "chapters": [
+        "20-identity"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/canonPartsBrowse.html",
+      "chapters": [
+        "18-pricing"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartDetail.html",
+      "chapters": [
+        "12-parts-stock"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartsDeliverBrowse.html",
+      "chapters": [
+        "12-parts-stock"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartsDeliverDetail.html",
+      "chapters": [
+        "12-parts-stock",
+        "24-parts-finance"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/Partsindex.html",
+      "chapters": [
+        "00-overview"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartsRepairBrowse.html",
+      "chapters": [
+        "13-parts-repair"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartsRepairDetail.html",
+      "chapters": [
+        "13-parts-repair"
+      ],
+      "status": "业务页面或模块入口"
+    },
+    {
+      "path": "part/PartStockBrowse.html",
+      "chapters": [
+        "12-parts-stock"
+      ],
+      "status": "业务页面或模块入口"
+    }
+  ],
+  "unresolved": [
+    {
+      "target": "CompanyBrowse.html",
+      "from": "index.html:1344",
+      "status": "首页函数引用，TQM基准未提供目标文件"
+    },
+    {
+      "target": "dispatch_baoxiao_detailprn.html",
+      "from": "dispatch/ReimburseDetail.html",
+      "status": "报销打印引用，基准未提供打印目标"
+    },
+    {
+      "target": "部品DOA鉴定/换货等方法",
+      "from": "tools/HandlerPart.ashx:146",
+      "status": "存在接口分支声明，完整方法及独立业务页未确认"
+    },
+    {
+      "target": "部品财务核销按钮接线",
+      "from": "part/PartsDeliverDetail.html:885",
+      "status": "界面和后台方法分别存在，完整点击接线待确认"
+    },
+    {
+      "target": "WX帮助类和消息消费者",
+      "from": "tools/*.ashx",
+      "status": "外部依赖，不能据队列写入推定消息已送达"
+    }
+  ],
+  "date": "2026-09-07",
+  "pageCount": 87
+}

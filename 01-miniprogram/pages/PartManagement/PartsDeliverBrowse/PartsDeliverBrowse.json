@@ -1,0 +1,12 @@
+{
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "出库部品",
+  "backgroundColor": "#f3f5f2",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 160
+}

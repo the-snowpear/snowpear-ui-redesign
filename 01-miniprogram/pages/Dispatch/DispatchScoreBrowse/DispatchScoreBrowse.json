@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "派工评分",
+  "navigationBarBackgroundColor": "#F7F9FC",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "auth-state": "/components/auth-state/auth-state",
+    "file-upload-picker": "/components/file-upload-picker/file-upload-picker",
+    "list-load-state": "/components/list-load-state/list-load-state"
+  }
+}

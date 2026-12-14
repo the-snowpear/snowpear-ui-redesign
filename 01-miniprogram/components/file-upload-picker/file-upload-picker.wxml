@@ -1,0 +1,3 @@
+<view class="upload-picker upload-picker-{{variant}} {{disabled ? 'is-disabled' : ''}}" bindtap="openSourceSheet" hover-class="upload-picker-hover" hover-stay-time="80">
+  <text class="upload-picker-text">{{text}}</text>
+</view>

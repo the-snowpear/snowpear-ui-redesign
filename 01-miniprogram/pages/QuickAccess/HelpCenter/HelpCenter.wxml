@@ -1,0 +1,102 @@
+<page-meta
+  root-background-color="#F0F6FF"
+  background-color="#F0F6FF"
+  background-text-style="light"
+></page-meta>
+
+<auth-state page-mode="{{true}}" state="{{pageAuthState}}" message="{{pageAuthMessage}}" mounted="{{pageAuthMounted}}" title="{{pageAuthTitle}}" custom-navigation="{{pageAuthCustomNavigation}}" bind:retry="retryPageAuth" />
+<block wx:if="{{pageAuthMounted}}">
+<view class="help-page">
+  <view class="help-ambient ambient-a"></view>
+  <view class="help-ambient ambient-b"></view>
+  <view class="help-ambient ambient-c"></view>
+
+  <view class="top-nav-shell" style="{{topNavShellStyle}}">
+    <view class="top-nav-row" style="{{topNavRowStyle}}">
+      <view class="top-nav-side" style="{{topNavSideStyle}}">
+        <view class="nav-back-btn" bindtap="goBack" hover-class="icon-hover" hover-stay-time="80">
+          <view class="nav-back-arrow"></view>
+        </view>
+      </view>
+      <view class="top-nav-title-wrap" style="{{topNavTitleWrapStyle}}">
+        <text class="top-nav-title">{{texts.pageTitle}}</text>
+      </view>
+      <view class="top-nav-side is-trailing" style="{{topNavSideStyle}}"></view>
+    </view>
+  </view>
+
+  <view class="top-nav-placeholder" style="{{topNavPlaceholderStyle}}"></view>
+
+  <view class="help-content">
+    <view wx:if="{{isLoading && !hasLoaded}}" class="help-enter-block entered" style="transition-delay: 0ms;">
+      <view class="help-group-list">
+        <block wx:for="{{skeletonGroups}}" wx:key="*this" wx:for-index="index">
+          <view class="help-skeleton-card help-depth-{{index % 3}}" style="animation-delay: {{60 + index * 90}}ms;">
+            <view class="help-skeleton-head">
+              <view class="help-skeleton-line help-skeleton-line-title"></view>
+              <view class="help-skeleton-line help-skeleton-line-count"></view>
+            </view>
+            <view class="help-skeleton-line"></view>
+            <view class="help-skeleton-line help-skeleton-line-long"></view>
+            <view class="help-skeleton-item">
+              <view class="help-skeleton-thumb"></view>
+              <view class="help-skeleton-copy">
+                <view class="help-skeleton-line help-skeleton-line-title"></view>
+                <view class="help-skeleton-line help-skeleton-line-long"></view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{categories.length}}" class="help-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="help-group-list">
+        <block wx:for="{{categories}}" wx:key="key" wx:for-item="group" wx:for-index="groupIndex">
+          <view class="help-group-card help-depth-{{groupIndex % 3}}">
+            <view class="help-group-head">
+              <view class="help-group-copy">
+                <text class="help-group-title">{{group.title}}</text>
+                <text class="help-group-note">{{group.subtitle}}</text>
+              </view>
+              <text class="help-group-count">{{group.itemCount}}{{texts.resourceCountSuffix}}</text>
+            </view>
+
+            <view wx:if="{{group.items.length}}" class="help-item-list">
+              <block wx:for="{{group.items}}" wx:key="id" wx:for-item="item" wx:for-index="itemIndex">
+                <view
+                  class="help-item"
+                  bindtap="openHelpResource"
+                  data-category-index="{{groupIndex}}"
+                  data-item-index="{{itemIndex}}"
+                  hover-class="help-item-hover"
+                  hover-stay-time="80"
+                >
+                  <view class="help-item-copy">
+                    <text class="help-item-title">{{item.title}}</text>
+                    <text class="help-item-note">{{item.metaText}}</text>
+                  </view>
+                  <text class="help-item-action">{{activeDownloadId === item.id ? texts.downloading : item.actionText}}</text>
+                </view>
+              </block>
+            </view>
+
+            <view wx:else class="help-group-empty">
+              <text class="help-group-empty-text">{{group.title}}</text>
+              <text class="help-group-empty-note">{{group.subtitle}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:elif="{{hasLoaded}}" class="help-enter-block {{isEntered ? 'entered' : ''}}" style="transition-delay: 0ms;">
+      <view class="help-empty-card">
+        <text class="help-empty-title">{{texts.emptyTitle}}</text>
+        <text class="help-empty-subtitle">{{texts.emptySubtitle}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+</block>

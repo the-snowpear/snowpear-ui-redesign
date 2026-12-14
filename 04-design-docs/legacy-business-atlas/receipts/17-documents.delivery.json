@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\specs\\17-documents.pages.workflow.json",
+  "output": "D:\\Project\\Senparc.Weixin.Sample.WxOpen\\docs\\legacy-business-atlas\\diagrams\\17-documents.html",
+  "specification": {
+    "sha256": "7f573a1ed5bbf7281fba0b2ec025f7fdca411360658ddf889507584ce2291aad",
+    "bytes": 3296
+  },
+  "artifact": {
+    "sha256": "805c38d3b4d2d5a9d6c2da20127a15fd2861d98622130c78dbe21755150031ef",
+    "bytes": 707539
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

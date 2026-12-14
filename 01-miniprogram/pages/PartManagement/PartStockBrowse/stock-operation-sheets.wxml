@@ -1,0 +1,94 @@
+<!-- 表单复用本页详情面板与字段样式；操作区固定在 scroll-view 外。 -->
+<view wx:if="{{inVisible}}" class="charges-detail-mask stock-operation-mask {{inEntered ? 'is-visible' : ''}}" catchtap="closeStockIn" catchtouchmove="noop">
+  <view class="stock-drawer-backdrop"></view>
+  <view class="charges-detail-panel stock-operation-panel {{inEntered ? 'is-visible' : ''}}" catchtap="noop">
+    <view class="filter-drag-bar"><view class="filter-drag-indicator"></view></view>
+    <view class="filter-head" catchtouchmove="noop"><text class="filter-title">部品入库</text><view class="filter-close" catchtap="closeStockIn"><view class="filter-close-x"><view class="filter-close-line filter-close-line-a"></view><view class="filter-close-line filter-close-line-b"></view></view></view></view>
+    <scroll-view scroll-y class="charges-detail-scroll" enhanced="true" show-scrollbar="false">
+      <view class="charges-detail-content stock-form">
+        <text class="filter-label">在库部品查询</text>
+        <picker range="{{identifierOptions}}" range-key="label" value="{{identifierIndex}}" bindchange="onIdentifierSelector" disabled="{{stockSaving}}"><view class="filter-picker">{{identifierOptions[identifierIndex].label}}</view></picker>
+        <view class="stock-form-inline"><input placeholder="输入序列号或防伪号" value="{{inForm.identifier}}" data-field="identifier" bindinput="onStockInInput" disabled="{{stockSaving}}"/><button size="mini" bindtap="findExistingStock" disabled="{{stockSaving}}">在库查询</button></view>
+        <text wx:if="{{inMessage}}" class="stock-form-message">{{inMessage}}</text>
+        <text class="filter-label">部品型号查询</text>
+        <picker range="{{modelSelectorOptions}}" range-key="label" value="{{modelSelectorIndex}}" bindchange="onModelSelector" disabled="{{stockSaving}}"><view class="filter-picker">{{modelSelectorOptions[modelSelectorIndex].label}}前缀</view></picker>
+        <view class="stock-form-inline"><input placeholder="输入型号关键字" value="{{inForm.modelKeyword}}" data-field="modelKeyword" bindinput="onStockInInput" disabled="{{stockSaving}}"/><button size="mini" bindtap="searchPartModels" disabled="{{stockSaving}}">部品查询</button></view>
+        <picker wx:if="{{modelOptions.length}}" range="{{modelOptions}}" range-key="label" value="{{modelIndex}}" bindchange="onModelSelected" disabled="{{stockSaving}}"><view class="filter-picker">{{modelOptions[modelIndex].label}}</view></picker>
+        <text wx:if="{{modelHasLoaded && !modelError}}" class="parts-mini-meta">{{modelTotal ? '请从型号列表选择；可缩小关键字继续查询。' : '未找到部品型号'}} 共{{modelTotal}}条，已加载{{modelLoadedCount}}条。</text>
+        <button wx:if="{{modelHasMore && !modelError}}" size="mini" bindtap="loadMoreStockModels" disabled="{{stockSaving || modelLoading}}">加载更多型号</button>
+        <text wx:if="{{modelError}}" class="stock-form-message">{{modelError}}</text>
+        <list-load-state state="{{modelLoadState}}" bindretry="retryStockModels"/>
+        <text class="filter-label">PartsName</text><input value="{{inForm.partsName}}" placeholder="请查询并选择部品" disabled="{{true}}"/>
+        <text class="filter-label">PartsNo</text><input value="{{inForm.partsNo}}" placeholder="请查询并选择部品" disabled="{{true}}"/>
+        <block wx:for="{{inFields}}" wx:key="key" wx:for-item="field">
+          <view class="stock-form-field"><text class="filter-label">{{field.label}}</text>
+            <picker wx:if="{{field.type === 'picker'}}" range="{{field.options}}" range-key="label" value="{{field.index}}" data-field="{{field.key}}" bindchange="onStockInPicker" disabled="{{stockSaving}}"><view class="filter-picker">{{field.options[field.index].label}}</view></picker>
+            <textarea wx:elif="{{field.type === 'textarea'}}" value="{{field.value}}" data-field="{{field.key}}" bindinput="onStockInInput" maxlength="-1" disabled="{{stockSaving}}"/>
+            <input wx:else value="{{field.value}}" data-field="{{field.key}}" data-mode="in" data-check="{{field.checkIdentifier}}" bindinput="onStockInInput" bindblur="onStockIdentifierBlur" maxlength="-1" disabled="{{stockSaving}}"/>
+          </view>
+        </block>
+        <text class="filter-label">入库数量</text><input type="number" value="{{inForm.quantity}}" data-field="quantity" bindinput="onStockInInput" disabled="{{stockSaving}}"/>
+        <text class="filter-label">受付单号</text><input value="{{inForm.refNo}}" data-field="refNo" bindinput="onStockInInput" disabled="{{stockSaving}}"/>
+      </view>
+    </scroll-view>
+    <view class="filter-actions"><button class="filter-btn filter-btn-reset" bindtap="closeStockIn">取消</button><button class="filter-btn filter-btn-submit" bindtap="saveStockIn" loading="{{stockSaving}}" disabled="{{stockSaving || (inForm.newOrOld === 'Old' && (inForm.nowStock > 0 || inForm.lastStock > 0))}}">保存</button></view>
+  </view>
+</view>
+
+<view wx:if="{{outVisible}}" class="charges-detail-mask stock-operation-mask {{outEntered ? 'is-visible' : ''}}" catchtap="closeStockOut" catchtouchmove="noop">
+  <view class="stock-drawer-backdrop"></view>
+  <view class="charges-detail-panel stock-operation-panel {{outEntered ? 'is-visible' : ''}}" catchtap="noop">
+    <view class="filter-drag-bar"><view class="filter-drag-indicator"></view></view>
+    <view class="filter-head" catchtouchmove="noop"><text class="filter-title">部品出库</text><view class="filter-close" catchtap="closeStockOut"><view class="filter-close-x"><view class="filter-close-line filter-close-line-a"></view><view class="filter-close-line filter-close-line-b"></view></view></view></view>
+    <scroll-view scroll-y class="charges-detail-scroll" enhanced="true" show-scrollbar="false">
+      <view class="charges-detail-content stock-form">
+        <text class="filter-label">出库类型</text><picker range="{{outTypeOptions}}" range-key="label" value="{{outTypeIndex}}" bindchange="onOutTypeChange" disabled="{{stockSaving}}"><view class="filter-picker">{{outTypeOptions[outTypeIndex].label}}</view></picker>
+        <block wx:if="{{outForm.type !== 'move'}}">
+          <text class="filter-label">客户查询</text><view class="stock-form-inline"><input value="{{outForm.keyword}}" data-field="keyword" bindinput="onStockOutInput" placeholder="输入客户名称" disabled="{{stockSaving}}"/><button size="mini" bindtap="searchStockOutCustomers" disabled="{{stockSaving}}">查询</button></view>
+          <picker range="{{outCustomerOptions}}" range-key="label" value="{{outCustomerIndex}}" bindchange="onStockOutCustomer" disabled="{{stockSaving}}"><view class="filter-picker">{{outCustomerOptions[outCustomerIndex].label}}</view></picker>
+        </block>
+        <block wx:if="{{outForm.type === 'lend' || outForm.type === 'repair'}}">
+          <text class="filter-label">部品申请</text><picker range="{{outApplicationOptions}}" range-key="label" value="{{outApplicationIndex}}" bindchange="onStockOutApplication" disabled="{{stockSaving}}"><view class="filter-picker stock-wrap-value">{{outApplicationOptions[outApplicationIndex].label}}</view></picker>
+          <text class="parts-mini-meta">受付号：{{outForm.refNo || '--'}}</text>
+        </block>
+        <block wx:elif="{{outForm.type === 'move'}}"><text class="filter-label">目标库房</text><picker range="{{operationOptions.storeHouses}}" range-key="label" value="{{outStoreIndex}}" bindchange="onStockOutStore" disabled="{{stockSaving}}"><view class="filter-picker">{{operationOptions.storeHouses[outStoreIndex].label}}</view></picker></block>
+        <block wx:else><text class="filter-label">接收单位（可输入、可通过客户查询选择）</text><input value="{{outForm.customer}}" data-field="customer" bindinput="onStockOutInput" disabled="{{stockSaving}}"/></block>
+        <block wx:if="{{outForm.type === 'return' || outForm.type === 'move'}}">
+          <text class="filter-label">接收人（可输入、可选择）</text><input value="{{outForm.receiver}}" data-field="receiver" bindinput="onStockOutInput" disabled="{{stockSaving}}"/>
+          <picker range="{{operationOptions.receivers}}" range-key="label" value="{{outReceiverIndex}}" bindchange="onStockOutReceiver" disabled="{{stockSaving}}"><view class="filter-picker">选择接收人</view></picker>
+        </block>
+        <text class="filter-label">相关说明</text><textarea value="{{outForm.memos}}" data-field="memos" bindinput="onStockOutInput" placeholder="借出、归还备注或移库原因" maxlength="-1" disabled="{{stockSaving}}"/>
+        <block wx:for="{{outParts}}" wx:key="nameId" wx:for-item="part">
+          <view class="parts-mini-card">
+            <view class="parts-mini-head"><text class="parts-mini-title">{{part.partsName}}</text><button size="mini" data-id="{{part.nameId}}" bindtap="removeStockOutPart" disabled="{{stockSaving}}">移除</button></view>
+            <text class="parts-mini-meta">{{part.partsNo}}</text><text class="parts-mini-meta">SN：{{part.seriesNo}} / 防伪：{{part.captcha}}</text>
+            <view class="stock-quantity-row"><text>数量（最多{{part.maxQuantity}}）</text><button size="mini" data-id="{{part.nameId}}" data-delta="-1" bindtap="changeStockOutQuantity" disabled="{{stockSaving}}">−</button><text>{{part.quantity}}</text><button size="mini" data-id="{{part.nameId}}" data-delta="1" bindtap="changeStockOutQuantity" disabled="{{stockSaving}}">＋</button></view>
+            <block wx:if="{{outForm.type === 'lend' || outForm.type === 'repair'}}"><text class="filter-label">申请明细</text><picker range="{{outDetailOptions}}" range-key="label" value="{{part.appDetailIndex}}" data-id="{{part.nameId}}" bindchange="onStockOutDetail" disabled="{{stockSaving}}"><view class="filter-picker stock-wrap-value">{{outDetailOptions[part.appDetailIndex].label}}</view></picker></block>
+          </view>
+        </block>
+        <text wx:if="{{!outParts.length}}" class="stock-form-message">尚未选择出库部品，请关闭面板后从库存卡片加入。</text>
+      </view>
+    </scroll-view>
+    <view class="filter-actions"><button class="filter-btn filter-btn-reset" bindtap="closeStockOut">取消</button><button class="filter-btn filter-btn-submit" bindtap="saveStockOut" disabled="{{stockSaving}}" loading="{{stockSaving}}">保存</button></view>
+  </view>
+</view>
+
+<view wx:if="{{attachmentUploadVisible}}" class="charges-detail-mask stock-operation-mask stock-upload-mask {{attachmentUploadEntered ? 'is-visible' : ''}}" catchtap="closeAttachmentUpload" catchtouchmove="noop">
+  <view class="stock-drawer-backdrop"></view>
+  <view class="charges-detail-panel stock-operation-panel {{attachmentUploadEntered ? 'is-visible' : ''}}" catchtap="noop">
+    <view class="filter-drag-bar"><view class="filter-drag-indicator"></view></view>
+    <view class="filter-head" catchtouchmove="noop"><text class="filter-title">上传附件</text><view class="filter-close" catchtap="closeAttachmentUpload"><view class="filter-close-x"><view class="filter-close-line filter-close-line-a"></view><view class="filter-close-line filter-close-line-b"></view></view></view></view>
+    <scroll-view scroll-y class="charges-detail-scroll" enhanced="true" show-scrollbar="false"><view class="charges-detail-content">
+      <file-upload-picker text="选择文件" count="9" disabled="{{stockSaving}}" bindselect="onAttachmentSelect"/>
+      <text class="parts-mini-meta">文件全部上传后，勾选需要关联到该部品的附件并保存。</text>
+      <checkbox-group bindchange="onPendingAttachmentChange"><block wx:for="{{pendingAttachments}}" wx:key="id" wx:for-item="file">
+        <view class="parts-mini-card"><label><checkbox value="{{file.id}}" checked="{{file.selected}}" disabled="{{stockSaving}}"/>{{file.fileName}}</label>
+          <image wx:if="{{file.isImage}}" class="stock-attachment-image" src="{{file.path}}" mode="aspectFit" data-id="{{file.id}}" bindtap="previewPendingAttachment"/>
+          <text class="parts-mini-meta">{{file.status === 'ready' ? '上传完成，待保存' : (file.status === 'uploading' ? '上传中...' : file.error)}}</text>
+          <button wx:if="{{file.status === 'failed'}}" size="mini" data-id="{{file.id}}" bindtap="retryPendingAttachment" disabled="{{stockSaving}}">重试上传</button>
+        </view>
+      </block></checkbox-group>
+    </view></scroll-view>
+    <view class="filter-actions"><button class="filter-btn filter-btn-reset" bindtap="closeAttachmentUpload">关闭</button><button class="filter-btn filter-btn-submit" bindtap="saveStockAttachments" loading="{{stockSaving}}" disabled="{{stockSaving}}">保存勾选附件</button></view>
+  </view>
+</view>

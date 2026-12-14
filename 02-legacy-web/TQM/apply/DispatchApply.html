@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+   
+    <script src="/js/jquery-3.6.0.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <h4 class="mb-0 text-center">维修受付</h4>
+            <div class="row">
+                <div class="form-group input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">关键字</span>
+                    </div>
+                    <input type="text" class="form-control" required="" id="keywords">
+                    <div class="input-group-append">
+                        <button class="btn  btn-info" type="button" id="keywordSearch">查询</button>
+                    </div>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">用户</span>
+                    </div>
+                    <select class="form-control selectpicker" id="customerselect">
+                        <option>请选择</option>
+                    </select>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">设备</span>
+                    </div>
+                    <select class="form-control selectpicker" id="modelselect">
+                        <option value="select">请选择</option>
+                    </select>
+                </div>
+                <div class="form-group" id="RefNoalertdiv">
+                    <div class="alert alert-danger" role="alert">
+                        <p id="RefNoalertlabel">该设备有未完成的残件，默认按残件派工！请选择正确的OriRefNo！
+                            如果不是同一故障，请在下面《受付来源》处选择正确的来源。</p>
+                    </div>
+                </div>
+                <div class="form-group  input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">受付来源</span>
+                    </div>
+                    <select class="form-control selectpicker" id="applysource">
+                        <option value="select">请选择</option>
+                        <option>医院报修</option>
+                        <option>厂家派单</option>
+                        <option>残件受付</option>
+                        <option>代理商报修</option>
+                        <option>CMC800报修</option>
+                        <option>维修商务报修</option>
+                        <option>维修营业报修</option>
+                    </select>
+                </div>
+                <div class="form-group  input-group" id="OriRefNoDiv">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">OriRefNo</span>
+                    </div>
+                    <select class="form-control selectpicker" id="OriRefNoselect">
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <div class="form-group ">
+                        <label class="text-mute small">联系人姓名</label>
+                        <input type="text" class="form-control " required="" id="contactname" >
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="form-group ">
+                        <label class="text-mute small">联系人职务</label>
+                        <select class="form-control selectpicker" id="contactselect">
+                            <option>请选择</option>
+                            <option>院长</option>
+                            <option>科主任</option>
+                            <option>医师</option>
+                            <option>设备科长</option>
+                            <option>工程师</option>
+                            <option>技师</option>
+                            <option>其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="form-group ">
+                        <label class="text-mute small">联系人电话</label>
+                        <input type="text" class="form-control " required="" id="contactphone" >
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="philipsdiv">
+                <div class="col-12">
+                    <div class="form-group ">
+                        <div class="alert alert-danger" role="alert">
+                            <p>请输入工单号及派单日期！</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group ">
+                        <label class="text-mute small">工单编号</label>
+                        <input type="text" class="form-control " required="" id="SWO" >
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group ">
+                        <label class="text-mute small">派单日期</label>
+                        <input type="text" class="form-control " required="" id="SWODate" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group">
+                        <span class="text-mute small">备注</span>
+                        <textarea class="form-control" id="Note" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <a href="#" id="sumbitbtn" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()"><span>确     认</span></a>
+        
+        </div>
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, department,suozaiarea,SApparatusID,OriCount,Producer
+
+        $(document).ready(function() {
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/assets/img/user3.png");
+            }
+        //    GetAuthority();
+        //    Uselog();
+            $('#RefNoalertdiv').hide();
+            $('#OriRefNoDiv').hide();
+            $('#philipsdiv').hide();
+        });
+//获取人员权限，
+    /*    function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }*/
+        //关键字查询按键
+	    $('#keywordSearch').click(function () {
+            var keywords = $('#keywords').val();
+            if (keywords.length != 0){
+                $('select[id="customerselect"]').html("");
+                $('select[id="modelselect"]').html("");
+                $('#modelselect').append('<option value="select" >请选择</option>');
+                $('#modelselect').selectpicker('refresh');
+                var pd = { "t": "GetCustomerNameSelectList", "keyword": keywords }
+                $.ajax({
+                    type: "post",
+                    url: "/tools/Handler.ashx",
+                    data: pd,
+                    dataType: "Json",
+                    success: function (data) {
+                        if (data.status != "-1") {
+                            var dataobj = eval("(" + data.status + ")");
+                        $('#customerselect').append('<option value="select" >请选择</option>');
+                            $.each(dataobj.root, function (i, item) {
+                                var title = item.Customer;
+                                var value = item.CustomerID;
+                                $('#customerselect').append('<option value="' + value + '">' + title + '</option>');
+                            }
+                            );
+                            $('#customerselect').selectpicker('refresh');
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                    }
+                });
+            }
+            else{
+                $('select[id="customerselect"]').html("");
+                $('#customerselect').append('<option value="select" >请选择</option>');
+                $('#customerselect').selectpicker('refresh');
+            }
+        });
+//受付弹窗, 用户选择框改变时，获取AJAX值，列出用户设备
+        $('#customerselect').on('change', function () {
+            GetApparatusModel();
+        })
+//获取AJAX值，列出用户设备
+	    function GetApparatusModel(){  
+		    var userselected = $('#customerselect').val();
+		    $('select[id="modelselect"]').html("");
+			var pd = { "t": "GetModelSelectList", "CustomerID": userselected }
+			$.ajax({
+				type: "post",
+				url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+                        $('#modelselect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            $('#modelselect').append('<option value="' + item.SApparatusID + '">' + item.ApparatusModel + '</option>');
+                        }
+                        );
+						$('#modelselect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }
+//受付弹窗, 设备选择框改变时，获取最新联系人、判断是否PHILIPS设备、是否重复受付、是否有残件
+        $('#modelselect').on('change', function () {
+            SApparatusID = $('#modelselect').val();
+            var applysource = $('#applysource').val();
+         //   alert(SApparatusID);
+            var pd = { "t": "GetMaintenanceRelate", "SApparatusID": SApparatusID }
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj;
+                    
+                    if (data.CCNoCount == '0'){
+                            dataobj = eval("(" + data.contact + ")");
+                            $.each(dataobj.root, function (i, item) {
+                                $('#contactname').val(item.联系人姓名);
+                                $('#contactphone').val(item.联系人电话);
+                                if (item.联系人职务 != ""){
+                                    $('#contactselect').selectpicker('val', item.联系人职务).trigger("change");       //默认选中
+                                }
+                            });
+                        if (data.tatol == '0'){
+                            $('#RefNoalertdiv').hide();
+                            $('#OriRefNoDiv').hide();
+                            $('#applysource').selectpicker('val', 'select').trigger("change");       //默认选中
+                        }
+                        else{
+                            $('#RefNoalertdiv').show();
+                            $('#OriRefNoDiv').show();
+                            $('select[id="OriRefNoselect"]').html("");
+                            $('#OriRefNoselect').append('<option value="select" >请选择</option>');
+                            dataobj = eval("(" + data.orirefno + ")");
+                            $.each(dataobj.root, function (i, item) {
+                                $('#OriRefNoselect').append('<option value="' + item.OriRefNo + '">' + item.OriRefNo + '</option>');
+                            });
+                            $('#OriRefNoselect').selectpicker('refresh');
+                            $('#applysource').selectpicker('val', '残件受付').trigger("change");       //默认选中
+                        }
+                        dataobj = eval("(" + data.philips + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            Producer = item.Producer;
+                            if (item.Producer == "PHILIPS" || applysource == '厂家派单'){
+                                $('#philipsdiv').show();  
+                            }
+                            else{
+                                $('#philipsdiv').hide();
+                            }
+                        });
+                        $('#sumbitbtn').show();
+                    }
+                    else{
+                        alert("已有报修案件正在处理中！请不要重复受付。");
+                        $('#sumbitbtn').hide();
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+           
+        });
+        $('#applysource').on('change', function () {
+            SApparatusID = $('#modelselect').val();
+            var applysource = $('#applysource').val();
+            if (applysource == "残件受付")
+            {
+                GetOriRefNoList(); 
+            }
+            else{
+                $('#RefNoalertdiv').hide();
+                $('#OriRefNoDiv').hide();  
+            }
+            if (applysource == '厂家派单'){
+                $('#philipsdiv').show();  
+            }
+            else{
+                if (Producer != 'PHILIPS')
+                {  
+                    $('#philipsdiv').hide();  
+                }
+            }
+        });
+        //获取残件母号列表
+        function GetOriRefNoList() {
+         //   SApparatusID = $('#modelselect').val();
+            var applysource = $('#applysource').val();
+            var pd = { "t": "GetOriRefNoList", "SApparatusID": SApparatusID}
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    OriCount = data.tatol;
+                    if (data.tatol == '0'){
+                      
+                            $('#RefNoalertdiv').show();
+                            $('#OriRefNoDiv').hide();
+                            $('#RefNoalertlabel').html("此设备没有可受付残件!");
+                        
+                    }
+                    else{
+                        
+                            $('#RefNoalertdiv').hide();
+                            $('#OriRefNoDiv').show();
+                       
+                        $('select[id="OriRefNoselect"]').html("");
+                        $('#OriRefNoselect').append('<option value="select" >请选择</option>');
+                        var dataobj = eval("(" + data.orirefno + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            $('#OriRefNoselect').append('<option value="' + item.OriRefNo + '">' + item.OriRefNo + '</option>');
+                        });
+                        $('#OriRefNoselect').selectpicker('refresh');
+                        
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+        }
+        
+        //受付保存
+        function Sumbit() {
+            var strOk = "OK";
+            var strMess = "";
+            SApparatusID = $('#modelselect').val();
+            var applysource = $('#applysource').val();
+            var OriRefNoselect = $('#OriRefNoselect').val();
+            var contactname = $('#contactname').val();
+            var contactselect = $('#contactselect').val();
+            var contactphone = $('#contactphone').val();
+            var SWO = $('#SWO').val();
+            var SWODate = $('#SWODate').val();
+            var Note = $('#Note').val();
+            if (SApparatusID == "select")
+            {
+                strOk = "noOK";
+                strMess += "请选择设备！";
+            }
+            if (applysource == "残件受付" && OriRefNoselect == "select")
+            {
+                strOk = "noOK";
+                strMess += "残件受付,必须选择母号码！";
+            }
+            if(contactname == "" || contactselect =="select" || contactphone =="")
+            {
+                strOk = "noOK";
+                strMess += "联系人信息不完整！";
+            }
+            if (strOk == "OK")
+            {
+                if(confirm("确实要保存维修受付吗？")){
+                    var pd = { "t": "MaintenanceApplaySave", "SApparatusID": SApparatusID, "name": diliname, "applysource": applysource, "OriRefNoselect": OriRefNoselect, "contactname": contactname, "contactselect": contactselect, "contactphone": contactphone, "Note": Note,"SWO":SWO, "SWODate":SWODate}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerU.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert(data.status);
+                        //    alert("已完成维修受付！");
+                            window.history.go(-1);
+                           
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+                }
+                else{
+                    alert("你已取消保存！！");
+                }
+            }
+            else{
+                alert(strMess);
+            }
+        }
+        
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

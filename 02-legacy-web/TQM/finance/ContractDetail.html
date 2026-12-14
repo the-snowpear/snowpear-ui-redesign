@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+
+    <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="OneUIUX,Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/js/bootstrap-datepicker-master/dist/css/bootstrap-datepicker3.min.css">
+    
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <!-- Custom styles for this template -->
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+    <link href="/TQM/assets/css/style-dilimobile.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- #include file="tqloader.html" -->
+    <div class="container-fluid pageloader">
+        <div class="row h-100">
+            <div class="col-12 align-self-start text-center">
+            </div>
+            <div class="col-12 align-self-center text-center">
+                <div class="loader-logo">
+                    <div class="logo">天勤<span>e</span><span>维</span>
+                        <div class="loader-roller">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <h4 class="logo-text"><span>天勤安捷</span><small>医疗科技</small></h4>
+                </div>
+            </div>
+            <div class="col-12 align-self-end text-center">
+                <p class="my-5">Please wait<br><small class="text-mute">A world of Service is loading...</small></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+
+        <div class="container my-4">
+            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">合同详情</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="Cost-tab" data-toggle="tab" href="#Cost" role="tab" aria-controls="Cost-tab" aria-selected="false">合同履历<small><span class="badge badge-primary badge-pill" id="ContractHistoryCount"></span></small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">发票履历<small><span class="badge badge-primary badge-pill" id="ReceiptHistoryCount"></span></small></a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-primary btn-sm" onclick="EditClick()">编辑</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-warning btn-sm" onclick="VerifyClick()">复核</button>
+                            </div>
+                            <div class="col-3" id="btnReceipt">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-success btn-sm" onclick="ReceiptClick()">开票</button>
+                            </div>
+                            <div class="col-3" id="btnPayment">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-success btn-sm" onclick="PaymentClick()">付款</button>
+                            </div>
+                            <div class="col-3">
+                                <button type="button" class="btn-block btn-rounded text-white shadow btn btn-info btn-sm" onclick="RefNoClick()">关联</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small" id="signlabel"></span>
+                                    <input type="text" class="form-control " required=""  id="CustomerName" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">最终用户</span>
+                                    <input type="text" class="form-control " required=""  id="EndUserName" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <span class="text-mute small">用户设备型号</span>
+                                    <input type="text" class="form-control " required=""  id="ApparatusModel" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同号码</span>
+                                    <input type="text" class="form-control " required=""  id="ContractID" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">签订公司</span>
+                                    <input type="text" class="form-control " required=""  id="Company" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同分类</span>
+                                    <input type="text" class="form-control " required=""  id="Class" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">分类项目</span>
+                                    <input type="text" class="form-control " required=""  id="Type" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同状态</span>
+                                    <select class="selectpicker form-control" id="selectStatus" disabled>
+                                        <option>请选择</option>
+                                        <option>签定中</option>
+                                        <option>正常</option>
+                                        <option>过期</option>
+                                        <option>未执行</option>
+                                        <option>作废</option>
+                                        </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同金额</span>
+                                    <input type="text" class="form-control " required=""  id="ContractAmount" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12" id="divMaintenance">
+                                <div class="form-group">
+                                    <span class="text-mute small">合同内容</span>
+                                    <p id="panMaintenance" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-12"  id="divSpecialItem">
+                                <div class="form-group">
+                                    <span class="text-mute small">特殊条款</span>
+                                    <p id="panSpecialItem" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">设备现状</span>
+                                    <select class="selectpicker form-control" id="selectModelStatus" disabled>
+                                        <option>请选择</option>
+                                        <option>良好</option>
+                                        <option>小故障</option>
+                                        <option>故障（无部品）</option>
+                                        <option>故障（部品）</option>
+                                        <option>故障（大件）</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">关联号码</span>
+                                    <input type="text" class="form-control " required=""  id="RelationNo" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">签订人</span>
+                                    <select class="selectpicker form-control" id="selectSignWorker" disabled>
+                                        <option>请选择</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <span class="text-mute small">签订时间</span>
+                                    <input type="text" class="form-control " required=""  id="DateSign" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6" id="divBeginDate">
+                                <div class="form-group">
+                                    <span class="text-mute small">开始日期</span>
+                                    <input type="text" class="form-control " required=""  id="DateBegin" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6" id="divEndDate">
+                                <div class="form-group">
+                                    <span class="text-mute small">结束日期</span>
+                                    <input type="text" class="form-control " required=""  id="DateEnd" disabled>
+                                </div>
+                            </div>
+                            <div class="col-4" id="divUptime">
+                                <div class="form-group">
+                                    <span class="text-mute small">开机率</span>
+                                    <input type="text" class="form-control " required=""  id="Uptime" disabled>
+                                </div>
+                            </div>
+                            <div class="col-4" id="divPMS">
+                                <div class="form-group">
+                                    <span class="text-mute small">点检次数（/年）</span>
+                                    <input type="text" class="form-control " required=""  id="PMS" disabled>
+                                </div>
+                            </div>
+                            <div class="col-4" id="divPartsDiscount">
+                                <div class="form-group">
+                                    <span class="text-mute small">部品折扣</span>
+                                    <input type="text" class="form-control " required=""  id="PartsDiscount" disabled>
+                                </div>
+                            </div>
+                            <div class="col-12" id="divMemo">
+                                <div class="form-group">
+                                    <span class="text-mute small">备注</span>
+                                    <p id="panMemo" class="textcontainer" contenteditable="false" ></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="btn_div">
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-info text-white btn-block btn-rounded shadow" onclick="CancelInput()" id="btn-VisitPlanCancel"><span>取消</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="Sumbit()" id="btn-VisitPlanSumbit"><span>确     认</span></a>
+                            </div>
+                        </div>
+                        <h6 class="mb-1 text-info">付款时间 <small><a type="button" id="addbtnltqc" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm text-white" onclick="PaymentAddClick()"><i class="icon_plus"></i></a></small><small class="text-success">(点击付款信息可修改。)</small></h6>
+                        <div class="row" id="Paymentlist">                            
+                        </div>
+                        <h6 class="mb-1 text-info">合同审核 <span class="text-warning small" id="auditspan"></span><small class="text-success">(点击未审批的可审批。)</small></h6>
+                        <div class="row" id="auditlist">
+                        </div>
+                        <h6 class="mb-1 text-info">发票与到款 <span class="text-warning small" id="receiptspan"></span></h6>
+                        <div class="row" id="receiptlist">
+                        </div>
+                        <h6 class="mb-1 text-info">附件 <span class="text-warning small" id="attachfilespan"></span></h6>
+                        <div class="row" id="attachfilelist">
+                        </div>
+                        <h6 class="mb-1 text-info" id="maintainspan">点检计划 </h6>
+                        <div class="row" id="maintainlist">
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="Cost" role="tabpanel" aria-labelledby="Cost-tab">
+                    <div class="container my-4">
+                        <div class="form-group">
+                            <div class="row" id="ContractHistoryList">
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                    <div class="container my-4">
+                        <div class="row">
+                            <div class="col-4">
+                                <small>总额：<span id="fpjine"></span>元</small>
+                            </div>
+                            <div class="col-4">
+                                <small>已付：<span id="yfjine"></span>元</small>
+                            </div>
+                            <div class="col-4">
+                                <small>未付：<span id="wfjine"></span>元</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row" id="ReceiptHistoryList">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="PaymentModal" tabindex="-1" role="dialog" aria-labelledby="PaymentModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="PaymentModalLabel">合同付款申请</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">付款财务 </span>
+                            </div>
+                            <select class="selectpicker form-control" id="FKArea">
+                                <option value="select" >请选择</option>
+                                <option value="北京" selected>北京</option>
+                                <option value="上海" >上海</option>
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">申请金额 </span>
+                            </div>
+                            <input type="text" class="form-control" id="ApplyAmount" placeholder="输入数字">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">付款方式 </span>
+                            </div>
+                            <select class="selectpicker form-control" id="ApplyPaymentType">
+                                <option value="select" >请选择</option>
+                                <option >银行转账</option>
+                                <option >银行汇款</option>
+                                <option >现金</option>
+                                <option >其它</option>
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">款项用途 </span>
+                            </div>
+                            <select class="selectpicker form-control" id="ApplyPurchaseType">
+                                <option value="select" >请选择</option>
+                                <option >购设备</option>
+                                <option >购配件</option>
+                                <option >购服务</option>
+                                <option >其它</option>
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">截止时间 </span>
+                            </div>
+                            <input type="text" class="form-control" id="DateDeadline" placeholder="付款截止时间">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">收款银行 </span>
+                            </div>
+                            <input type="text" class="form-control" id="AcceptBank" placeholder="">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">收款账号 </span>
+                            </div>
+                            <input type="text" class="form-control" id="AcceptAccount" placeholder="">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">收&nbsp;&nbsp;款&nbsp;&nbsp;方 </span>
+                            </div>
+                            <input type="text" class="form-control"  id="AcceptName" placeholder="">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">其它信息 </span>
+                            </div>
+                            <textarea class="form-control" id="ApplyReceiptInfo" rows="2" placeholder="输入发票号码、内容等信息"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="Paymentbtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="RefNoModal" tabindex="-1" role="dialog" aria-labelledby="RefNoModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="RefNoModalLabel">添加合同关联</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">合同号码: </span>
+                            </div>
+                            <input type="text" class="form-control" id="ContractID_Relation" disabled>
+                        </div>
+                        <div id="relationDIV">
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">关&nbsp;&nbsp;键&nbsp;&nbsp;字: </span>
+                            </div>
+                            <input type="text" class="form-control" id="RelationKeyWord" placeholder="请输入用户关键字">&nbsp;&nbsp;&nbsp;&nbsp;
+                            <button id="Relationsearch" type="button" class="btn btn-info" onclick="RelationSearch_Click()">查询</button>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">用户名称: </span>
+                            </div>
+                            <select class="selectpicker form-control" id="RelationUserSelect">
+                                <option value="select" >请选择</option>
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">关联号码: </span>
+                            </div>
+                            <select class="selectpicker form-control" id="RelationRefNo">
+                                <option value="select" >请选择</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span>关闭</button>
+                        <button type="button" id="planrefnobtn_submit" class="btn btn-primary" data-dismiss="modal"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span>保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="auditModal" tabindex="-1" role="dialog" aria-labelledby="auditModalLabel">
+            <div class="modal-dialog " role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="auditModalLabel">合同审核</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">审核次序</label>
+                                    <p id="Auditcx"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">审核人</label>
+                                    <p id="Auditor"></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="text-mute small">审核结果</label>
+                                    <select class="form-control selectpicker" id="AuditResult">
+                                        <option value="select">请选择</option>
+                                        <option >同意</option>
+                                        <option >不同意</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6"> 
+                                <div class="form-group">
+                                    <label class="text-mute small">审核时间</label>
+                                    <p id="AuditDate"></p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="text-mute small">审核意见</label>
+                                    <textarea class="form-control" aria-label="With textarea" id="AuditAdvice" ></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <a href="#" class="btn btn-lg btn-default text-white btn-block btn-rounded shadow" onclick="ContractAuditSumbit()"><span>确     认</span></a>
+                            </div>
+                        </div> 
+                    </div> 
+                </div>
+            </div>
+        </div>
+    <!-- Modal End-->
+    </main>
+    <!-- End of page content -->
+
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    
+
+    <!-- Required jquery and libraries -->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+    <!-- Customized datepicker file  -->
+    <script src="/js/bootstrap-datepicker-master/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/js/bootstrap-datepicker-master/js/locales/bootstrap-datepicker.zh-CN.js"></script>
+    <!-- Swiper slider  -->
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin, diliname, diliauthority, diliarea, authajax,suozaiarea,SApparatusID,department
+        var strID,detailajax,EditorNew,workerajax,Recoder,RefNo,Area
+	    var Attributes_old, ContractID_old, Xiangmu_Code_old, RelationNo_old, FP_ID_old, ContractAmount_old, Status_old, SignWorker_old, SignDate_old, BeginDate_old, EndDate_old, ModelStatus_old
+	    var PMS_old, PartsDiscount_old, qianzhuan_old, QZCompany_old, QZAmount_old, Maintenance_old, SpecialItem_old, Xiangmu_old, Memo_old, Uptime_old, ContractNo_old,RelationID_old
+	    var fkDate1_old = "", fkDate2_old = "" , fkDate3_old = "", fkDate4_old = "", fkDate5_old = "", fkDate6_old = "", fkDate7_old = "", fkDate8_old = "", fkDate9_old = "", fkDate10_old = ""
+	    var fkMoney1_old = "", fkMoney2_old = "", fkMoney3_old = "", fkMoney4_old = "", fkMoney5_old = "", fkMoney6_old = "", fkMoney7_old = "", fkMoney8_old = "", fkMoney9_old = "", fkMoney10_old = ""
+	    var DJEditPlanDate_old = "", DJEditPlanWorker_old = "", SignContactor_old = "", SignContact_old = "", EndUserContactor_old = "", EndUserContact_old = "", CompanyContact_old = "", CompanyContactor_old = ""
+        var DRTemp,Contract_ID,strContractID,strFPID,strAdult,Verify,EndUserName,auditresult,strCustomerName,strApparatusModel
+        $(document).ready(function() {
+            Contract_ID = getQueryVariable("ID");
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            Getworkerselect();
+            $('#btn_div').hide();
+            GetContractPayment();
+            GetContractAdult();
+            GetContractAttachFile();
+            $('#btnReceipt').show();
+            $('#btnPayment').hide();
+            $.when(workerajax).done(function(){
+                GetDetailforID();
+                $.when(detailajax).done(function(){
+                    GetContractReceipt();
+                    GetContractMaintain();
+                    GetContractHistory();
+                    GetReceiptHistory();
+		        });
+		    });
+            
+        });
+//获取人员权限，
+        function GetAuthority() {
+            var pd = { "t": "GetAuthority"}
+            authajax = $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+					dililogin = data.login;      
+					diliname = data.name;      
+					diliauthority = data.qx_yewu; 
+					diliarea = data.qx_area; 
+                    suozaiarea = data.suozai_area;
+                    department = data.department;
+                    $("#loginname").html(diliname);
+			        $("#logotech").html("技术支持：" + data.TO_Name + data.TO_Phone);
+                    if (data.PhotoFile != "")
+                    {
+                        $("#loginph").attr("src",data.PhotoFile);
+                    }
+                    else{
+                        $("#loginph").attr("src","assets/img/user3.png");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+    //日期输入框初始化为可拾取日期
+        $("[id^='Date']").datepicker({
+            language: "zh-CN"
+	    });
+ //JS获取url传递来的参数    以下两种方式效果一样。
+        function getQueryVariable(variable)
+        {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        } 
+//获取在职人员列表，
+	function Getworkerselect() {
+        var pd = { "t": "GetWorkerListwithGroup" }
+        workerajax = $.ajax({
+            type: "post",
+            url: "/tools/Handler.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $('#selectSignWorker').html("");
+                var str = data.status;
+                str = str.toString();
+                var html = '<option value="select" >请选择</option>';
+                var areaArray = str.split("&"); 
+                for ( var i = 0; i< areaArray.length; i++)
+                {
+                    var areaName = areaArray[i];
+                    var nameArray = areaName.split(";"); 
+                    var Name = nameArray[1];
+                    html += '<optgroup data-max-options="1" label = "' + nameArray[0] + '">';
+                    var strArray = Name.split(",");
+                    for ( var j = 0; j < strArray.length; j++)
+                    {
+                        html += '<option value = "' + strArray[j] + '">' + strArray[j] + '</option>';
+                    }
+                    html += '</optgroup>';
+                }
+                $('#selectSignWorker').append(html);
+                $('#selectSignWorker').selectpicker('refresh');
+                $('#selectSignWorker').selectpicker('render');
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }      
+//由ID获取详情
+	    function GetDetailforID(){
+			var pd = { "t": "GetContracDetail", "strID": Contract_ID}
+			detailajax = $.ajax({
+				type: "post",
+				url: "/tools/HandlerH.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        SApparatusID = item.SApparatusID;
+                        $('#ContractID').val(item.ContractID1);
+                        strContractID = item.ContractID1;
+                        ContractID_old = item.ContractID1;
+                        $('#CustomerName').val(item.CustomerName);
+                        $('#EndUserName').val(item.EndCustomerName);
+                        EndUserName = item.EndCustomerName;
+                        $('#ApparatusModel').val(item.ApparatusModel);
+                        $('#DJAddCustomer').val(item.CustomerName);
+                        strCustomerName = item.CustomerName;
+                        $('#DJAddModel').val(item.ApparatusModel);
+                        strApparatusModel = item.ApparatusModel;
+                        $('#signlabel').html("签订方：" + item.CustomerAttr);
+                        Attributes_old = item.CustomerAttr;
+                        $('#Class').val(item.Class);
+                        if (item.Class == "购入类")
+                        {
+                            $('#btnPayment').show();
+                            $('#btnReceipt').hide();
+                        }
+                        else{
+                            $('#btnPayment').hide();
+                            $('#btnReceipt').show();
+                        }
+                        $('#Type').val(item.Type);
+                        Xiangmu_Code_old = item.Xiangmu_Code1;
+                        $('#RelationNo').val(item.RelationNo);
+                        RelationNo_old = item.RelationNo;
+                        RelationID_old = item.RelationID;
+                        strFPID = item.FP_ID;
+                        FP_ID_old = item.FP_ID;
+                        $('#ContractAmount').val(item.ContractAmount1);
+                        ContractAmount_old = item.ContractAmount1;
+                        $('#Company').val(item.Company);
+                        $('#selectSignWorker').selectpicker('val', item.SignWorker).trigger("change");       //默认勾选选
+                        SignWorker_old = item.SignWorker;
+                        $('#selectStatus').selectpicker('val', item.Status).trigger("change");       //默认勾选选
+                        Status_old = item.Status;
+                        $('#DateSign').val(item.SignDate1);
+                        SignDate_old = item.SignDate1;
+                        if (item.BeginDate1 != "")
+                        {
+                            $('#DateBegin').val(item.BeginDate1);
+                            $('#divBeginDate').show();
+                        }
+                        else{
+                            $('#divBeginDate').hide();
+                        }
+                        BeginDate_old = item.BeginDate1;
+                        if (item.EndDate1 != "")
+                        {
+                            $('#DateEnd').val(item.EndDate1);
+                            $('#divEndDate').show();
+                        }
+                        else{
+                            $('#divEndDate').hide();
+                        }
+                        EndDate_old = item.EndDate1;
+                        if (item.ModelStatus != "")
+                        {
+                            $('#selectModelStatus').selectpicker('val', item.ModelStatus).trigger("change");       //默认勾选选
+                        }
+                    //    $('#ModelStatus').val(item.ModelStatus);
+                        ModelStatus_old = item.ModelStatus;
+                        if (item.PMS != "")
+                        {
+                            $('#PMS').val(item.PMS);
+                            $('#divPMS').show();
+                        }
+                        else{
+                            $('#divPMS').hide();
+                        }
+                        PMS_old = item.PMS;
+                        if (item.PartsDiscount != "")
+                        {
+                            $('#PartsDiscount').val(item.PartsDiscount);
+                            $('#divPartsDiscount').show();
+                        }
+                        else{
+                            $('#divPartsDiscount').hide();
+                        }
+                        PartsDiscount_old = item.PartsDiscount;
+                        if (item.Maintenance1 != "")
+                        {
+                            $('#panMaintenance').html(item.Maintenance1);
+                            $('#divMaintenance').show();
+                        }
+                        else{
+                            $('#divMaintenance').hide();
+                        }
+                        Maintenance_old = item.Maintenance1;
+                        if (item.SpecialItem1 != "")
+                        {
+                            $('#panSpecialItem').html(item.SpecialItem1);
+                            $('#divSpecialItem').show();
+                        }
+                        else{
+                            $('#divSpecialItem').hide();
+                        }
+                        SpecialItem_old = item.SpecialItem1;
+                        if (item.Memo1 != "")
+                        {
+                            $('#panMemo').html(item.Memo1);
+                            $('#divMemo').show();
+                        }
+                        else{
+                            $('#divMemo').hide();
+                        }
+                        Memo_old = item.Memo1;
+                        $('#ContractNo').val(item.ContractNo);
+                        ContractNo_old = item.ContractNo;
+                        if (item.Uptime != "")
+                        {
+                            $('#Uptime').val(item.Uptime);
+                            $('#divUptime').show();
+                        }
+                        else{
+                            $('#divUptime').hide();
+                        }
+                        Uptime_old = item.Uptime;
+                        Verify = item.Verify;
+                        $("[id^='select']").selectpicker('refresh');
+                    }
+                    );
+                //    alert(Verify);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+			});
+	    }
+    //编辑按键
+        function EditClick() {
+            if (diliname == SignWorker_old || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                EditorNew = "Edit";
+            //    CancelInput();
+                $("[id^='pan']").prop('contenteditable',true);    //启用输入
+                $("#ContractID").prop('disabled',false);    //启用输入
+                $("#ContractAmount").prop('disabled',false);    //启用输入
+                $("[id^='Date']").prop('disabled',false);    //启用输入
+                $("#Uptime").prop('disabled',false);    //启用输入
+                $("#PMS").prop('disabled',false);    //启用输入
+                $("#PartsDiscount").prop('disabled',false);    //启用输入
+                $("[id^='select']").prop('disabled',false);
+                $("[id^='select']").selectpicker('refresh');
+                $('#btn_div').show();
+                $("[id^='div']").show();
+                $('#btn-VisitPlanSumbit').text("编辑保存");
+            }
+            else{
+                alert("只有签订者本人、经理、文员及财务有权限！！");
+            }
+        }
+    //开票按键
+    function ReceiptClick() {
+        if (auditresult == "YY")
+        {
+            if (diliname == SignWorker_old || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                window.location.href = "ReceiptApply.html?ID=HT" + Contract_ID;
+            }
+            else{
+                alert("只有签订者本人、经理、文员及财务有权限！！");
+            }
+        }
+        else{
+            alert("合同未审核完成或者审核不同意，暂不能申请发票！如急需，请联系审核人！");
+        }
+    }
+    //付款按键
+    function PaymentClick() {
+        if (auditresult == "YY")
+        {
+            if (diliname == SignWorker_old || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("S") != -1 || diliauthority.indexOf("FD") != -1)
+            {
+                $('#PaymentModal').modal();
+                var strA = $("#CustomerName").val();
+                $("#AcceptName").val(strA);
+                strA = $('#ContractAmount').val();
+                $("#ApplyAmount").val(strA);
+            }
+            else{
+                alert("只有签订者本人、经理、文员及财务有权限！！");
+            }
+        }
+        else{
+            alert("合同未审核完成或者审核不同意，暂不能申请付款！如急需，请联系审核人！");
+        }
+    }//弹窗, 保存
+	$("#Paymentbtn_submit").click(function () {
+		var RefNo_ID = $('#AddRefNo').val();
+		var ApplyAmount = $('#ApplyAmount').val();
+		var PaymentType = $('#ApplyPaymentType').val();
+		var PurchaseType = $('#ApplyPurchaseType').val();
+		var Deadline = $('#DateDeadline').val();
+		var AcceptName = $('#AcceptName').val();
+		var AcceptAccount = $('#AcceptAccount').val();
+		var AcceptBank = $('#AcceptBank').val();
+		var ReceiptInfo = $('#ApplyReceiptInfo').val();
+		var AdultResult = '';
+		var AdultAdvice = '';
+		var PaymentWorker = '';
+		var PaymentAmount = '';
+		var PaymentDate = '';
+		var PaymentCo = '';
+		var PaymentAccount = '';
+		var PaymentBank = '';
+		var Remarks = '';
+		var FKArea = $('#FKArea').val();
+		var Recoder = diliname;
+		var strOK = "OK";
+		var strMessage = "";
+		var EditorNew = "Add";
+		
+        if (RefNo_ID == "select")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请选择关联号码！";
+        }
+        if (ApplyAmount == "" || ApplyAmount == "0" || ApplyAmount == "0.0" || ApplyAmount == "0.00")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请输入付款金额！";
+        }
+        if (PaymentType == "select")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请选择付款方式！";
+        }
+        if (PurchaseType == "select")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请选择交易类型！";
+        }
+        if (FKArea == "select")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请选择付款区域！";
+        }
+        if (Deadline == "")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请输入付款截止时间！";
+        }
+        if (AcceptName == "")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请输入收款方名称！";
+        }
+        if (AcceptAccount == "")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请输入收款方账号！";
+        }
+        if (AcceptBank == "")
+        {
+            strOK = "notOK";
+            strMessage = strMessage + "请输入收款人开户银行！";
+        }
+		
+		if (strOK == "OK")
+		{
+			if(confirm("确实要保存吗？")){
+				var pd = { "t": "PaymentSave", "strID": '', "RefNo_ID": RefNo_ID, "ApplyAmount": ApplyAmount, "PaymentType": PaymentType, "PurchaseType": PurchaseType, "Deadline": Deadline, "AcceptName": AcceptName, "EditorNew": EditorNew, "AcceptAccount": AcceptAccount, "AcceptBank": AcceptBank, "ReceiptInfo": ReceiptInfo, "Remarks": Remarks, "AdultResult": AdultResult, "AdultAdvice": AdultAdvice, "PaymentWorker": PaymentWorker, "PaymentAmount": PaymentAmount, "PaymentDate": PaymentDate, "PaymentCo": PaymentCo, "PaymentAccount": PaymentAccount, "PaymentBank": PaymentBank, "FKArea": FKArea, "Recoder": Recoder}
+				$.ajax({
+					type: "post",
+					url: "/tools/HandlerF.ashx",
+					data: pd,
+					dataType: "Json",
+					success: function (data) {
+						alert(data.status);
+					},
+					error: function (XMLHttpRequest, textStatus, errorThrown) {
+						alert("保存时出错！请刷新页面，重新操作。");
+					}
+				 });
+			}
+			else {
+				alert("已经取消了保存操作");
+			}
+		}
+		else {
+			alert(strMessage);
+		}
+	})
+    //添加关联按键
+    function RefNoClick() {
+        if (diliname == Recoder || diliauthority.indexOf("M") != -1 || diliauthority.indexOf("AS") != -1)
+        {
+            $('#RefNoModal').modal();
+            $('#ContractID_Relation').val(strContractID);
+            var CustomerID = SApparatusID.substring(0,8);
+            $('select[id="RelationUserSelect"]').html("");
+            $('#RelationUserSelect').append('<option value="'+ CustomerID +'">'+ EndUserName +'</option>');
+            $('#RelationUserSelect').selectpicker('refresh');
+            GetContractIDfromCustomerID();
+            if ( RelationNo_old != "")
+            {
+                $('#relationDIV').show();
+                $("#relationDIV").empty();       //清空DIV
+                var strRelationID = RelationID_old;
+                var strRelationNo = RelationNo_old;
+                var arrayID = strRelationID.split(',');
+                var arrayNo = strRelationNo.split(',');
+                var html = '<h6 class="mb-1">已关联合同：</h6>' +
+                            '<div class="list-group">';
+                for ( var i = 0; i < arrayID.length; i++)
+                {
+                    html += '<li class="list-group-item">' +
+                                arrayNo[i] + 
+                                '&nbsp;&nbsp;&nbsp;&nbsp;<a class="btn btn-danger badge" onclick="RelationDelete_Click(this)" type = "' + arrayID[i] + '&' + arrayNo[i] +'">解除关联</a>' +
+                            '</li>';
+                }
+                html += '</div>';
+                $('#relationDIV').append(html);               //向DIV中添加html
+            }
+            else{
+                $('#relationDIV').hide();
+            }
+        }
+        else{
+            alert("只有签订者本人、经理、文员及财务有权限！！");
+        }
+    }
+//添加关联---关键字查询,列出用户列表
+	function RelationSearch_Click(){
+		var KeyWord = $("#RelationKeyWord").val();
+		if (KeyWord.length != 0){
+			$('select[id="RelationRefNo"]').html("");
+			$('#RelationRefNo').append('<option value="select" >请选择</option>');
+			$('#RelationRefNo').selectpicker('refresh');
+            var pd = { "t": "GetCustomerNameSelectList", "keyword": KeyWord }
+            $.ajax({
+                type: "post",
+                url: "/tools/Handler.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+						$('select[id="RelationUserSelect"]').html("");
+						$('#RelationUserSelect').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.Customer;
+                            var value = item.CustomerID;
+                            $('#RelationUserSelect').append('<option value="' + value + '">' + title + '</option>');
+                        }
+                        );
+						$('#RelationUserSelect').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+	}
+//添加关联--- 用户选择框改变时，获取合同号码AJAX值
+	$('#RelationUserSelect').on('change', function () {
+		GetContractIDfromCustomerID();
+	});
+//添加关联---由CustomerID获取合同号码列表
+	function GetContractIDfromCustomerID(){
+		var CustomerID = $("#RelationUserSelect").val();
+		if (CustomerID.length != "select"){
+            var pd = { "t": "GetContractIDfromCustomerID", "CustomerID": CustomerID }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerH.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    if (data.status != "-1") {
+                        var dataobj = eval("(" + data.status + ")");
+						$('select[id="RelationRefNo"]').html("");
+						$('#RelationRefNo').append('<option value="select" >请选择</option>');
+                        $.each(dataobj.root, function (i, item) {
+                            var title = item.ContractID;
+                            var value = item.ID;
+                            $('#RelationRefNo').append('<option value="' + value + '">' + title + '</option>');
+                        }
+                        );
+						$('#RelationRefNo').selectpicker('refresh');
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+		}
+		else{
+			$('select[id="RelationRefNo"]').html("");
+			$('#RelationRefNo').append('<option value="select" >请选择</option>');
+			$('#RelationRefNo').selectpicker('refresh');
+		}
+	}
+//添加关联---保存
+	$("#Relationbtn_submit").click(function () {
+		var RelationID = $('#RelationRefNo').val();
+		var ContractID = $('#ContractID_Relation').val(); 
+		var RelationNo = $('#RelationRefNo option:selected').text();     //获取选中的文本
+		if (RelationID != "请选择")
+		{
+			var strChange = "";
+			if (RelationID != RelationID_old)
+			{
+				if(confirm("确实要添加关联吗？")){
+					strChange = "合同关联：" + RelationID_old + ">>" + RelationID;
+					var pd = { "t": "SaveContractRelation", "Contract_ID": Contract_ID, "strChange": strChange, "RelationID": RelationID, "ContractID": ContractID, "RelationNo": RelationNo}  
+					$.ajax({
+						type: "post",
+						url: "/tools/HandlerH.ashx",
+						data: pd,
+						dataType: "Json",
+						success: function (data) {
+							if (data.status != "-1") {
+								alert(data.status);
+								GetDetailforID();
+							}
+						},
+						error: function (XMLHttpRequest, textStatus, errorThrown) {
+							alert("保存时出错，请刷新页面再试。如果仍有问题，请联系管理员！");
+						}
+					});
+				}
+				else {
+					alert("已经取消了合同添加关联操作！");
+				}
+			}
+			else{
+				alert("关联没有变化！");
+			}
+		}
+		else{
+			alert("请选择合同关联号码！")
+		}
+	})
+    //删除关联
+	function RelationDelete_Click(data){
+        var type = data.type;
+	//	alert(type);
+        var vars = type.split("&");
+         //   window.open('VisitPlanDetail.html?ID=' + data.type);
+         //   window.location.href = "CRMDetail.html?ID=" + encodeURIComponent(data.type);
+		 
+		var RelationID = vars[0];
+		var ContractID = $('#ContractID_Relation').val(); 
+		var RelationNo = vars[1];     
+		if(confirm("确实要解除关联吗？")){
+			var pd = { "t": "DeleteContractRelation", "Contract_ID": Contract_ID, "RelationID": RelationID, "ContractID": ContractID, "RelationNo": RelationNo}  
+			$.ajax({
+				type: "post",
+				url: "/tools/HandlerH.ashx",
+				data: pd,
+				dataType: "Json",
+				success: function (data) {
+					if (data.status != "-1") {
+						alert(data.status);
+						GetDetailforID();
+					}
+				},
+				error: function (XMLHttpRequest, textStatus, errorThrown) {
+					alert("保存时出错，请刷新页面再试。如果仍有问题，请联系管理员！");
+				}
+			});
+		}
+		else {
+			alert("已经取消了合同解除关联操作！");
+		}
+    }
+//合同复核
+	function VerifyClick() {
+        var strverify;
+        if (Verify != "")
+        {
+            strverify = "该合同已经复核过，是否再次复核？？如果复核，确认合同信息无误！";
+        }else{
+            strverify = "确认合同信息无误？";
+        }
+
+		if(confirm(strverify)){
+			var ContractID = $('#ContractID').val();
+			var pd = { "t": "ContractInfoVerifySave", "strID": Contract_ID, "ContractID": ContractID}
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerH.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                    alert(data.status);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("保存时出错！请刷新页面，重新操作。");
+                }
+            });
+		}
+		else {
+			alert("已经取消了保存操作");
+		}
+	}
+    //取消按键    禁止输入框，原值填充
+    function CancelInput() {
+        $("[id^='pan']").prop('contenteditable',false);    //启用输入
+        $("#ContractID").prop('disabled',true);    //启用输入
+        $("#ContractAmount").prop('disabled',true);    //启用输入
+        $("[id^='Date']").prop('disabled',true);    //启用输入
+        $("#Uptime").prop('disabled',true);    //启用输入
+        $("#PMS").prop('disabled',true);    //启用输入
+        $("#PartsDiscount").prop('disabled',true);    //启用输入
+        $("[id^='select']").prop('disabled',true);
+        $("[id^='select']").selectpicker('refresh');
+        $('#btn_div').hide();
+        $('#btn-VisitPlanSumbit').text("确认");
+        GetDetailforID();
+    }
+        //计划修改、小结保存
+        function Sumbit() {
+            alert("功能完善中......");
+        }
+    //获取合同付款信息
+    function GetContractPayment() {
+        var strSQL = "select ID,CONVERT(varchar(100), PayDATE, 23) as PayDATE1, CONVERT(DEC(18,2),PayAmount) as PayAmount1 from ContractPayPlanTable where Contract_ID = '"+ Contract_ID +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}  //列出项目分类
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#Paymentlist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row" onclick="PaymentEditClick(this)" type="' + item.ID +'">' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">' + item.PayDATE1 + "，" + item.PayAmount1 + '元</h6>' +
+                                                '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    $('#Paymentlist').append(html);               //向DIV中添加html
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    function PaymentAddClick(){
+        alert("付款信息新增功能完善中......");
+    }
+    function PaymentEditClick(data){
+        alert("付款信息修改功能完善中......");
+    }
+    //获取合同审核信息
+    function GetContractAdult() {
+        auditresult = '';
+        var strSQL = "select 审核次序, 审核时间, 审核结果, 审核意见, 审核人 from ContractAuditTable where Contract_ID = '"+ Contract_ID +"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}  //列出项目分类
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#auditlist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '';
+                    var strAdult = "";
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<a class="row" onclick="ContractAuditClick(this)" type="' + item.Contract_ID + ',' + item.审核次序 +',' + item.审核人 +',' + item.审核时间 +'">' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">' + item.审核次序 + "，" + item.审核人 + '</h6>';
+                        if (item.审核结果 != "")
+                        {
+                            html += '<h6 class="mb-1">结果：' + item.审核结果 + "，" + item.审核时间 + '</h6>' ;
+                            if (item.审核结果 == "同意")
+                            {
+                                auditresult += "Y";
+                            }
+                            else{
+                                auditresult += "N";
+                            }
+                            strAdult = "";
+                        }
+                        else{
+                            html += '<h6 class="mb-1 text-warning">审核中......</h6>' ;
+                            if (strAdult == "")
+                            {
+                                strAdult = item.审核次序 + '审核中...';
+                            }
+                        } 
+                        if (item.审核意见 != "")
+                        {
+                            html += '<h6 class="mb-1">意见：' + item.审核意见 + '</h6>' ;
+                        } 
+                        html += '</div>' +
+                                            '</a>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    $('#auditlist').append(html);               //向DIV中添加html
+                    if (strAdult == "")
+                    {
+                        strAdult = "审核完成";
+                    }
+                    $("#auditspan").html("(" + strAdult +")");
+                }
+                else{
+                    $("#auditspan").html("(未提交)");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+     //弹窗，获取合同审核信息
+    function ContractAuditClick(data){
+        strID = data.type;
+        var array = strID.split(',');
+        if (array[3] === "")
+        {
+            if (array[2] === diliname){
+                strID = array[0];
+                $('#auditModalLabel').text("合同审批__"+ strContractID);
+                $('#auditModal').modal();
+                $("#Auditcx").html(array[1]);
+                $("#Auditor").html(array[2]); 
+            //    strContractID = array[1];
+            //    strAuditcx = array[2];
+            }
+            else{
+                alert("你不是审核人本人，无权审批！！");
+            }
+        }
+        else{
+            alert("已经审批，不用再审！！");
+        }    
+    }
+    //审核保存
+    function ContractAuditSumbit() {
+        if(confirm("确实要保存审核吗？")){
+		    if (diliname != "" && diliname != "undifine")
+		    {
+                var AuditResult = $('#AuditResult').val();
+                var AuditAdvice = $('#AuditAdvice').val();
+                var strAuditcx = $('#Auditcx').html();
+                var strClass = $("#Class").val();
+                if (AuditResult != "select")
+                {
+                    var pd = { "t": "ContractAdultSave", "Contract_ID": Contract_ID, "AdultAdvice": AuditAdvice, "AdultResult": AuditResult, "AdultSequence": strAuditcx, "CustomerName": strCustomerName, "PersonInChargeSales": SignWorker_old, "Class": strClass, "Amount": ContractAmount_old, "ContractID": strContractID, "ApparatusModel": strApparatusModel, "name": diliname, "login": dililogin}  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/HandlerH.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) {
+                            alert("已完成审核！");
+                            $('#auditModal').modal('hide');
+                            GetContractAdult();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面重试！");
+                        }
+                    });
+                }
+                else{
+                    alert("请选择审核结果！！");
+                }
+            }
+            else{
+                alert("请刷新页面或者等待获取到身份信息后再审核！！");
+            }
+        }
+        else{
+            alert("你已取消审核保存！！");
+        }
+    }
+    //获取合同发票信息
+    function GetContractReceipt() {
+        var strSQL = "select ID,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_no, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), '') as fp_no1,CONVERT(varchar(100), fp_date, 23) as fp_date1,fp_worker,fp_danwei,fp_neirong,fp_xiangmu,CONVERT(DEC(18,2),IncomeAmount) as IncomeAmount1,CONVERT(DEC(18,2),SUMMARY) as SUMMARY1,CONVERT(DEC(18,2),SUMMARY-IncomeAmount) as WEIKUAN1,CONVERT(varchar(100), fp_kaipiao_date, 23) as fp_kaipiao_date1 from ReceiptApplyBrowView where RefNo = '" + strContractID + "' order by fp_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#receiptlist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">票号：' + item.fp_no1 + '</h6>' +
+                                                    '<h6 class="mb-1">申请：' + item.fp_date1 + "，开票：" + item.fp_kaipiao_date1 + '</h6>' +
+                                                    '<h6 class="mb-1">金额：' + item.SUMMARY1 + "元，到款：" + item.IncomeAmount1 + '元</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    $('#receiptlist').append(html);               //向DIV中添加html
+                }
+                else{
+                    $("#receiptspan").html("(未开票)");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取合同点检安排
+    function GetContractMaintain() {
+        var strSQL = "select replace(RefNo,' ','') as RefNo1,replace(Engineer1,' ','') as Engineer,CONVERT(varchar(100), ReceiveDate, 23) as ReceiveDate1,CONVERT(varchar(100), RequestDate1, 23) as RequestDate,CONVERT(varchar(100), 技术关闭时间1, 23) as 技术关闭时间,RequesterBy1 from  保修合同点检ListView where ContractID='"+strContractID+"'";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#maintainlist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        html += '<div class="col-12 col-md-6">' +
+                                    '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">RefNo：' + item.RefNo1 + '</h6>' +
+                                                    '<h6 class="mb-1">计划：' + item.ReceiveDate1 + "，" + item.RequesterBy1 + '</h6>' ;
+                        if (item.RequestDate != "")
+                        {
+                            html += '<h6 class="mb-1">派工：' + item.RequestDate + "，关闭：" + item.技术关闭时间 + '</h6>' ;
+                        }
+                        html += '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                    });
+                    $('#maintainlist').append(html);               //向DIV中添加html
+                    $("#maintainspan").show();
+                }
+                else{
+                    $("#maintainspan").hide();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取合同附件信息
+    function GetContractAttachFile() {
+        var strSQL = "select ID,REPLACE(FileName,CHAR(13) + CHAR(10),',') as FileName1,Location from Contract_AttachFileTable where Contract_ID = '" + Contract_ID + "' and Source = 'HT' ";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#attachfilelist").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    var html = '';
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {         //循环数据
+                    //设置html文本
+                    //    html += '<a class="list-group-item" href="' + item.Location +'">' + item.FileName1 + '</a>';
+                        html += '<div class="col-12 col-md-6">' +
+                            '<a class="list-group-item" href="' + item.Location +'">' + item.FileName1 + '</a>' +
+                            /*        '<div class="card  border-0 shadow-light mb-2">' +
+                                        '<a class="card-body position-relative" href="' + item.Location +'">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h6 class="mb-1">' + item.FileName1 + '</h6>' +
+                                                '</div>' +
+                                            '</div>' +
+                                        '</a>' +
+                                    '</div>' +*/
+                                '</div>';
+                    });
+                    $('#attachfilelist').append(html);               //向DIV中添加html
+                }
+                else{
+                    $("#attachfilespan").html("（未上传）");
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //点击附件，打开附件
+    function AttachFileClick(data){
+        alert("更多功能，完善之中！");
+        window.location.href = data.type;
+    }
+    
+    //获取合同履历
+    function GetContractHistory() {
+        var strSQL = "select ID,ContractID,Class,Type,Status,PersonInChargeSales,Maintenance,CONVERT(varchar(100), SignDate, 23) as SignDate1,CONVERT(varchar(100), BeginDate, 23) as BeginDate1,CONVERT(varchar(100), EndDate, 23) as EndDate1,CONVERT(DEC(18,2),ContractAmount) as ContractAmount1,REPLACE(REPLACE(Memo,CHAR(13) + CHAR(10),','),'\','/') as Memo1 from 保修合同 where SApparatusID = '" + SApparatusID + "' order by SignDate desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#ContractHistoryList").empty();       //清空DIV
+                if (data.tatol != "0")
+                {
+                    $('#ContractHistoryCount').html(data.tatol);
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' ;
+                        var str = item.Status;
+                        if ( str.indexOf("正常") != "-1")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                        }
+                        else if (str.indexOf("签定中") != "-1")
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2">';
+                        }
+                        html += '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<div class="col">' +
+                                                    '<h5 class="mb-1">' + item.ContractID + '</h5>' +
+                                                    '<h6 class="mb-1">分类：' + item.Class + "，" + item.Type + '</h6>' +
+                                                    '<h6 class="mb-1">合同：' + item.ContractAmount1 + "元，" + item.Status + '</h6>' +
+                                                    '<h6 class="mb-1">签订：' + item.PersonInChargeSales + "，" + item.SignDate1 + '</h6>' ;
+                        if (item.BeginDate1 != "")
+                        {
+                            html += '<h6 class="mb-1">开始：' + item.BeginDate1 + "，结束：" + item.EndDate1 + '</h6>' ;
+                        }
+                        if (item.Maintenance != "")
+                        {
+                            html += '<h6 class="mb-1">内容：' + item.Maintenance + '</h6>' ;
+                        }
+                        if (item.Memo1 != "")
+                        {
+                            html += '<h6 class="mb-1">备注：' + item.Memo1 + '</h6>' ;
+                        }
+                        html += '</div>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</div>';
+                        $('#ContractHistoryList').append(html);               //向DIV中添加html
+                    });
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    //获取合同履历
+    function GetReceiptHistory() {
+        var strSQL = "select ID,RefNo,fp_danwei,fp_neirong,CONVERT(varchar(100), fp_date, 23) as fp_date1,fp_worker,CONVERT(varchar(100), fp_kaipiao_date, 23) as fp_kaipiao_date1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_no, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as fp_no1,REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(fp_memo, CHAR(10), ''), CHAR(13),''), CHAR(10) + CHAR(13), ','), CHAR(9),''), CHAR(32), ''),CHAR(92),'_') as fp_memo1,CONVERT(DEC(18,2),SUMMARY) as SUMMARY1,CONVERT(DEC(18,2),IncomeAmount) as IncomeAmount1 from ReceiptApplyBrowView where SApparatusID = '" + SApparatusID + "' order by fp_date desc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                $("#ReceiptHistoryList").empty();       //清空DIV
+                $('#ReceiptHistoryCount').html(data.tatol);
+                if (data.tatol != "0")
+                {
+                    var fpjine = 0, yfjine = 0;
+                    var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                    $.each(dataobj.root, function (i, item) {        //循环数据
+                    //设置html文本
+                        var html = '<div class="col-12 col-md-6">' ;
+                        var SUMMARY = item.SUMMARY1;
+                        var IncomeAmount = item.IncomeAmount1;
+                        SUMMARY = Number(SUMMARY);
+                        IncomeAmount = Number(IncomeAmount);
+                        if ( IncomeAmount == 0)
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-warning text-white">';
+                        }
+                        else if (SUMMARY - IncomeAmount != 0)
+                        {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-info text-white">';
+                        }
+                        else {
+                            html += '<div class="card  border-0 shadow-light mb-2 bg-success text-white">';
+                        }
+                        html += '<div class="card-body position-relative">' +
+                                            '<div class="row" >' +
+                                                '<h6 class="text-mute"><span>票号: ' + item.fp_no1 + "，开票: " + item.fp_kaipiao_date1 + '</span></h6>' +
+                                                '<h6 class="text-mute"><span>金额: ' + item.SUMMARY1 + '元，到款: '+ item.IncomeAmount1 + '元</span></h6>' +
+                                                '<h6 class="text-mute"><span>申请: ' + item.fp_worker + '，时间: ' + item.fp_date1 +'</span></h6>' ;
+                    
+                        if (item.fp_memo1 != "")
+                        {
+                            html += '<h6 class="text-mute"><B>备注：</B><span>' + item.fp_memo1 +'</span></h6>';
+                        } 
+                        html += '</div>' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' ;
+                        fpjine += SUMMARY;
+                        yfjine += IncomeAmount;     
+                        $('#ReceiptHistoryList').append(html);               //向DIV中添加html
+                    });
+                    $('#fpjine').html(fpjine);
+                    $('#yfjine').html(yfjine);
+                    $('#wfjine').html(fpjine-yfjine);
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+            }
+        });
+    }
+    </script>
+</body>
+
+
+<!-- Mirrored from maxartkiller.com/website/oneuiux/mobile/restaurant/payment.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 23 Sep 2021 12:13:31 GMT -->
+</html>

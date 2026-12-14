@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+  <script src="/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="/tools/checkLogin.js"></script>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="天勤e维. using OneUIUX HTML website template by Maxartkiller. Bootstrap UI UX, Bootstrap theme, Bootstrap HTML, Bootstrap template, Bootstrap website, multipurpose website template. get bootstrap template, website">
+    <meta name="author" content="xiuwan tian">
+
+    <title>天勤e维</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="/TQM/assets/img/favicons/apple-touch-icon.html" sizes="180x180">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="mask-icon" href="/TQM/assets/img/favicons/safari-pinned-tab.html" color="#ffffff">
+    <link rel="icon" href="/TQM/assets/img/favicons/favicon.ico">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/elegant_font/HTMLCSS/style.css" rel="stylesheet">
+
+    <!-- Elegant font icons -->
+    <link href="/TQM/assets/vendor/materializeicon/material-icons.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link href="/TQM/assets/vendor/swiper/css/swiper.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link rel="stylesheet" href="/js/bootstrap-select-1.13.9/dist/css/bootstrap-select.css">
+    <link href="/TQM/assets/css/style-red.css" rel="stylesheet" id="style">
+</head>
+
+<body class="ui-rounded">
+    <!-- Page laoder -->
+    <!-- Page laoder ends -->
+
+    <!-- Fixed navbar -->
+    <header class="header fixed-top header-fill">
+        <nav class="navbar">
+            <div>
+                <button class="btn btn-link btn-44"  onclick="window.history.go(-1); return false;">
+                    <span class="icon material-icons">arrow_back</span>
+                </button>
+            </div>
+            <div>
+                <a class="navbar-brand" href="/TQM/index.html">
+                    <div class="logo">TQ<span>e</span><span>维</span></div>
+                    <h4 class="logo-text"><span>天勤安捷医疗</span></h4>
+                </a>
+            </div>
+            <div>
+                <div class="form-inline search" id="searchdiv">
+                    <input class="form-control w-100" type="text" placeholder="Search..." aria-label="Search" id="searchkeywords">
+                    <button class="btn btn-link btn-44" type="submit" onclick="btnsearchclick()"><span class="icon_search"></span></button>
+                </div>
+                <button class="btn btn-link search-btn" type="button"><span class="icon_search"></span></button>
+                <a href="/TQM/home/PersonalInfo.html" class=""><span class="avatar avatar-30"><img alt="" id="loginph"></span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Fixed navbar ends -->
+
+    <!-- Begin page content -->
+    <main class="flex-shrink-0 main-container">
+        <!-- page content goes here -->
+        <div class="container">
+            <div class="row">
+                <div class="col-3 page-subtitle">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="allSearchClick()">所有</button>
+                </div>
+                <div class="col-6 ">
+                    <h4 class="page-subtitle text-center"><span id="searchtitle">待审批休假</span><small><span class="badge badge-primary badge-pill" id="leaveCount"></span></small></h4>
+                </div>
+                <div class="col-3 page-subtitle pl-0 align-self-center text-right">
+                    <button type="button" class="mb-2 shadow-sm mr-2 btn btn-info btn-sm" onclick="mySearchClick()">本人</button>
+                </div>
+            </div>
+            <div class="row" id="listcontent">
+                <div class="col-12 col-md-6">
+                    <div class="card  border-0 shadow-light mb-4">
+                        <div class="card-body position-relative">
+                            <h4>无可操作数据！</h4> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="AuditModal" tabindex="-1" role="dialog" aria-labelledby="AuditModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="AuditModalTitle">维修案件</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="container mb-4">
+                            <ul class="nav nav-tabs nav-fill justift-content-center mb-4" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="Audit-tab" data-toggle="tab" href="#Audit" role="tab" aria-controls="Audit-tab" aria-selected="true">休假审批</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="Detail-tab" data-toggle="tab" href="#Detail" role="tab" aria-controls="Detail-tab" aria-selected="false">区域休假</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="History-tab" data-toggle="tab" href="#History" role="tab" aria-controls="History-tab" aria-selected="false">年度休假</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active " id="Audit" role="tabpanel" aria-labelledby="Audit-tab">
+                                    <div class="form-group">
+                                        <div class="row" id="divAudit">
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="text-danger small" id="memos"></label>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="text-primary small"><b>休假类别</b></label>
+                                                    <select class="selectpicker form-control" id="addClass" >
+                                                        <option value="select">请选择</option>
+                                                        <option value="事假">事假</option>
+                                                        <option value="病假">病假</option>
+                                                        <option value="婚假">婚假</option>
+                                                        <option value="产假">产假</option>
+                                                        <option value="陪产">配偶陪产假</option>
+                                                        <option value="丧假">丧假</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-item item-line" >
+                                                    <label class="text-primary small"><b>休假天数</b></label>
+                                                    <input type="text" class="form-control " required="" value="1" id="leaveDays">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group" >
+                                                    <label class="text-primary small"><b>休假时间</b>（开始）</label>
+                                                    <input type="text" class="form-control " required="" id="DateLeaveFM">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-item item-line" >
+                                                    <label class="text-primary small"><b>休假时间</b>（结束）</label>
+                                                    <input type="text" class="form-control " required="" id="DateLeaveTO" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group" >
+                                                    <label class="text-mute small"><b>休假事由</b></label>
+                                                    <input type="text" class="form-control " required="" id="Reason">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" id="divattach">
+                                            <div class="col-12">
+                                                <div class="card shadow-sm border-1 mb-4">
+                                                    <div class="card-header border-1 bg-none">
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <p class="fs15">附件</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            <div class="col-12" id="attachlistlabel">
+                                                            </div>
+                                                        </div>   
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade " id="Detail" role="tabpanel" aria-labelledby="Detail-tab">
+                                    <div class="form-group">
+                                        <div class="row" id="myarealist">
+                                        </div>
+                                    </div>
+                                </div>   
+                                <div class="tab-pane fade " id="History" role="tabpanel" aria-labelledby="History-tab">
+                                    <div class="form-group">
+                                        <div class="row" id="myHistory">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- End of page content -->
+
+    <!-- Footer -->
+ 
+    <!-- Footer ends -->
+
+    <!-- scroll to top button -->
+    <button type="button" class="btn btn-default default-shadow scrollup bottom-right position-fixed btn-44"><span class="arrow_carrot-up"></span></button>
+    <!-- scroll to top button ends-->
+
+    <!-- Color settings -->
+ 
+    <!-- color settings ends -->
+
+    <!-- Required jquery and libraries -->
+    <!--<script src="/js/jquery-3.6.0.min.js"></script>-->
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap-4.6.0-dist/js/bootstrap.min.js"></script>
+    <script src="/js/bootstrap-select-1.13.9/dist/js/bootstrap-select.js"></script>
+
+    <!-- cookie css -->
+    <script src="/TQM/assets/vendor/cookie/jquery.cookie.js"></script>
+
+    <!-- Swiper slider  -->
+   
+    <!-- Customized jquery file  -->
+    <script src="/TQM/assets/js/main.js"></script>
+    <script src="/TQM/assets/js/color-scheme-demo.js"></script>
+    <script src="/js/mobile-detect.js-master/mobile-detect.min.js"></script>
+    <script src="/js/UntitledTQ.js"></script>
+
+    <script>
+        "use strict"
+        var dililogin='', diliname='', diliauthority, diliarea, suozaiarea,department,strDispatch="",strKeywords = ""
+        var strID,applylogin,myarea
+        var Code_old = ""
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();  // 返回当前年份
+        $(document).ready(function() {
+            checkVersion();
+            dililogin = localStorage.getItem("login");
+            diliname = localStorage.getItem("name");      
+            diliauthority = localStorage.getItem("Authority"); 
+            diliarea = localStorage.getItem("myarea"); 
+            suozaiarea = localStorage.getItem("area");
+            department = localStorage.getItem("department");
+            let PhotoFile = localStorage.getItem("PhotoFile");
+            if (PhotoFile != "")
+            {
+                $("#loginph").attr("src",PhotoFile);
+            }
+            else{
+                $("#loginph").attr("src","/TQM/assets/img/user3.png");
+            }
+            Uselog();
+            getAdultList();
+        });
+    // 检查版本
+        function checkVersion() {
+            const currentVersion = localStorage.getItem('LAAMVersion');
+            const newVersion = '1.260604.001'; // 这里应该是你的最新版本号
+
+            if (currentVersion !== newVersion) {
+                alert('检测到新版本，请刷新页面以体验新功能！');
+                location.reload(true);             //刷新当前页面
+                localStorage.setItem('LAAMVersion', newVersion); // 更新本地存储的版本号
+            }
+        }
+    //由关键字查询待审核合同列表
+        function btnsearchclick() {
+            var keywords = $("#searchkeywords").val();
+            strDispatch = "";
+            if (keywords != "")
+            {
+                strDispatch = " and ( ContractID like '%"+keywords+"%' or CustomerName like '%"+keywords+"%' or 审核人 like '%"+keywords+"%' or SignWorker like '%"+keywords+"%' or Class like '%"+keywords+"%' or 审核次序 like '%"+keywords+"%' or 审核人登录名 like '%"+keywords+"%' or EndCustomerName like '%"+keywords+"%' or ApparatusModel like '%"+keywords+"%')";
+                getAdultList() ;
+            }
+            else{
+                alert("请输入关键字查询！")
+            }
+            $("#searchkeywords").val("");
+            $("#searchdiv").hide();
+        }
+        function mySearchClick(){
+            strDispatch = " and auditLogin = '"+ dililogin +"'";
+            getAdultList();
+        }
+        function allSearchClick(){
+            strDispatch = "";
+            getAdultList();
+        }
+    //获取待审核合同列表
+        function getAdultList() {
+        //    strKeywords += strDispatch;
+            var pd = { "t": "getLeaveApplytobeAdultList", "area": diliarea, "name": diliname, "department": diliauthority,"strDispatch": strDispatch}
+            $.ajax({
+                type: "post",
+                url: "/tools/Temp.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+    		        $("#listcontent").empty();       //清空DIV
+                    //设置html文本
+                    $('#leaveCount').html(data.tatol);
+                    let html = "";
+                    if (data.tatol != '0') {
+                        var dataobj = eval("(" + data.status + ")");     //格式化后台传递过来的数据
+                        $.each(dataobj.root, function (i, item) {         //循环数据
+                        //设置html文本
+                            let Picture = item.PhotoFile;
+                            if (item.PhotoFile === ''){
+                                if (item.性别 === '男'){
+                                    Picture = "/TQM/assets/img/user3.png";
+                                }
+                                else{
+                                    Picture = "/TQM/assets/img/user1.png";
+                                }
+                            }
+                            html += '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                                        '<div class="card border-1 shadow-light mb-2" onclick="AuditClick(this)" id="' + item.ID + '^' + item.name +'^' + item.class +'^' + item.days +'^' + item.sequence +'^' + item.auditor +'^' + item.starDate +'^' + item.endDate +'^' + item.annual+'^' + item.applyDate + '^' + item.remarks +'^' + item.login +'^' + item.myarea +'">' +
+                                            '<div class="card-body position-relative">' +
+                                                '<div class="row" >' +                                     
+                                                    '<div class="col" style="display:flex">'+
+                                                        '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                    '<img style="cursor:pointer;width:50px;height:50px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                        '</a>&nbsp;&nbsp;' +
+                                                        '<div>'+
+                                                            '<h5 class="mb-1 text-primary">' + item.name + '</h5>'+
+                                                            '<p class="text-mute small">' + item.class +'&nbsp;&nbsp;&nbsp;&nbsp;'+ item.days+ '天</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                    '<div class="col-auto">'+
+                                                        '<div>'+
+                                                            '<h6 class="mb-1 text-mute ">' + item.sequence + '</h6>'+
+                                                            '<p class="text-info">' + item.auditor +'</p>'+
+                                                        '</div>'+
+                                                    '</div>'+
+                                                '</div>';
+                            html += '<hr style="color: orange; background-color: orange; height: 2px; border: none;">';
+                            html += '<div class="row">'+
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">开始：</span><span>' + formatDate(item.starDate) +'</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">结束：</span><span>' + formatDate(item.endDate) + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">年度：</span><span>' + item.annual + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">申请：</span><span>' + formatTime(item.applyDate) + '</span></h6></div>' ;
+                                    
+                            if (item.remarks != "")
+                            {
+                                html += '<div class="col-12"><h6 class="small"><span class="text-mute">理由：</span><span>' + item.remarks + '</span></h6></div>';
+                            }
+                            html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '</div>';
+                        });
+                    }
+                    else {
+                        html = '<h5 class="mb-1 text-danger">未查询到相关记录！</h5>';
+                    }
+                    $('#listcontent').append(html);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+
+                }
+            });
+	    }
+     //弹窗，获取审核信息
+        function AuditClick(data){
+            strID = data.id;
+            console.log(strID);
+            var array = strID.split('^');
+            if (array[5] === diliname || dililogin === "tianxiuwan"){
+                strID = array[0];
+                applylogin = array[11];
+                myarea = array[12];
+                $('#AuditModalTitle').text("休假审批__"+ array[1]);
+                $('#AuditModal').modal();
+                auditDisplay();
+                getAttachFileList();
+                $('#addClass').selectpicker('val', array[2]).trigger("change");
+                $('#addClass').selectpicker('refresh');
+                $("#leaveDays").val(array[3]);
+                $("#DateLeaveFM").val(formatDate(array[6]));
+                $("#DateLeaveTO").val(formatDate(array[7]));
+                $("#Reason").val(array[10]);
+                if (array[2] === "病假"){
+                    $("#memos").html("该申请休病假，连续 2 天（含 2 天）以上的病假必须上传二级以上医院的病假条；审批同意后会自动加入工作日历！");
+                }
+                else {
+                    $("#memos").html("该申请休"+ array[2] +"，审批同意后会自动加入工作日历！");
+                }
+            }
+            else{
+                alert("你不是审核人本人，无权审批！！");
+            }
+               
+	    }
+    //显示审批
+    function auditDisplay(){
+        $("#divAudit").empty();
+        var strSQL = "select ID,status,sequence,auditDate,auditResult,comments,auditor,auditLogin from AuditTable where refID = '"+ strID +"' and source = 'leaveApply'";
+        strSQL += " order by ID asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                let html = "";
+                var dataobj = eval("(" + data.status + ")");
+                $.each(dataobj.root, function (i, item) {
+                    html +='<div class="col-12">' +
+                                '<div class="card  border-1 shadow-light mb-1">' +
+                                    '<div class="card-body position-relative">' +
+                                        '<div class="row" >' +
+                                            '<div class="col-5">'+
+                                                        '<div class="form-group">'+
+                                                            '<label class="text-primary small" id="labelSeq'+ item.ID +'">'+ item.sequence +'（'+ item.status +'）</label>';
+                                                if (item.auditDate === ""){
+                                                    html += '<p  id="spanAuditor'+ item.ID +'">'+ item.auditor +'</p>';
+                                                }
+                                                else{
+                                                    html += '<p >'+ item.auditor +'，'+ item.auditDate +'</p>';
+                                                }
+                                                html += '</div>'+
+                                            '</div>'+
+                                            '<div class="col-5">'+
+                                                '<div class="form-group">'+
+                                                    '<label class="text-primary small">审核结果</label><br>';
+                                                if (item.auditResult === "Y"){
+                                                    html += '<label class="radio-inline"><input type="radio" value="Y" name="radioAudit'+ item.ID +'" checked>同意</label>&nbsp;&nbsp;&nbsp;&nbsp;'+
+                                                            '<label class="radio-inline"><input type="radio" value="N" name="radioAudit'+ item.ID +'">不同意</label>';
+                                                }
+                                                else if(item.auditResult === "N"){
+                                                    html += '<label class="radio-inline"><input type="radio" value="Y" name="radioAudit'+ item.ID +'">同意</label>&nbsp;&nbsp;&nbsp;&nbsp;'+
+                                                            '<label class="radio-inline"><input type="radio" value="N" name="radioAudit'+ item.ID +'" checked>不同意</label>';
+                                                }
+                                                else {
+                                                    html += '<label class="radio-inline"><input type="radio" value="Y" name="radioAudit'+ item.ID +'">同意</label>&nbsp;&nbsp;&nbsp;&nbsp;'+
+                                                            '<label class="radio-inline"><input type="radio" value="N" name="radioAudit'+ item.ID +'">不同意</label>';
+                                                }
+                                                html += '</div>'+
+                                            '</div>'+
+                                            '<div class="col-2">'+
+                                                '<div class="form-group">';
+                                                if (item.status === "审批中"){
+                                                    html += '<button id="auditClick'+ item.ID +'" class="mb-2 shadow-sm btn btn-primary btn-small mr-2" onclick="auditClick(this)">审批</button>';
+                                                }
+                                                else{
+                                                    html += '<button id="auditClick'+ item.ID +'" class="mb-2 shadow-sm btn btn-primary btn-small mr-2" onclick="auditClick(this)" disabled>审批</button>';
+                                                }
+                                                html += '</div>'+
+                                            '</div>'+
+                                            '<div class="col-12">'+
+                                                '<div class="form-group">'+
+                                                    '<label class="text-primary small">审核意见</label>'+
+                                                    '<textarea class="form-control" aria-label="With textarea" id="auditAdvice'+ item.ID +'" >'+ item.comments +'</textarea>'+
+                                                '</div>'+
+                                            '</div>'+
+                                        '</div>'+
+                                    '</div>'+
+                                '</div>'+
+                            '</div>';
+                });
+                $("#divAudit").append(html);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("显示审批时出错！");
+            }
+        });
+    }
+    function auditClick(data){
+        let str = data.id;
+        let t = str.substring(10);
+        console.log(t);  
+        str = "#spanAuditor"+ t;
+        let Auditor = $(str).html();
+        if (Auditor === diliname || dililogin === "tianxiuwan"){
+            str = "radioAudit"+ t;
+            var radios = document.getElementsByName(str);
+            var result;
+            for (var i = 0; i < radios.length; i++) {         //获取审批结果
+                if (radios[i].checked) {
+                    result = radios[i].value;
+                    break;
+                }
+            }
+            console.log("result:"+ result); 
+            str = "#auditAdvice"+ t;
+            let advice = $(str).val();
+            console.log("advice:"+ advice); 
+            str = "#labelSeq"+ t;
+            let sequence = $(str).html();
+            let array = sequence.split("（");
+            sequence = array[0];
+            console.log("sequence:"+ sequence);
+            if (result){
+                adultSave(advice,result,sequence); 
+            }
+            else{
+                alert("请选择审批结果！");
+            }
+        }
+        else{
+            alert("不是审批人本人，无权审核！");
+        }
+    }
+    //审核保存函数
+    function adultSave(advice,result,sequence) {
+        if(confirm("确实要保存审核吗？")){
+            if (diliname)
+            {
+                var Class = $('#addClass').val();
+                var starDate = $('#DateLeaveFM').val();
+                var endDate = $('#DateLeaveTO').val();
+                var days = $('#leaveDays').val();
+                if (result != "")
+                {
+                    var pd = { "t": "HRLeaveApplyAdultSave", 
+                                "strID": strID, 
+                                "advice": advice, 
+                                "result": result, 
+                                "sequence": sequence, 
+                                "applylogin": applylogin, 
+                                "days": days, 
+                                "Class": Class, 
+                                "starDate": starDate, 
+                                "endDate": endDate,
+                                "name": diliname, 
+                                "login": dililogin
+                            }  
+                    $.ajax({
+                        type: "post",
+                        url: "/tools/Temp.ashx",
+                        data: pd,
+                        dataType: "Json",
+                        success: function (data) { 
+                            $('#AuditModal').modal('hide');
+                            alert("已完成审核！");
+                            getAdultList();
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            alert("保存时出错，请刷新页面再试。如果仍有问题，请联系管理员！");
+                        }
+                    });
+                }
+                else{
+                    alert("请选择审核结果！！");
+                }
+            }
+            else{
+                alert("请刷新页面或者等待获取到身份信息后再审核！！");
+            }
+        }
+        else{
+            alert("你已取消保存！！");
+        }
+    } 
+    //显示附件
+    function getAttachFileList(){
+        $("#attachlistlabel").empty();
+        var strSQL = "select ID,FileName,Location from BasicAttachFileTable where TID = '"+ strID +"' and Type = 'leaveApply'";
+        strSQL += " order by ID asc";
+        var pd = { "t": "GetQueryResult", "strSQL": strSQL}
+        $.ajax({
+            type: "post",
+            url: "/tools/HandlerU.ashx",
+            data: pd,
+            dataType: "Json",
+            success: function (data) {
+                if (data.tatol > 0){
+                    $("#divattach").show();
+                    let html = '<div class="list-group">';
+                    var dataobj = eval("(" + data.status + ")");
+                    $.each(dataobj.root, function (i, item) {
+                        html += '<div class="row">'+ 
+                        '<div class="col" style="display:flex">'+ 
+                        '<a href="'+ item.Location +'" class="list-group-item list-group-item-action" target="_bank">'+ i +','+ item.FileName +'</a>'+
+                        '</div>'+
+                        '<div class="col-auto">'+
+                                        '<button id="Delete^'+ item.ID +'^'+ item.FileName + item.Location +' " title="删除" class="btn btn-danger btn-40" onclick="attachDeleteClick(this)"><i class="material-icons">clear</i></button>'+
+                                        '</div></div>';
+                    /*    '<li class="list-group-item d-flex justify-content-between align-items-center">'+
+                                        Number(i) + 1 +','+ item.FileName +
+                                        '<button  id="Download'+ item.Location +'" title="下载" class="btn-40" onclick="attachDetailClick(this)"><i class="material-icons">arrow_downward</i></button>'+
+                                        '<button id="Delete^'+ item.ID +'^'+ item.FileName + item.Location +' " title="删除" class="btn-40" onclick="attachDeleteClick(this)"><i class="material-icons">clear</i></button>'+
+                                '</li>';*/
+                    });
+                    html += '</div>';
+                    $("#attachlistlabel").append(html);
+                }
+                else{
+                    $("#divattach").hide();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert("显示附件时出错！");
+            }
+        });
+    }     
+    //点击下载，获取ID，下载
+    function attachDetailClick(data){
+        let str = data.id;
+        str = str.substring(8);
+        window.location.href = str;
+    } 
+    //页签点击事件
+        $('.nav-tabs a').click(function(){
+	        var _id = $(this).attr('id');
+        //    alert(_id);
+	        switch(_id){
+                case "Detail-tab":
+                    getmyareaList();
+                break;
+                case "History-tab":
+                    getmyHistory();
+                break;
+
+            }
+        });
+    //获取待区域休假情况
+        function getmyareaList() {
+            $("#myarealist").empty();
+            var strtab = "HRLeaveApplyView";
+            var str ="login,name,department,myarea,annual,remarks,days,ID,class,applyStatus,auditStatus,starDate,endDate,applyDate,PhotoFile,性别";
+            let strSQL = "select " + str +" from "+ strtab +" where myarea = '"+ myarea +"' and annual = '"+ currentYear +"' order by starDate desc";
+            
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                //    $("#SearchCount").html(data.tatol);
+                    let html = "";
+                    if (data.tatol != '0') {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            let str = item.applyStatus;
+                            if (str === ""){
+                                str = checkStatus(item.starDate,item.endDate,item.auditStatus);
+                            }
+                            let Picture = item.PhotoFile;
+                            if (item.PhotoFile === ''){
+                                if (item.性别 === '男'){
+                                    Picture = "/TQM/assets/img/user3.png";//https://www.tqaj.online:8000/tqm/undefined
+                                }
+                                else{
+                                    Picture = "/TQM/assets/img/user1.png";
+                                }
+                            }
+                            html += '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                                            '<div class="card border-0 shadow-light mb-2">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row" >' +                                     
+                                                        '<div class="col" style="display:flex">'+
+                                                            '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                        '<img style="cursor:pointer;width:50px;height:50px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                            '</a>&nbsp;&nbsp;' +
+                                                            '<div>'+
+                                                                '<h5 class="mb-1 text-primary">' + item.name + '</h5>'+
+                                                                '<p class="text-mute small">' + item.class +'&nbsp;&nbsp;&nbsp;&nbsp;'+ item.days+ '天</p>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                        '<div class="col-auto">'+
+                                                            '<div>'+
+                                                                '<p class="mb-1 text-info">开始:' + formatDate(item.starDate) + '</p>'+
+                                                                '<p class="text-info ">结束:' + formatDate(item.endDate) + '</p>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                    '</div>'; 
+                            if (str === "审批中"){
+                                html += '<hr style="color: red; background-color: red; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "已休假"){
+                                html += '<hr style="color: blue; background-color: blue; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "休假中"){
+                                html += '<hr style="color: green; background-color: green; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "待休假"){
+                                html += '<hr style="color: orange; background-color: orange; height: 2px; border: none;">';
+                            }
+                            else{
+                                html += '<hr>';
+                            }
+                            html += '<div class="row">'+
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">状态：</span><span>' + str + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">审批：</span><span>' + item.auditStatus + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">年度：</span><span>' + item.annual + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">申请：</span><span>' + formatTime(item.applyDate) + '</span></h6></div>' ;
+                                    
+                            if (item.remarks != "")
+                            {
+                                html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注：</span><span>' + item.remarks + '</span></h6></div>';
+                            }
+                            html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '</div>';
+                        })
+                    }
+                    else {
+                        html = '<h5 class="mb-1 text-danger">未查询到相关记录！</h5>';
+                    }
+                    $('#myarealist').append(html);
+                }
+            })
+	    }
+    //获取待区域休假情况
+        function getmyHistory() {
+            $("#myHistory").empty();
+            var strtab = "HRLeaveApplyView";
+            var str ="login,name,department,myarea,annual,remarks,days,ID,class,applyStatus,auditStatus,starDate,endDate,applyDate,PhotoFile,性别";
+            let strSQL = "select " + str +" from "+ strtab +" where login = '"+ applylogin +"' and annual = '"+ currentYear +"' order by starDate desc";
+            
+            var pd = { "t": "GetQueryResult", "strSQL": strSQL }
+            $.ajax({
+                type: "post",
+                url: "/tools/HandlerU.ashx",
+                data: pd,
+                dataType: "Json",
+                success: function (data) {
+                //    $("#SearchCount").html(data.tatol);
+                    let html = "";
+                    if (data.tatol != '0') {
+                        var dataobj = eval("(" + data.status + ")");
+                        $.each(dataobj.root, function (i, item) {
+                            let str = item.applyStatus;
+                            if (str === ""){
+                                str = checkStatus(item.starDate,item.endDate,item.auditStatus);
+                            }
+                            let Picture = item.PhotoFile;
+                            if (item.PhotoFile === ''){
+                                if (item.性别 === '男'){
+                                    Picture = "/TQM/assets/img/user3.png";//https://www.tqaj.online:8000/tqm/undefined
+                                }
+                                else{
+                                    Picture = "/TQM/assets/img/user1.png";
+                                }
+                            }
+                            html += '<div class="col-12 col-md-12 col-lg-12 col-xl-6">' +
+                                            '<div class="card border-0 shadow-light mb-2">' +
+                                                '<div class="card-body position-relative">' +
+                                                    '<div class="row" >' +                                     
+                                                        '<div class="col" style="display:flex">'+
+                                                            '<a data-lightbox="image-1" data-title="Sample Image" href="' + Picture + '">' +
+                                                                        '<img style="cursor:pointer;width:50px;height:50px;object-position:center;" src="' + Picture + '" alt="Sample Image" >' +
+                                                            '</a>&nbsp;&nbsp;' +
+                                                            '<div>'+
+                                                                '<h5 class="mb-1 text-primary">' + item.name + '</h5>'+
+                                                                '<p class="text-mute small">' + item.class +'&nbsp;&nbsp;&nbsp;&nbsp;'+ item.days+ '天</p>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                        '<div class="col-auto">'+
+                                                            '<div>'+
+                                                                '<p class="mb-1 text-info">开始:' + formatDate(item.starDate) + '</p>'+
+                                                                '<p class="text-info ">结束:' + formatDate(item.endDate) + '</p>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                    '</div>'; 
+                            if (str === "审批中"){
+                                html += '<hr style="color: red; background-color: red; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "已休假"){
+                                html += '<hr style="color: blue; background-color: blue; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "休假中"){
+                                html += '<hr style="color: green; background-color: green; height: 2px; border: none;">';
+                            }                                   
+                            else if (str === "待休假"){
+                                html += '<hr style="color: orange; background-color: orange; height: 2px; border: none;">';
+                            }
+                            else{
+                                html += '<hr>';
+                            }
+                            html += '<div class="row">'+
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">状态：</span><span>' + str + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">审批：</span><span>' + item.auditStatus + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">年度：</span><span>' + item.annual + '</span></h6></div>' +
+                                        '<div class="col-6"><h6 class="small"><span class="text-mute">申请：</span><span>' + formatTime(item.applyDate) + '</span></h6></div>' ;
+                                    
+                            if (item.remarks != "")
+                            {
+                                html += '<div class="col-12"><h6 class="small"><span class="text-mute">备注：</span><span>' + item.remarks + '</span></h6></div>';
+                            }
+                            html += '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '</div>';
+                        })
+                    }
+                    else {
+                        html = '<h5 class="mb-1 text-danger">未查询到相关记录！</h5>';
+                    }
+                    $('#myHistory').append(html);
+                }
+            })
+	    }
+    //比较当前日期和休假日期，检查休假状态
+        function checkStatus(strDate1,strDate2,status){
+            let str = "";
+            if ( status === "审批同意"){
+                let date1 = new Date(strDate1);
+                let date2 = new Date(strDate2);
+                if (currentDate < date1) {
+                    str = "待休假";
+                } 
+                else if (currentDate >= date1 && currentDate <= date2) {
+                    str = "休假中";
+                } else {
+                    str = "已休假";
+                }
+            }
+            else if (status === "审批不同意"){
+                str = "审批未通过";
+            }
+            else{
+                str = "审批中";
+            }
+            return str;
+        }
+    </script>
+</body>
+</html>

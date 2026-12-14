@@ -1,0 +1,250 @@
+@import '../cross-package-page-styles.wxss';
+
+/* Philips 价格：CRM 紫系，对齐 UIPriceBrowse */
+.travel-page-philips .travel-section-card {
+  background: rgba(237, 233, 254, 0.88);
+  border-color: rgba(167, 139, 250, 0.26);
+}
+
+.travel-page-philips .travel-section-count {
+  box-shadow: 0 10rpx 24rpx rgba(124, 58, 237, 0.13);
+}
+
+.travel-page-philips .online-add-btn,
+.travel-page-philips .review-section-action {
+  border-color: rgba(124, 58, 237, 0.2);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.88),
+    0 10rpx 22rpx rgba(124, 58, 237, 0.1);
+}
+
+.travel-page-philips .review-section-action.is-active {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.32);
+}
+
+.travel-page-philips .online-add-icon-h,
+.travel-page-philips .online-add-icon-v,
+.travel-page-philips .review-section-icon-handle {
+  background: #7C3AED;
+}
+
+.travel-page-philips .review-section-icon-lens {
+  border-color: #7C3AED;
+}
+
+.philips-tabs-card {
+  margin: 0 0 16rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 12rpx 28rpx rgba(124, 58, 237, 0.08);
+}
+
+.philips-detail-tabs {
+  background: rgba(248, 250, 252, 0.96);
+}
+
+.philips-tab-indicator {
+  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%) !important;
+  box-shadow: 0 12rpx 26rpx rgba(124, 58, 237, 0.28) !important;
+}
+
+.philips-detail-tabs .detail-tab-badge {
+  color: #7C3AED;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.philips-detail-tabs .detail-tab-badge.is-on-indicator {
+  color: #5B21B6;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.philips-detail-tabs .detail-tab-text {
+  font-size: 22rpx;
+}
+
+.philips-warn-capsule {
+  margin: 0 0 16rpx;
+  padding: 16rpx 22rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22) 0%, rgba(249, 115, 22, 0.16) 100%);
+  border: 1rpx solid rgba(245, 158, 11, 0.42);
+  box-shadow: 0 8rpx 18rpx rgba(245, 158, 11, 0.12);
+  box-sizing: border-box;
+}
+
+.philips-warn-capsule-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #B45309;
+  text-align: center;
+}
+
+/* 首屏/查询失败时的重试按钮（对齐 OnlineSupportBrowse 空态重试） */
+.travel-page-philips .philips-retry-btn {
+  margin-top: 12rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
+  box-shadow: 0 14rpx 28rpx rgba(124, 58, 237, 0.18);
+}
+
+.travel-page-philips .philips-retry-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.travel-page-philips .philips-retry-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.philips-accent-bar {
+  background: #7C3AED;
+}
+
+.philips-card-pill {
+  flex-shrink: 0;
+  margin-left: 0;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.philips-price-value {
+  color: #B45309;
+  font-weight: 600;
+}
+
+/* 详情抽屉（只读） */
+.philips-detail-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.32);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.philips-detail-mask.is-visible {
+  opacity: 1;
+}
+
+.philips-detail-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72vh;
+  display: flex;
+  flex-direction: column;
+  background: #F8FAFC;
+  border-radius: 28rpx 28rpx 0 0;
+  transform: translateY(100%);
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 0 -12rpx 40rpx rgba(15, 23, 42, 0.12);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+.philips-detail-panel.is-visible {
+  transform: translateY(0);
+}
+
+.philips-detail-top {
+  padding: 0 24rpx;
+  flex-shrink: 0;
+}
+
+.philips-detail-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+}
+
+.philips-detail-body {
+  padding: 0 24rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.philips-detail-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 8rpx 20rpx 16rpx;
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.philips-detail-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid rgba(241, 245, 249, 0.98);
+}
+
+.philips-detail-row:last-child {
+  border-bottom: none;
+}
+
+.philips-detail-field {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  padding-right: 12rpx;
+  box-sizing: border-box;
+}
+
+.philips-detail-field.is-full {
+  flex: 1 1 100%;
+  width: 100%;
+  padding-right: 0;
+}
+
+.philips-detail-label {
+  display: block;
+  font-size: 22rpx;
+  color: #94A3B8;
+  margin-bottom: 6rpx;
+}
+
+.philips-detail-value {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.4;
+  color: #0F172A;
+  word-break: break-all;
+}
+
+.philips-detail-actions {
+  flex-shrink: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid rgba(226, 232, 240, 0.95);
+  background: #FFFFFF;
+}
+
+.philips-detail-close-btn {
+  height: 88rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
+  box-shadow: 0 12rpx 24rpx rgba(124, 58, 237, 0.28);
+}
+
+.philips-detail-close-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}

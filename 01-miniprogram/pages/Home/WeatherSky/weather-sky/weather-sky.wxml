@@ -1,0 +1,67 @@
+<!-- Ordinary layers keep the weather behind every existing workbench control. -->
+<view class="sky-shell {{paused ? 'is-paused' : ''}}" aria-hidden="true">
+  <view wx:for="{{layers}}" wx:key="revision" wx:for-item="layer" class="sky-scene scene-{{layer.scene}} {{layer.ready ? 'is-ready' : ''}} {{layer.baseReady ? 'is-base-ready' : ''}} {{layer.daylight > 0.25 ? '' : 'is-night'}} {{layer.motion === 'initial' ? 'is-initial-entering' : (layer.motion === 'enter' ? 'is-entering' : (layer.motion === 'exit' ? 'is-leaving' : ''))}} {{layer.targetFair ? 'towards-fair' : ''}}">
+    <view class="sky-motion-group sky-base-group">
+    <image wx:if="{{layer.sources[layer.base]}}" class="sky-image" src="{{layer.sources[layer.base]}}" mode="aspectFill" style="{{layer.baseStyle}}" data-asset="{{layer.base}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    <image wx:for="{{layer.skies}}" wx:if="{{layer.sources[sky.src]}}" wx:key="id" wx:for-item="sky" class="sky-image" src="{{layer.sources[sky.src]}}" mode="aspectFill" style="opacity:{{sky.opacity}};" data-asset="{{sky.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    <block wx:if="{{layer.effectsMounted}}">
+    <view class="sky-motion-group sky-celestial-group">
+    <view class="sky-stars" style="opacity:{{layer.starsOpacity}};">
+      <view wx:for="{{layer.stars}}" wx:key="id" wx:for-item="star" class="sky-star" style="{{star.style}}"></view>
+    </view>
+    <view wx:if="{{layer.sun}}" class="sky-sun" style="left:{{layer.sun.x}}%;top:{{layer.sun.y}}%;opacity:{{layer.sun.opacity}};">
+      <image wx:if="{{layer.sources[layer.sun.high]}}" src="{{layer.sources[layer.sun.high]}}" mode="aspectFit" data-asset="{{layer.sun.high}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+      <image wx:if="{{layer.sources[layer.sun.low]}}" src="{{layer.sources[layer.sun.low]}}" mode="aspectFit" style="opacity:{{layer.sun.lowOpacity}};" data-asset="{{layer.sun.low}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    </view>
+    <view class="sky-motion-group sky-cloud-group">
+    <view wx:for="{{layer.clouds}}" wx:key="id" wx:for-item="cloud" class="sky-cloud" style="{{cloud.style}}">
+      <image wx:if="{{layer.sources[cloud.src]}}" src="{{layer.sources[cloud.src]}}" mode="widthFix" data-asset="{{cloud.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    </view>
+    <view class="sky-motion-group sky-mist-group">
+    <view wx:for="{{layer.veils}}" wx:key="id" wx:for-item="veil" class="sky-cloud sky-veil" style="{{veil.style}}">
+      <image wx:if="{{layer.sources[veil.src]}}" src="{{layer.sources[veil.src]}}" mode="widthFix" data-asset="{{veil.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    <view wx:if="{{layer.atmosphere}}" class="sky-atmosphere" style="background:{{layer.atmosphere.color}};opacity:{{layer.atmosphere.opacity}};"></view>
+    <view wx:for="{{layer.mists}}" wx:key="id" wx:for-item="mist" class="sky-mist" style="{{mist.style}}">
+      <image wx:if="{{layer.sources[mist.src]}}" src="{{layer.sources[mist.src]}}" mode="aspectFill" style="{{mist.imageStyle}}" data-asset="{{mist.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    <view class="sky-time-light sky-morning-light" style="opacity:{{layer.morningOpacity}};"></view>
+    <view class="sky-time-light sky-evening-light" style="opacity:{{layer.eveningOpacity}};"></view>
+    </view>
+    <view class="sky-motion-group sky-discharge-group">
+    <view wx:for="{{layer.bolts}}" wx:key="id" wx:for-item="bolt" class="sky-discharge" style="{{bolt.style}}">
+      <view class="sky-strike-glow"></view>
+      <image wx:if="{{layer.sources[bolt.src]}}" class="sky-bolt" src="{{layer.sources[bolt.src]}}" mode="aspectFit" style="{{bolt.imageStyle}}" data-asset="{{bolt.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    </view>
+    </block>
+    <view class="sky-motion-group sky-scrim-group">
+    <view class="sky-scrim" style="opacity:{{layer.scene === 'clear' || layer.scene === 'cloudy' ? 1 - layer.daylight : (layer.scene === 'fog' || layer.scene === 'haze' ? 0 : 1)}};"></view>
+    <view wx:if="{{layer.scene === 'clear'}}" class="sky-scrim sky-clear-scrim" style="opacity:{{layer.daylight}};"></view>
+    <view wx:if="{{layer.scene === 'cloudy'}}" class="sky-scrim sky-cloudy-scrim" style="opacity:{{layer.daylight}};"></view>
+    <view wx:if="{{layer.scene === 'fog' || layer.scene === 'haze'}}" class="sky-scrim sky-{{layer.scene}}-scrim"></view>
+    </view>
+    <block wx:if="{{layer.effectsMounted}}">
+    <view class="sky-motion-group sky-water-group">
+    <view class="sky-precipitation">
+      <view wx:for="{{layer.particles}}" wx:key="id" wx:for-item="particle" class="sky-particle-cycle" style="{{particle.style}}">
+        <view class="sky-particle is-{{particle.kind}}"></view>
+        <block wx:if="{{particle.impact}}">
+          <view class="sky-impact-dot impact-left"></view>
+          <view class="sky-impact-dot impact-right"></view>
+          <view wx:if="{{particle.kind === 'rain'}}" class="sky-impact-ring"></view>
+        </block>
+      </view>
+    </view>
+    </view>
+    <view class="sky-motion-group sky-snow-group">
+    <view wx:for="{{layer.snow}}" wx:key="id" wx:for-item="edge" class="sky-snow-edge edge-{{edge.id}}" style="{{edge.style}}filter:brightness({{layer.snowBrightness}});">
+      <image wx:if="{{layer.sources[edge.src]}}" src="{{layer.sources[edge.src]}}" mode="scaleToFill" data-asset="{{edge.src}}" data-revision="{{layer.revision}}" bindload="onAssetLoad" binderror="onAssetError" />
+    </view>
+    </view>
+    </block>
+  </view>
+</view>
